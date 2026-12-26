@@ -12,9 +12,19 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
+import {
+  PLANET_STAGES,
+  RingedPlanetDiagram,
+} from "@/components/guides/ringed-planet-step-diagram";
+import {
+  StrawberryStepDiagram,
+  type StrawberryStep,
+} from "@/components/guides/strawberry-step-diagram";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
+import { resolveGuideLink } from "@/lib/guide-registry";
+import type { ContentMode } from "@/lib/content-mode";
 import type { PublicDrawingDetail } from "@/types/content";
 import { DifficultyBadge } from "./difficulty-badge";
 import { DrawingImage } from "./drawing-image";
@@ -22,9 +32,14 @@ import { SaveDrawingButton } from "./save-drawing-button";
 
 export interface DrawingDetailDialogProps {
   drawing: PublicDrawingDetail | null;
+  pendingTitle?: string | null;
+  isLoading?: boolean;
+  loadError?: string | null;
+  onRetry?: () => void;
   categoryName?: string;
   categoryNames?: Readonly<Record<string, string>>;
   relatedDrawings?: readonly PublicDrawingDetail[];
+  contentMode?: ContentMode;
   canGoBack?: boolean;
   onBack?: () => void;
   onOpenRelated?: (drawingId: string) => void;
@@ -44,9 +59,14 @@ function formatShapeLabel(shape: string): string {
  */
 export function DrawingDetailDialog({
   drawing,
+  pendingTitle = null,
+  isLoading = false,
+  loadError = null,
+  onRetry,
   categoryName,
   categoryNames,
   relatedDrawings = [],
+  contentMode = "public",
   canGoBack = false,
   onBack,
   onOpenRelated,
@@ -57,12 +77,14 @@ export function DrawingDetailDialog({
   const titleId = useId();
   const [enlarged, setEnlarged] = useState(false);
   const [viewMode, setViewMode] = useState<"final" | "outline">("final");
+  const [diagramStep, setDiagramStep] = useState<number>(1);
+  const isOpen = Boolean(drawing || pendingTitle || isLoading || loadError);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
-    if (drawing) {
+    if (isOpen) {
       if (!dialog.open) {
         dialog.showModal();
       }
@@ -70,17 +92,25 @@ export function DrawingDetailDialog({
     } else if (dialog.open) {
       dialog.close();
     }
-  }, [drawing]);
+  }, [isOpen, drawing?.id]);
 
   useEffect(() => {
     setEnlarged(false);
     setViewMode("final");
+    setDiagramStep(1);
   }, [drawing?.id]);
 
   const activeImage =
     drawing && viewMode === "outline" && drawing.outlineImage
       ? drawing.outlineImage
       : drawing?.image;
+
+  const resolvedGuide = drawing
+    ? resolveGuideLink(drawing.guideSlug, drawing.id, contentMode)
+    : null;
+  const hasStrawberryDiagram = drawing?.id === "smiling-strawberry";
+  const hasPlanetDiagram = drawing?.id === "ringed-planet";
+  const hasDiagram = hasStrawberryDiagram || hasPlanetDiagram;
 
   return (
     <dialog
@@ -97,11 +127,69 @@ export function DrawingDetailDialog({
       }}
       className="fixed inset-0 m-0 h-[100dvh] max-h-none w-full max-w-none overflow-hidden border-0 bg-paper p-0 text-ink shadow-card focus:outline-none backdrop:bg-ink/50 sm:m-auto sm:h-auto sm:max-h-[min(90dvh,56rem)] sm:w-[min(calc(100%-2rem),60rem)] sm:rounded-card-lg sm:border sm:border-border"
     >
-      {drawing && (
+      {isOpen && (
         <div
           ref={contentRef}
+          aria-busy={isLoading}
           className="flex h-full flex-col overflow-y-auto overscroll-contain sm:max-h-[min(90dvh,56rem)]"
         >
+          {loadError && !drawing && (
+            <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
+              <h2
+                id={titleId}
+                className="font-display text-2xl font-extrabold text-ink"
+              >
+                {pendingTitle ?? "Drawing Reference"}
+              </h2>
+              <p role="alert" className="max-w-[38ch] text-sm text-ink-secondary">
+                {loadError}
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                {onRetry && (
+                  <Button variant="primary" size="sm" onClick={onRetry}>
+                    Retry
+                  </Button>
+                )}
+                <Button variant="outline" size="sm" onClick={onClose}>
+                  Close
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {isLoading && !drawing && !loadError && (
+            <div className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center">
+              <h2
+                id={titleId}
+                className="font-display text-2xl font-extrabold text-ink"
+              >
+                {pendingTitle ?? "Loading drawing…"}
+              </h2>
+              <p role="status" className="text-sm font-medium text-ink-secondary">
+                Loading reference details…
+              </p>
+            </div>
+          )}
+
+          {drawing && (
+            <>
+              {loadError && (
+                <div
+                  role="alert"
+                  className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-yellow/35 px-4 py-2 text-xs font-semibold text-ink sm:px-6"
+                >
+                  <span>{loadError}</span>
+                  {onRetry && (
+                    <button
+                      type="button"
+                      onClick={onRetry}
+                      className="font-extrabold text-teal underline underline-offset-2"
+                    >
+                      Retry
+                    </button>
+                  )}
+                </div>
+              )}
           {/* Sticky dialog header for easy mobile Back + Close access */}
           <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-border bg-paper px-4 py-3 sm:px-6 sm:py-4">
             <div className="flex min-w-0 items-center gap-2">
@@ -360,14 +448,97 @@ export function DrawingDetailDialog({
               </div>
             )}
 
-            {drawing.guideSlug && (
+            {hasDiagram && (
+              <section
+                aria-label="Step-by-step shape diagram"
+                className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-display text-base font-extrabold text-ink">
+                    Step-by-step shape diagram
+                  </h3>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {[1, 2, 3, 4].map((num) => (
+                      <button
+                        key={num}
+                        type="button"
+                        aria-pressed={diagramStep === num}
+                        onClick={() => setDiagramStep(num)}
+                        className={cn(
+                          "inline-flex size-8 items-center justify-center rounded-pill border text-xs font-extrabold transition-colors",
+                          diagramStep === num
+                            ? "border-teal bg-teal text-on-teal"
+                            : "border-border bg-paper text-ink [@media(hover:hover)]:hover:border-border-strong",
+                        )}
+                      >
+                        {num}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {hasStrawberryDiagram && (
+                  <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-[180px_minmax(0,1fr)]">
+                    <div className="mx-auto w-full max-w-[180px] rounded-card-sm border border-border/60 bg-paper/40 p-2">
+                      <StrawberryStepDiagram
+                        step={Math.min(4, Math.max(1, diagramStep)) as StrawberryStep}
+                        label={`Smiling Strawberry step ${diagramStep}: ${
+                          diagramStep === 1
+                            ? "Draw rounded heart outline with temporary vertical center guide line"
+                            : diagramStep === 2
+                              ? "Add leafy crown and short stem on top; guide line disappears"
+                              : diagramStep === 3
+                                ? "Place wide happy eyes, blush cheeks, and small smile"
+                                : "Fill berry coral-red and scatter warm yellow teardrop seeds"
+                        }`}
+                      />
+                    </div>
+                    <p className="text-sm leading-5 text-ink-secondary">
+                      {diagramStep === 1 &&
+                        "Step 1: Sketch a rounded heart around a light temporary center guide line — erase that dashed line after placing the crown."}
+                      {diagramStep === 2 &&
+                        "Step 2: Add the five-point leafy crown and stem overlapping the top curve. The temporary center guide is now erased."}
+                      {diagramStep === 3 &&
+                        "Step 3: Keep the eyes wide and slightly low, with soft coral blush marks and a gentle smile."}
+                      {diagramStep === 4 &&
+                        "Step 4: Shade the berry coral-red with a small highlight oval and scatter yellow teardrop seeds around the face."}
+                    </p>
+                  </div>
+                )}
+
+                {hasPlanetDiagram && (() => {
+                  const stageInfo =
+                    PLANET_STAGES[Math.min(3, Math.max(0, diagramStep - 1))];
+                  return (
+                    <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-[180px_minmax(0,1fr)]">
+                      <div className="mx-auto w-full max-w-[180px] rounded-card-sm border border-border/60 bg-paper/40 p-2">
+                        <RingedPlanetDiagram
+                          stage={stageInfo.id as Exclude<typeof stageInfo.id, "final">}
+                        />
+                      </div>
+                      <div className="flex flex-col gap-1.5 text-sm leading-5">
+                        <p className="font-bold text-ink">{stageInfo.label}</p>
+                        <p className="text-ink-secondary">{stageInfo.caption}</p>
+                        {stageInfo.temporaryNote && (
+                          <p className="text-xs font-semibold text-teal">
+                            {stageInfo.temporaryNote}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })()}
+              </section>
+            )}
+
+            {resolvedGuide && (
               <div className="flex items-center justify-end">
                 <Link
-                  href={`/guides/${drawing.guideSlug}`}
+                  href={resolvedGuide.href}
                   onClick={onClose}
                   className="inline-flex min-h-10 items-center gap-1.5 text-sm font-extrabold text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-teal-hover"
                 >
-                  <span>Read full step-by-step guide</span>
+                  <span>{resolvedGuide.label}</span>
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -421,6 +592,8 @@ export function DrawingDetailDialog({
               </Button>
             </div>
           </div>
+          </>
+          )}
         </div>
       )}
     </dialog>

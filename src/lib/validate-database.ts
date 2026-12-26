@@ -34,7 +34,8 @@ export function validateDatabaseIntegrity(): DatabaseIntegrityReport {
   const collections = getAllCollections();
   const homepage = getHomepageContent();
 
-  const drawingIds = new Set(drawings.map((d) => d.id));
+  const drawingById = new Map(drawings.map((d) => [d.id, d]));
+  const drawingIds = new Set(drawingById.keys());
   const categoryIds = new Set(categories.map((c) => c.id));
   const collectionIds = new Set(collections.map((c) => c.id));
 
@@ -72,17 +73,41 @@ export function validateDatabaseIntegrity(): DatabaseIntegrityReport {
 
   for (const collection of collections) {
     for (const coverId of collection.coverDrawingIds) {
-      if (!drawingIds.has(coverId)) {
+      const target = drawingById.get(coverId);
+      if (!target) {
         errors.push(
           `Collection "${collection.id}" references missing cover drawing "${coverId}"`,
         );
+      } else {
+        if (!target.collections.includes(collection.id)) {
+          errors.push(
+            `Collection "${collection.id}" cover drawing "${coverId}" does not list "${collection.id}" in drawing.collections`,
+          );
+        }
+        if (collection.status === "published" && target.status !== "published") {
+          errors.push(
+            `Published collection "${collection.id}" cover drawing "${coverId}" is not published`,
+          );
+        }
       }
     }
     for (const curatedId of collection.curatedDrawingIds) {
-      if (!drawingIds.has(curatedId)) {
+      const target = drawingById.get(curatedId);
+      if (!target) {
         errors.push(
           `Collection "${collection.id}" references missing curated drawing "${curatedId}"`,
         );
+      } else {
+        if (!target.collections.includes(collection.id)) {
+          errors.push(
+            `Collection "${collection.id}" pin "${curatedId}" does not list "${collection.id}" in drawing.collections`,
+          );
+        }
+        if (collection.status === "published" && target.status !== "published") {
+          errors.push(
+            `Published collection "${collection.id}" pin "${curatedId}" is not published`,
+          );
+        }
       }
     }
   }

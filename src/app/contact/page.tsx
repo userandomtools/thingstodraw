@@ -6,12 +6,21 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { getEnabledCategories } from "@/lib/categories";
+import { getVisibleCollections } from "@/lib/collections";
+import { resolveContentMode } from "@/lib/content-mode";
 import {
-  getHomepageSeedDrawings,
-  toPublicDrawingDetail,
+  buildRouteMetadata,
+  getCanonicalUrl,
+  getRouteDefinition,
+  SITE_ORIGIN,
+} from "@/lib/route-registry";
+import {
+  getVisibleDrawings,
+  toCatalogIndexEntries,
 } from "@/lib/drawings";
 
-const PAGE_URL = "https://thingstodrawtoday.com/contact";
+const ACTIVE_MODE = resolveContentMode();
+const PAGE_URL = getCanonicalUrl(getRouteDefinition("contact"));
 const PAGE_TITLE = "Contact – Things to Draw Today";
 const PAGE_DESCRIPTION =
   "Contact information and message submission status for ThingsToDrawToday.com.";
@@ -19,22 +28,28 @@ const PAGE_DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
   description: PAGE_DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
-  robots: { index: false, follow: true },
+  ...buildRouteMetadata("contact", ACTIVE_MODE),
 };
 
 const BREADCRUMB_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://thingstodrawtoday.com" },
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
     { "@type": "ListItem", position: 2, name: "Contact", item: PAGE_URL },
   ],
 };
 
 export default function ContactPage() {
+  const mode = resolveContentMode();
   const categories = getEnabledCategories();
-  const drawingDetails = getHomepageSeedDrawings().map(toPublicDrawingDetail);
+  const visibleCollectionIds = new Set(
+    getVisibleCollections(mode).map((c) => c.id),
+  );
+  const catalogIndex = toCatalogIndexEntries(
+    getVisibleDrawings(mode),
+    visibleCollectionIds,
+  );
   const categoryNames = Object.fromEntries(
     categories.map((c) => [c.id, c.name]),
   ) as Record<string, string>;
@@ -48,9 +63,10 @@ export default function ContactPage() {
         }}
       />
       <AppShell
-        drawings={drawingDetails}
+        catalogIndex={catalogIndex}
         categories={categories}
         categoryNames={categoryNames}
+        contentMode={mode}
       >
         <main id="main-content" className="flex-1 py-8 sm:py-12">
           <Container size="narrow" className="flex flex-col gap-6">

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
+import { resolveContentMode } from "@/lib/content-mode";
+import { isHrefEnabled } from "@/lib/route-registry";
 import { BrandMark } from "./brand-mark";
 
 interface FooterLinkGroup {
@@ -35,10 +37,30 @@ const FOOTER_GROUPS: readonly FooterLinkGroup[] = [
   },
 ];
 
+const INFO_LINKS = [
+  { label: "About", href: "/about" },
+  { label: "Editorial Approach", href: "/editorial-approach" },
+  { label: "Contact", href: "/contact" },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+] as const;
+
 /**
- * Restrained global footer linking only to live, available destinations.
+ * Restrained global footer deriving enabled links from the shared route
+ * registry and active content mode (hiding unfinished routes in public mode).
  */
 export function SiteFooter() {
+  const mode = resolveContentMode();
+
+  const visibleGroups = FOOTER_GROUPS.map((group) => ({
+    heading: group.heading,
+    links: group.links.filter((link) => isHrefEnabled(link.href, mode)),
+  })).filter((group) => group.links.length > 0);
+
+  const visibleInfoLinks = INFO_LINKS.filter((link) =>
+    isHrefEnabled(link.href, mode),
+  );
+
   return (
     <footer className="mt-auto border-t border-border bg-paper-muted/75 py-10 sm:py-12">
       <Container className="flex flex-col gap-8">
@@ -59,7 +81,7 @@ export function SiteFooter() {
             </p>
           </div>
 
-          {FOOTER_GROUPS.map((group) => (
+          {visibleGroups.map((group) => (
             <nav key={group.heading} aria-label={group.heading}>
               <h2 className="mb-2.5 font-display text-sm font-extrabold text-ink">
                 {group.heading}
@@ -82,23 +104,22 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-3 border-t border-border pt-4 text-xs font-semibold text-ink-secondary sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 ThingsToDrawToday.com</p>
-          <nav aria-label="About and policies" className="flex flex-wrap gap-x-4 gap-y-1.5">
-            <Link href="/about" className="[@media(hover:hover)]:hover:text-teal">
-              About
-            </Link>
-            <Link href="/editorial-approach" className="[@media(hover:hover)]:hover:text-teal">
-              Editorial Approach
-            </Link>
-            <Link href="/contact" className="[@media(hover:hover)]:hover:text-teal">
-              Contact
-            </Link>
-            <Link href="/privacy" className="[@media(hover:hover)]:hover:text-teal">
-              Privacy
-            </Link>
-            <Link href="/terms" className="[@media(hover:hover)]:hover:text-teal">
-              Terms
-            </Link>
-          </nav>
+          {visibleInfoLinks.length > 0 && (
+            <nav
+              aria-label="About and policies"
+              className="flex flex-wrap gap-x-4 gap-y-1.5"
+            >
+              {visibleInfoLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="[@media(hover:hover)]:hover:text-teal"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          )}
         </div>
       </Container>
     </footer>

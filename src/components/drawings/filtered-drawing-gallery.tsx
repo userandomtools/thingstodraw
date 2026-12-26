@@ -33,6 +33,7 @@ export interface FilteredDrawingGalleryProps {
   fixedScope?: Partial<GeneratorFilters>;
   pageSize?: number;
   showSave?: boolean;
+  requireVerifiedTime?: boolean;
   className?: string;
 }
 
@@ -78,6 +79,7 @@ export function FilteredDrawingGallery({
   fixedScope,
   pageSize = 8,
   showSave = true,
+  requireVerifiedTime = false,
   className,
 }: FilteredDrawingGalleryProps) {
   const { openDrawing } = useDrawingDialog();
@@ -92,8 +94,10 @@ export function FilteredDrawingGallery({
       ...EMPTY_GENERATOR_FILTERS,
       ...fixedScope,
     };
-    return filterGeneratorDrawings(drawings, scopeFilters);
-  }, [drawings, fixedScope]);
+    return filterGeneratorDrawings(drawings, scopeFilters, {
+      requireVerifiedTime,
+    });
+  }, [drawings, fixedScope, requireVerifiedTime]);
 
   const effectiveFilters: GeneratorFilters = useMemo(
     () => ({
@@ -114,13 +118,16 @@ export function FilteredDrawingGallery({
   );
 
   const filtered = useMemo(
-    () => filterGeneratorDrawings(drawings, effectiveFilters),
-    [drawings, effectiveFilters],
+    () =>
+      filterGeneratorDrawings(drawings, effectiveFilters, {
+        requireVerifiedTime,
+      }),
+    [drawings, effectiveFilters, requireVerifiedTime],
   );
 
   const options = useMemo(
-    () => getAvailableFilterOptions(scopedPool),
-    [scopedPool],
+    () => getAvailableFilterOptions(scopedPool, { requireVerifiedTime }),
+    [requireVerifiedTime, scopedPool],
   );
   const categoryNames = useMemo(
     () =>
@@ -358,7 +365,17 @@ export function FilteredDrawingGallery({
         )}
       </div>
 
-      {filtered.length === 0 ? (
+      {scopedPool.length === 0 ? (
+        <div className="flex flex-col items-center justify-center gap-2 rounded-card-lg border border-border bg-surface px-6 py-10 text-center">
+          <p className="font-display text-lg font-extrabold text-ink">
+            No published drawings are available here yet.
+          </p>
+          <p className="max-w-[38ch] text-sm text-ink-secondary">
+            New illustrated examples are currently being reviewed before
+            publication.
+          </p>
+        </div>
+      ) : filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-3 rounded-card-lg border border-border bg-surface px-6 py-10 text-center">
           <p className="font-display text-lg font-extrabold text-ink">
             No drawings match those choices yet.

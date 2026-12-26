@@ -36,7 +36,7 @@ export function DrawingGuidesSection({ items }: DrawingGuidesSectionProps) {
           level={2}
           id="guides-heading"
           title="Learn a Drawing Trick"
-          description="Short, practical tips you can test on your very next sketch."
+          description="Practical tips for simple things to sketch."
         />
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">

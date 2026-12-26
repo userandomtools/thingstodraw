@@ -43,7 +43,28 @@ export interface DrawingQueryOptions {
   maxMinutes?: number;
   featuredOnly?: boolean;
   includeDrafts?: boolean;
+  requireVerifiedTime?: boolean;
   search?: string;
+}
+
+/**
+ * Ultra-compact selection index entry shipped once to client providers for
+ * filtering, rolling, searching, and validating saved IDs across 120–600+
+ * drawings without serializing full instructions, variations, or images.
+ */
+export interface CatalogIndexEntry {
+  id: string;
+  title: string;
+  shortTitle: string;
+  category: CategoryId;
+  collections: string[];
+  difficulty: Difficulty;
+  estimatedMinutes: number;
+  verifiedMinutes: number | null;
+  styles: DrawingStyle[];
+  moods: DrawingMood[];
+  tags: string[];
+  aliases: string[];
 }
 
 /**
@@ -60,6 +81,7 @@ export interface PublicDrawingCard {
   collections: string[];
   difficulty: Difficulty;
   estimatedMinutes: number;
+  verifiedMinutes: number | null;
   styles: DrawingStyle[];
   moods: DrawingMood[];
   tags: string[];
@@ -81,5 +103,4 @@ export interface PublicDrawingDetail extends PublicDrawingCard {
   challenge: string;
   relatedDrawingIds: string[];
   guideSlug: string | null;
-  verifiedMinutes: number | null;
 }

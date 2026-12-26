@@ -6,12 +6,22 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { getEnabledCategories } from "@/lib/categories";
+import { getVisibleCollections } from "@/lib/collections";
+import { resolveContentMode } from "@/lib/content-mode";
 import {
-  getHomepageSeedDrawings,
-  toPublicDrawingDetail,
+  buildRouteMetadata,
+  getCanonicalUrl,
+  getRouteDefinition,
+  isRouteIdLinkEnabled,
+  SITE_ORIGIN,
+} from "@/lib/route-registry";
+import {
+  getVisibleDrawings,
+  toCatalogIndexEntries,
 } from "@/lib/drawings";
 
-const PAGE_URL = "https://thingstodrawtoday.com/editorial-approach";
+const ACTIVE_MODE = resolveContentMode();
+const PAGE_URL = getCanonicalUrl(getRouteDefinition("editorial-approach"));
 const PAGE_TITLE = "Editorial Approach – Things to Draw Today";
 const PAGE_DESCRIPTION =
   "How drawing subjects are selected, how illustrations and AI-assisted assets are reviewed, and how instructions and corrections are handled.";
@@ -19,15 +29,14 @@ const PAGE_DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
   description: PAGE_DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
-  robots: { index: false, follow: true },
+  ...buildRouteMetadata("editorial-approach", ACTIVE_MODE),
 };
 
 const BREADCRUMB_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://thingstodrawtoday.com" },
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
     { "@type": "ListItem", position: 2, name: "Editorial Approach", item: PAGE_URL },
   ],
 };
@@ -56,11 +65,20 @@ const SECTIONS = [
 ] as const;
 
 export default function EditorialApproachPage() {
+  const mode = resolveContentMode();
   const categories = getEnabledCategories();
-  const drawingDetails = getHomepageSeedDrawings().map(toPublicDrawingDetail);
+  const visibleCollectionIds = new Set(
+    getVisibleCollections(mode).map((c) => c.id),
+  );
+  const catalogIndex = toCatalogIndexEntries(
+    getVisibleDrawings(mode),
+    visibleCollectionIds,
+  );
   const categoryNames = Object.fromEntries(
     categories.map((c) => [c.id, c.name]),
   ) as Record<string, string>;
+
+  const showContactLink = isRouteIdLinkEnabled("contact", mode);
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
@@ -71,9 +89,10 @@ export default function EditorialApproachPage() {
         }}
       />
       <AppShell
-        drawings={drawingDetails}
+        catalogIndex={catalogIndex}
         categories={categories}
         categoryNames={categoryNames}
+        contentMode={mode}
       >
         <main id="main-content" className="flex-1 py-8 sm:py-12">
           <Container size="narrow" className="flex flex-col gap-6">
@@ -113,16 +132,18 @@ export default function EditorialApproachPage() {
               ))}
             </div>
 
-            <p className="text-sm text-ink-secondary">
-              Spotted an error or unclear tip? Check{" "}
-              <Link
-                href="/contact"
-                className="font-bold text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-teal-hover"
-              >
-                the Contact page
-              </Link>{" "}
-              for submission availability.
-            </p>
+            {showContactLink && (
+              <p className="text-sm text-ink-secondary">
+                Spotted an error or unclear tip? Check{" "}
+                <Link
+                  href="/contact"
+                  className="font-bold text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-teal-hover"
+                >
+                  the Contact page
+                </Link>{" "}
+                for submission availability.
+              </p>
+            )}
           </Container>
         </main>
       </AppShell>

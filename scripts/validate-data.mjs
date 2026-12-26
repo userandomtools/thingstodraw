@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -10,6 +11,7 @@ const PUBLIC_DIR = path.join(ROOT, "public");
 const DATA_DIR = path.join(ROOT, "src", "data");
 const DRAWINGS_DIR = path.join(DATA_DIR, "drawings");
 const STRICT_ASSETS = process.argv.includes("--strict-assets");
+const RELEASE_CHECK = process.argv.includes("--release");
 
 const CATEGORY_FILES = [
   "animals",
@@ -20,10 +22,30 @@ const CATEGORY_FILES = [
   "space",
 ];
 
-/**
- * Loads a TypeScript schema module from `src/schemas/` using the installed
- * TypeScript compiler so validation shares one schema source of truth.
- */
+const POSE_WORDS = new Set([
+  "sleeping",
+  "sleepy",
+  "sitting",
+  "standing",
+  "walking",
+  "running",
+  "flying",
+  "smiling",
+  "happy",
+  "sad",
+  "curled",
+  "tilted",
+  "front",
+  "side",
+  "back",
+  "mini",
+  "tiny",
+  "small",
+  "baby",
+  "little",
+  "cute",
+]);
+
 function createSchemaLoader() {
   const cache = new Map();
 
@@ -80,18 +102,97 @@ function formatZodIssues(label, issues) {
   });
 }
 
-function checkImageAsset(image, ownerLabel, errors) {
-  if (!image) return;
+function parseWebpDimensions(buf) {
+  if (buf.length < 30) return null;
+  if (buf.toString("ascii", 0, 4) !== "RIFF" || buf.toString("ascii", 8, 12) !== "WEBP") {
+    return null;
+  }
+  const chunk = buf.toString("ascii", 12, 16);
+  if (chunk === "VP8X") {
+    const width = 1 + (buf[24] | (buf[25] << 8) | (buf[26] << 16));
+    const height = 1 + (buf[27] | (buf[28] << 8) | (buf[29] << 16));
+    return { width, height };
+  }
+  if (chunk === "VP8L" && buf.length >= 25) {
+    const b0 = buf[21];
+    const b1 = buf[22];
+    const b2 = buf[23];
+    const b3 = buf[24];
+    const width = 1 + (((b1 & 0x3f) << 8) | b0);
+    const height = 1 + (((b3 & 0x0f) << 10) | (b2 << 2) | ((b1 & 0xc0) >> 6));
+    return { width, height };
+  }
+  if (chunk === "VP8 " && buf.length >= 30) {
+    const width = buf.readUInt16LE(26) & 0x3fff;
+    const height = buf.readUInt16LE(28) & 0x3fff;
+    return { width, height };
+  }
+  return null;
+}
+
+function parsePngDimensions(buf) {
+  if (buf.length < 24) return null;
+  if (buf[0] !== 0x89 || buf.toString("ascii", 1, 4) !== "PNG") return null;
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
+
+function checkImageAsset(image, ownerLabel, errors, options = {}) {
+  if (!image) return null;
+  const { expectedPath, hashRegistry, drawingId } = options;
+  if (expectedPath && image.src !== expectedPath) {
+    errors.push(
+      `${ownerLabel}: image path "${image.src}" does not match expected "${expectedPath}"`,
+    );
+  }
   const assetPath = path.join(PUBLIC_DIR, image.src.replace(/^\/+/, ""));
   if (!fs.existsSync(assetPath)) {
     errors.push(
       `${ownerLabel}: missing image asset "${image.src}" (expected at ${path.relative(ROOT, assetPath)})`,
     );
+    return null;
   }
+
+  const buf = fs.readFileSync(assetPath);
+  const actualDims = assetPath.endsWith(".webp")
+    ? parseWebpDimensions(buf)
+    : assetPath.endsWith(".png")
+      ? parsePngDimensions(buf)
+      : null;
+
+  if (actualDims) {
+    if (actualDims.width !== image.width || actualDims.height !== image.height) {
+      errors.push(
+        `${ownerLabel}: declared dimensions ${image.width}x${image.height} do not match file ${actualDims.width}x${actualDims.height}`,
+      );
+    }
+  }
+
+  if (hashRegistry && drawingId) {
+    const sha = crypto.createHash("sha256").update(buf).digest("hex");
+    if (hashRegistry.has(sha) && hashRegistry.get(sha) !== drawingId) {
+      errors.push(
+        `${ownerLabel}: byte-identical art shared with "${hashRegistry.get(sha)}" (${image.src})`,
+      );
+    } else {
+      hashRegistry.set(sha, drawingId);
+    }
+  }
+
+  return assetPath;
+}
+
+function normalizeText(value) {
+  return value.toLowerCase().replace(/[^a-z0-9\s]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function stemWithoutPoseWords(title) {
+  const words = normalizeText(title).split(" ").filter((w) => w && !POSE_WORDS.has(w));
+  return words.join(" ");
 }
 
 function main() {
   const errors = [];
+  const warnings = [];
   const loadSchema = createSchemaLoader();
 
   const { drawingSchema } = loadSchema(path.join(ROOT, "src/schemas/drawing.schema.ts"));
@@ -100,11 +201,17 @@ function main() {
   const { homepageSchema } = loadSchema(path.join(ROOT, "src/schemas/homepage.schema.ts"));
   const { challengeListSchema } = loadSchema(path.join(ROOT, "src/schemas/challenge.schema.ts"));
   const { miniGuideListSchema } = loadSchema(path.join(ROOT, "src/schemas/guide.schema.ts"));
+  const { editorialManifestSchema } = loadSchema(path.join(ROOT, "src/schemas/editorial-manifest.schema.ts"));
+  const { GUIDE_REGISTRY } = loadSchema(path.join(ROOT, "src/lib/guide-registry.ts"));
+  const validGuideIds = new Set(GUIDE_REGISTRY.map((g) => g.id));
 
   // 1. Validate drawings across category files
   const drawings = [];
   const seenDrawingIds = new Map();
   const seenDrawingSlugs = new Map();
+  const artHashes = new Map();
+  const instructionTextOwner = new Map();
+  const poseStemByCategory = new Map();
 
   for (const fileCategory of CATEGORY_FILES) {
     const filePath = path.join(DRAWINGS_DIR, `${fileCategory}.json`);
@@ -149,20 +256,61 @@ function main() {
         seenDrawingSlugs.set(drawing.slug, relPath);
       }
 
-      if (drawing.status === "published" || STRICT_ASSETS) {
-        checkImageAsset(drawing.image, `Drawing "${drawing.id}"`, errors);
-        checkImageAsset(
-          drawing.outlineImage,
-          `Drawing "${drawing.id}" (outlineImage)`,
-          errors,
-        );
-        drawing.instructions.forEach((step) => {
-          checkImageAsset(
-            step.image,
-            `Drawing "${drawing.id}" (step ${step.step})`,
-            errors,
-          );
+      // Check image asset for published records, preview-eligible approved drafts, or --strict-assets
+      const needsAssetCheck =
+        drawing.status === "published" ||
+        drawing.review.illustrationApproved ||
+        STRICT_ASSETS;
+
+      if (needsAssetCheck) {
+        const expectedPath = `/images/drawings/${drawing.category}/${drawing.id}.webp`;
+        const assetPath = checkImageAsset(drawing.image, `Drawing "${drawing.id}"`, errors, {
+          expectedPath,
+          hashRegistry: artHashes,
+          drawingId: drawing.id,
         });
+        if (!assetPath && drawing.styles.length > 0) {
+          errors.push(
+            `Drawing "${drawing.id}": styles [${drawing.styles.join(", ")}] cannot be verified without an available image`,
+          );
+        }
+        checkImageAsset(drawing.outlineImage, `Drawing "${drawing.id}" (outlineImage)`, errors);
+        drawing.instructions.forEach((step) => {
+          checkImageAsset(step.image, `Drawing "${drawing.id}" (step ${step.step})`, errors);
+        });
+      }
+
+      // Duplicate instruction text check
+      const localSteps = new Set();
+      for (const step of drawing.instructions) {
+        const norm = normalizeText(step.description);
+        if (localSteps.has(norm)) {
+          errors.push(`Drawing "${drawing.id}": duplicate instruction text inside record ("${step.title}")`);
+        } else {
+          localSteps.add(norm);
+        }
+        const prevOwner = instructionTextOwner.get(norm);
+        if (prevOwner && prevOwner !== drawing.id) {
+          errors.push(
+            `Drawing "${drawing.id}": instruction text duplicates "${prevOwner}" ("${step.title}")`,
+          );
+        } else {
+          instructionTextOwner.set(norm, drawing.id);
+        }
+      }
+
+      // Suspicious pose variant warning
+      const stem = stemWithoutPoseWords(drawing.title);
+      if (stem) {
+        const stemKey = `${drawing.category}:${stem}`;
+        const existingPose = poseStemByCategory.get(stemKey);
+        if (existingPose && existingPose !== drawing.id) {
+          warnings.push(
+            `Possible pose variant: "${drawing.id}" and "${existingPose}" share stem "${stem}" in ${drawing.category}`,
+          );
+        } else {
+          poseStemByCategory.set(stemKey, drawing.id);
+        }
       }
 
       drawings.push(drawing);
@@ -182,8 +330,7 @@ function main() {
   const categories = [];
   const seenCategoryIds = new Set();
   const seenCategorySlugs = new Set();
-  const categoriesPath = path.join(DATA_DIR, "categories.json");
-  const rawCategories = readJson(categoriesPath, errors);
+  const rawCategories = readJson(path.join(DATA_DIR, "categories.json"), errors);
 
   if (Array.isArray(rawCategories)) {
     rawCategories.forEach((rawItem, index) => {
@@ -215,8 +362,7 @@ function main() {
   const collections = [];
   const seenCollectionIds = new Set();
   const seenCollectionSlugs = new Set();
-  const collectionsPath = path.join(DATA_DIR, "collections.json");
-  const rawCollections = readJson(collectionsPath, errors);
+  const rawCollections = readJson(path.join(DATA_DIR, "collections.json"), errors);
 
   if (Array.isArray(rawCollections)) {
     rawCollections.forEach((rawItem, index) => {
@@ -244,30 +390,30 @@ function main() {
     errors.push("src/data/collections.json: expected a JSON array");
   }
 
-  // 4. Validate cross-file references
-  const drawingIdSet = new Set(drawings.map((d) => d.id));
+  // 4. Validate cross-file references + pin/cover membership
+  const drawingById = new Map(drawings.map((d) => [d.id, d]));
+  const drawingIdSet = new Set(drawingById.keys());
   const categoryIdSet = new Set(categories.map((c) => c.id));
   const collectionIdSet = new Set(collections.map((c) => c.id));
 
   for (const drawing of drawings) {
     if (!categoryIdSet.has(drawing.category)) {
-      errors.push(
-        `Drawing "${drawing.id}": broken category reference "${drawing.category}"`,
-      );
+      errors.push(`Drawing "${drawing.id}": broken category reference "${drawing.category}"`);
     }
     for (const collectionId of drawing.collections) {
       if (!collectionIdSet.has(collectionId)) {
-        errors.push(
-          `Drawing "${drawing.id}": broken collection reference "${collectionId}"`,
-        );
+        errors.push(`Drawing "${drawing.id}": broken collection reference "${collectionId}"`);
       }
     }
     for (const relatedId of drawing.relatedDrawingIds) {
       if (!drawingIdSet.has(relatedId)) {
-        errors.push(
-          `Drawing "${drawing.id}": invalid relatedDrawingId "${relatedId}"`,
-        );
+        errors.push(`Drawing "${drawing.id}": invalid relatedDrawingId "${relatedId}"`);
       }
+    }
+    if (drawing.guideSlug !== null && !validGuideIds.has(drawing.guideSlug)) {
+      errors.push(
+        `Drawing "${drawing.id}": unknown guideSlug "${drawing.guideSlug}" (not in GUIDE_REGISTRY)`,
+      );
     }
   }
 
@@ -281,30 +427,47 @@ function main() {
 
   for (const collection of collections) {
     for (const coverId of collection.coverDrawingIds) {
-      if (!drawingIdSet.has(coverId)) {
-        errors.push(
-          `Collection "${collection.id}": broken coverDrawingId "${coverId}"`,
-        );
+      const target = drawingById.get(coverId);
+      if (!target) {
+        errors.push(`Collection "${collection.id}": broken coverDrawingId "${coverId}"`);
+      } else {
+        if (!target.collections.includes(collection.id)) {
+          errors.push(
+            `Collection "${collection.id}": cover "${coverId}" does not list "${collection.id}" in drawing.collections`,
+          );
+        }
+        if (collection.status === "published" && target.status !== "published") {
+          errors.push(
+            `Published collection "${collection.id}": cover "${coverId}" is not published`,
+          );
+        }
       }
     }
     for (const curatedId of collection.curatedDrawingIds) {
-      if (!drawingIdSet.has(curatedId)) {
-        errors.push(
-          `Collection "${collection.id}": broken curatedDrawingId "${curatedId}"`,
-        );
+      const target = drawingById.get(curatedId);
+      if (!target) {
+        errors.push(`Collection "${collection.id}": broken curatedDrawingId "${curatedId}"`);
+      } else {
+        if (!target.collections.includes(collection.id)) {
+          errors.push(
+            `Collection "${collection.id}": pin "${curatedId}" does not list "${collection.id}" in drawing.collections`,
+          );
+        }
+        if (collection.status === "published" && target.status !== "published") {
+          errors.push(
+            `Published collection "${collection.id}": pin "${curatedId}" is not published`,
+          );
+        }
       }
     }
   }
 
   // 5. Validate homepage config and references
-  const homepagePath = path.join(DATA_DIR, "homepage.json");
-  const rawHomepage = readJson(homepagePath, errors);
+  const rawHomepage = readJson(path.join(DATA_DIR, "homepage.json"), errors);
   if (rawHomepage !== null) {
     const parsedHomepage = homepageSchema.safeParse(rawHomepage);
     if (!parsedHomepage.success) {
-      errors.push(
-        ...formatZodIssues("src/data/homepage.json", parsedHomepage.error.issues),
-      );
+      errors.push(...formatZodIssues("src/data/homepage.json", parsedHomepage.error.issues));
     } else {
       const hp = parsedHomepage.data;
       for (const id of hp.hero.featuredDrawingIds) {
@@ -336,9 +499,7 @@ function main() {
   if (challengesRaw !== null) {
     const parsedChallenges = challengeListSchema.safeParse(challengesRaw);
     if (!parsedChallenges.success) {
-      errors.push(
-        ...formatZodIssues("src/data/challenges.json", parsedChallenges.error.issues),
-      );
+      errors.push(...formatZodIssues("src/data/challenges.json", parsedChallenges.error.issues));
     } else {
       challengeCount = parsedChallenges.data.length;
       const seenChallengeIds = new Set();
@@ -359,9 +520,7 @@ function main() {
   if (guidesRaw !== null) {
     const parsedGuides = miniGuideListSchema.safeParse(guidesRaw);
     if (!parsedGuides.success) {
-      errors.push(
-        ...formatZodIssues("src/data/guides.json", parsedGuides.error.issues),
-      );
+      errors.push(...formatZodIssues("src/data/guides.json", parsedGuides.error.issues));
     } else {
       guideCount = parsedGuides.data.length;
       const seenGuideIds = new Set();
@@ -371,7 +530,9 @@ function main() {
         }
         seenGuideIds.add(guide.id);
         if (!drawingIdSet.has(guide.illustrationDrawingId)) {
-          errors.push(`guides.json "${guide.id}": missing illustration drawing "${guide.illustrationDrawingId}"`);
+          errors.push(
+            `guides.json "${guide.id}": missing illustration drawing "${guide.illustrationDrawingId}"`,
+          );
         }
         if (!drawingIdSet.has(guide.tryDrawingId)) {
           errors.push(`guides.json "${guide.id}": missing tryDrawingId "${guide.tryDrawingId}"`);
@@ -380,13 +541,67 @@ function main() {
     }
   }
 
-  // 7. Report results
+  // 7. Validate separate editorial manifest (never cast to Drawing[])
+  const manifestPath = path.join(DATA_DIR, "editorial-manifest.json");
+  let pendingBriefCount = 0;
+  let evidenceCount = 0;
+  if (fs.existsSync(manifestPath)) {
+    const manifestRaw = readJson(manifestPath, errors);
+    if (manifestRaw !== null) {
+      const parsedManifest = editorialManifestSchema.safeParse(manifestRaw);
+      if (!parsedManifest.success) {
+        errors.push(
+          ...formatZodIssues("src/data/editorial-manifest.json", parsedManifest.error.issues),
+        );
+      } else {
+        pendingBriefCount = parsedManifest.data.pendingBriefs.length;
+        evidenceCount = parsedManifest.data.reviewEvidence.length;
+        const seenBriefs = new Set();
+        for (const brief of parsedManifest.data.pendingBriefs) {
+          if (seenBriefs.has(brief.briefId)) {
+            errors.push(`editorial-manifest.json: duplicate briefId "${brief.briefId}"`);
+          }
+          seenBriefs.add(brief.briefId);
+          for (const cid of brief.targetCollections) {
+            if (!collectionIdSet.has(cid)) {
+              errors.push(
+                `editorial-manifest.json brief "${brief.briefId}": unknown collection "${cid}"`,
+              );
+            }
+          }
+        }
+        for (const ev of parsedManifest.data.reviewEvidence) {
+          if (!drawingIdSet.has(ev.drawingId)) {
+            errors.push(
+              `editorial-manifest.json reviewEvidence: unknown drawingId "${ev.drawingId}"`,
+            );
+          }
+        }
+      }
+    }
+  }
+
+  // 8. Report results
+  const illustrationApprovedCount = drawings.filter(
+    (d) => d.review.illustrationApproved,
+  ).length;
   const draftCount = drawings.filter((d) => d.status === "draft").length;
   const reviewedCount = drawings.filter((d) => d.status === "reviewed").length;
   const publishedCount = drawings.filter((d) => d.status === "published").length;
   const indexableCollections = collections.filter(
     (c) => c.indexable && c.status === "published",
   ).length;
+
+  if (RELEASE_CHECK && publishedCount === 0) {
+    errors.push(
+      "Release check failed: 0 published drawings exist in public inventory. Complete editorial reviews before deploying publicly.",
+    );
+  }
+
+  if (warnings.length > 0) {
+    console.warn(`Validation warnings (${warnings.length}):`);
+    for (const w of warnings) console.warn(`  ! ${w}`);
+  }
 
   if (errors.length > 0) {
     console.error(`Data validation failed with ${errors.length} error(s):\n`);
@@ -398,14 +613,13 @@ function main() {
 
   console.log("Data validation passed.");
   console.log(
-    `  Drawings: ${drawings.length} (${draftCount} draft, ${reviewedCount} reviewed, ${publishedCount} published)`,
+    `  Drawings: ${drawings.length} (${draftCount} draft, ${reviewedCount} reviewed, ${publishedCount} published, ${illustrationApprovedCount} illustration-approved)`,
   );
   console.log(`  Categories: ${categories.length}`);
-  console.log(
-    `  Collections: ${collections.length} (${indexableCollections} indexable)`,
-  );
+  console.log(`  Collections: ${collections.length} (${indexableCollections} indexable)`);
   console.log(`  Challenges: ${challengeCount}`);
   console.log(`  Mini Guides: ${guideCount}`);
+  console.log(`  Editorial Manifest: ${pendingBriefCount} pending briefs, ${evidenceCount} review evidence entries`);
 }
 
 main();

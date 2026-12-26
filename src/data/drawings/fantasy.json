@@ -21,7 +21,7 @@
     "startingShapes": ["oval", "circle", "triangle"],
     "image": {
       "src": "/images/drawings/fantasy/pocket-dragon.webp",
-      "alt": "Soft mint dragon sitting sideways with stubby yellow horns, cream belly, small wings, and a curled tail",
+      "alt": "Soft mint dragon sitting sideways facing left with stubby yellow horns, blush cheek, cream belly, one visible folded wing, yellow back ridges, and a spade-tipped tail",
       "width": 1200,
       "height": 1200
     },
@@ -42,8 +42,8 @@
       },
       {
         "step": 3,
-        "title": "Sketch folded wings",
-        "description": "Draw two scalloped triangle wings tucked neatly against the back.",
+        "title": "Sketch wing and back ridges",
+        "description": "Draw one scalloped wing with cream inner ribs rising from the back, then add small rounded yellow ridge bumps along the spine.",
         "image": null
       },
       {
@@ -97,7 +97,7 @@
     "startingShapes": ["semicircle", "curve", "circle"],
     "image": {
       "src": "/images/drawings/fantasy/happy-ghost.webp",
-      "alt": "Friendly floating ghost with round eyes, small raised arms, and a wavy sheet hem",
+      "alt": "Friendly floating ghost with dark oval eyes, soft coral blush cheeks, a small smile, raised arms, and a wavy sheet hem",
       "width": 1200,
       "height": 1200
     },
@@ -119,7 +119,7 @@
       {
         "step": 3,
         "title": "Add arms and face",
-        "description": "Draw two short curved arms, round dot eyes, and a simple happy smile.",
+        "description": "Draw two short curved arms, dark oval eyes, soft blush cheeks, and a simple happy smile.",
         "image": null
       }
     ],

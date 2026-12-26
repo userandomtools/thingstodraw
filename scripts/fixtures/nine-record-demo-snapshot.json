@@ -1,0 +1,45 @@
+{
+  "fixture": "nine-record-demo-v1",
+  "heroDefaultId": "sleepy-tabby-cat",
+  "randomDefaultId": "ringed-planet",
+  "easyStarterIds": [
+    "happy-ghost",
+    "smiling-strawberry",
+    "paper-airplane",
+    "ringed-planet"
+  ],
+  "drawingIds": [
+    "sleepy-tabby-cat",
+    "smiling-strawberry",
+    "ringed-planet",
+    "pocket-dragon",
+    "spotted-mushroom",
+    "daisy-teacup",
+    "short-yellow-pencil",
+    "happy-ghost",
+    "paper-airplane"
+  ],
+  "categoryCounts": {
+    "animals": 1,
+    "food": 1,
+    "nature": 1,
+    "objects": 3,
+    "fantasy": 2,
+    "space": 1
+  },
+  "featuredCollectionIds": [
+    "cute-things-to-draw",
+    "cool-things-to-draw",
+    "things-to-draw-when-bored",
+    "fun-things-to-draw"
+  ],
+  "homeSectionHeadings": [
+    "Explore by Subject",
+    "Easy Things to Draw",
+    "Find Your Next Drawing Idea",
+    "See How It Starts",
+    "Try a Five-Minute Drawing Challenge",
+    "Learn a Drawing Trick",
+    "Questions About What to Draw"
+  ]
+}

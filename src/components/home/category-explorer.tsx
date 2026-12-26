@@ -1,36 +1,49 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { X } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { ArrowRight, X } from "lucide-react";
 import { useDrawingDialog } from "@/components/drawings/drawing-dialog-provider";
 import { DrawingGrid } from "@/components/drawings/drawing-grid";
 import { SaveDrawingButton } from "@/components/drawings/save-drawing-button";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { dedupeById, SUBJECT_PAGE_SIZE } from "@/lib/homepage-shelves";
 import type { Category, CategoryId, PublicDrawingCard } from "@/types/content";
 import { CategoryCard } from "./category-card";
 
 export interface CategoryExplorerProps {
   categories: readonly Category[];
   drawings: readonly PublicDrawingCard[];
+  /** Optional map of categoryId -> approved subject hub route when ready. */
+  categoryRoutes?: Readonly<Record<string, string>>;
+  /** Hide categories that currently have zero eligible drawings (partial releases). */
+  hideEmptyCategories?: boolean;
 }
 
 /**
  * Illustrated category explorer directly beneath the hero. Selecting a subject
- * expands its matching drawings inline without full-page reloads or extra URLs.
+ * expands up to 12 distinct matching drawings inline with Show more paging
+ * in groups of 12, full-scope counts, and focus restoration on close.
  */
 export function CategoryExplorer({
   categories,
   drawings,
+  categoryRoutes = {},
+  hideEmptyCategories = true,
 }: CategoryExplorerProps) {
   const { openDrawing } = useDrawingDialog();
   const [selectedCategoryId, setSelectedCategoryId] =
     useState<CategoryId | null>(null);
+  const [visibleCount, setVisibleCount] = useState(SUBJECT_PAGE_SIZE);
+  const triggerRefs = useRef<Map<CategoryId, HTMLButtonElement>>(new Map());
+
+  const uniqueDrawings = useMemo(() => dedupeById(drawings), [drawings]);
 
   const byId = useMemo(
-    () => new Map(drawings.map((d) => [d.id, d])),
-    [drawings],
+    () => new Map(uniqueDrawings.map((d) => [d.id, d])),
+    [uniqueDrawings],
   );
   const categoryNames = useMemo(
     () =>
@@ -41,29 +54,76 @@ export function CategoryExplorer({
     [categories],
   );
 
+  const firstByCategory = useMemo(() => {
+    const map = new Map<CategoryId, PublicDrawingCard>();
+    for (const drawing of uniqueDrawings) {
+      if (!map.has(drawing.category)) {
+        map.set(drawing.category, drawing);
+      }
+    }
+    return map;
+  }, [uniqueDrawings]);
+
   const countsByCategory = useMemo(() => {
     const counts: Record<string, number> = {};
-    for (const drawing of drawings) {
+    for (const drawing of uniqueDrawings) {
       counts[drawing.category] = (counts[drawing.category] ?? 0) + 1;
     }
     return counts;
-  }, [drawings]);
+  }, [uniqueDrawings]);
+
+  const visibleCategories = useMemo(
+    () =>
+      hideEmptyCategories
+        ? categories.filter((c) => (countsByCategory[c.id] ?? 0) > 0)
+        : categories,
+    [categories, countsByCategory, hideEmptyCategories],
+  );
 
   const selectedCategory = selectedCategoryId
-    ? categories.find((c) => c.id === selectedCategoryId) ?? null
+    ? visibleCategories.find((c) => c.id === selectedCategoryId) ?? null
     : null;
 
   const matchingDrawings = useMemo(
     () =>
       selectedCategoryId
-        ? drawings.filter((d) => d.category === selectedCategoryId)
+        ? uniqueDrawings.filter((d) => d.category === selectedCategoryId)
         : [],
-    [drawings, selectedCategoryId],
+    [uniqueDrawings, selectedCategoryId],
+  );
+
+  const displayedDrawings = useMemo(
+    () => matchingDrawings.slice(0, visibleCount),
+    [matchingDrawings, visibleCount],
+  );
+  const remainingCount = Math.max(
+    0,
+    matchingDrawings.length - displayedDrawings.length,
   );
 
   const handleToggleCategory = (categoryId: CategoryId) => {
     setSelectedCategoryId((prev) => (prev === categoryId ? null : categoryId));
+    setVisibleCount(SUBJECT_PAGE_SIZE);
   };
+
+  const handleClose = () => {
+    const lastId = selectedCategoryId;
+    setSelectedCategoryId(null);
+    setVisibleCount(SUBJECT_PAGE_SIZE);
+    if (lastId) {
+      requestAnimationFrame(() => {
+        triggerRefs.current.get(lastId)?.focus();
+      });
+    }
+  };
+
+  if (uniqueDrawings.length === 0 || visibleCategories.length === 0) {
+    return null;
+  }
+
+  const subjectHubHref = selectedCategory
+    ? categoryRoutes[selectedCategory.id] ?? null
+    : null;
 
   return (
     <section
@@ -76,21 +136,29 @@ export function CategoryExplorer({
           level={2}
           id="explore-heading"
           title="Explore by Subject"
-          description="Pick something you feel like drawing."
+          description="Find something to draw, from tiny animals to outer space."
         />
 
         <ul
           role="list"
           className="grid grid-cols-2 gap-3 min-[360px]:grid-cols-3 lg:grid-cols-6 lg:gap-4"
         >
-          {categories.map((category) => (
+          {visibleCategories.map((category) => (
             <li key={category.id} className="min-w-0">
               <CategoryCard
                 category={category}
-                thumbnail={byId.get(category.thumbnailDrawingId) ?? null}
+                thumbnail={
+                  byId.get(category.thumbnailDrawingId) ??
+                  firstByCategory.get(category.id) ??
+                  null
+                }
                 count={countsByCategory[category.id] ?? 0}
                 selected={selectedCategoryId === category.id}
                 onSelect={handleToggleCategory}
+                buttonRef={(node) => {
+                  if (node) triggerRefs.current.set(category.id, node);
+                  else triggerRefs.current.delete(category.id);
+                }}
               />
             </li>
           ))}
@@ -107,40 +175,67 @@ export function CategoryExplorer({
                   {matchingDrawings.length}{" "}
                   {matchingDrawings.length === 1 ? "drawing" : "drawings"} to
                   explore
+                  {remainingCount > 0 &&
+                    ` · Showing ${displayedDrawings.length}`}
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setSelectedCategoryId(null)}
-                >
+                {subjectHubHref && (
+                  <Link
+                    href={subjectHubHref}
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-button-sm border-[1.5px] border-teal bg-surface px-3.5 text-sm font-bold text-teal transition-colors [@media(hover:hover)]:hover:bg-mint [@media(hover:hover)]:hover:text-ink"
+                  >
+                    <span>Browse {selectedCategory.name}</span>
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
+                )}
+                <Button variant="ghost" size="sm" onClick={handleClose}>
                   Clear selection
                 </Button>
                 <Button
                   variant="outline"
                   size="sm"
                   leftIcon={<X className="size-4" />}
-                  onClick={() => setSelectedCategoryId(null)}
+                  onClick={handleClose}
                 >
                   Close gallery
                 </Button>
               </div>
             </div>
 
-            {matchingDrawings.length > 0 ? (
-              <DrawingGrid
-                drawings={matchingDrawings}
-                categoryNames={categoryNames}
-                onOpenDrawing={openDrawing}
-                renderSaveSlot={(drawing) => (
-                  <SaveDrawingButton
-                    drawingId={drawing.id}
-                    drawingTitle={drawing.title}
-                  />
+            {displayedDrawings.length > 0 ? (
+              <>
+                <DrawingGrid
+                  drawings={displayedDrawings}
+                  categoryNames={categoryNames}
+                  onOpenDrawing={openDrawing}
+                  renderSaveSlot={(drawing) => (
+                    <SaveDrawingButton
+                      drawingId={drawing.id}
+                      drawingTitle={drawing.title}
+                    />
+                  )}
+                />
+
+                {remainingCount > 0 && (
+                  <div className="flex justify-center pt-1">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() =>
+                        setVisibleCount((prev) => prev + SUBJECT_PAGE_SIZE)
+                      }
+                    >
+                      Show more{" "}
+                      {Math.min(SUBJECT_PAGE_SIZE, remainingCount)}{" "}
+                      {Math.min(SUBJECT_PAGE_SIZE, remainingCount) === 1
+                        ? "drawing"
+                        : "drawings"}
+                    </Button>
+                  </div>
                 )}
-              />
+              </>
             ) : (
               <p className="text-sm text-ink-secondary">
                 No approved drawings are available in this category yet.

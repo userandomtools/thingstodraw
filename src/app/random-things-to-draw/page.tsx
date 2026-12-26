@@ -12,32 +12,44 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getEnabledCategories } from "@/lib/categories";
-import { getAllChallenges } from "@/lib/challenges";
+import { filterVisibleChallenges, getAllChallenges } from "@/lib/challenges";
+import { getVisibleCollections } from "@/lib/collections";
+import { resolveContentMode } from "@/lib/content-mode";
 import {
-  getHomepageSeedDrawings,
-  toPublicDrawingCard,
+  buildRouteMetadata,
+  getCanonicalUrl,
+  getRouteDefinition,
+  isRouteIdLinkEnabled,
+  SITE_NAME,
+  SITE_ORIGIN,
+} from "@/lib/route-registry";
+import {
+  getVisibleDrawings,
+  resolveDefaultDrawingId,
+  toCatalogIndexEntries,
+  toPublicDrawingCards,
   toPublicDrawingDetail,
 } from "@/lib/drawings";
-import type { PublicDrawingCard } from "@/types/content";
+import type { DrawingImage, PublicDrawingCard } from "@/types/content";
 
-const PAGE_URL = "https://thingstodrawtoday.com/random-things-to-draw";
-const PAGE_TITLE = "Random Things to Draw – Roll a Drawing Idea";
+const ACTIVE_MODE = resolveContentMode();
+const PAGE_ROUTE = getRouteDefinition("random-things-to-draw");
+const PAGE_URL = getCanonicalUrl(PAGE_ROUTE);
+const PAGE_TITLE = "Random Things to Draw – What Should I Draw Today?";
 const PAGE_DESCRIPTION =
-  "Roll an illustrated drawing prompt, choose a subject or difficulty, and discover your next sketch with a simple starting tip.";
+  "Roll an illustrated prompt from our random drawing generator, choose a subject or difficulty, and start sketching right away with clear starting tips.";
 
 export const metadata: Metadata = {
   title: {
     absolute: PAGE_TITLE,
   },
   description: PAGE_DESCRIPTION,
-  alternates: {
-    canonical: PAGE_URL,
-  },
+  ...buildRouteMetadata("random-things-to-draw", ACTIVE_MODE),
   openGraph: {
     type: "website",
     locale: "en_US",
     url: PAGE_URL,
-    siteName: "Things to Draw Today",
+    siteName: SITE_NAME,
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     images: [
@@ -65,7 +77,7 @@ const BREADCRUMB_JSON_LD = {
       "@type": "ListItem",
       position: 1,
       name: "Home",
-      item: "https://thingstodrawtoday.com/",
+      item: SITE_ORIGIN,
     },
     {
       "@type": "ListItem",
@@ -78,34 +90,42 @@ const BREADCRUMB_JSON_LD = {
 
 const GENERATOR_FAQS = [
   {
-    question: "How does this random drawing idea generator work?",
+    question: "How does this random drawing generator work?",
     answer:
-      "Every roll pulls from the local Things to Draw Today catalog using a shuffled bag, so you cycle through every matching prompt before seeing a repeat. No external AI service or sign-in is needed.",
+      "Every roll picks one picture from the local Things to Draw Today catalog using a shuffled bag, so you cycle through every matching prompt before seeing a repeat. No external AI service or sign-in is required.",
+  },
+  {
+    question: "Can I get a different idea without changing my filters?",
+    answer:
+      "Yes. Press Roll Again to move through the rest of your matching pool without repeats, or press Surprise Me to pull from the full catalog while keeping your selected filters intact. Press Previous to step back to an earlier drawing and its filters.",
   },
   {
     question: "Can I get random cute things to draw?",
     answer:
-      "Yes. Choose Cozy or Playful under Mood, or narrow by Animals, Food, or Fantasy to roll random cute things to draw with rounded, beginner-friendly shapes.",
+      "Yes. Choose Cozy or Playful under Mood, or filter by Animals, Food, or Fantasy to roll rounded, beginner-friendly prompts.",
   },
   {
     question: "What if I want random things to sketch in a few minutes?",
     answer:
-      "Pick a Time chip such as 5 min before rolling, or press Surprise Me to break out of your active filters without losing your saved selections.",
-  },
-  {
-    question: "Does rolling create a new web page for each result?",
-    answer:
-      "No. Results update right here on the page, and you can tap the heart icon on any prompt you like to keep it saved on this device.",
+      "Pick a quick preset or a Time chip such as 5 min when verified times are available, or browse the Easy picks below for simple shapes you can start straight away.",
   },
 ] as const;
 
 export default function RandomThingsToDrawPage() {
+  const mode = resolveContentMode();
   const categories = getEnabledCategories();
-  const rawDrawings = getHomepageSeedDrawings();
-  const rawChallenges = getAllChallenges();
+  const rawDrawings = getVisibleDrawings(mode);
+  const visibleDrawingIds = new Set(rawDrawings.map((d) => d.id));
+  const visibleCollectionIds = new Set(
+    getVisibleCollections(mode).map((c) => c.id),
+  );
+  const rawChallenges = filterVisibleChallenges(
+    getAllChallenges(),
+    visibleDrawingIds,
+  );
 
-  const drawingDetails = rawDrawings.map(toPublicDrawingDetail);
-  const drawingCards = rawDrawings.map(toPublicDrawingCard);
+  const catalogIndex = toCatalogIndexEntries(rawDrawings, visibleCollectionIds);
+  const drawingCards = toPublicDrawingCards(rawDrawings, visibleCollectionIds);
   const cardById = new Map<string, PublicDrawingCard>(
     drawingCards.map((card) => [card.id, card]),
   );
@@ -114,10 +134,24 @@ export default function RandomThingsToDrawPage() {
     categories.map((category) => [category.id, category.name]),
   ) as Record<string, string>;
 
-  const defaultDrawingId =
-    rawDrawings.find((d) => d.id === "ringed-planet")?.id ??
-    rawDrawings[0]?.id ??
-    "";
+  const defaultDrawingId = resolveDefaultDrawingId(rawDrawings, [
+    "ringed-planet",
+  ]);
+  const defaultRaw = rawDrawings.find((d) => d.id === defaultDrawingId);
+  const initialDrawing = defaultRaw
+    ? toPublicDrawingDetail(defaultRaw, {
+        visibleDrawingIds,
+        visibleCollectionIds,
+      })
+    : null;
+  const categoryThumbnails = Object.fromEntries(
+    categories
+      .map((cat) => {
+        const card = cardById.get(cat.thumbnailDrawingId);
+        return card ? [cat.thumbnailDrawingId, card.image] : null;
+      })
+      .filter((entry): entry is [string, DrawingImage] => entry !== null),
+  ) as Record<string, DrawingImage>;
 
   const challengeItems: FiveMinuteChallengeItem[] = rawChallenges
     .map((challenge) => {
@@ -126,6 +160,30 @@ export default function RandomThingsToDrawPage() {
       return { challenge, drawing };
     })
     .filter((item): item is FiveMinuteChallengeItem => item !== null);
+
+  // Pick up to 6 distinct static starter examples (spread across subjects)
+  // for the server-rendered "What should I draw?" answer section.
+  const staticStarterExamples: PublicDrawingCard[] = [];
+  const usedExampleCategories = new Set<string>();
+  const usedExampleIds = new Set<string>();
+  for (const card of drawingCards) {
+    if (staticStarterExamples.length >= 6) break;
+    if (!usedExampleCategories.has(card.category)) {
+      staticStarterExamples.push(card);
+      usedExampleCategories.add(card.category);
+      usedExampleIds.add(card.id);
+    }
+  }
+  for (const card of drawingCards) {
+    if (staticStarterExamples.length >= 6) break;
+    if (!usedExampleIds.has(card.id)) {
+      staticStarterExamples.push(card);
+      usedExampleIds.add(card.id);
+    }
+  }
+
+  const showEasyLink = isRouteIdLinkEnabled("easy-things-to-draw", mode);
+  const showCuteLink = isRouteIdLinkEnabled("cute-things-to-draw", mode);
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
@@ -144,9 +202,11 @@ export default function RandomThingsToDrawPage() {
       </a>
 
       <AppShell
-        drawings={drawingDetails}
+        catalogIndex={catalogIndex}
+        initialDetails={initialDrawing ? [initialDrawing] : []}
         categories={categories}
         categoryNames={categoryNames}
+        contentMode={mode}
       >
         <main id="main-content" className="flex flex-1 flex-col">
           {/* 1–3. Breadcrumbs, H1, and Expanded Generator */}
@@ -188,15 +248,77 @@ export default function RandomThingsToDrawPage() {
               </div>
 
               <ExpandedGenerator
-                drawings={drawingDetails}
+                catalogIndex={catalogIndex}
+                initialDrawing={initialDrawing}
+                categoryThumbnails={categoryThumbnails}
                 categories={categories}
                 defaultDrawingId={defaultDrawingId}
+                requireVerifiedTime={mode === "public"}
               />
             </Container>
           </section>
 
-          {/* 4. Illustrated drawing examples (static SSR HTML + reusable filter gallery) */}
+          {/* 4. Direct "What should I draw?" static choices with starting tips */}
+          {staticStarterExamples.length > 0 && (
+            <section
+              id="what-should-i-draw"
+              aria-labelledby="what-should-i-draw-heading"
+              className="border-b border-border py-[var(--section-space)]"
+            >
+              <Container className="flex flex-col gap-6">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                  <SectionHeading
+                    level={2}
+                    id="what-should-i-draw-heading"
+                    title="What should I draw?"
+                    description="Start with one clear subject below if you prefer picking by eye before rolling."
+                  />
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-extrabold">
+                    <a
+                      href="#random-page-heading"
+                      className="text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-teal-hover"
+                    >
+                      Back to generator
+                    </a>
+                    <a
+                      href="#examples"
+                      className="text-ink-secondary underline underline-offset-4 [@media(hover:hover)]:hover:text-ink"
+                    >
+                      Browse full pool
+                    </a>
+                  </div>
+                </div>
+
+                <ul
+                  role="list"
+                  className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+                >
+                  {staticStarterExamples.map((item) => (
+                    <li
+                      key={item.id}
+                      className="flex flex-col gap-1.5 rounded-card border border-border bg-surface p-4 shadow-subtle"
+                    >
+                      <div className="flex items-baseline justify-between gap-2">
+                        <h3 className="font-display text-base font-extrabold text-ink">
+                          {item.title}
+                        </h3>
+                        <span className="shrink-0 text-xs font-bold text-ink-secondary">
+                          {categoryNames[item.category] ?? item.category}
+                        </span>
+                      </div>
+                      <p className="text-sm leading-5 text-ink-secondary">
+                        {item.startingTip}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </Container>
+            </section>
+          )}
+
+          {/* 5. Illustrated drawing examples (static SSR HTML + reusable filter gallery) */}
           <section
+            id="examples"
             aria-labelledby="examples-heading"
             className="py-[var(--section-space)]"
           >
@@ -212,18 +334,19 @@ export default function RandomThingsToDrawPage() {
                 drawings={drawingCards}
                 categories={categories}
                 pageSize={8}
+                requireVerifiedTime={mode === "public"}
               />
             </Container>
           </section>
 
-          {/* 5. Creative combination challenges */}
+          {/* 6. Creative combination challenges */}
           {challengeItems.length > 0 && (
             <div className="border-t border-border bg-paper-muted/45">
               <FiveMinuteChallenge items={challengeItems} />
             </div>
           )}
 
-          {/* 6. How the generator works */}
+          {/* 7. How the generator works */}
           <section
             aria-labelledby="how-generator-works-heading"
             className="border-t border-border py-[var(--section-space)]"
@@ -236,18 +359,18 @@ export default function RandomThingsToDrawPage() {
               />
               <div className="flex flex-col gap-3 text-base leading-7 text-ink-secondary">
                 <p>
-                  When you ask yourself what should I draw, choosing from a long
-                  list can stall momentum. This random drawing idea generator
-                  picks one illustrated subject at a time, pairs it with basic
-                  starting shapes, and keeps the previous results one click
-                  away.
+                  When you ask yourself what should I draw, a single picture is
+                  easier to begin than a long list. This random drawing
+                  generator picks one illustrated subject at a time, pairs it
+                  with basic starting shapes, and stores up to ten previous
+                  results (along with the filters used for each roll).
                 </p>
                 <p>
-                  Combine filters to find random drawing prompts that match your
-                  sketchbook mood, from quick objects and space scenes to random
-                  cute things to draw. Each roll runs through a shuffled pool so
-                  you see fresh random things to sketch without repeating the
-                  previous card immediately.
+                  Use this page when you want one focused drawing prompt rather
+                  than a multi-object scene composer. Combine subject, mood, and
+                  difficulty chips to cycle through matching prompts with no
+                  immediate repeats until the pool runs out, or press Surprise
+                  Me to pull outside your filters without clearing them.
                 </p>
               </div>
             </Container>
@@ -284,56 +407,62 @@ export default function RandomThingsToDrawPage() {
           </section>
 
           {/* 8. Related drawing collections */}
-          <section
-            aria-labelledby="related-collections-heading"
-            className="border-t border-border py-[var(--section-space)]"
-          >
-            <Container className="flex flex-col gap-5">
-              <SectionHeading
-                level={2}
-                id="related-collections-heading"
-                title="Related Drawing Collections"
-                description="Prefer browsing by theme instead of rolling?"
-              />
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <Link
-                  href="/easy-things-to-draw"
-                  className="flex items-center justify-between gap-3 rounded-card-lg border border-border bg-mint/55 p-5 shadow-subtle transition-[border-color,box-shadow] [@media(hover:hover)]:hover:border-border-strong [@media(hover:hover)]:hover:shadow-card"
-                >
-                  <div>
-                    <h3 className="font-display text-lg font-extrabold text-ink">
-                      Easy Things to Draw
-                    </h3>
-                    <p className="text-sm text-ink-secondary">
-                      Simple shapes and a few relaxed lines for beginners.
-                    </p>
-                  </div>
-                  <ArrowRight
-                    className="size-5 shrink-0 text-teal"
-                    aria-hidden="true"
-                  />
-                </Link>
+          {(showEasyLink || showCuteLink) && (
+            <section
+              aria-labelledby="related-collections-heading"
+              className="border-t border-border py-[var(--section-space)]"
+            >
+              <Container className="flex flex-col gap-5">
+                <SectionHeading
+                  level={2}
+                  id="related-collections-heading"
+                  title="Related Drawing Collections"
+                  description="Prefer browsing by theme instead of rolling?"
+                />
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {showEasyLink && (
+                    <Link
+                      href="/easy-things-to-draw"
+                      className="flex items-center justify-between gap-3 rounded-card-lg border border-border bg-mint/55 p-5 shadow-subtle transition-[border-color,box-shadow] [@media(hover:hover)]:hover:border-border-strong [@media(hover:hover)]:hover:shadow-card"
+                    >
+                      <div>
+                        <h3 className="font-display text-lg font-extrabold text-ink">
+                          Easy Things to Draw
+                        </h3>
+                        <p className="text-sm text-ink-secondary">
+                          Simple shapes and a few relaxed lines for beginners.
+                        </p>
+                      </div>
+                      <ArrowRight
+                        className="size-5 shrink-0 text-teal"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  )}
 
-                <Link
-                  href="/cute-things-to-draw"
-                  className="flex items-center justify-between gap-3 rounded-card-lg border border-border bg-coral/35 p-5 shadow-subtle transition-[border-color,box-shadow] [@media(hover:hover)]:hover:border-border-strong [@media(hover:hover)]:hover:shadow-card"
-                >
-                  <div>
-                    <h3 className="font-display text-lg font-extrabold text-ink">
-                      Cute Things to Draw
-                    </h3>
-                    <p className="text-sm text-ink-secondary">
-                      Rounded silhouettes, smiling food, and cozy doodles.
-                    </p>
-                  </div>
-                  <ArrowRight
-                    className="size-5 shrink-0 text-teal"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </div>
-            </Container>
-          </section>
+                  {showCuteLink && (
+                    <Link
+                      href="/cute-things-to-draw"
+                      className="flex items-center justify-between gap-3 rounded-card-lg border border-border bg-coral/35 p-5 shadow-subtle transition-[border-color,box-shadow] [@media(hover:hover)]:hover:border-border-strong [@media(hover:hover)]:hover:shadow-card"
+                    >
+                      <div>
+                        <h3 className="font-display text-lg font-extrabold text-ink">
+                          Cute Things to Draw
+                        </h3>
+                        <p className="text-sm text-ink-secondary">
+                          Rounded silhouettes, smiling food, and cozy doodles.
+                        </p>
+                      </div>
+                      <ArrowRight
+                        className="size-5 shrink-0 text-teal"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  )}
+                </div>
+              </Container>
+            </section>
+          )}
         </main>
       </AppShell>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useDrawingDialog } from "@/components/drawings/drawing-dialog-provider";
@@ -12,14 +12,8 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { cn } from "@/lib/cn";
+import { dedupeById, SUBJECT_PAGE_SIZE } from "@/lib/homepage-shelves";
 import type { Collection, PublicDrawingCard } from "@/types/content";
-
-const COLLECTION_ROUTES: Record<string, string> = {
-  "cute-things-to-draw": "/cute-things-to-draw",
-  "cool-things-to-draw": "/cool-things-to-draw",
-  "things-to-draw-when-bored": "/things-to-draw-when-bored",
-  "fun-things-to-draw": "/fun-things-to-draw",
-};
 
 export interface FeaturedCollectionItem {
   collection: Collection;
@@ -30,6 +24,8 @@ export interface FeaturedCollectionItem {
 export interface FeaturedCollectionsProps {
   items: readonly FeaturedCollectionItem[];
   categoryNames: Readonly<Record<string, string>>;
+  /** Map of collectionId -> path derived from the shared route registry. */
+  collectionRoutes?: Readonly<Record<string, string>>;
 }
 
 const COLLECTION_SURFACES: Record<string, string> = {
@@ -47,17 +43,20 @@ const COLLAGE_ROTATIONS = [
 
 /**
  * Editorial featured collection cards (Cute, Cool, Bored, Fun) composed from
- * existing approved illustrations. Expands matching curated drawings inline
- * until dedicated collection landing pages are published.
+ * distinct approved illustrations where inventory allows. Expands matching
+ * curated drawings inline in groups of 12 and links only to approved routes.
  */
 export function FeaturedCollections({
   items,
   categoryNames,
+  collectionRoutes = {},
 }: FeaturedCollectionsProps) {
   const { openDrawing } = useDrawingDialog();
   const [activeCollectionId, setActiveCollectionId] = useState<string | null>(
     null,
   );
+  const [visibleCount, setVisibleCount] = useState(SUBJECT_PAGE_SIZE);
+  const triggerRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
 
   const activeItem = useMemo(
     () =>
@@ -67,6 +66,35 @@ export function FeaturedCollections({
         : null,
     [activeCollectionId, items],
   );
+
+  const uniqueActiveDrawings = useMemo(
+    () => (activeItem ? dedupeById(activeItem.drawings) : []),
+    [activeItem],
+  );
+
+  const displayedActiveDrawings = useMemo(
+    () => uniqueActiveDrawings.slice(0, visibleCount),
+    [uniqueActiveDrawings, visibleCount],
+  );
+  const remainingCount = Math.max(
+    0,
+    uniqueActiveDrawings.length - displayedActiveDrawings.length,
+  );
+
+  const handleClosePreview = () => {
+    const lastId = activeCollectionId;
+    setActiveCollectionId(null);
+    setVisibleCount(SUBJECT_PAGE_SIZE);
+    if (lastId) {
+      requestAnimationFrame(() => {
+        triggerRefs.current.get(lastId)?.focus();
+      });
+    }
+  };
+
+  if (items.length === 0) {
+    return null;
+  }
 
   return (
     <section
@@ -86,6 +114,7 @@ export function FeaturedCollections({
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6">
           {items.map((item) => {
             const { collection, coverDrawings } = item;
+            const uniqueCovers = dedupeById(coverDrawings).slice(0, 3);
             const isSelected = activeCollectionId === collection.id;
             const surfaceClass =
               COLLECTION_SURFACES[collection.id] ?? "bg-paper-muted";
@@ -101,25 +130,27 @@ export function FeaturedCollections({
                     : "border border-ink/10 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-border-strong [@media(hover:hover)]:hover:shadow-card",
                 )}
               >
-                <div className="flex items-center justify-center py-2">
-                  <div className="flex items-center justify-center -space-x-3 sm:-space-x-4">
-                    {coverDrawings.slice(0, 3).map((drawing, idx) => (
-                      <div
-                        key={drawing.id}
-                        className={cn(
-                          "w-24 overflow-hidden rounded-card border border-ink/12 bg-surface shadow-card sm:w-28",
-                          COLLAGE_ROTATIONS[idx] ?? "",
-                        )}
-                      >
-                        <DrawingImage
-                          image={drawing.image}
-                          variant="category-preview"
-                          className="rounded-none p-2"
-                        />
-                      </div>
-                    ))}
+                {uniqueCovers.length > 0 && (
+                  <div className="flex items-center justify-center py-2">
+                    <div className="flex items-center justify-center -space-x-3 sm:-space-x-4">
+                      {uniqueCovers.map((drawing, idx) => (
+                        <div
+                          key={drawing.id}
+                          className={cn(
+                            "w-24 overflow-hidden rounded-card border border-ink/12 bg-surface shadow-card sm:w-28",
+                            COLLAGE_ROTATIONS[idx] ?? "",
+                          )}
+                        >
+                          <DrawingImage
+                            image={drawing.image}
+                            variant="category-preview"
+                            className="rounded-none p-2"
+                          />
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                )}
 
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-col gap-1">
@@ -132,9 +163,9 @@ export function FeaturedCollections({
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2.5">
-                    {COLLECTION_ROUTES[collection.id] && (
+                    {collectionRoutes[collection.id] && (
                       <Link
-                        href={COLLECTION_ROUTES[collection.id]}
+                        href={collectionRoutes[collection.id]}
                         className="inline-flex min-h-10 items-center gap-1.5 rounded-button-sm border-[1.5px] border-teal bg-surface px-4 text-sm font-bold text-teal shadow-subtle transition-colors [@media(hover:hover)]:hover:bg-mint [@media(hover:hover)]:hover:text-ink"
                       >
                         <span>Explore collection</span>
@@ -142,14 +173,19 @@ export function FeaturedCollections({
                       </Link>
                     )}
                     <Button
+                      ref={(node) => {
+                        if (node) triggerRefs.current.set(collection.id, node);
+                        else triggerRefs.current.delete(collection.id);
+                      }}
                       variant="ghost"
                       size="sm"
                       aria-expanded={isSelected}
-                      onClick={() =>
+                      onClick={() => {
                         setActiveCollectionId((prev) =>
                           prev === collection.id ? null : collection.id,
-                        )
-                      }
+                        );
+                        setVisibleCount(SUBJECT_PAGE_SIZE);
+                      }}
                     >
                       {isSelected ? "Hide preview" : "Quick preview"}
                     </Button>
@@ -168,31 +204,55 @@ export function FeaturedCollections({
                   {activeItem.collection.title}
                 </h3>
                 <p className="text-sm font-medium text-ink-secondary">
-                  {activeItem.drawings.length}{" "}
-                  {activeItem.drawings.length === 1 ? "drawing" : "drawings"} in
-                  this collection
+                  {uniqueActiveDrawings.length}{" "}
+                  {uniqueActiveDrawings.length === 1 ? "drawing" : "drawings"}{" "}
+                  in this collection
+                  {remainingCount > 0 &&
+                    ` · Showing ${displayedActiveDrawings.length}`}
                 </p>
               </div>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setActiveCollectionId(null)}
-              >
+              <Button variant="outline" size="sm" onClick={handleClosePreview}>
                 Close
               </Button>
             </div>
 
-            <DrawingGrid
-              drawings={activeItem.drawings}
-              categoryNames={categoryNames}
-              onOpenDrawing={openDrawing}
-              renderSaveSlot={(drawing) => (
-                <SaveDrawingButton
-                  drawingId={drawing.id}
-                  drawingTitle={drawing.title}
+            {displayedActiveDrawings.length > 0 ? (
+              <>
+                <DrawingGrid
+                  drawings={displayedActiveDrawings}
+                  categoryNames={categoryNames}
+                  onOpenDrawing={openDrawing}
+                  renderSaveSlot={(drawing) => (
+                    <SaveDrawingButton
+                      drawingId={drawing.id}
+                      drawingTitle={drawing.title}
+                    />
+                  )}
                 />
-              )}
-            />
+
+                {remainingCount > 0 && (
+                  <div className="flex justify-center pt-1">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() =>
+                        setVisibleCount((prev) => prev + SUBJECT_PAGE_SIZE)
+                      }
+                    >
+                      Show more{" "}
+                      {Math.min(SUBJECT_PAGE_SIZE, remainingCount)}{" "}
+                      {Math.min(SUBJECT_PAGE_SIZE, remainingCount) === 1
+                        ? "drawing"
+                        : "drawings"}
+                    </Button>
+                  </div>
+                )}
+              </>
+            ) : (
+              <p className="text-sm text-ink-secondary">
+                No approved drawings are available in this collection yet.
+              </p>
+            )}
           </div>
         )}
       </Container>

@@ -1,12 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import ts from "typescript";
+import { generateSyntheticCatalog } from "./fixtures/generate-synthetic-catalog.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = process.cwd();
 const BASE_URL = process.env.TEST_BASE_URL || null;
+const TEST_CONTENT_MODE = process.env.TEST_CONTENT_MODE || "public";
 
 function createTsLoader() {
   const cache = new Map();
@@ -82,16 +85,99 @@ function assert(cond, msg) {
   if (!cond) throw new Error(msg);
 }
 
+function cloneDrawing(base, patch) {
+  return {
+    ...base,
+    collections: [...base.collections],
+    styles: [...base.styles],
+    moods: [...base.moods],
+    tags: [...base.tags],
+    aliases: [...base.aliases],
+    startingShapes: [...base.startingShapes],
+    instructions: base.instructions.map((s) => ({ ...s })),
+    variations: [...base.variations],
+    relatedDrawingIds: [...base.relatedDrawingIds],
+    review: { ...base.review },
+    ...patch,
+  };
+}
+
+function makePublished(base, patch = {}) {
+  return cloneDrawing(base, {
+    status: "published",
+    review: {
+      illustrationApproved: true,
+      instructionsApproved: true,
+      difficultyVerified: true,
+      timeVerified: true,
+    },
+    ...patch,
+  });
+}
+
+function makeUnapprovedDraft(base, id = "unapproved-sketch") {
+  return cloneDrawing(base, {
+    id,
+    slug: id,
+    title: "Unapproved Secret Sketch",
+    shortTitle: "Secret Sketch",
+    aliases: ["secret alias xyz"],
+    status: "draft",
+    review: {
+      illustrationApproved: false,
+      instructionsApproved: false,
+      difficultyVerified: false,
+      timeVerified: false,
+    },
+  });
+}
+
+function cloneCollection(base, patch) {
+  return {
+    ...base,
+    coverDrawingIds: [...base.coverDrawingIds],
+    curatedDrawingIds: [...base.curatedDrawingIds],
+    filters: { ...base.filters },
+    seo: { ...base.seo },
+    ...patch,
+  };
+}
+
 async function main() {
   const load = createTsLoader();
+  const contentMode = load(path.join(ROOT, "src/lib/content-mode.ts"));
+  const routeRegistry = load(path.join(ROOT, "src/lib/route-registry.ts"));
+  const navigation = load(path.join(ROOT, "src/lib/navigation.ts"));
+  const drawingSchemaMod = load(path.join(ROOT, "src/schemas/drawing.schema.ts"));
+  const manifestSchemaMod = load(path.join(ROOT, "src/schemas/editorial-manifest.schema.ts"));
   const drawings = load(path.join(ROOT, "src/lib/drawings.ts"));
   const categories = load(path.join(ROOT, "src/lib/categories.ts"));
   const collections = load(path.join(ROOT, "src/lib/collections.ts"));
+  const challenges = load(path.join(ROOT, "src/lib/challenges.ts"));
+  const guides = load(path.join(ROOT, "src/lib/guides.ts"));
   const generator = load(path.join(ROOT, "src/lib/generator.ts"));
   const search = load(path.join(ROOT, "src/lib/search.ts"));
   const saved = load(path.join(ROOT, "src/lib/saved-drawings.ts"));
   const analytics = load(path.join(ROOT, "src/lib/analytics.ts"));
+  const shelves = load(path.join(ROOT, "src/lib/homepage-shelves.ts"));
+  const guideRegistry = load(path.join(ROOT, "src/lib/guide-registry.ts"));
+  const relatedMod = load(path.join(ROOT, "src/lib/related-drawings.ts"));
+  const easyGroupsMod = load(path.join(ROOT, "src/lib/easy-groups.ts"));
+  const cuteGroupsMod = load(path.join(ROOT, "src/lib/cute-groups.ts"));
+  const boredMod = load(path.join(ROOT, "src/lib/bored-activities.ts"));
+  const coolGroupsMod = load(path.join(ROOT, "src/lib/cool-groups.ts"));
+  const funGamesMod = load(path.join(ROOT, "src/lib/fun-games.ts"));
   const db = load(path.join(ROOT, "src/lib/validate-database.ts"));
+
+  const allRawDrawings = drawings.getAllDrawings();
+  const allRawCollections = collections.getAllCollections();
+  const allCategories = categories.getEnabledCategories();
+  const snapshot = JSON.parse(
+    fs.readFileSync(
+      path.join(ROOT, "scripts/fixtures/nine-record-demo-snapshot.json"),
+      "utf8",
+    ),
+  );
 
   // 1. Database integrity & invalid ID handling
   check("database integrity valid", () => {
@@ -104,22 +190,450 @@ async function main() {
     assert(drawings.getDrawingBySlug("does-not-exist") === undefined, "expected undefined");
   });
 
-  // 2. Production draft gating on public getters
-  check("production blocks drafts in filterDrawings", () => {
-    const prev = process.env.NODE_ENV;
-    process.env.NODE_ENV = "production";
+  // 2. Content mode & Vercel environment resolution (never relies on NODE_ENV alone)
+  check("content mode handles preview, release candidate, Vercel preview, and live launch", () => {
+    const prevNodeEnv = process.env.NODE_ENV;
+    const prevMode = process.env.TTD_CONTENT_MODE;
+    const prevVercel = process.env.VERCEL_ENV;
     try {
-      assert(drawings.filterDrawings({ includeDrafts: true }).length === 0, "expected 0 drafts in prod");
-      assert(collections.getIndexableCollections().length === 0, "expected 0 indexable collections");
+      delete process.env.TTD_CONTENT_MODE;
+      delete process.env.VERCEL_ENV;
+      process.env.NODE_ENV = "production";
+      assert(contentMode.resolveContentMode() === "public", "prod default must fail closed to public");
+      assert(contentMode.isPublicMode() === true, "expected isPublicMode true");
+      assert(contentMode.resolveContentMode("preview") === "preview", "explicit preview override");
+
+      // Vercel preview runs with NODE_ENV=production; must STILL resolve to preview!
+      process.env.VERCEL_ENV = "preview";
+      assert(contentMode.resolveDeploymentEnvironment() === "preview", "VERCEL_ENV=preview must detect preview");
+      assert(contentMode.resolveContentMode() === "preview", "VERCEL_ENV=preview must override NODE_ENV=production");
+
+      // Real Vercel production launch must resolve to public (never accidentally noindex!)
+      process.env.VERCEL_ENV = "production";
+      assert(contentMode.resolveDeploymentEnvironment() === "production", "VERCEL_ENV=production");
+      assert(contentMode.resolveContentMode() === "public", "VERCEL_ENV=production must resolve public");
+
+      // Release-candidate explicit flag overrides VERCEL_ENV=preview
+      process.env.VERCEL_ENV = "preview";
+      process.env.TTD_CONTENT_MODE = "public";
+      assert(contentMode.resolveContentMode() === "public", "explicit TTD_CONTENT_MODE=public");
+
+      // Explicit preview flag overrides VERCEL_ENV=production
+      process.env.VERCEL_ENV = "production";
+      process.env.TTD_CONTENT_MODE = "preview";
+      assert(contentMode.resolveContentMode() === "preview", "explicit TTD_CONTENT_MODE=preview");
+
+      delete process.env.TTD_CONTENT_MODE;
+      delete process.env.VERCEL_ENV;
+      process.env.NODE_ENV = "development";
+      assert(contentMode.resolveContentMode() === "preview", "dev default should be preview");
     } finally {
-      process.env.NODE_ENV = prev;
+      process.env.NODE_ENV = prevNodeEnv;
+      if (prevMode === undefined) delete process.env.TTD_CONTENT_MODE;
+      else process.env.TTD_CONTENT_MODE = prevMode;
+      if (prevVercel === undefined) delete process.env.VERCEL_ENV;
+      else process.env.VERCEL_ENV = prevVercel;
     }
   });
 
-  // 3. Generator & filters
-  const seedCards = drawings.getHomepageSeedDrawings().map(drawings.toPublicDrawingCard);
-  const seedDetails = drawings.getHomepageSeedDrawings().map(drawings.toPublicDrawingDetail);
-  const allCategories = categories.getEnabledCategories();
+  // 2b. Route registry inventory matches every `page.tsx` on disk (13 routes, no trailing slashes)
+  check("route registry matches all page.tsx files with no forbidden state routes", () => {
+    const appDir = path.join(ROOT, "src/app");
+    const discoveredPaths = [];
+    function walk(dir, prefix) {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (entry.isDirectory()) {
+          walk(path.join(dir, entry.name), `${prefix}/${entry.name}`);
+        } else if (entry.name === "page.tsx") {
+          discoveredPaths.push(prefix === "" ? "/" : prefix);
+        }
+      }
+    }
+    walk(appDir, "");
+
+    const registryPaths = routeRegistry.ROUTE_REGISTRY.map((r) => r.path);
+    assert(registryPaths.length === discoveredPaths.length, `registry has ${registryPaths.length}, disk has ${discoveredPaths.length}`);
+    assert(new Set(registryPaths).size === registryPaths.length, "duplicate paths in registry");
+    for (const p of discoveredPaths) {
+      assert(registryPaths.includes(p), `unregistered page.tsx route: ${p}`);
+    }
+    for (const p of registryPaths) {
+      assert(p === "/" || !p.endsWith("/"), `trailing slash found in route: ${p}`);
+      assert(!/\/(search|saved|filter|dialog|result)\b/.test(p), `forbidden state route registered: ${p}`);
+    }
+    assert(!routeRegistry.isHrefEnabled("/search", "public"), "search state must not be enabled");
+    assert(!routeRegistry.isHrefEnabled("/saved", "public"), "saved state must not be enabled");
+    assert(!routeRegistry.isHrefEnabled("/?difficulty=easy", "public"), "filter query must not be enabled");
+  });
+
+  // 2c. Flipping Easy to releaseReady updates links, robots, and sitemap together
+  check("route registry fixture: flipping Easy to ready updates nav, links, robots, and sitemap together", () => {
+    const baselinePublicSitemap = routeRegistry.getSitemapRoutes("public").map((r) => r.path);
+    assert(!baselinePublicSitemap.includes("/easy-things-to-draw"), "Easy must start gated off");
+    assert(
+      !navigation.getActiveNavItems("public").some((item) => item.id === "easy"),
+      "Easy nav link must be hidden in public while not ready",
+    );
+    assert(
+      navigation.getActiveNavItems("preview").some((item) => item.id === "easy"),
+      "Easy nav link must stay visible in preview",
+    );
+
+    const flippedRegistry = routeRegistry.ROUTE_REGISTRY.map((r) =>
+      r.id === "easy-things-to-draw" ? { ...r, releaseReady: true } : r,
+    );
+    const easyFlipped = routeRegistry.getRouteDefinition("easy-things-to-draw", flippedRegistry);
+
+    assert(
+      routeRegistry.getSitemapRoutes("public", flippedRegistry).some((r) => r.path === "/easy-things-to-draw"),
+      "Easy missing from sitemap after flip",
+    );
+    assert(
+      routeRegistry.getSitemapRoutes("preview", flippedRegistry).length === 0,
+      "preview sitemap must remain empty even after flip",
+    );
+    assert(
+      navigation.getActiveNavItems("public", flippedRegistry).some((item) => item.id === "easy"),
+      "Easy nav link missing after flip",
+    );
+    assert(
+      routeRegistry.isHrefEnabled("/easy-things-to-draw", "public", flippedRegistry) === true,
+      "Easy href must be enabled after flip",
+    );
+    assert(
+      routeRegistry.getEnabledCollectionRouteMap("public", flippedRegistry)["easy-things-to-draw"] === "/easy-things-to-draw",
+      "Easy collection route map missing after flip",
+    );
+
+    const pubRobots = routeRegistry.buildRouteRobots(easyFlipped, "public");
+    assert(pubRobots.index === true && pubRobots.googleBot.index === true, "public robots must agree on index:true");
+    const prevRobots = routeRegistry.buildRouteRobots(easyFlipped, "preview");
+    assert(prevRobots.index === false && prevRobots.googleBot.index === false, "preview robots must override to noindex");
+  });
+
+  check("production public mode blocks draft override in filterDrawings", () => {
+    const prevNodeEnv = process.env.NODE_ENV;
+    const prevMode = process.env.TTD_CONTENT_MODE;
+    try {
+      process.env.NODE_ENV = "production";
+      delete process.env.TTD_CONTENT_MODE;
+      const expectedPub = drawings.getPublishedDrawings().length;
+      assert(
+        drawings.filterDrawings({ includeDrafts: true }).length === expectedPub,
+        "drafts leaked when includeDrafts=true in production public mode",
+      );
+    } finally {
+      process.env.NODE_ENV = prevNodeEnv;
+      if (prevMode === undefined) delete process.env.TTD_CONTENT_MODE;
+      else process.env.TTD_CONTENT_MODE = prevMode;
+    }
+  });
+
+  // 3. Isolated fixture tests: zero, one, mixed, all published drawings
+  const unapproved = makeUnapprovedDraft(allRawDrawings[0]);
+
+  check("drawings fixture: zero published", () => {
+    const fixture = [
+      ...allRawDrawings.map((d) => cloneDrawing(d, { status: "draft", review: { ...d.review, illustrationApproved: true } })),
+      unapproved,
+    ];
+    const preview = drawings.selectVisibleDrawings(fixture, "preview");
+    const pub = drawings.selectVisibleDrawings(fixture, "public");
+    assert(preview.length === 9, `expected 9 in preview, got ${preview.length}`);
+    assert(!preview.some((d) => d.id === unapproved.id), "unapproved draft leaked into preview");
+    assert(pub.length === 0, `expected 0 in public, got ${pub.length}`);
+    assert(drawings.resolveDefaultDrawingId(pub, ["sleepy-tabby-cat"]) === "", "expected empty default ID");
+  });
+
+  check("drawings fixture: one published does NOT shrink preview and isolates public", () => {
+    const oneId = "smiling-strawberry";
+    const fixture = [
+      ...allRawDrawings.map((d) =>
+        d.id === oneId
+          ? makePublished(d)
+          : cloneDrawing(d, { status: "draft", review: { ...d.review, illustrationApproved: true } }),
+      ),
+      // Duplicate ID where draft appears alongside published; published must win and dedupe
+      cloneDrawing(allRawDrawings.find((d) => d.id === oneId), {
+        status: "draft",
+        title: "Stale Duplicate Draft",
+      }),
+      unapproved,
+    ];
+
+    const preview = drawings.selectVisibleDrawings(fixture, "preview");
+    const pub = drawings.selectVisibleDrawings(fixture, "public");
+    assert(preview.length === 9, `expected 9 in preview (no shrink!), got ${preview.length}`);
+    assert(
+      preview.find((d) => d.id === oneId)?.status === "published",
+      "published version should win deduplication in preview",
+    );
+    assert(pub.length === 1 && pub[0].id === oneId, `expected strictly [${oneId}] in public`);
+    assert(!pub.some((d) => d.status !== "published"), "draft leaked into public");
+    assert(
+      drawings.resolveDefaultDrawingId(pub, ["sleepy-tabby-cat"]) === oneId,
+      "missing featured subject should fall back to valid published drawing",
+    );
+  });
+
+  check("drawings fixture: mixed published strips draft related IDs, collections, search, challenges, guides", () => {
+    const publishedIds = new Set(["ringed-planet", "paper-airplane"]);
+    const fixtureDrawings = [
+      ...allRawDrawings.map((d) =>
+        publishedIds.has(d.id)
+          ? makePublished(d)
+          : cloneDrawing(d, { status: "draft", review: { ...d.review, illustrationApproved: true } }),
+      ),
+      unapproved,
+    ];
+    const pubDrawings = drawings.selectVisibleDrawings(fixtureDrawings, "public");
+    const pubDrawingIds = new Set(pubDrawings.map((d) => d.id));
+    const pubCollectionIds = new Set(["cool-things-to-draw"]);
+
+    const details = drawings.toPublicDrawingDetails(pubDrawings, pubCollectionIds);
+    for (const detail of details) {
+      assert(!("review" in detail) && !("status" in detail) && !("assetSource" in detail), "leaked internal fields");
+      assert(detail.verifiedMinutes === detail.estimatedMinutes, "published timeVerified should expose verifiedMinutes");
+      for (const rid of detail.relatedDrawingIds) {
+        assert(pubDrawingIds.has(rid), `unpublished relatedDrawingId leaked: ${rid}`);
+      }
+      for (const cid of detail.collections) {
+        assert(pubCollectionIds.has(cid), `unpublished collection leaked: ${cid}`);
+      }
+    }
+
+    assert(search.searchDrawings(details, allCategories, "Sleepy Tabby Cat").length === 0, "draft title searchable in public");
+    assert(search.searchDrawings(details, allCategories, "secret alias xyz").length === 0, "unapproved alias searchable in public");
+    assert(search.searchDrawings(details, allCategories, "glider")[0]?.id === "paper-airplane", "published alias missing");
+
+    const visibleChallenges = challenges.filterVisibleChallenges(challenges.getAllChallenges(), pubDrawingIds);
+    assert(visibleChallenges.every((c) => pubDrawingIds.has(c.drawingId)), "challenge leaked draft drawing");
+
+    const visibleGuides = guides.filterVisibleMiniGuides(guides.getAllMiniGuides(), pubDrawingIds);
+    assert(
+      visibleGuides.every(
+        (g) => pubDrawingIds.has(g.illustrationDrawingId) && pubDrawingIds.has(g.tryDrawingId),
+      ),
+      "guide leaked draft drawing",
+    );
+  });
+
+  check("drawings fixture: all published", () => {
+    const fixture = allRawDrawings.map((d) => makePublished(d));
+    const preview = drawings.selectVisibleDrawings(fixture, "preview");
+    const pub = drawings.selectVisibleDrawings(fixture, "public");
+    assert(preview.length === allRawDrawings.length, "preview count mismatch");
+    assert(pub.length === allRawDrawings.length, "public count mismatch");
+    const details = drawings.toPublicDrawingDetails(pub);
+    assert(details.every((d) => d.verifiedMinutes === d.estimatedMinutes), "expected verifiedMinutes on all published");
+  });
+
+  // 4. Isolated fixture tests: collections zero, one, mixed, all published + cover fallback
+  check("collections fixture: zero, one, mixed, all published", () => {
+    const drafts = allRawCollections.map((c) => cloneCollection(c, { status: "draft" }));
+    assert(collections.selectVisibleCollections(drafts, "preview").length === drafts.length, "zero: preview mismatch");
+    assert(collections.selectVisibleCollections(drafts, "public").length === 0, "zero: public should be 0");
+
+    const onePub = drafts.map((c, idx) =>
+      idx === 0 ? cloneCollection(c, { status: "published" }) : c,
+    );
+    assert(collections.selectVisibleCollections(onePub, "preview").length === drafts.length, "one: preview shrank!");
+    assert(collections.selectVisibleCollections(onePub, "public").length === 1, "one: public should be 1");
+
+    const mixed = drafts.map((c, idx) =>
+      idx < 2 ? cloneCollection(c, { status: "published" }) : c,
+    );
+    assert(collections.selectVisibleCollections(mixed, "public").length === 2, "mixed: public should be 2");
+
+    const allPub = drafts.map((c) => cloneCollection(c, { status: "published" }));
+    assert(collections.selectVisibleCollections(allPub, "public").length === drafts.length, "all: public mismatch");
+
+    // Cover fallback when coverDrawingIds point to unpublished drawings
+    const easyCol = allRawCollections.find((c) => c.id === "easy-things-to-draw");
+    const fallbackMember = allRawDrawings.find((d) => d.id === "paper-airplane");
+    const resolved = collections.resolveVisibleCollectionMembers(easyCol, [fallbackMember]);
+    assert(resolved.coverDrawings.length === 1 && resolved.coverDrawings[0].id === "paper-airplane", "cover fallback failed");
+  });
+
+  // 5. Visual regression fixture for the 9-record preview demo
+  const previewDrawings = drawings.getVisibleDrawings("preview");
+  const previewCards = drawings.toPublicDrawingCards(previewDrawings);
+  const previewDetails = drawings.toPublicDrawingDetails(previewDrawings);
+
+  check("nine-record demo fixture matches approved preview baseline", () => {
+    assert(previewDrawings.length === snapshot.drawingIds.length, `expected ${snapshot.drawingIds.length}, got ${previewDrawings.length}`);
+    for (const id of snapshot.drawingIds) {
+      assert(previewDrawings.some((d) => d.id === id), `missing demo drawing ${id}`);
+    }
+    const counts = {};
+    for (const d of previewDrawings) counts[d.category] = (counts[d.category] ?? 0) + 1;
+    for (const [cat, expected] of Object.entries(snapshot.categoryCounts)) {
+      assert(counts[cat] === expected, `category ${cat}: expected ${expected}, got ${counts[cat]}`);
+    }
+    assert(
+      drawings.resolveDefaultDrawingId(previewDrawings, [snapshot.heroDefaultId]) === snapshot.heroDefaultId,
+      "hero default drawing missing",
+    );
+    assert(
+      drawings.resolveDefaultDrawingId(previewDrawings, [snapshot.randomDefaultId]) === snapshot.randomDefaultId,
+      "random default drawing missing",
+    );
+  });
+
+  // 6. Generator, search, saved drawings, and release gate
+  check("initial catalog reconciles 9 unique IDs (7 easy, 2 medium, 0 hard, 5 collections, 5 challenges, 3 guides)", () => {
+    assert(allRawDrawings.length === 9, `expected 9 unique drawings, got ${allRawDrawings.length}`);
+    assert(allRawDrawings.filter((d) => d.difficulty === "easy").length === 7, "expected 7 easy");
+    assert(allRawDrawings.filter((d) => d.difficulty === "medium").length === 2, "expected 2 medium");
+    assert(allRawDrawings.filter((d) => d.difficulty === "hard").length === 0, "expected 0 hard");
+    assert(allRawCollections.length === 5, `expected 5 collections, got ${allRawCollections.length}`);
+    assert(challenges.getAllChallenges().length === 5, "expected 5 challenges");
+    assert(guides.getAllMiniGuides().length === 3, "expected 3 mini guides");
+    // Sleepy Tabby Cat belongs to 3 collections, still counts once in overall total
+    const cat = allRawDrawings.find((d) => d.id === "sleepy-tabby-cat");
+    assert(cat && cat.collections.length === 3, "expected cat in 3 collections");
+    const uniqueIds = new Set(allRawDrawings.map((d) => d.id));
+    assert(uniqueIds.size === 9, "expected 9 unique overall IDs");
+  });
+
+  check("schema rejects invalid paths, missing approvals, self-refs, non-contiguous steps, and non-slug tags", () => {
+    const base = allRawDrawings[0];
+    assert(
+      !drawingSchemaMod.drawingSchema.safeParse(
+        cloneDrawing(base, { image: { ...base.image, src: "/images/../secret.webp" } }),
+      ).success,
+      "traversal path should fail",
+    );
+    assert(
+      !drawingSchemaMod.drawingSchema.safeParse(
+        cloneDrawing(base, { image: { ...base.image, src: "https://example.com/cat.webp" } }),
+      ).success,
+      "external image path should fail",
+    );
+    assert(
+      !drawingSchemaMod.drawingSchema.safeParse(
+        cloneDrawing(base, {
+          status: "published",
+          review: {
+            illustrationApproved: true,
+            instructionsApproved: false,
+            difficultyVerified: true,
+            timeVerified: true,
+          },
+        }),
+      ).success,
+      "missing review approval on published should fail",
+    );
+    assert(
+      !drawingSchemaMod.drawingSchema.safeParse(
+        cloneDrawing(base, { relatedDrawingIds: [base.id] }),
+      ).success,
+      "self-referencing relatedDrawingIds should fail",
+    );
+    assert(
+      !drawingSchemaMod.drawingSchema.safeParse(
+        cloneDrawing(base, {
+          instructions: [
+            { step: 1, title: "A", description: "One", image: null },
+            { step: 3, title: "C", description: "Three", image: null },
+          ],
+        }),
+      ).success,
+      "non-contiguous instruction steps should fail",
+    );
+    assert(
+      !drawingSchemaMod.drawingSchema.safeParse(
+        cloneDrawing(base, { tags: ["Not A Slug"] }),
+      ).success,
+      "non-slug tag should fail",
+    );
+    assert(
+      !drawingSchemaMod.drawingSchema.safeParse(
+        cloneDrawing(base, { styles: ["doodle", "doodle"] }),
+      ).success,
+      "duplicate styles should fail",
+    );
+  });
+
+  check("collection membership derives strictly from drawing.collections and ignores mismatched pins/covers", () => {
+    const col = cloneCollection(allRawCollections.find((c) => c.id === "cool-things-to-draw"), {
+      curatedDrawingIds: ["sleepy-tabby-cat", "ringed-planet"], // cat is NOT in cool!
+      coverDrawingIds: ["sleepy-tabby-cat", "ringed-planet"],
+    });
+    const resolved = collections.resolveVisibleCollectionMembers(col, allRawDrawings);
+    assert(!resolved.memberDrawings.some((d) => d.id === "sleepy-tabby-cat"), "mismatched pin leaked into collection");
+    assert(!resolved.coverDrawings.some((d) => d.id === "sleepy-tabby-cat"), "mismatched cover leaked into collection");
+    assert(resolved.memberDrawings[0]?.id === "ringed-planet", "valid pin should remain first");
+  });
+
+  check("unverified drawing times are excluded from public filters", () => {
+    const unverifiedCards = drawings.toPublicDrawingCards(allRawDrawings);
+    assert(
+      generator.getAvailableFilterOptions(unverifiedCards, { requireVerifiedTime: true }).timeOptions.length === 0,
+      "unverified times should produce no public timeOptions",
+    );
+    assert(
+      generator.filterGeneratorDrawings(
+        unverifiedCards,
+        { ...generator.EMPTY_GENERATOR_FILTERS, maxMinutes: 5 },
+        { requireVerifiedTime: true },
+      ).length === 0,
+      "unverified drawings must not match public maxMinutes filter",
+    );
+    const oneVerified = cloneDrawing(allRawDrawings.find((d) => d.id === "paper-airplane"), {
+      review: { ...allRawDrawings[0].review, timeVerified: true },
+    });
+    const mixedCards = drawings.toPublicDrawingCards([oneVerified, allRawDrawings[0]]);
+    assert(
+      generator.filterGeneratorDrawings(
+        mixedCards,
+        { ...generator.EMPTY_GENERATOR_FILTERS, maxMinutes: 5 },
+        { requireVerifiedTime: true },
+      ).length === 1,
+      "only verified drawing should match public maxMinutes filter",
+    );
+  });
+
+  check("editorial manifest schema rejects invalid draft casts separately from Drawing[]", () => {
+    const rawManifest = JSON.parse(
+      fs.readFileSync(path.join(ROOT, "src/data/editorial-manifest.json"), "utf8"),
+    );
+    assert(manifestSchemaMod.editorialManifestSchema.safeParse(rawManifest).success, "editorial-manifest.json invalid");
+    assert(!drawingSchemaMod.drawingSchema.safeParse(rawManifest).success, "manifest must not satisfy drawingSchema");
+  });
+
+  check("synthetic scale fixtures validate and perform cleanly at 120 and 600 items", () => {
+    for (const size of [120, 600]) {
+      const synth = generateSyntheticCatalog(size);
+      const parsed = drawingSchemaMod.drawingListSchema.safeParse(synth);
+      assert(parsed.success, `synthetic ${size} failed schema validation`);
+
+      const preview = drawings.selectVisibleDrawings(parsed.data, "preview");
+      const pub = drawings.selectVisibleDrawings(parsed.data, "public");
+      assert(pub.length > 0 && pub.length < size, `synthetic ${size} expected mixed published/staged`);
+      assert(preview.length >= pub.length && preview.length <= size, `synthetic ${size} preview count invalid`);
+
+      // Records belong to 2-3 collections each; overall unique count must stay exact
+      assert(new Set(pub.map((d) => d.id)).size === pub.length, `synthetic ${size} duplicate public IDs`);
+
+      const pubCards = drawings.toPublicDrawingCards(pub);
+      const easyCol = allRawCollections.find((c) => c.id === "easy-things-to-draw");
+      const resolvedCol = collections.resolveVisibleCollectionMembers(easyCol, pubCards);
+      assert(
+        resolvedCol.memberDrawings.every((d) => d.collections.includes(easyCol.id)),
+        `synthetic ${size} collection leaked non-member`,
+      );
+
+      const hits = search.searchDrawings(pubCards, allCategories, "animals");
+      assert(hits.length > 0, `synthetic ${size} search returned 0`);
+
+      let st = generator.createInitialGeneratorState(pubCards[0].id);
+      st = generator.rollNextDrawing(st, pubCards, generator.EMPTY_GENERATOR_FILTERS, () => 0.4, {
+        requireVerifiedTime: true,
+      });
+      assert(st.currentId !== pubCards[0].id, `synthetic ${size} roll repeated immediately`);
+    }
+  });
 
   check("generator covers full pool without immediate repeat", () => {
     let seed = 7;
@@ -129,17 +643,17 @@ async function main() {
     };
     let st = generator.createInitialGeneratorState("sleepy-tabby-cat");
     const seen = new Set([st.currentId]);
-    for (let i = 0; i < seedCards.length - 1; i += 1) {
+    for (let i = 0; i < previewCards.length - 1; i += 1) {
       const prev = st.currentId;
-      st = generator.rollNextDrawing(st, seedCards, generator.EMPTY_GENERATOR_FILTERS, rng);
+      st = generator.rollNextDrawing(st, previewCards, generator.EMPTY_GENERATOR_FILTERS, rng);
       assert(st.currentId !== prev, "repeated immediately");
       seen.add(st.currentId);
     }
-    assert(seen.size === seedCards.length, `expected ${seedCards.length}, got ${seen.size}`);
+    assert(seen.size === previewCards.length, `expected ${previewCards.length}, got ${seen.size}`);
   });
 
   check("generator AND filter + reset + history cap", () => {
-    const match = generator.filterGeneratorDrawings(seedCards, {
+    const match = generator.filterGeneratorDrawings(previewCards, {
       category: "objects",
       difficulty: "easy",
       style: "line-art",
@@ -147,41 +661,337 @@ async function main() {
       maxMinutes: 5,
     });
     assert(match.length === 1 && match[0].id === "paper-airplane", "unexpected match");
-    assert(generator.filterGeneratorDrawings(seedCards, generator.EMPTY_GENERATOR_FILTERS).length === 9, "reset failed");
+    assert(generator.filterGeneratorDrawings(previewCards, generator.EMPTY_GENERATOR_FILTERS).length === 9, "reset failed");
     let st = generator.createInitialGeneratorState("sleepy-tabby-cat");
     for (let i = 0; i < 14; i += 1) {
-      st = generator.rollNextDrawing(st, seedCards, generator.EMPTY_GENERATOR_FILTERS, () => 0.1);
+      st = generator.rollNextDrawing(st, previewCards, generator.EMPTY_GENERATOR_FILTERS, () => 0.1);
     }
     assert(st.history.length === 10, `expected history cap 10, got ${st.history.length}`);
   });
 
-  check("related drawings resolve cleanly", () => {
-    const cat = drawings.getDrawingById("sleepy-tabby-cat", { includeDrafts: true });
-    assert(cat && cat.relatedDrawingIds.length === 3, "expected 3 related IDs on cat");
-    for (const rid of cat.relatedDrawingIds) {
-      assert(seedDetails.some((d) => d.id === rid), `missing related ${rid}`);
-    }
-  });
-
-  // 4. Search relevance & empty states
   check("search prioritizes title, handles aliases, case, and zero matches", () => {
-    assert(search.searchDrawings(seedDetails, allCategories, "  sleepy tabby cat ")[0].id === "sleepy-tabby-cat", "title");
-    assert(search.searchDrawings(seedDetails, allCategories, "glider")[0].id === "paper-airplane", "alias");
-    assert(search.searchDrawings(seedDetails, allCategories, "FOOD")[0].id === "smiling-strawberry", "category");
-    assert(search.searchDrawings(seedDetails, allCategories, "nope-xyz").length === 0, "zero results");
+    assert(search.searchDrawings(previewDetails, allCategories, "  sleepy tabby cat ")[0].id === "sleepy-tabby-cat", "title");
+    assert(search.searchDrawings(previewDetails, allCategories, "glider")[0].id === "paper-airplane", "alias");
+    assert(search.searchDrawings(previewDetails, allCategories, "FOOD")[0].id === "smiling-strawberry", "category");
+    assert(search.searchDrawings(previewDetails, allCategories, "nope-xyz").length === 0, "zero results");
   });
 
-  // 5. Saved drawings SSR-safe fallback
   check("saved drawings SSR read is safe and empty", () => {
     const res = saved.readSavedDrawingIds();
     assert(Array.isArray(res.ids) && res.ids.length === 0, "expected empty array on SSR");
   });
 
-  // 6. Public DTO strips internal editorial metadata & unverified times
-  check("public DTO hides editorial metadata and unverified times", () => {
-    const detail = seedDetails[0];
-    assert(!("review" in detail) && !("status" in detail) && !("assetSource" in detail), "leaked internal fields");
-    assert(detail.verifiedMinutes === null, "expected null verifiedMinutes for draft");
+  check("release validation fails when zero published drawings exist", () => {
+    const pubCount = drawings.getPublishedDrawings().length;
+    const res = spawnSync(
+      process.execPath,
+      [path.join(ROOT, "scripts/validate-data.mjs"), "--strict-assets", "--release"],
+      { encoding: "utf8" },
+    );
+    if (pubCount === 0) {
+      assert(res.status !== 0, "expected --release to fail with 0 published drawings");
+    } else {
+      assert(res.status === 0, `expected --release to pass with ${pubCount} published drawings: ${res.stderr}`);
+    }
+  });
+
+  // 6b. Prompt 13 acceptance: 12/subject (72) & 20/subject (120) fixtures + shelves + importer gate
+  check("homepage shelves & generator verify 72 (12/subject) and 120 (20/subject) unique pools", () => {
+    const featuredCollections = allRawCollections.filter((c) =>
+      ["cute-things-to-draw", "cool-things-to-draw", "things-to-draw-when-bored", "fun-things-to-draw"].includes(c.id),
+    );
+    const makeExactBatch = (perSubject) => {
+      const total = perSubject * allCategories.length;
+      return generateSyntheticCatalog(total).map((item, idx) => ({
+        ...item,
+        difficulty: idx % 2 === 0 ? "easy" : item.difficulty,
+        status: "published",
+        review: {
+          illustrationApproved: true,
+          instructionsApproved: true,
+          difficultyVerified: true,
+          timeVerified: true,
+        },
+      }));
+    };
+
+    for (const perSubject of [12, 20]) {
+      const expectedTotal = perSubject * allCategories.length; // 72 or 120
+      const batch = makeExactBatch(perSubject);
+      const cards = drawings.toPublicDrawingCards(batch);
+      assert(cards.length === expectedTotal, `expected ${expectedTotal} cards, got ${cards.length}`);
+
+      // Verify generator visits ALL unique choices without immediate repeat
+      let seed = 42;
+      const rng = () => {
+        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        return seed / 4294967296;
+      };
+      let st = generator.createInitialGeneratorState(cards[0].id);
+      const visited = new Set([st.currentId]);
+      for (let i = 0; i < expectedTotal - 1; i += 1) {
+        const prev = st.currentId;
+        st = generator.rollNextDrawing(st, cards, generator.EMPTY_GENERATOR_FILTERS, rng, {
+          requireVerifiedTime: true,
+        });
+        assert(st.currentId !== prev, `repeated ${prev} immediately at size ${expectedTotal}`);
+        visited.add(st.currentId);
+      }
+      assert(visited.size === expectedTotal, `roll visited ${visited.size}/${expectedTotal}`);
+
+      // Verify each subject group has exact full count, 12 initial, complete access with 0 duplicates
+      for (const cat of allCategories) {
+        const group = shelves.dedupeById(cards.filter((d) => d.category === cat.id));
+        assert(group.length === perSubject, `${cat.id}: expected ${perSubject}, got ${group.length}`);
+        const page1 = group.slice(0, shelves.SUBJECT_PAGE_SIZE);
+        assert(page1.length === 12, `${cat.id}: expected 12 initial, got ${page1.length}`);
+        const combined = [...page1, ...group.slice(shelves.SUBJECT_PAGE_SIZE)];
+        assert(new Set(combined.map((d) => d.id)).size === perSubject, `${cat.id}: duplicate in paged view`);
+      }
+
+      // Verify curated easy shelf returns 12 unique items and row 1 avoids hero & category thumbnails
+      const thumbIds = allCategories.map((cat) => cards.find((d) => d.category === cat.id).id);
+      const heroId = cards[0].id;
+      const easyShelf = shelves.selectCuratedEasyShelf({
+        easyDrawings: cards.filter((d) => d.difficulty === "easy"),
+        heroDrawingId: heroId,
+        categoryThumbnailIds: thumbIds,
+        limit: 12,
+      });
+      assert(easyShelf.length === 12, `expected 12 easy shelf items, got ${easyShelf.length}`);
+      assert(new Set(easyShelf.map((d) => d.id)).size === 12, "duplicates inside easy shelf");
+      const avoidSet = new Set([heroId, ...thumbIds]);
+      for (const card of easyShelf.slice(0, 4)) {
+        assert(!avoidSet.has(card.id), `easy shelf row 1 overlapped hero/thumbnail: ${card.id}`);
+      }
+
+      // Verify featured collections receive distinct representative covers (4 x 3 = 12 unique)
+      const colItems = shelves.assignDistinctCollectionCovers(featuredCollections, cards, 3);
+      const allCoverIds = colItems.flatMap((ci) => ci.coverDrawings.map((c) => c.id));
+      assert(allCoverIds.length === 12, `expected 12 covers, got ${allCoverIds.length}`);
+      assert(new Set(allCoverIds).size === 12, `expected 12 distinct covers across collections, got ${new Set(allCoverIds).size}`);
+    }
+
+    // Partial batch & missing covers safety
+    const partialCards = drawings.toPublicDrawingCards(
+      allRawDrawings.filter((d) => d.category === "animals" || d.category === "food"),
+    );
+    const partialColItems = shelves.assignDistinctCollectionCovers(featuredCollections, partialCards, 3);
+    assert(partialColItems.every((ci) => new Set(ci.coverDrawings.map((c) => c.id)).size === ci.coverDrawings.length), "duplicate cover in partial batch");
+    const emptyCol = cloneCollection(featuredCollections[0], { coverDrawingIds: ["missing-id-a", "missing-id-b"] });
+    const missingResolved = shelves.assignDistinctCollectionCovers([emptyCol], [], 3);
+    assert(missingResolved[0].coverDrawings.length === 0, "missing covers should resolve cleanly to empty array");
+  });
+
+  check("batch importer rejects unreviewed staged assets without reviewEvidence", () => {
+    const res = spawnSync(
+      process.execPath,
+      [path.join(ROOT, "scripts/import-reviewed-batch.mjs"), "--ids", "loaf-rabbit", "--dry-run"],
+      { encoding: "utf8" },
+    );
+    assert(res.status !== 0, "importer must reject unreviewed asset without reviewEvidence");
+    assert(
+      (res.stderr || res.stdout).includes("reviewEvidence"),
+      "importer error should explain missing reviewEvidence",
+    );
+  });
+
+  // 6c. Prompt 14 acceptance: verified guide registry & related drawing repair
+  check("guide registry maps strawberry to root /how-to-draw-cute-things and never /guides/...", () => {
+    const previewLink = guideRegistry.resolveGuideLink(
+      "how-to-draw-cute-things",
+      "smiling-strawberry",
+      "preview",
+    );
+    assert(previewLink !== null, "expected preview link for strawberry");
+    assert(previewLink.href === "/how-to-draw-cute-things", `unexpected href: ${previewLink.href}`);
+    assert(!previewLink.href.startsWith("/guides/"), "must never emit broken /guides/how-to-draw-cute-things");
+    assert(previewLink.relation === "exact", "expected exact tutorial relation for strawberry");
+
+    // In public mode while releaseReady is false -> no CTA
+    assert(
+      guideRegistry.resolveGuideLink("how-to-draw-cute-things", "smiling-strawberry", "public") === null,
+      "unreleased guide must show no CTA in public mode",
+    );
+
+    // Ready fixture in public mode -> resolves canonical root path
+    const readyRegistry = routeRegistry.ROUTE_REGISTRY.map((r) =>
+      r.id === "how-to-draw-cute-things" ? { ...r, releaseReady: true } : r,
+    );
+    const readyLink = guideRegistry.resolveGuideLink(
+      "how-to-draw-cute-things",
+      "smiling-strawberry",
+      "public",
+      { routeRegistry: readyRegistry },
+    );
+    assert(readyLink?.href === "/how-to-draw-cute-things", "ready fixture should resolve root path");
+
+    // Different subject referencing same guide -> clearly labeled as related technique
+    const techLink = guideRegistry.resolveGuideLink(
+      "how-to-draw-cute-things",
+      "daisy-teacup",
+      "preview",
+    );
+    assert(techLink?.relation === "technique", "expected technique relation for non-berry subject");
+    assert(techLink?.label.startsWith("Related technique:"), `expected clear technique label, got "${techLink?.label}"`);
+
+    // Missing/unknown/null guide ID -> no CTA
+    assert(guideRegistry.resolveGuideLink(null, "sleepy-tabby-cat", "preview") === null, "null guide must return null");
+    assert(guideRegistry.resolveGuideLink("nonexistent-lesson", "sleepy-tabby-cat", "preview") === null, "unknown guide must return null");
+  });
+
+  check("selectRelatedDrawingIds repairs missing IDs with 3 varied approved neighbors", () => {
+    const source = {
+      ...allRawDrawings.find((d) => d.id === "sleepy-tabby-cat"),
+      relatedDrawingIds: ["deleted-missing-id", "sleepy-tabby-cat"],
+    };
+    const repaired = relatedMod.selectRelatedDrawingIds(source, allRawDrawings, 3);
+    assert(repaired.length === 3, `expected 3 repaired neighbors, got ${repaired.length}`);
+    assert(!repaired.includes("sleepy-tabby-cat"), "must not self-reference");
+    assert(!repaired.includes("deleted-missing-id"), "must drop missing ID");
+    assert(new Set(repaired).size === 3, "must return unique neighbors");
+  });
+
+  // 6d. Prompt 15 acceptance: snapshot history (0, 1, 2, 120), Surprise Me restore, presets & invalid fragments
+  check("generator snapshot history handles 0, 1, 2, 120 records, filter restore, Surprise Me, and invalid fragments", () => {
+    // 0 records
+    const emptyState = generator.rollNextDrawing(
+      generator.createInitialGeneratorState(""),
+      [],
+      generator.EMPTY_GENERATOR_FILTERS,
+    );
+    assert(emptyState.bagIds.length === 0 && emptyState.history.length === 0, "0 records must stay empty");
+
+    // 1 record
+    const onePool = [previewCards[0]];
+    const oneState = generator.rollNextDrawing(
+      generator.createInitialGeneratorState(onePool[0].id),
+      onePool,
+      generator.EMPTY_GENERATOR_FILTERS,
+    );
+    assert(oneState.currentId === onePool[0].id, "1 record stays on that record");
+
+    // 2 records (no immediate repeat)
+    const twoPool = previewCards.slice(0, 2);
+    let twoState = generator.createInitialGeneratorState(twoPool[0].id);
+    for (let i = 0; i < 6; i += 1) {
+      const prev = twoState.currentId;
+      twoState = generator.rollNextDrawing(twoState, twoPool, generator.EMPTY_GENERATOR_FILTERS, () => 0.25);
+      assert(twoState.currentId !== prev, "2-record pool repeated immediately");
+    }
+
+    // Filter history + Surprise Me snapshot restore
+    const objFilter = { ...generator.EMPTY_GENERATOR_FILTERS, category: "objects" };
+    let st = generator.createInitialGeneratorState("sleepy-tabby-cat", generator.EMPTY_GENERATOR_FILTERS);
+    st = generator.rollNextDrawing(st, previewCards, objFilter, () => 0.2);
+    assert(st.filters.category === "objects", "committed objects filter missing");
+    assert(st.history.length === 1 && st.history[0].filters.category === null, "first snapshot should keep initial filters");
+
+    st = generator.rollSurpriseDrawing(st, previewCards, objFilter, () => 0.0);
+    assert(st.isSurprise === true, "expected surprise state");
+    const back1 = generator.stepBackHistory(st);
+    assert(back1.isSurprise === false && back1.filters.category === "objects", "stepBack did not restore objects filter & non-surprise flag");
+    const back2 = generator.stepBackHistory(back1);
+    assert(back2.currentId === "sleepy-tabby-cat" && back2.filters.category === null, "stepBack did not restore initial drawing & filters");
+
+    // Presets & invalid fragment safety
+    const optsWithTime = generator.getAvailableFilterOptions(previewCards, { requireVerifiedTime: false });
+    const optsNoTime = generator.getAvailableFilterOptions(previewCards, { requireVerifiedTime: true });
+    assert(generator.parsePresetFragment("#preset=objects", optsWithTime)?.id === "objects", "objects preset failed");
+    assert(generator.parsePresetFragment("#preset=easy", optsWithTime)?.id === "easy", "easy preset failed");
+    assert(generator.parsePresetFragment("#preset=quick", optsWithTime)?.id === "quick", "quick preset failed in preview");
+    assert(generator.parsePresetFragment("#preset=quick", optsNoTime) === null, "unverified quick preset leaked into public options");
+    assert(generator.parsePresetFragment("#preset=../../etc", optsWithTime) === null, "invalid fragment must return null");
+    assert(generator.parsePresetFragment("#unknown=1", optsWithTime) === null, "unknown fragment must return null");
+    assert(generator.parsePresetFragment("", optsWithTime) === null, "empty fragment must return null");
+
+    // 120-record no-repeat pool check + 10-entry snapshot cap
+    const synth120 = drawings.toPublicDrawingCards(generateSyntheticCatalog(120));
+    let s120 = generator.createInitialGeneratorState(synth120[0].id);
+    const seen120 = new Set([s120.currentId]);
+    for (let i = 0; i < 119; i += 1) {
+      const prev = s120.currentId;
+      s120 = generator.rollNextDrawing(s120, synth120, generator.EMPTY_GENERATOR_FILTERS, () => 0.37);
+      assert(s120.currentId !== prev, "120-record pool repeated immediately");
+      seen120.add(s120.currentId);
+    }
+    assert(seen120.size === 120, `expected 120 unique rolls, got ${seen120.size}`);
+    assert(s120.history.length === 10, `expected snapshot cap 10, got ${s120.history.length}`);
+  });
+
+  // 6e. Prompt 16 acceptance: dynamic Easy shape groups with zero duplicates & zero TSX edits
+  check("buildEasyShapeGroups deduplicates across sibling sections and auto-places new easy records", () => {
+    const shapesMap = new Map(allRawDrawings.map((d) => [d.id, d.startingShapes]));
+    const demoRes = easyGroupsMod.buildEasyShapeGroups(previewCards, shapesMap);
+    const seenIds = demoRes.groups.flatMap((g) => g.drawings.map((d) => d.id));
+    assert(seenIds.length === 7, `expected 7 easy cards across groups, got ${seenIds.length}`);
+    assert(new Set(seenIds).size === 7, "duplicate drawing ID across sibling Easy shape groups");
+    assert(demoRes.coverage.totalEasy === 7, `expected coverage.totalEasy=7, got ${demoRes.coverage.totalEasy}`);
+    assert(demoRes.coverage.categoryCount === 6, `expected 6 categories covered, got ${demoRes.coverage.categoryCount}`);
+
+    // Synthetic 120-item fixture: new easy records flow cleanly with zero duplicates
+    const synth120 = generateSyntheticCatalog(120);
+    const synthCards = drawings.toPublicDrawingCards(synth120);
+    const synthShapes = new Map(synth120.map((d) => [d.id, d.startingShapes]));
+    const synthRes = easyGroupsMod.buildEasyShapeGroups(synthCards, synthShapes);
+    const synthAssigned = synthRes.groups.flatMap((g) => g.drawings.map((d) => d.id));
+    const expectedEasyCount = synth120.filter((d) => d.difficulty === "easy").length;
+    assert(synthAssigned.length === expectedEasyCount, `expected ${expectedEasyCount} assigned, got ${synthAssigned.length}`);
+    assert(new Set(synthAssigned).size === expectedEasyCount, "duplicate easy ID across synthetic sibling groups");
+  });
+
+  // 6f. Prompt 17 acceptance: Cute groups derive strictly from curated membership (never auto-tag all food)
+  check("buildCuteGroups uses explicit cute-things-to-draw membership and never auto-tags all food", () => {
+    const res = cuteGroupsMod.buildCuteGroups(previewCards);
+    const ids = res.groups.flatMap((g) => g.drawings.map((d) => d.id));
+    assert(ids.length === res.coverage.totalCute, "group total mismatch");
+    assert(new Set(ids).size === ids.length, "duplicate drawing ID across sibling Cute groups");
+
+    // Non-cute food card must NOT be auto-included
+    const nonCuteFood = {
+      ...previewCards.find((c) => c.id === "smiling-strawberry"),
+      id: "plain-pear-test",
+      collections: ["easy-things-to-draw"],
+    };
+    const res2 = cuteGroupsMod.buildCuteGroups([...previewCards, nonCuteFood]);
+    assert(
+      !res2.groups.flatMap((g) => g.drawings.map((d) => d.id)).includes("plain-pear-test"),
+      "non-cute food was auto-included in Cute groups",
+    );
+  });
+
+  // 6g. Prompt 18 acceptance: 12+ distinct solo Bored exercises distinguishing exercises vs unique references
+  check("buildBoredExercises provides 12 unique exercises with first marks, finish conditions, and distinct ref count", () => {
+    const visibleIds = new Set(previewCards.map((c) => c.id));
+    const res = boredMod.buildBoredExercises(visibleIds, challenges.getAllChallenges());
+    assert(res.totalExercises === 12, `expected 12 exercises, got ${res.totalExercises}`);
+    assert(new Set(res.exercises.map((e) => e.id)).size === 12, "duplicate exercise ID");
+    assert(res.exercises.every((e) => e.firstMark.length > 0 && e.finishCondition.length > 0), "missing firstMark or finishCondition");
+    assert(res.uniqueReferenceCount < res.totalExercises, "exercise count should be distinct from unique drawing reference count");
+    // Empty visible set strips linked drawing IDs safely while preserving screen-free exercises
+    const emptyRes = boredMod.buildBoredExercises(new Set(), []);
+    assert(emptyRes.totalExercises === 12 && emptyRes.uniqueReferenceCount === 0, "empty visible set should keep 12 screen-free exercises with 0 refs");
+  });
+
+  // 6h. Prompt 20 acceptance: Cool groups derive strictly from cool-things-to-draw with zero duplicates
+  check("buildCoolGroups uses explicit cool-things-to-draw membership with zero duplicates", () => {
+    const res = coolGroupsMod.buildCoolGroups(previewCards);
+    const ids = res.groups.flatMap((g) => g.drawings.map((d) => d.id));
+    assert(ids.length === res.coverage.totalCool, "cool total mismatch");
+    assert(new Set(ids).size === ids.length, "duplicate drawing ID across sibling Cool groups");
+  });
+
+  // 6i. Prompt 21 acceptance: 6 distinct Fun games with rules, participants, stop & worked result
+  check("FUN_GAMES defines 6 distinct solo and two-player games including fold-and-pass and hat swap", () => {
+    const games = funGamesMod.FUN_GAMES;
+    assert(games.length === 6, `expected 6 fun games, got ${games.length}`);
+    assert(new Set(games.map((g) => g.id)).size === 6, "duplicate fun game ID");
+    assert(games.some((g) => g.id === "fold-and-pass-creature" && g.mode === "two-player"), "missing two-player fold-and-pass creature");
+    assert(games.some((g) => g.id === "hat-swap-doodles" && g.mode === "two-player"), "missing hat swap game");
+    assert(
+      games.every((g) => g.rules && g.participants && g.stoppingPoint && g.workedResult),
+      "fun game missing rules, participants, stoppingPoint, or workedResult",
+    );
   });
 
   // 7. Analytics privacy, disabled default, and deduplication
@@ -203,70 +1013,133 @@ async function main() {
     analytics.resetAnalyticsStateForTests();
   });
 
-  // 8. Live HTTP route matrix (optional, when TEST_BASE_URL is set)
+  // 8. Live HTTP route matrix derived directly from ROUTE_REGISTRY
   if (BASE_URL) {
-    const expectedIndexable = ["/", "/random-things-to-draw"];
-    const expectedNoindex = [
-      "/easy-things-to-draw",
-      "/cute-things-to-draw",
-      "/things-to-draw-when-bored",
-      "/how-to-draw-cute-things",
-      "/cool-things-to-draw",
-      "/fun-things-to-draw",
-      "/about",
-      "/editorial-approach",
-      "/contact",
-      "/privacy",
-      "/terms",
-    ];
+    const isPreviewRun = TEST_CONTENT_MODE === "preview";
     const seenTitles = new Set();
     const seenDescriptions = new Set();
 
-    for (const route of [...expectedIndexable, ...expectedNoindex]) {
-      await checkAsync(`HTTP 200 + SEO ${route}`, async () => {
-        const res = await fetch(`${BASE_URL}${route}`);
+    const extractDirective = (metaName, headHtml) => {
+      const m = headHtml.match(new RegExp(`<meta name="${metaName}" content="([^"]+)"`, "i"));
+      return m ? m[1].toLowerCase() : "";
+    };
+
+    const hasNoindex = (val) => /\bnoindex\b/.test(val);
+    const hasIndex = (val) => /(^|[,\s])index([,\s]|$)/.test(val);
+
+    for (const route of routeRegistry.ROUTE_REGISTRY) {
+      await checkAsync(`HTTP 200 + SEO matrix ${route.path} (${TEST_CONTENT_MODE})`, async () => {
+        const res = await fetch(`${BASE_URL}${route.path}`);
         assert(res.status === 200, `expected 200, got ${res.status}`);
+        const xRobots = (res.headers.get("x-robots-tag") || "").toLowerCase();
         const html = await res.text();
         const head = html.split("</head>")[0];
         const h1Count = (html.match(/<h1\b/g) || []).length;
         assert(h1Count === 1, `expected 1 <h1>, got ${h1Count}`);
         const title = head.match(/<title>(.*?)<\/title>/)?.[1];
         const desc = head.match(/<meta name="description" content="([^"]+)"/)?.[1];
-        const robots = head.match(/<meta name="robots" content="([^"]+)"/)?.[1] || "";
+        const robots = extractDirective("robots", head);
+        const googlebot = extractDirective("googlebot", head);
+        const canonical = head.match(/<link rel="canonical" href="([^"]+)"/)?.[1] || "";
+
         assert(title && !seenTitles.has(title), `duplicate or missing title: ${title}`);
         assert(desc && !seenDescriptions.has(desc), `duplicate or missing description: ${desc}`);
         seenTitles.add(title);
         seenDescriptions.add(desc);
-        assert(/<link rel="canonical"/.test(head), "missing canonical");
-        if (expectedIndexable.includes(route)) {
-          assert(robots.includes("index") && !robots.includes("noindex"), `expected indexable, got ${robots}`);
+
+        const expectedCanonical = routeRegistry.getCanonicalUrl(route);
+        assert(canonical === expectedCanonical, `canonical mismatch: expected ${expectedCanonical}, got ${canonical}`);
+
+        const expectedIndexable = routeRegistry.isRouteIndexable(route, TEST_CONTENT_MODE);
+        if (isPreviewRun) {
+          assert(hasNoindex(xRobots), `preview X-Robots-Tag must include noindex, got "${xRobots}"`);
+          assert(hasNoindex(robots) && !hasIndex(robots), `conflicting preview robots meta: "${robots}"`);
+          assert(hasNoindex(googlebot) && !hasIndex(googlebot), `conflicting preview googlebot meta: "${googlebot}"`);
+        } else if (expectedIndexable) {
+          assert(!hasNoindex(xRobots), `public indexable route must not emit X-Robots-Tag noindex: "${xRobots}"`);
+          assert(hasIndex(robots) && !hasNoindex(robots), `expected indexable robots meta, got "${robots}"`);
+          assert(hasIndex(googlebot) && !hasNoindex(googlebot), `expected indexable googlebot meta, got "${googlebot}"`);
         } else {
-          assert(robots.includes("noindex"), `expected noindex, got ${robots}`);
+          assert(hasNoindex(robots) && !hasIndex(robots), `expected noindex robots meta, got "${robots}"`);
+          assert(hasNoindex(googlebot) && !hasIndex(googlebot), `expected noindex googlebot meta, got "${googlebot}"`);
         }
       });
     }
+
+    await checkAsync(`query param cannot enable preview (${TEST_CONTENT_MODE})`, async () => {
+      const res = await fetch(`${BASE_URL}/?preview=true&mode=preview&draft=1`);
+      assert(res.status === 200, `expected 200, got ${res.status}`);
+      if (!isPreviewRun && drawings.getPublishedDrawings().length === 0) {
+        const html = await res.text();
+        assert(
+          !html.includes("Sleepy Tabby Cat") && !html.includes("Smiling Strawberry"),
+          "URL query parameter leaked draft drawings in public mode",
+        );
+      }
+    });
 
     await checkAsync("custom 404 returns HTTP 404", async () => {
       const res = await fetch(`${BASE_URL}/this-route-does-not-exist`);
       assert(res.status === 404, `expected 404, got ${res.status}`);
     });
 
-    await checkAsync("robots.txt valid", async () => {
+    await checkAsync(`robots.txt valid (${TEST_CONTENT_MODE})`, async () => {
       const res = await fetch(`${BASE_URL}/robots.txt`);
       assert(res.status === 200, `expected 200, got ${res.status}`);
       const text = await res.text();
-      assert(text.includes("Sitemap: https://thingstodrawtoday.com/sitemap.xml"), "missing sitemap directive");
+      if (isPreviewRun) {
+        assert(text.includes("Allow: /"), "preview robots.txt must allow crawling so noindex is observable");
+        assert(!text.includes("Disallow: /"), "preview robots.txt must NOT block crawlers from seeing noindex");
+        assert(!/^Sitemap:/m.test(text), "preview robots.txt must omit production sitemap submission");
+      } else {
+        assert(text.includes(`Sitemap: ${routeRegistry.SITE_ORIGIN}/sitemap.xml`), "missing sitemap directive");
+      }
     });
 
-    await checkAsync("sitemap.xml contains strictly indexable routes", async () => {
+    await checkAsync(`sitemap.xml matches route registry exactly (${TEST_CONTENT_MODE})`, async () => {
       const res = await fetch(`${BASE_URL}/sitemap.xml`);
       assert(res.status === 200, `expected 200, got ${res.status}`);
       const xml = await res.text();
-      assert(xml.includes("https://thingstodrawtoday.com/random-things-to-draw"), "missing random page");
-      assert(!xml.includes("easy-things-to-draw"), "draft easy page leaked into sitemap");
-      assert(!xml.includes("cute-things-to-draw"), "draft cute page leaked into sitemap");
-      assert(!xml.includes("privacy"), "draft privacy page leaked into sitemap");
+      const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+      const expectedLocs = routeRegistry
+        .getSitemapRoutes(TEST_CONTENT_MODE)
+        .map((r) => routeRegistry.getCanonicalUrl(r));
+      assert(locs.length === expectedLocs.length, `sitemap count mismatch: expected ${expectedLocs.length}, got ${locs.length}`);
+      for (const expectedUrl of expectedLocs) {
+        assert(locs.includes(expectedUrl), `sitemap missing ${expectedUrl}`);
+      }
+      for (const loc of locs) {
+        assert(!/\/(search|saved|filter|dialog|result)\b/.test(loc), `forbidden state in sitemap: ${loc}`);
+      }
     });
+
+    if (isPreviewRun) {
+      await checkAsync("preview homepage matches 9-record demo headings", async () => {
+        const res = await fetch(`${BASE_URL}/`);
+        const html = await res.text();
+        for (const heading of snapshot.homeSectionHeadings) {
+          assert(html.includes(heading), `missing preview heading: ${heading}`);
+        }
+        assert(html.includes("Sleepy Tabby Cat"), "missing Sleepy Tabby Cat on preview home");
+      });
+    } else if (drawings.getPublishedDrawings().length === 0) {
+      await checkAsync("public empty-state renders honestly without drafts or unfinished links", async () => {
+        const res = await fetch(`${BASE_URL}/`);
+        const html = await res.text();
+        assert(
+          html.includes("No published drawings are available right now."),
+          "missing honest empty state on public home",
+        );
+        for (const route of routeRegistry.ROUTE_REGISTRY) {
+          if (!route.releaseReady) {
+            assert(
+              !html.includes(`href="${route.path}"`),
+              `unfinished route ${route.path} leaked as a link on public homepage`,
+            );
+          }
+        }
+      });
+    }
   }
 
   if (failures.length > 0) {
@@ -276,7 +1149,7 @@ async function main() {
   }
 
   console.log(
-    `Production readiness tests passed (${passed} checks${BASE_URL ? " including live HTTP matrix" : ", unit/integrity mode"}).`,
+    `Production readiness tests passed (${passed} checks${BASE_URL ? ` including live HTTP matrix [${TEST_CONTENT_MODE}]` : ", unit/fixture mode"}).`,
   );
 }
 

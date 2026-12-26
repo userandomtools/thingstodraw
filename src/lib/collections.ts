@@ -2,9 +2,13 @@ import collectionsRaw from "@/data/collections.json";
 import { collectionListSchema } from "@/schemas/collection.schema";
 import type { Collection, Drawing } from "@/types/content";
 import {
+  isPreviewMode,
+  resolveContentMode,
+  type ContentMode,
+} from "./content-mode";
+import {
   getAllDrawings,
-  getDrawingById,
-  isDraftPreviewAllowed,
+  selectVisibleDrawings,
 } from "./drawings";
 
 function loadValidatedCollections(): readonly Collection[] {
@@ -30,9 +34,46 @@ const ALL_COLLECTIONS: readonly Collection[] = loadValidatedCollections();
 const COLLECTIONS_BY_ID = new Map(ALL_COLLECTIONS.map((c) => [c.id, c]));
 const COLLECTIONS_BY_SLUG = new Map(ALL_COLLECTIONS.map((c) => [c.slug, c]));
 
-function resolveIncludeDrafts(requested?: boolean): boolean {
+function resolveIncludeDrafts(requested?: boolean, mode?: ContentMode): boolean {
   if (!requested) return false;
-  return isDraftPreviewAllowed();
+  return isPreviewMode(mode);
+}
+
+/**
+ * Pure selector used by runtime loaders and isolated fixture tests.
+ * Deduplicates by ID (preferring published over draft on collision).
+ *
+ * - `"public"`: strictly `status === "published"`
+ * - `"preview"`: published plus draft collections
+ */
+export function selectVisibleCollections(
+  records: readonly Collection[],
+  mode: ContentMode = resolveContentMode(),
+): Collection[] {
+  const byId = new Map<string, Collection>();
+
+  for (const collection of records) {
+    if (mode === "public" && collection.status !== "published") continue;
+    const existing = byId.get(collection.id);
+    if (
+      !existing ||
+      (existing.status !== "published" && collection.status === "published")
+    ) {
+      byId.set(collection.id, collection);
+    }
+  }
+
+  return Array.from(byId.values());
+}
+
+/**
+ * Returns collections eligible for the active content mode (`preview` or `public`).
+ * Publishing one collection never removes draft collections from preview mode.
+ */
+export function getVisibleCollections(
+  mode: ContentMode = resolveContentMode(),
+): Collection[] {
+  return selectVisibleCollections(ALL_COLLECTIONS, mode);
 }
 
 export function getAllCollections(): readonly Collection[] {
@@ -40,19 +81,63 @@ export function getAllCollections(): readonly Collection[] {
 }
 
 export function getPublishedCollections(): Collection[] {
-  return ALL_COLLECTIONS.filter(
-    (collection) => collection.status === "published",
-  );
+  return selectVisibleCollections(ALL_COLLECTIONS, "public");
 }
 
 /**
- * Returns published collections when available, falling back to validated
- * draft collections during pre-launch homepage review builds.
+ * Backward-compatible alias delegating to `getVisibleCollections(mode)`.
  */
-export function getHomepageSeedCollections(): readonly Collection[] {
-  const published = getPublishedCollections();
-  if (published.length > 0) return published;
-  return ALL_COLLECTIONS;
+export function getHomepageSeedCollections(
+  mode: ContentMode = resolveContentMode(),
+): readonly Collection[] {
+  return getVisibleCollections(mode);
+}
+
+/**
+ * Resolves deduplicated member and cover drawings for a collection strictly
+ * from `drawing.collections`, using `curatedDrawingIds` as ordered pins only.
+ * Pins/covers that do not belong to `collection.id` are ignored, and cover
+ * collages fall back to visible member drawings when configured covers are
+ * unpublished.
+ */
+export function resolveVisibleCollectionMembers<
+  T extends Pick<Drawing, "id" | "collections">,
+>(
+  collection: Collection,
+  visibleDrawings: readonly T[],
+): { coverDrawings: T[]; memberDrawings: T[] } {
+  const memberById = new Map<string, T>();
+  for (const item of visibleDrawings) {
+    if (item.collections.includes(collection.id) && !memberById.has(item.id)) {
+      memberById.set(item.id, item);
+    }
+  }
+
+  const seen = new Set<string>();
+  const memberDrawings: T[] = [];
+  const addMember = (item: T | undefined) => {
+    if (!item || seen.has(item.id)) return;
+    seen.add(item.id);
+    memberDrawings.push(item);
+  };
+
+  // Ordered pins first (only if they are members of this collection)
+  for (const id of collection.curatedDrawingIds) {
+    addMember(memberById.get(id));
+  }
+  // Remaining members in catalog order
+  for (const item of memberById.values()) {
+    addMember(item);
+  }
+
+  const configuredCovers = collection.coverDrawingIds
+    .map((id) => memberById.get(id))
+    .filter((item): item is T => Boolean(item));
+
+  const coverDrawings =
+    configuredCovers.length > 0 ? configuredCovers : memberDrawings.slice(0, 3);
+
+  return { coverDrawings, memberDrawings };
 }
 
 export function getIndexableCollections(): Collection[] {
@@ -85,68 +170,46 @@ export function getCollectionBySlug(
     : undefined;
 }
 
-function matchesCollectionFilters(
-  drawing: Drawing,
-  collection: Collection,
-): boolean {
-  const { category, difficulty, styles, moods, tags, maxMinutes } =
-    collection.filters;
-
-  if (category && !category.includes(drawing.category)) return false;
-  if (difficulty && !difficulty.includes(drawing.difficulty)) return false;
-  if (styles && !styles.some((s) => drawing.styles.includes(s))) return false;
-  if (moods && !moods.some((m) => drawing.moods.includes(m))) return false;
-  if (tags && !tags.some((t) => drawing.tags.includes(t))) return false;
-  if (maxMinutes !== undefined && drawing.estimatedMinutes > maxMinutes) {
-    return false;
-  }
-
-  return true;
-}
-
 /**
- * Resolves unique drawings for a collection: curated records appear first in
- * editorial order, followed by drawings tagged into the collection or matching
- * its filter definition. Drafts are returned only in development.
+ * Resolves unique drawings for a collection strictly from `drawing.collections`,
+ * with `curatedDrawingIds` defining ordered pins first. Draft/preview gating
+ * uses the shared content mode selector.
  */
 export function getCollectionDrawings(
   collection: Collection,
-  options: { includeDrafts?: boolean } = {},
+  options: { includeDrafts?: boolean; mode?: ContentMode } = {},
 ): Drawing[] {
-  const allowDrafts = resolveIncludeDrafts(options.includeDrafts);
-  const seen = new Set<string>();
-  const resolved: Drawing[] = [];
-
-  const pushIfEligible = (drawing: Drawing | undefined) => {
-    if (!drawing || seen.has(drawing.id)) return;
-    if (!allowDrafts && drawing.status !== "published") return;
-    seen.add(drawing.id);
-    resolved.push(drawing);
-  };
-
-  for (const id of collection.curatedDrawingIds) {
-    pushIfEligible(getDrawingById(id, { includeDrafts: allowDrafts }));
-  }
-
-  for (const drawing of getAllDrawings()) {
-    if (
-      drawing.collections.includes(collection.id) ||
-      matchesCollectionFilters(drawing, collection)
-    ) {
-      pushIfEligible(drawing);
-    }
-  }
-
-  return resolved;
+  const effectiveMode: ContentMode =
+    options.mode ??
+    (options.includeDrafts !== undefined
+      ? resolveIncludeDrafts(options.includeDrafts)
+        ? "preview"
+        : "public"
+      : resolveContentMode());
+  const visibleDrawings = selectVisibleDrawings(getAllDrawings(), effectiveMode);
+  return resolveVisibleCollectionMembers(collection, visibleDrawings).memberDrawings;
 }
 
 export function getCollectionCoverDrawings(
   collection: Collection,
-  options: { includeDrafts?: boolean } = {},
+  options: { includeDrafts?: boolean; mode?: ContentMode } = {},
 ): Drawing[] {
-  const allowDrafts = resolveIncludeDrafts(options.includeDrafts);
+  const effectiveMode: ContentMode =
+    options.mode ??
+    (options.includeDrafts !== undefined
+      ? resolveIncludeDrafts(options.includeDrafts)
+        ? "preview"
+        : "public"
+      : resolveContentMode());
+  const visibleDrawings = selectVisibleDrawings(getAllDrawings(), effectiveMode);
+  const memberById = new Map<string, Drawing>();
+  for (const drawing of visibleDrawings) {
+    if (drawing.collections.includes(collection.id)) {
+      memberById.set(drawing.id, drawing);
+    }
+  }
 
   return collection.coverDrawingIds
-    .map((id) => getDrawingById(id, { includeDrafts: allowDrafts }))
+    .map((id) => memberById.get(id))
     .filter((item): item is Drawing => Boolean(item));
 }

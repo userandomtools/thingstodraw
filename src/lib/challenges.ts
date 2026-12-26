@@ -8,3 +8,15 @@ const ALL_CHALLENGES: readonly DrawingChallenge[] =
 export function getAllChallenges(): readonly DrawingChallenge[] {
   return ALL_CHALLENGES;
 }
+
+/**
+ * Returns only challenges whose target drawing is in the active visible pool.
+ */
+export function filterVisibleChallenges(
+  challenges: readonly DrawingChallenge[],
+  visibleDrawingIds: ReadonlySet<string>,
+): DrawingChallenge[] {
+  return challenges.filter((challenge) =>
+    visibleDrawingIds.has(challenge.drawingId),
+  );
+}

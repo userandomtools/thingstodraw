@@ -1,0 +1,76 @@
+[
+  {
+    "id": "maple-leaf",
+    "slug": "maple-leaf",
+    "title": "Maple Leaf",
+    "shortTitle": "Maple Leaf",
+    "description": "Sketch a bright autumn maple leaf tilted gently with five fanning lobes and simple central veins.",
+    "category": "nature",
+    "collections": [
+      "easy-things-to-draw",
+      "cool-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": ["line-art", "colored-pencil"],
+    "moods": ["calm", "cozy"],
+    "tags": ["leaf", "maple", "autumn", "nature", "plant"],
+    "aliases": ["autumn leaf", "fall leaf", "red maple leaf"],
+    "startingShapes": ["line", "triangle", "curve"],
+    "image": {
+      "src": "/images/drawings/nature/maple-leaf.webp",
+      "alt": "Tilted autumn maple leaf with five soft-pointed coral-red, orange, and warm yellow lobes, a short curved stem, and branching indigo veins",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Lightly draw five radiating spokes from one base point first so every lobe stays evenly balanced around the center.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the main stem and guide spokes",
+        "description": "Sketch a slightly curved diagonal stem, then fan five light guide lines upward and sideways from the stem top.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Shape the center and upper side lobes",
+        "description": "Wrap broad soft-pointed triangles around the middle spoke and two upper side spokes.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add the two lower lobes",
+        "description": "Draw two smaller rounded wing-like lobes curving outward near the stem base.",
+        "image": null
+      },
+      {
+        "step": 4,
+        "title": "Refine edges and add veins",
+        "description": "Connect the lobes with smooth U-shaped dips, add a few small notches on each lobe, and trace branching vein lines from the stem base.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Blend yellow near the center into coral-red at the lobe tips.",
+      "Sketch two smaller leaves curling gently behind the main one."
+    ],
+    "challenge": "Draw the same maple leaf folded slightly along the center vein without erasing your spoke lines.",
+    "relatedDrawingIds": ["spotted-mushroom", "short-yellow-pencil", "daisy-teacup"],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 12,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  }
+]

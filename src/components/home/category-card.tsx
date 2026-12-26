@@ -1,3 +1,4 @@
+import type { Ref } from "react";
 import { DrawingImage } from "@/components/drawings/drawing-image";
 import { cn } from "@/lib/cn";
 import type { Category, CategoryTheme, PublicDrawingCard } from "@/types/content";
@@ -8,6 +9,7 @@ export interface CategoryCardProps {
   count: number;
   selected?: boolean;
   onSelect: (categoryId: Category["id"]) => void;
+  buttonRef?: Ref<HTMLButtonElement>;
 }
 
 const THEME_BG: Record<CategoryTheme, string> = {
@@ -29,9 +31,11 @@ export function CategoryCard({
   count,
   selected = false,
   onSelect,
+  buttonRef,
 }: CategoryCardProps) {
   return (
     <button
+      ref={buttonRef}
       type="button"
       aria-pressed={selected}
       onClick={() => onSelect(category.id)}
@@ -44,13 +48,20 @@ export function CategoryCard({
         "active:translate-y-px",
       )}
     >
-      {thumbnail && (
+      {thumbnail ? (
         <div className="w-full max-w-[116px] overflow-hidden rounded-card-sm border border-ink/8 bg-surface">
           <DrawingImage
             image={thumbnail.image}
             variant="category-preview"
             className="rounded-none p-1.5 sm:p-2"
           />
+        </div>
+      ) : (
+        <div
+          aria-hidden="true"
+          className="flex aspect-square w-full max-w-[116px] items-center justify-center rounded-card-sm border border-dashed border-ink/20 bg-surface/70 px-2 font-display text-xs font-extrabold text-ink-secondary"
+        >
+          {category.name.slice(0, 1)}
         </div>
       )}
 

@@ -10,24 +10,26 @@ import {
   countActiveFilters,
   filterGeneratorDrawings,
   type AvailableFilterOptions,
+  type FilterableDrawing,
   type GeneratorFilters,
 } from "@/lib/generator";
 import type {
   Category,
   CategoryId,
   Difficulty,
+  DrawingImage as DrawingImageData,
   DrawingMood,
   DrawingStyle,
-  PublicDrawingCard,
 } from "@/types/content";
 
 export interface GeneratorFiltersProps {
   filters: GeneratorFilters;
-  pool: readonly PublicDrawingCard[];
+  pool: readonly FilterableDrawing[];
   options: AvailableFilterOptions;
   categories: readonly Category[];
-  thumbnailByDrawingId: Readonly<Record<string, PublicDrawingCard>>;
+  thumbnailByDrawingId: Readonly<Record<string, DrawingImageData>>;
   defaultExpanded?: boolean;
+  requireVerifiedTime?: boolean;
   onChange: (next: GeneratorFilters) => void;
   onReset: () => void;
 }
@@ -68,7 +70,7 @@ interface FilterGroupsContentProps {
   draft: GeneratorFilters;
   options: AvailableFilterOptions;
   categories: readonly Category[];
-  thumbnailByDrawingId: Readonly<Record<string, PublicDrawingCard>>;
+  thumbnailByDrawingId: Readonly<Record<string, DrawingImageData>>;
   onUpdate: (patch: Partial<GeneratorFilters>) => void;
 }
 
@@ -116,9 +118,8 @@ function FilterGroupsContent({
                 {thumb && (
                   <span className="inline-flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-pill bg-surface">
                     <DrawingImage
-                      image={thumb.image}
+                      image={thumb}
                       variant="category-preview"
-                      eager
                       className="size-6 rounded-none p-0 sm:p-0"
                     />
                   </span>
@@ -277,6 +278,7 @@ export function GeneratorFiltersControl({
   categories,
   thumbnailByDrawingId,
   defaultExpanded = false,
+  requireVerifiedTime = false,
   onChange,
   onReset,
 }: GeneratorFiltersProps) {
@@ -288,8 +290,12 @@ export function GeneratorFiltersControl({
   const sheetTitleId = useId();
 
   const activeCount = countActiveFilters(filters);
-  const matchingCount = filterGeneratorDrawings(pool, filters).length;
-  const draftMatchingCount = filterGeneratorDrawings(pool, draftFilters).length;
+  const matchingCount = filterGeneratorDrawings(pool, filters, {
+    requireVerifiedTime,
+  }).length;
+  const draftMatchingCount = filterGeneratorDrawings(pool, draftFilters, {
+    requireVerifiedTime,
+  }).length;
 
   useEffect(() => {
     const dialog = sheetRef.current;

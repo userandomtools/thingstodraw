@@ -1,23 +1,18 @@
 import type { MetadataRoute } from "next";
-
-const SITE_URL = "https://thingstodrawtoday.com";
+import { resolveContentMode } from "@/lib/content-mode";
+import { getCanonicalUrl, getSitemapRoutes } from "@/lib/route-registry";
 
 /**
- * Includes strictly canonical, indexable public routes.
- * Draft/noindex collections, guides, search states, filters, saved states,
- * and drawing reference dialogs are intentionally excluded.
+ * Derived directly from the shared route registry and active content mode.
+ * Preview builds emit an empty sitemap; public builds emit strictly
+ * `releaseReady: true` canonical no-trailing-slash routes.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: SITE_URL,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${SITE_URL}/random-things-to-draw`,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-  ];
+  const mode = resolveContentMode();
+
+  return getSitemapRoutes(mode).map((route) => ({
+    url: getCanonicalUrl(route),
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
+  }));
 }

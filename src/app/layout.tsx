@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
 import { Nunito_Sans } from "next/font/google";
+import { resolveContentMode } from "@/lib/content-mode";
+import {
+  buildRouteRobots,
+  getRouteDefinition,
+  SITE_NAME,
+  SITE_ORIGIN,
+} from "@/lib/route-registry";
 import "./globals.css";
 
 const nunitoSans = Nunito_Sans({
@@ -8,28 +15,28 @@ const nunitoSans = Nunito_Sans({
   display: "swap",
 });
 
-const SITE_URL = "https://thingstodrawtoday.com";
-const SITE_NAME = "Things to Draw Today";
+const ACTIVE_MODE = resolveContentMode();
+const HOME_ROUTE = getRouteDefinition("home");
 const DEFAULT_TITLE =
   "Things to Draw Today – Easy Ideas & Random Drawing Prompts";
 const DEFAULT_DESCRIPTION =
   "Browse illustrated drawing ideas, roll a surprise prompt or pick an easy sketch. See the first shapes and try a playful variation.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
     default: DEFAULT_TITLE,
-    template: "%s | Things to Draw Today",
+    template: `%s | ${SITE_NAME}`,
   },
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
   alternates: {
-    canonical: "/",
+    canonical: SITE_ORIGIN,
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: SITE_URL,
+    url: SITE_ORIGIN,
     siteName: SITE_NAME,
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
@@ -48,17 +55,7 @@ export const metadata: Metadata = {
     description: DEFAULT_DESCRIPTION,
     images: ["/images/branding/og-image.png"],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
+  robots: buildRouteRobots(HOME_ROUTE, ACTIVE_MODE),
   verification: process.env.GOOGLE_SITE_VERIFICATION
     ? { google: process.env.GOOGLE_SITE_VERIFICATION }
     : undefined,

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { AppShell } from "@/components/layout/app-shell";
 import { CategoryExplorer } from "@/components/home/category-explorer";
 import {
@@ -18,99 +19,158 @@ import { HomeHero } from "@/components/home/home-hero";
 import { SeeHowItStarts } from "@/components/home/see-how-it-starts";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { getEnabledCategories } from "@/lib/categories";
-import { getAllChallenges } from "@/lib/challenges";
-import { getHomepageSeedCollections } from "@/lib/collections";
+import { filterVisibleChallenges, getAllChallenges } from "@/lib/challenges";
 import {
-  getHomepageSeedDrawings,
-  toPublicDrawingCard,
+  getVisibleCollections,
+} from "@/lib/collections";
+import { resolveContentMode } from "@/lib/content-mode";
+import {
+  assignDistinctCollectionCovers,
+  EASY_SHELF_LIMIT,
+  selectCuratedEasyShelf,
+} from "@/lib/homepage-shelves";
+import {
+  getEnabledCollectionRouteMap,
+  getRouteDefinition,
+  isRouteIdLinkEnabled,
+  SITE_NAME,
+  SITE_ORIGIN,
+} from "@/lib/route-registry";
+import {
+  getVisibleDrawings,
+  resolveDefaultDrawingId,
+  toCatalogIndexEntries,
+  toPublicDrawingCards,
   toPublicDrawingDetail,
 } from "@/lib/drawings";
-import { getAllMiniGuides } from "@/lib/guides";
+import { filterVisibleMiniGuides, getAllMiniGuides } from "@/lib/guides";
 import { getHomepageContent } from "@/lib/validate-database";
-import type { Drawing, PublicDrawingCard } from "@/types/content";
+import type { DrawingImage, PublicDrawingCard } from "@/types/content";
+
+const HOME_TITLE = "Things to Draw Today – Drawing Ideas & a Random Generator";
+const HOME_DESCRIPTION =
+  "Explore easy, cute and cool things to draw. Pick a subject or roll a random drawing idea, see the starting shapes and try a sketch of your own.";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: HOME_TITLE,
+  },
+  description: HOME_DESCRIPTION,
+  alternates: {
+    canonical: SITE_ORIGIN,
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: SITE_ORIGIN,
+    siteName: SITE_NAME,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [
+      {
+        url: "/images/branding/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Things to Draw Today sketchbook cards showing a sleepy tabby cat, smiling strawberry, and ringed planet",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: ["/images/branding/og-image.png"],
+  },
+};
 
 const WEBSITE_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Things to Draw Today",
-  url: "https://thingstodrawtoday.com",
-  description:
-    "Browse illustrated drawing ideas, roll a surprise prompt or pick an easy sketch. See the first shapes and try a playful variation.",
+  name: SITE_NAME,
+  url: SITE_ORIGIN,
+  description: HOME_DESCRIPTION,
 };
 
 export default function HomePage() {
+  const mode = resolveContentMode();
   const homepage = getHomepageContent();
   const categories = getEnabledCategories();
-  const rawDrawings = getHomepageSeedDrawings();
-  const rawCollections = getHomepageSeedCollections();
-  const rawChallenges = getAllChallenges();
-  const rawGuides = getAllMiniGuides();
+  const rawDrawings = getVisibleDrawings(mode);
+  const rawCollections = getVisibleCollections(mode);
+  const visibleDrawingIds = new Set(rawDrawings.map((d) => d.id));
+  const visibleCollectionIds = new Set(rawCollections.map((c) => c.id));
+  const rawChallenges = filterVisibleChallenges(
+    getAllChallenges(),
+    visibleDrawingIds,
+  );
+  const rawGuides = filterVisibleMiniGuides(
+    getAllMiniGuides(),
+    visibleDrawingIds,
+  );
 
-  const drawingDetails = rawDrawings.map(toPublicDrawingDetail);
-  const drawingCards = rawDrawings.map(toPublicDrawingCard);
+  const catalogIndex = toCatalogIndexEntries(rawDrawings, visibleCollectionIds);
+  const drawingCards = toPublicDrawingCards(rawDrawings, visibleCollectionIds);
   const cardById = new Map<string, PublicDrawingCard>(
     drawingCards.map((card) => [card.id, card]),
-  );
-  const rawById = new Map<string, Drawing>(
-    rawDrawings.map((drawing) => [drawing.id, drawing]),
   );
 
   const categoryNames = Object.fromEntries(
     categories.map((category) => [category.id, category.name]),
   ) as Record<string, string>;
 
-  const defaultDrawingId =
-    rawDrawings.find((d) => d.id === "sleepy-tabby-cat")?.id ??
-    homepage.hero.featuredDrawingIds.find((id) => rawById.has(id)) ??
-    rawDrawings[0]?.id ??
-    "";
+  const easyExploreHref = isRouteIdLinkEnabled("easy-things-to-draw", mode)
+    ? getRouteDefinition("easy-things-to-draw").path
+    : null;
+  const collectionRoutes = getEnabledCollectionRouteMap(mode);
+
+  const defaultDrawingId = resolveDefaultDrawingId(rawDrawings, [
+    "sleepy-tabby-cat",
+    ...homepage.hero.featuredDrawingIds,
+  ]);
+  const defaultRaw = rawDrawings.find((d) => d.id === defaultDrawingId);
+  const initialDrawing = defaultRaw
+    ? toPublicDrawingDetail(defaultRaw, {
+        visibleDrawingIds,
+        visibleCollectionIds,
+      })
+    : null;
+  const categoryThumbnails = Object.fromEntries(
+    categories
+      .map((cat) => {
+        const card = cardById.get(cat.thumbnailDrawingId);
+        return card ? [cat.thumbnailDrawingId, card.image] : null;
+      })
+      .filter((entry): entry is [string, DrawingImage] => entry !== null),
+  ) as Record<string, DrawingImage>;
 
   const easyDrawingsAll = drawingCards.filter(
     (drawing) => drawing.difficulty === "easy",
   );
-  const initialEasyDrawings = homepage.starterDrawingIds
-    .map((id) => cardById.get(id))
-    .filter(
-      (item): item is PublicDrawingCard =>
-        item !== undefined && item.difficulty === "easy",
-    );
+  const categoryThumbnailIds = categories.map((cat) => cat.thumbnailDrawingId);
+  const initialEasyDrawings = selectCuratedEasyShelf({
+    easyDrawings: easyDrawingsAll,
+    starterDrawingIds: homepage.starterDrawingIds,
+    heroDrawingId: defaultDrawingId,
+    categoryThumbnailIds,
+    limit: EASY_SHELF_LIMIT,
+  });
 
   const collectionById = new Map(
     rawCollections.map((collection) => [collection.id, collection]),
   );
 
+  const selectedFeaturedCollections = homepage.featuredCollectionIds
+    .map((id) => collectionById.get(id))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
   const featuredCollectionItems: FeaturedCollectionItem[] =
-    homepage.featuredCollectionIds
-      .map((id) => collectionById.get(id))
-      .filter((item): item is NonNullable<typeof item> => Boolean(item))
-      .map((collection) => {
-        const coverDrawings = collection.coverDrawingIds
-          .map((id) => cardById.get(id))
-          .filter((item): item is PublicDrawingCard => Boolean(item));
-
-        const seen = new Set<string>();
-        const memberCards: PublicDrawingCard[] = [];
-        const addCard = (card: PublicDrawingCard | undefined) => {
-          if (!card || seen.has(card.id)) return;
-          seen.add(card.id);
-          memberCards.push(card);
-        };
-
-        for (const id of collection.curatedDrawingIds) {
-          addCard(cardById.get(id));
-        }
-        for (const card of drawingCards) {
-          if (card.collections.includes(collection.id)) {
-            addCard(card);
-          }
-        }
-
-        return {
-          collection,
-          coverDrawings,
-          drawings: memberCards,
-        };
-      });
+    assignDistinctCollectionCovers(selectedFeaturedCollections, drawingCards, 3)
+      .map(({ collection, coverDrawings, memberDrawings }) => ({
+        collection,
+        coverDrawings,
+        drawings: memberDrawings,
+      }))
+      .filter((item) => mode === "preview" || item.drawings.length > 0);
 
   const ringedPlanetCard = cardById.get("ringed-planet") ?? null;
 
@@ -146,33 +206,41 @@ export default function HomePage() {
       </a>
 
       <AppShell
-        drawings={drawingDetails}
+        catalogIndex={catalogIndex}
+        initialDetails={initialDrawing ? [initialDrawing] : []}
         categories={categories}
         categoryNames={categoryNames}
+        contentMode={mode}
       >
         <main id="main-content" className="flex flex-1 flex-col">
           <HomeHero
             title={homepage.hero.title}
             description={homepage.hero.description}
-            drawings={drawingDetails}
+            catalogIndex={catalogIndex}
+            initialDrawing={initialDrawing}
+            categoryThumbnails={categoryThumbnails}
             categories={categories}
             defaultDrawingId={defaultDrawingId}
+            requireVerifiedTime={mode === "public"}
           />
 
           <CategoryExplorer
             categories={categories}
             drawings={drawingCards}
+            hideEmptyCategories={mode === "public"}
           />
 
           <EasyDrawingsSection
             initialDrawings={initialEasyDrawings}
             allEasyDrawings={easyDrawingsAll}
             categoryNames={categoryNames}
+            exploreHref={easyExploreHref}
           />
 
           <FeaturedCollections
             items={featuredCollectionItems}
             categoryNames={categoryNames}
+            collectionRoutes={collectionRoutes}
           />
 
           {ringedPlanetCard && <SeeHowItStarts drawing={ringedPlanetCard} />}
@@ -183,7 +251,7 @@ export default function HomePage() {
 
           {guideItems.length > 0 && <DrawingGuidesSection items={guideItems} />}
 
-          <FaqSection />
+          <FaqSection contentMode={mode} />
         </main>
       </AppShell>
 

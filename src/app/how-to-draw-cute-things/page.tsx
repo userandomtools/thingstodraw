@@ -19,27 +19,38 @@ import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getEnabledCategories } from "@/lib/categories";
+import { getVisibleCollections } from "@/lib/collections";
+import { resolveContentMode } from "@/lib/content-mode";
 import {
-  getHomepageSeedDrawings,
-  toPublicDrawingCard,
-  toPublicDrawingDetail,
+  buildRouteMetadata,
+  getCanonicalUrl,
+  getRouteDefinition,
+  isHrefEnabled,
+  isRouteIdLinkEnabled,
+  SITE_NAME,
+  SITE_ORIGIN,
+} from "@/lib/route-registry";
+import {
+  getVisibleDrawings,
+  toCatalogIndexEntries,
+  toPublicDrawingCards,
 } from "@/lib/drawings";
 
-const PAGE_URL = "https://thingstodrawtoday.com/how-to-draw-cute-things";
+const ACTIVE_MODE = resolveContentMode();
+const PAGE_URL = getCanonicalUrl(getRouteDefinition("how-to-draw-cute-things"));
 const PAGE_TITLE = "How to Draw Cute Things – A Strawberry in Four Steps";
 const PAGE_DESCRIPTION =
-  "Learn how rounded silhouettes, low eye placement, and simple cheeks turn a basic berry shape into a cute strawberry in four clear steps.";
+  "Sketch a smiling strawberry in four steps, compare two faces and use the same trick on a cup.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
   description: PAGE_DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
-  robots: { index: false, follow: true },
+  ...buildRouteMetadata("how-to-draw-cute-things", ACTIVE_MODE),
   openGraph: {
     type: "article",
     locale: "en_US",
     url: PAGE_URL,
-    siteName: "Things to Draw Today",
+    siteName: SITE_NAME,
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     images: [{ url: "/images/branding/og-image.png", width: 1200, height: 630 }],
@@ -51,7 +62,7 @@ const STRUCTURED_DATA = [
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://thingstodrawtoday.com/" },
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
       { "@type": "ListItem", position: 2, name: "How to Draw Cute Things", item: PAGE_URL },
     ],
   },
@@ -63,8 +74,8 @@ const STRUCTURED_DATA = [
     mainEntityOfPage: PAGE_URL,
     publisher: {
       "@type": "Organization",
-      name: "Things to Draw Today",
-      url: "https://thingstodrawtoday.com/",
+      name: SITE_NAME,
+      url: SITE_ORIGIN,
     },
   },
 ];
@@ -114,16 +125,16 @@ const EXPRESSIONS: readonly { id: StrawberryExpression; label: string; note: str
 
 const COMMON_MISTAKES = [
   {
-    mistake: "Eyes placed too high",
-    fix: "Drop both eyes down below the midpoint of the berry so the crown frames a roomy forehead.",
+    mistake: "Uneven or lopsided eyes",
+    fix: "Sketch a faint horizontal guide line just below the center of the berry and measure equal spacing from the vertical center line before darkening either eye.",
   },
   {
-    mistake: "Too many seeds near the face",
-    fix: "Leave a quiet halo around the eyes, cheeks, and smile so the expression stands out first.",
+    mistake: "Overcrowded face",
+    fix: "Keep seeds out of a quiet oval halo around the eyes, blush cheeks, and smile so the expression reads cleanly even at small sizes.",
   },
   {
     mistake: "Sharp, rigid outline corners",
-    fix: "Trace the berry and leaves as smooth continuous curves rather than straight polygon lines.",
+    fix: "Trace the berry and leaves as smooth continuous curves rather than straight polygon edges.",
   },
 ] as const;
 
@@ -169,10 +180,14 @@ const RELATED_LINKS: readonly RelatedCollectionLink[] = [
 ];
 
 export default function HowToDrawCuteThingsPage() {
+  const mode = resolveContentMode();
   const categories = getEnabledCategories();
-  const rawDrawings = getHomepageSeedDrawings();
-  const drawingDetails = rawDrawings.map(toPublicDrawingDetail);
-  const drawingCards = rawDrawings.map(toPublicDrawingCard);
+  const rawDrawings = getVisibleDrawings(mode);
+  const visibleCollectionIds = new Set(
+    getVisibleCollections(mode).map((c) => c.id),
+  );
+  const catalogIndex = toCatalogIndexEntries(rawDrawings, visibleCollectionIds);
+  const drawingCards = toPublicDrawingCards(rawDrawings, visibleCollectionIds);
   const categoryNames = Object.fromEntries(
     categories.map((c) => [c.id, c.name]),
   ) as Record<string, string>;
@@ -183,6 +198,7 @@ export default function HowToDrawCuteThingsPage() {
   const practiceDrawings = ["sleepy-tabby-cat", "happy-ghost", "pocket-dragon"]
     .map((id) => byId.get(id))
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
+  const showCuteLink = isRouteIdLinkEnabled("cute-things-to-draw", mode);
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
@@ -203,13 +219,17 @@ export default function HowToDrawCuteThingsPage() {
       </a>
 
       <AppShell
-        drawings={drawingDetails}
+        catalogIndex={catalogIndex}
         categories={categories}
         categoryNames={categoryNames}
+        contentMode={mode}
       >
         <main id="main-content" className="flex flex-1 flex-col">
           {/* 1. Intro & finished drawing example */}
-          <section className="border-b border-border bg-yellow/25 py-6 sm:py-10">
+          <section
+            id="lesson-intro"
+            className="border-b border-border bg-yellow/25 py-6 sm:py-10"
+          >
             <Container className="flex flex-col gap-5">
               <PageBreadcrumbs
                 items={[
@@ -252,7 +272,10 @@ export default function HowToDrawCuteThingsPage() {
           </section>
 
           {/* 2–3. Materials & Core Concept */}
-          <section className="py-[var(--section-space)]">
+          <section
+            id="materials-and-basics"
+            className="py-[var(--section-space)]"
+          >
             <Container className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div className="flex flex-col gap-3 rounded-card-lg border border-border bg-surface p-5 shadow-subtle sm:p-6">
                 <h2 className="flex items-center gap-2 font-display text-xl font-extrabold text-ink">
@@ -279,19 +302,24 @@ export default function HowToDrawCuteThingsPage() {
                   usual, and leave plenty of calm breathing room around the eyes
                   and smile.
                 </p>
-                <Link
-                  href="/cute-things-to-draw"
-                  className="mt-auto inline-flex w-fit items-center gap-1.5 text-sm font-extrabold text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-teal-hover"
-                >
-                  <span>See more cute drawing examples</span>
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
+                {showCuteLink && (
+                  <Link
+                    href="/cute-things-to-draw"
+                    className="mt-auto inline-flex w-fit items-center gap-1.5 text-sm font-extrabold text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-teal-hover"
+                  >
+                    <span>See more cute drawing examples</span>
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
+                )}
               </div>
             </Container>
           </section>
 
           {/* 4–7. Four coherent unified-geometry steps */}
-          <section className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]">
+          <section
+            id="strawberry-steps"
+            className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]"
+          >
             <Container className="flex flex-col gap-6">
               <SectionHeading
                 level={2}
@@ -330,7 +358,10 @@ export default function HowToDrawCuteThingsPage() {
           </section>
 
           {/* 8. Common mistakes */}
-          <section className="border-t border-border py-[var(--section-space)]">
+          <section
+            id="common-mistakes"
+            className="border-t border-border py-[var(--section-space)]"
+          >
             <Container className="flex flex-col gap-5">
               <SectionHeading level={2} title="Common Mistakes to Watch For" />
               <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -352,7 +383,10 @@ export default function HowToDrawCuteThingsPage() {
           </section>
 
           {/* 9. Alternative facial expressions */}
-          <section className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]">
+          <section
+            id="expressions"
+            className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]"
+          >
             <Container className="flex flex-col gap-6">
               <SectionHeading
                 level={2}
@@ -387,7 +421,10 @@ export default function HowToDrawCuteThingsPage() {
 
           {/* 10. Apply technique to a teacup */}
           {teacup && (
-            <section className="border-t border-border py-[var(--section-space)]">
+            <section
+              id="teacup-exercise"
+              className="border-t border-border py-[var(--section-space)]"
+            >
               <Container>
                 <div className="grid grid-cols-1 items-center gap-6 rounded-card-lg border border-border bg-lavender/45 p-5 shadow-subtle sm:p-6 md:grid-cols-[minmax(0,240px)_minmax(0,1fr)] md:gap-8">
                   <div className="mx-auto w-full max-w-[240px] overflow-hidden rounded-card border border-ink/10 bg-surface p-2 shadow-card">
@@ -402,11 +439,13 @@ export default function HowToDrawCuteThingsPage() {
                       Apply the Technique to a Teacup
                     </h2>
                     <p className="text-base leading-6 text-ink-secondary">
-                      Once the strawberry feels comfortable, try the exact same
-                      rules on this daisy teacup: keep the rim and bowl softly
-                      rounded, place the flower slightly low on the front wall,
-                      and add just two playful steam curls.
+                      Use the exact same rule on this daisy teacup:
                     </p>
+                    <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-sm leading-6 text-ink-secondary">
+                      <li>Draw a rounded cup bowl sitting on a wide oval saucer, keeping corners soft.</li>
+                      <li>Place the daisy (or two wide curved eyes and blush marks) slightly below the middle of the cup wall.</li>
+                      <li>Add only two loose steam curls above the rim so the front stays calm and uncluttered.</li>
+                    </ol>
                   </div>
                 </div>
               </Container>
@@ -414,22 +453,30 @@ export default function HowToDrawCuteThingsPage() {
           )}
 
           {/* 11. Practice drawings */}
-          <section className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]">
-            <Container className="flex flex-col gap-6">
-              <SectionHeading
-                level={2}
-                title="Practice Drawings"
-                description="Try low eye spacing and soft rounded corners on these three companions."
-              />
-              <InteractiveDrawingGrid
-                drawings={practiceDrawings}
-                categoryNames={categoryNames}
-              />
-            </Container>
-          </section>
+          {practiceDrawings.length > 0 && (
+            <section
+              id="practice-drawings"
+              className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]"
+            >
+              <Container className="flex flex-col gap-6">
+                <SectionHeading
+                  level={2}
+                  title="Practice Drawings"
+                  description="Try low eye spacing and soft rounded corners on these three companions."
+                />
+                <InteractiveDrawingGrid
+                  drawings={practiceDrawings}
+                  categoryNames={categoryNames}
+                />
+              </Container>
+            </section>
+          )}
 
           {/* 12–13. FAQs & Related Collections */}
-          <section className="border-t border-border py-[var(--section-space)]">
+          <section
+            id="guide-faqs"
+            className="border-t border-border py-[var(--section-space)]"
+          >
             <Container size="narrow" className="flex flex-col gap-5">
               <SectionHeading level={2} title="Guide FAQs" />
               <div className="flex flex-col divide-y divide-border overflow-hidden rounded-card-lg border border-border bg-surface shadow-subtle">
@@ -446,10 +493,15 @@ export default function HowToDrawCuteThingsPage() {
             </Container>
           </section>
 
-          <section className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]">
+          <section
+            id="related-collections"
+            className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]"
+          >
             <Container className="flex flex-col gap-5">
               <SectionHeading level={2} title="Related Collections" />
-              <CollectionLinksRow links={RELATED_LINKS} />
+              <CollectionLinksRow
+                links={RELATED_LINKS.filter((item) => isHrefEnabled(item.href, mode))}
+              />
             </Container>
           </section>
         </main>

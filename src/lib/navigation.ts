@@ -1,8 +1,17 @@
+import type { ContentMode } from "./content-mode";
+import {
+  getRouteDefinition,
+  isRouteIdLinkEnabled,
+  type RouteDefinition,
+  type RouteId,
+  ROUTE_REGISTRY,
+} from "./route-registry";
+
 export interface NavLinkItem {
   id: string;
   label: string;
   href: string;
-  enabled: boolean;
+  routeId?: RouteId;
 }
 
 /**
@@ -12,21 +21,42 @@ export const FEATURE_FLAGS = {
   search: true,
 } as const;
 
-/**
- * Central navigation config pointing to live public routes and homepage anchors.
- */
 export const PRIMARY_NAV_ITEMS: readonly NavLinkItem[] = [
-  { id: "explore", label: "Explore", href: "/#explore", enabled: true },
-  { id: "easy", label: "Easy", href: "/easy-things-to-draw", enabled: true },
-  { id: "cute", label: "Cute", href: "/cute-things-to-draw", enabled: true },
-  { id: "guides", label: "Guides", href: "/how-to-draw-cute-things", enabled: true },
+  { id: "explore", label: "Explore", href: "/#explore" },
+  {
+    id: "easy",
+    label: "Easy",
+    href: getRouteDefinition("easy-things-to-draw").path,
+    routeId: "easy-things-to-draw",
+  },
+  {
+    id: "cute",
+    label: "Cute",
+    href: getRouteDefinition("cute-things-to-draw").path,
+    routeId: "cute-things-to-draw",
+  },
+  {
+    id: "guides",
+    label: "Guides",
+    href: getRouteDefinition("how-to-draw-cute-things").path,
+    routeId: "how-to-draw-cute-things",
+  },
 ];
 
 export const HEADER_CTA = {
   label: "Roll a Drawing",
-  href: "/random-things-to-draw",
+  href: getRouteDefinition("random-things-to-draw").path,
+  routeId: "random-things-to-draw" as RouteId,
 } as const;
 
-export function getActiveNavItems(): NavLinkItem[] {
-  return PRIMARY_NAV_ITEMS.filter((item) => item.enabled);
+/**
+ * Derives enabled header links from the shared route registry and active mode.
+ */
+export function getActiveNavItems(
+  mode: ContentMode,
+  registry: readonly RouteDefinition[] = ROUTE_REGISTRY,
+): NavLinkItem[] {
+  return PRIMARY_NAV_ITEMS.filter(
+    (item) => !item.routeId || isRouteIdLinkEnabled(item.routeId, mode, registry),
+  );
 }

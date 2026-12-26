@@ -15,6 +15,10 @@ export interface DrawingResultCardProps {
   categoryName?: string;
   isSurpriseOutsideFilters?: boolean;
   isSingleMatch?: boolean;
+  isInventoryEmpty?: boolean;
+  isLoading?: boolean;
+  loadError?: string | null;
+  onRetry?: () => void;
   matchingCount?: number;
   hasActiveFilters?: boolean;
   onShowMeHow?: (drawingId: string) => void;
@@ -34,6 +38,10 @@ export function DrawingResultCard({
   categoryName,
   isSurpriseOutsideFilters = false,
   isSingleMatch = false,
+  isInventoryEmpty = false,
+  isLoading = false,
+  loadError = null,
+  onRetry,
   hasActiveFilters = false,
   onShowMeHow,
   onResetFilters,
@@ -45,6 +53,25 @@ export function DrawingResultCard({
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
   if (!drawing) {
+    if (isInventoryEmpty) {
+      return (
+        <div
+          className={cn(
+            "flex min-h-[20rem] w-full min-w-0 flex-col items-center justify-center gap-3 rounded-card-lg border border-border bg-surface p-6 text-center shadow-card sm:min-h-[26rem] sm:p-8",
+            className,
+          )}
+        >
+          <p className="font-display text-xl font-extrabold text-ink">
+            No published drawings are available right now.
+          </p>
+          <p className="max-w-[36ch] text-sm leading-5 text-ink-secondary">
+            New illustrated sketchbook prompts are currently being reviewed.
+            Check back soon for fresh ideas.
+          </p>
+        </div>
+      );
+    }
+
     return (
       <div
         className={cn(
@@ -94,12 +121,31 @@ export function DrawingResultCard({
 
   return (
     <article
+      aria-busy={isLoading}
       className={cn(
         "flex w-full min-w-0 flex-col overflow-hidden rounded-card-lg border border-ink/12 bg-surface shadow-card",
         "transition-opacity duration-[var(--duration-base)] ease-[var(--ease-out)]",
+        isLoading && "opacity-90",
         className,
       )}
     >
+      {loadError && (
+        <div
+          role="alert"
+          className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-yellow/35 px-4 py-2 text-xs font-semibold text-ink"
+        >
+          <span>{loadError}</span>
+          {onRetry && (
+            <button
+              type="button"
+              onClick={onRetry}
+              className="font-extrabold text-teal underline underline-offset-2"
+            >
+              Retry
+            </button>
+          )}
+        </div>
+      )}
       <div
         key={drawing.id}
         className="relative flex w-full items-center justify-center border-b border-border/70 bg-surface motion-safe:animate-[fade-in_180ms_var(--ease-out)]"
@@ -191,6 +237,25 @@ export function DrawingResultCard({
             <span className="font-bold text-ink">Only matching drawing:</span>{" "}
             try this twist — {drawing.variations[0]}
           </p>
+        )}
+
+        {/* Complete reference available immediately when JavaScript is disabled */}
+        {drawing.instructions.length > 0 && (
+          <noscript>
+            <div className="mt-2 flex flex-col gap-2 border-t border-border pt-3 text-sm text-ink-secondary">
+              <p className="font-bold text-ink">
+                How to start {drawing.title}
+              </p>
+              <ol className="flex list-decimal flex-col gap-1 pl-5">
+                {drawing.instructions.map((step) => (
+                  <li key={step.step}>
+                    <span className="font-semibold text-ink">{step.title}:</span>{" "}
+                    {step.description}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </noscript>
         )}
       </div>
     </article>

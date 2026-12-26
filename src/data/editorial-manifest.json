@@ -1,0 +1,1079 @@
+{
+  "schemaVersion": 1,
+  "pendingBriefs": [
+    {
+      "briefId": "loaf-rabbit",
+      "proposedTitle": "Loaf Rabbit",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Compact loaf pose facing three-quarter front-right, long rounded coral-peach ears folded gently back, fluffy cotton tail behind, closed curved eyes, pink nose, soft blush cheeks.",
+      "stage": "ready-for-catalog",
+      "notes": "Generated and staged privately at staging/animals/loaf-rabbit.webp (1200x1200, 39936 bytes) and staging/animals/staged-records.json. All four review flags remain false pending human review before copying to public/images/drawings/animals/."
+    },
+    {
+      "briefId": "sideways-crab",
+      "proposedTitle": "Sideways Crab",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Cheerful crab scuttling sideways with wide oval shell, two raised rounded pincer claws, short eyestalks, and stubby curved legs.",
+      "stage": "briefed",
+      "notes": "Generation blocked by image-generator HTTP 503 (No capacity available for model gemini-nano-banana-3). Retry when capacity recovers."
+    },
+    {
+      "briefId": "penguin-chick",
+      "proposedTitle": "Penguin Chick",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Round fluffy baby penguin chick standing upright facing front-left with tilted flippers, small triangular orange beak, and webbed feet.",
+      "stage": "briefed",
+      "notes": "Generation blocked by image-generator HTTP 503 (No capacity available for model gemini-nano-banana-3). Retry when capacity recovers."
+    },
+    {
+      "briefId": "curled-fox",
+      "proposedTitle": "Curled Fox",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Reddish-orange fox curled facing right with tall pointed ears, solid orange-coral coat, and large fluffy cream-tipped tail wrapped around front.",
+      "stage": "briefed",
+      "notes": "Generation blocked by image-generator HTTP 503 (No capacity available for model gemini-nano-banana-3). Retry when capacity recovers."
+    },
+    {
+      "briefId": "honeybee-in-flight",
+      "proposedTitle": "Honeybee in Flight",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Plump striped honeybee flying diagonally up-right with translucent rounded periwinkle-tinted wings, curled antennae, and short looping dashed trail.",
+      "stage": "briefed",
+      "notes": "Generation blocked by image-generator HTTP 503 (No capacity available for model gemini-nano-banana-3). Retry when capacity recovers."
+    },
+    {
+      "briefId": "pond-turtle",
+      "proposedTitle": "Pond Turtle",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Gentle turtle walking left in side view with rounded mint-and-yellow dome shell, 3-4 plate lines, cream belly rim, smiling oval head, and stubby feet.",
+      "stage": "briefed",
+      "notes": "Generation blocked by image-generator HTTP 503 (No capacity available for model gemini-nano-banana-3). Retry when capacity recovers."
+    },
+    {
+      "briefId": "puffin-on-a-rock",
+      "proposedTitle": "Puffin on a Rock",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Sturdy puffin perched sideways on a single small rounded rock with bold striped coral-and-yellow beak, white cheek patch, and tucked wing.",
+      "stage": "briefed",
+      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "jumping-dolphin",
+      "proposedTitle": "Jumping Dolphin",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cool-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Smiling periwinkle-blue dolphin curving in a clean upward arc with rounded dorsal fin, flippers, forked tail, and two tiny motion droplets.",
+      "stage": "briefed",
+      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "floppy-eared-puppy",
+      "proposedTitle": "Floppy-Eared Puppy",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Sitting puppy facing front-left with long drooping ears, rounded muzzle, one paw slightly raised, and short wagging tail.",
+      "stage": "briefed",
+      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "coiled-snail",
+      "proposedTitle": "Coiled Snail",
+      "category": "animals",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cute-things-to-draw",
+        "things-to-draw-when-bored",
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Side-view snail gliding right with warm yellow-and-coral spiral shell overlapping a soft cream body and two slender eyestalks.",
+      "stage": "briefed",
+      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "perched-owl",
+      "proposedTitle": "Perched Owl",
+      "category": "animals",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cute-things-to-draw",
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Plump owl perched facing forward on one short curved twig branch with overlapping scalloped wing feathers, ear tufts, and big ringed eyes.",
+      "stage": "briefed",
+      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "open-envelope",
+      "proposedTitle": "Open Envelope",
+      "category": "objects",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Slightly tilted cream envelope with open triangular top flap bearing a tiny coral heart and a mint note card peeking inside with wavy lines.",
+      "stage": "ready-for-catalog",
+      "notes": "Generated and staged privately at staging/objects/open-envelope.webp (1200x1200, 36156 bytes) and staging/objects/staged-records.json. All four review flags remain false pending human review."
+    },
+    {
+      "briefId": "brass-key",
+      "proposedTitle": "Brass Key",
+      "category": "objects",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Diagonal vintage brass key with rounded heart/circle cutout bow, collar ring, straight shaft, and two squared teeth.",
+      "stage": "briefed",
+      "notes": "Generation blocked by image-generator HTTP 503 (No capacity available for model gemini-nano-banana-3). Retry when capacity recovers."
+    },
+    {
+      "briefId": "desk-lamp",
+      "proposedTitle": "Desk Lamp",
+      "category": "objects",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Classic bent-arm desk lamp with oval base, angled dome shade, tiny bulb peek, and simple pull switch.",
+      "stage": "briefed",
+      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "alarm-clock",
+      "proposedTitle": "Alarm Clock",
+      "category": "objects",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Round twin-bell alarm clock with two stubby feet, simple hands (no numbers), top hammer, and tiny motion ticks.",
+      "stage": "briefed",
+      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "folded-umbrella",
+      "proposedTitle": "Folded Umbrella",
+      "category": "objects",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Slightly tilted closed umbrella with scalloped fabric folds, snug button strap, pointed ferrule tip, and J-shaped curved handle.",
+      "stage": "briefed",
+      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "laced-sneaker",
+      "proposedTitle": "Laced Sneaker",
+      "category": "objects",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cool-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Side-profile low-top canvas sneaker with thick cream rubber sole, rounded toe cap, simple crisscrossed laces, and curved side stripe.",
+      "stage": "briefed",
+      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "wooden-chair",
+      "proposedTitle": "Wooden Chair",
+      "category": "objects",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Simple slatted wooden chair in three-quarter view with rounded backrest slats, flat seat plane, and four slightly tapered legs.",
+      "stage": "briefed",
+      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "instant-camera",
+      "proposedTitle": "Instant Camera",
+      "category": "objects",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cute-things-to-draw",
+        "cool-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Chunky retro instant camera angled slightly with layered round lens rings, flash window, coral shutter button, and blank white photo card sliding out the slot.",
+      "stage": "briefed",
+      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "watering-can",
+      "proposedTitle": "Watering Can",
+      "category": "objects",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cute-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Mint metal watering can tilted gently with cylindrical body, long diagonal spout overlapping front rim, rose sprinkler head, and arched rear handle.",
+      "stage": "briefed",
+      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "maple-leaf",
+      "proposedTitle": "Maple Leaf",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Single diagonally tilted autumn maple leaf with five soft-pointed lobes, short curved stem, branching veins, and coral-red/orange/yellow pencil grain.",
+      "stage": "ready-for-catalog",
+      "notes": "Generated on first pass and staged privately at staging/nature/maple-leaf.webp (1200x1200, 63610 bytes) and staging/nature/staged-records.json. Optional second polish pass hit HTTP 503 on gemini-nano-banana-3; all four review flags remain false pending human review."
+    },
+    {
+      "briefId": "single-tulip",
+      "proposedTitle": "Single Tulip",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Upright cupped coral-pink tulip bloom with three overlapping rounded petals, curved mint stem, and two broad wrapping leaves.",
+      "stage": "briefed",
+      "notes": "Held back after HTTP 503 capacity error on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "raindrop-on-grass",
+      "proposedTitle": "Raindrop on Grass",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Curved mint grass blade bending slightly under one plump glossy periwinkle-tinted water droplet with a tiny cream highlight oval.",
+      "stage": "briefed",
+      "notes": "Held back after HTTP 503 capacity error on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "branch-with-acorns",
+      "proposedTitle": "Branch with Acorns",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Short curved twig holding two plump acorns with crosshatched caps and one small rounded oak leaf.",
+      "stage": "briefed",
+      "notes": "Held back after HTTP 503 capacity error on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "potted-cactus",
+      "proposedTitle": "Potted Cactus",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Rounded mint cactus with two short curved arms in a simple coral terracotta pot with vertical rib lines and one tiny yellow flower on top.",
+      "stage": "briefed",
+      "notes": "Held back after HTTP 503 capacity error on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "sun-behind-a-cloud",
+      "proposedTitle": "Sun Behind a Cloud",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Fluffy scalloped cream cloud in front of a warm yellow peeking sun disc with short rounded sun rays.",
+      "stage": "briefed",
+      "notes": "Held back after HTTP 503 capacity error on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "fern-frond",
+      "proposedTitle": "Fern Frond",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Gracefully arching mint fern stem lined with paired tapering oval leaflets shrinking gently toward a curled tip.",
+      "stage": "briefed",
+      "notes": "Held back after HTTP 503 capacity error on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "mountain-lake",
+      "proposedTitle": "Mountain Lake",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Compact oval emblem/vignette of two snow-capped triangular peaks reflected softly over a calm curved periwinkle lake line.",
+      "stage": "briefed",
+      "notes": "Held back after HTTP 503 capacity error on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "spiral-seashell",
+      "proposedTitle": "Spiral Seashell",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Tilted cream-and-coral spiral snail/conch shell with clean coiled ridges tapering toward one rounded point.",
+      "stage": "briefed",
+      "notes": "Held back after HTTP 503 capacity error on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "sunflower-head",
+      "proposedTitle": "Sunflower Head",
+      "category": "nature",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cute-things-to-draw",
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Front-three-quarter sunflower bloom with textured crosshatched brown-indigo seed center and two overlapping layers of warm yellow petals.",
+      "stage": "briefed",
+      "notes": "Held back after HTTP 503 capacity error on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "sprouting-seed",
+      "proposedTitle": "Sprouting Seed",
+      "category": "nature",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Teardrop seed split gently above a tiny mound with two overlapping curved mint starter leaves and short curling roots.",
+      "stage": "briefed",
+      "notes": "Held back after HTTP 503 capacity error on gemini-nano-banana-3."
+    },
+    {
+      "briefId": "watermelon-wedge",
+      "proposedTitle": "Watermelon Wedge",
+      "category": "food",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "fun-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Triangular coral-red watermelon wedge with thin side depth edge, cream inner rind strip, soft mint outer rind, and dark teardrop seeds.",
+      "stage": "ready-for-catalog",
+      "notes": "Generated and staged privately at staging/food/watermelon-wedge.webp (1200x1200, 63204 bytes) and staging/food/staged-records.json. All four review flags remain false pending human review."
+    },
+    {
+      "briefId": "glazed-doughnut",
+      "proposedTitle": "Glazed Doughnut",
+      "category": "food",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Tilted top-view ring doughnut with wavy coral-pink icing, pastel mint/yellow/periwinkle sprinkles, and hatched tan dough base.",
+      "stage": "ready-for-catalog",
+      "notes": "Generated and staged privately at staging/food/glazed-doughnut.webp (1200x1200, 82428 bytes) and staging/food/staged-records.json. All four review flags remain false pending human review."
+    },
+    {
+      "briefId": "whole-pear",
+      "proposedTitle": "Whole Pear",
+      "category": "food",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Upright warm yellow pear with soft mint shading, coral blush patch, tiny speckles, curved brown stem, and one soft mint leaf.",
+      "stage": "ready-for-catalog",
+      "notes": "Generated and staged privately at staging/food/whole-pear.webp (1200x1200, 46698 bytes) and staging/food/staged-records.json. All four review flags remain false pending human review."
+    },
+    {
+      "briefId": "fried-egg",
+      "proposedTitle": "Fried Egg",
+      "category": "food",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "fun-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Sunny-side-up fried egg from above with wavy cream white bordered by light toasted-brown rim and a glossy yellow-orange yolk.",
+      "stage": "ready-for-catalog",
+      "notes": "Generated and staged privately at staging/food/fried-egg.webp (1200x1200, 47692 bytes) and staging/food/staged-records.json. All four review flags remain false pending human review."
+    },
+    {
+      "briefId": "striped-popsicle",
+      "proposedTitle": "Striped Popsicle",
+      "category": "food",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Rounded-top striped ice popsicle tilted diagonally with coral-red, warm yellow, and soft mint horizontal bands, subtle vertical grooves, and cream wooden stick.",
+      "stage": "briefed",
+      "notes": "First attempt hit HTTP 503 and retry hit HTTP 429 RESOURCE_EXHAUSTED on gemini-nano-banana-3 (quota resets after ~3h 9m). Retry when quota resets."
+    },
+    {
+      "briefId": "pizza-slice",
+      "proposedTitle": "Pizza Slice",
+      "category": "food",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "fun-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Tilted pepperoni pizza slice with puffy golden crust, melted warm yellow cheese drip, three coral pepperoni slices, and two mint basil leaves.",
+      "stage": "ready-for-catalog",
+      "notes": "Generated and staged privately at staging/food/pizza-slice.webp (1200x1200, 64058 bytes) and staging/food/staged-records.json. All four review flags remain false pending human review."
+    },
+    {
+      "briefId": "toast-with-jam",
+      "proposedTitle": "Toast with Jam",
+      "category": "food",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Arched toasted bread slice tilted gently upright with golden-brown rim crust and glossy wavy coral-red jam spread with tiny highlights.",
+      "stage": "briefed",
+      "notes": "First attempt hit HTTP 503 on gemini-nano-banana-3; held back after HTTP 429 RESOURCE_EXHAUSTED on striped-popsicle retry. Retry when quota resets."
+    },
+    {
+      "briefId": "bubble-tea",
+      "proposedTitle": "Bubble Tea",
+      "category": "food",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Tall clear milk tea cup with rounded dome lid, wide coral-and-cream diagonal striped straw, and shiny dark tapioca pearls clustered at base.",
+      "stage": "ready-for-catalog",
+      "notes": "Generated and staged privately at staging/food/bubble-tea.webp (1200x1200, 62450 bytes) and staging/food/staged-records.json. All four review flags remain false pending human review."
+    },
+    {
+      "briefId": "croissant",
+      "proposedTitle": "Croissant",
+      "category": "food",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Flaky golden-orange crescent croissant with seven overlapping dough segments tapering down to two curled tips and warm yellow ridge highlights.",
+      "stage": "ready-for-catalog",
+      "notes": "Generated and staged privately at staging/food/croissant.webp (1200x1200, 59114 bytes) and staging/food/staged-records.json. All four review flags remain false pending human review."
+    },
+    {
+      "briefId": "sushi-roll",
+      "proposedTitle": "Sushi Roll",
+      "category": "food",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "fun-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Angled sushi maki roll wrapped in dark teal-indigo nori with bumpy cream rice ring surrounding coral salmon, soft mint avocado, and warm yellow egg.",
+      "stage": "ready-for-catalog",
+      "notes": "Generated and staged privately at staging/food/sushi-roll.webp (1200x1200, 95168 bytes) and staging/food/staged-records.json. All four review flags remain false pending human review."
+    },
+    {
+      "briefId": "twin-cherries",
+      "proposedTitle": "Twin Cherries",
+      "category": "food",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cute-things-to-draw",
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Pair of glossy coral cherries with front-left overlap, arched mint-green stems meeting at a brown twig stub, and one notched mint leaf.",
+      "stage": "ready-for-catalog",
+      "notes": "Generated and staged privately at staging/food/twin-cherries.webp (1200x1200, 55334 bytes) and staging/food/staged-records.json. All four review flags remain false pending human review."
+    },
+    {
+      "briefId": "crescent-moon",
+      "proposedTitle": "Crescent Moon",
+      "category": "space",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Plump tilted warm yellow crescent moon with soft cream rim highlight, two tiny gentle crater ovals, and periwinkle outer shadow tick.",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "five-point-star",
+      "proposedTitle": "Five-Point Star",
+      "category": "space",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Rounded five-point warm yellow star tilted slightly with soft orange inner bevel lines and one tiny cream specular gleam.",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "launching-rocket",
+      "proposedTitle": "Launching Rocket",
+      "category": "space",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cool-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Chunky retro rocket tilted diagonally up-right with coral nose cone, cream hull, round periwinkle porthole, side fins, and warm yellow/orange exhaust puff.",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "shooting-star",
+      "proposedTitle": "Shooting Star",
+      "category": "space",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Rounded warm yellow star streaking diagonally down-left with three curving ribbon tail stripes in soft coral, periwinkle, and warm cream.",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "cratered-full-moon",
+      "proposedTitle": "Cratered Full Moon",
+      "category": "space",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Round warm cream full moon with five varied indented periwinkle-shaded craters and gentle crescent shadow hatching on the lower-right side.",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "lunar-flag",
+      "proposedTitle": "Lunar Flag",
+      "category": "space",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cool-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Small tilted flag planted in one tiny curved crater mound with horizontal cross-bar support and simple wavy coral/mint/periwinkle stripes (no real nation insignia).",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "solar-eclipse",
+      "proposedTitle": "Solar Eclipse",
+      "category": "space",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Dark indigo disc overlapping a bright warm yellow ring corona with soft scalloped orange outer halo flares and one crisp diamond-ring sparkle.",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "orbiting-satellite",
+      "proposedTitle": "Orbiting Satellite",
+      "category": "space",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Friendly boxy satellite tilted diagonally with a small cream drum body, round coral dish antenna, and two gridded periwinkle solar wing panels.",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "small-constellation",
+      "proposedTitle": "Small Constellation",
+      "category": "space",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Compact dipper-style constellation of seven varied warm yellow and cream stars joined cleanly by delicate dashed periwinkle connecting lines.",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "spiral-galaxy",
+      "proposedTitle": "Spiral Galaxy",
+      "category": "space",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Tilted elliptical spiral galaxy with glowing warm yellow core, two sweeping overlapping periwinkle and mint arms, and tiny coral/cream star dots.",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "meteor-with-a-trail",
+      "proposedTitle": "Meteor with a Trail",
+      "category": "space",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Faceted rocky cratered meteor chunk tumbling diagonally down-right trailing overlapping coral, warm orange, and pale yellow flame ribbons and pebbles.",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "star-tipped-wand",
+      "proposedTitle": "Star-Tipped Wand",
+      "category": "fantasy",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Diagonal slender wooden wand topped with a plump rounded warm yellow five-point star, short coral ribbon tie, and three tiny drifting sparkles.",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "corked-potion-bottle",
+      "proposedTitle": "Corked Potion Bottle",
+      "category": "fantasy",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Round glass flask with a snug tan cork stopper, glowing soft mint liquid half-filling the belly, two rising bubbles, and a tiny curved shine.",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "tiny-slime-creature",
+      "proposedTitle": "Tiny Slime Creature",
+      "category": "fantasy",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Plump teardrop-blob periwinkle slime resting softly with a curved translucent jelly shine, two dark oval eyes, tiny smile, and soft coral blush cheeks.",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "winged-heart",
+      "proposedTitle": "Winged Heart",
+      "category": "fantasy",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Rounded coral heart flanked symmetrically by two small scalloped cream-and-periwinkle feathered wings with soft highlight sheen.",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "wizard-hat",
+      "proposedTitle": "Wizard Hat",
+      "category": "fantasy",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Periwinkle pointed wizard hat with a floppy bent crown tip, wide curved brim, and a warm yellow ribbon band stamped with one tiny crescent moon.",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "floating-spell-book",
+      "proposedTitle": "Floating Spell Book",
+      "category": "fantasy",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cool-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Open hardcover spell book hovering slightly tilted with curved cream pages, coral cover edges, a mint bookmark ribbon, and three tiny yellow sparkles.",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "mushroom-cottage",
+      "proposedTitle": "Mushroom Cottage",
+      "category": "fantasy",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Cozy tiny cottage carved into a plump coral-capped spotted mushroom stem with one arched wooden door, round glowing yellow window, and tiny chimney puff.",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "cloud-whale",
+      "proposedTitle": "Cloud Whale",
+      "category": "fantasy",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw",
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Gentle flying periwinkle whale with scalloped cream cloud belly, tiny smiling eye, stubby side fin, and wispy cloud curl trailing from its tail.",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "crystal-cluster",
+      "proposedTitle": "Crystal Cluster",
+      "category": "fantasy",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Group of five overlapping faceted hexagonal quartz crystals rising from a rounded base in translucent periwinkle, mint, and cream planes with crisp edge highlights.",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "fairy-lantern",
+      "proposedTitle": "Fairy Lantern",
+      "category": "fantasy",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cute-things-to-draw",
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Hanging glass jar lantern with arched indigo wire handle, overlapping mint leaf cap, and warm yellow glowing firefly orbs swirling inside.",
+      "stage": "briefed",
+      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "spotted-gecko",
+      "proposedTitle": "Spotted Gecko",
+      "category": "animals",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cute-things-to-draw",
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Small soft mint gecko in an S-curved top-three-quarter view with rounded sticky toe pads, curled tail, and gentle warm yellow back spots.",
+      "stage": "briefed",
+      "notes": "Wave-2 animals (13-20). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "grazing-deer",
+      "proposedTitle": "Grazing Deer",
+      "category": "animals",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cute-things-to-draw",
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Young soft-orange fawn/deer in side profile lowering its neck gently to graze with overlapping legs, cream belly spots, and short raised ears.",
+      "stage": "briefed",
+      "notes": "Wave-2 animals (13-20). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "seated-panda",
+      "proposedTitle": "Seated Panda",
+      "category": "animals",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cute-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Plump seated panda facing three-quarter front with rounded dark-indigo eye patches, overlapping front paws, and one short mint bamboo sprig.",
+      "stage": "briefed",
+      "notes": "Wave-2 animals (13-20). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "hanging-bat",
+      "proposedTitle": "Hanging Bat",
+      "category": "animals",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cute-things-to-draw",
+        "cool-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Small periwinkle-indigo bat hanging upside down from a tiny curved twig with scalloped wings wrapped neatly over its chest and big rounded ears.",
+      "stage": "briefed",
+      "notes": "Wave-2 animals (13-20). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "hummingbird-at-a-flower",
+      "proposedTitle": "Hummingbird at a Flower",
+      "category": "animals",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Hovering mint-and-periwinkle hummingbird tilted near one coral bell flower with slender beak reaching the bloom and fanned swept wings.",
+      "stage": "briefed",
+      "notes": "Wave-2 animals (13-20). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "loping-horse",
+      "proposedTitle": "Loping Horse",
+      "category": "animals",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Side-three-quarter warm cream-and-orange horse mid-lope demonstrating realistic shoulder/hip bend, flowing curved mane, and tucked overlapping hooves.",
+      "stage": "briefed",
+      "notes": "Wave-2 animals (13-20). Hard anatomy/motion study. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "octopus-reaching-up",
+      "proposedTitle": "Octopus Reaching Up",
+      "category": "animals",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Coral-orange octopus curving upward in foreshortened three-quarter view with six visible twisting tentacles overlapping with cream undersides and rounded suction cups.",
+      "stage": "briefed",
+      "notes": "Wave-2 animals (13-20). Hard foreshortening/overlap study. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "heron-taking-off",
+      "proposedTitle": "Heron Taking Off",
+      "category": "animals",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Periwinkle-and-cream heron lifting diagonally upward with S-curved neck, long beak, layered spreading flight feathers, and trailing bent legs.",
+      "stage": "briefed",
+      "notes": "Wave-2 animals (13-20). Hard wing anatomy & diagonal motion study. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "open-scissors",
+      "proposedTitle": "Open Scissors",
+      "category": "objects",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Diagonal open craft scissors showing overlapping metallic blades, center pivot screw, and asymmetric rounded coral finger loops.",
+      "stage": "briefed",
+      "notes": "Wave-2 objects (13-20). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "glass-bottle",
+      "proposedTitle": "Glass Bottle",
+      "category": "objects",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Tall slender mint-tinted glass bottle with rounded shoulders, lip ring, curved specular highlights, and visible inner bottom thickness oval.",
+      "stage": "briefed",
+      "notes": "Wave-2 objects (13-20). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "headphones",
+      "proposedTitle": "Headphones",
+      "category": "objects",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Over-ear retro headphones in three-quarter view with arched padded headband, overlapping oval cushioned ear cups, and short curled wire.",
+      "stage": "briefed",
+      "notes": "Wave-2 objects (13-20). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "violin-and-bow",
+      "proposedTitle": "Violin and Bow",
+      "category": "objects",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Warm orange-tan wooden violin tilted diagonally with curved bouts, f-holes, fingerboard, scrolled pegbox, and slender bow crossing in front.",
+      "stage": "briefed",
+      "notes": "Wave-2 objects (13-20). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "rotary-telephone",
+      "proposedTitle": "Rotary Telephone",
+      "category": "objects",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cute-things-to-draw",
+        "cool-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Chunky retro coral desk telephone with curved handset resting on cradle, tilted round dial wheel (no numbers), and short coiled cord.",
+      "stage": "briefed",
+      "notes": "Wave-2 objects (13-20). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "folding-bicycle",
+      "proposedTitle": "Folding Bicycle",
+      "category": "objects",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Compact mint folding bicycle in angled side-three-quarter view showing hinge frame overlap, twin small spoked wheels, curved handlebars, pedals, and saddle.",
+      "stage": "briefed",
+      "notes": "Wave-2 objects (13-20). Hard mechanical symmetry & wheel ellipse challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "vintage-sewing-machine",
+      "proposedTitle": "Vintage Sewing Machine",
+      "category": "objects",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Classic dark-indigo and cream tabletop sewing machine in three-quarter perspective with arched throat arm, side handwheel, spool pin, needle bar, and flat bed plate.",
+      "stage": "briefed",
+      "notes": "Wave-2 objects (13-20). Hard three-quarter volume & mechanical alignment challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "stacked-books-in-perspective",
+      "proposedTitle": "Stacked Books in Perspective",
+      "category": "objects",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Four hardcover books stacked at varied rotations in two-point perspective showing angled spines, cream page blocks, slight overhangs, and cast shadow.",
+      "stage": "briefed",
+      "notes": "Wave-2 objects (13-20). Hard rotated two-point perspective & shading challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    }
+  ],
+  "reviewEvidence": []
+}

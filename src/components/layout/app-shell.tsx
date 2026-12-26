@@ -6,19 +6,27 @@ import { SavedDrawingsDialog } from "@/components/drawings/saved-drawings-dialog
 import { SavedDrawingsProvider, useSavedDrawings } from "@/components/drawings/saved-drawings-provider";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SearchDialog } from "@/components/search/search-dialog";
-import type { Category, PublicDrawingDetail } from "@/types/content";
+import type { ContentMode } from "@/lib/content-mode";
+import { getActiveNavItems, type NavLinkItem } from "@/lib/navigation";
+import type {
+  CatalogIndexEntry,
+  Category,
+  PublicDrawingDetail,
+} from "@/types/content";
 
 interface AppShellInnerProps {
-  drawings: readonly PublicDrawingDetail[];
+  catalogIndex: readonly CatalogIndexEntry[];
   categories: readonly Category[];
   categoryNames: Readonly<Record<string, string>>;
+  navItems: readonly NavLinkItem[];
   children: ReactNode;
 }
 
 function AppShellInner({
-  drawings,
+  catalogIndex,
   categories,
   categoryNames,
+  navItems,
   children,
 }: AppShellInnerProps) {
   const { openDrawing } = useDrawingDialog();
@@ -45,6 +53,7 @@ function AppShellInner({
   return (
     <>
       <SiteHeader
+        navItems={navItems}
         savedCount={isHydrated ? savedIds.length : 0}
         onOpenSearch={() => {
           captureTrigger();
@@ -60,7 +69,7 @@ function AppShellInner({
 
       <SearchDialog
         open={searchOpen}
-        drawings={drawings}
+        catalogIndex={catalogIndex}
         categories={categories}
         onOpenDrawing={openDrawing}
         onClose={() => {
@@ -83,34 +92,48 @@ function AppShellInner({
 }
 
 export interface AppShellProps {
-  drawings: readonly PublicDrawingDetail[];
+  catalogIndex: readonly CatalogIndexEntry[];
+  initialDetails?: readonly PublicDrawingDetail[];
   categories: readonly Category[];
   categoryNames: Readonly<Record<string, string>>;
+  contentMode?: ContentMode;
+  navItems?: readonly NavLinkItem[];
   children: ReactNode;
 }
 
 /**
- * Shared client shell coordinating header Search, Saved Drawings (localStorage),
- * and the Drawing Reference Dialog across `/` and `/random-things-to-draw`.
+ * Shared client shell backed by a single compact `catalogIndex` plus minimal
+ * SSR `initialDetails`. Full drawing lessons load on demand by ID via the
+ * cached read-only API endpoint.
  */
 export function AppShell({
-  drawings,
+  catalogIndex,
+  initialDetails = [],
   categories,
   categoryNames,
+  contentMode = "public",
+  navItems,
   children,
 }: AppShellProps) {
   const stableCategoryNames = useMemo(() => categoryNames, [categoryNames]);
+  const resolvedNavItems = useMemo(
+    () => navItems ?? getActiveNavItems(contentMode),
+    [contentMode, navItems],
+  );
 
   return (
-    <SavedDrawingsProvider drawings={drawings}>
+    <SavedDrawingsProvider catalogIndex={catalogIndex}>
       <DrawingDialogProvider
-        drawings={drawings}
+        catalogIndex={catalogIndex}
+        initialDetails={initialDetails}
         categoryNames={stableCategoryNames}
+        contentMode={contentMode}
       >
         <AppShellInner
-          drawings={drawings}
+          catalogIndex={catalogIndex}
           categories={categories}
           categoryNames={stableCategoryNames}
+          navItems={resolvedNavItems}
         >
           {children}
         </AppShellInner>

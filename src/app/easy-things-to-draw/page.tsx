@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ChevronDown, Lightbulb } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ChevronDown, Eraser, Lightbulb } from "lucide-react";
 import { InteractiveDrawingGrid } from "@/components/drawings/interactive-drawing-grid";
 import { DrawingImage } from "@/components/drawings/drawing-image";
 import { FilteredDrawingGallery } from "@/components/drawings/filtered-drawing-gallery";
@@ -14,27 +15,38 @@ import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getEnabledCategories } from "@/lib/categories";
+import { getVisibleCollections } from "@/lib/collections";
+import { resolveContentMode } from "@/lib/content-mode";
+import { buildEasyShapeGroups } from "@/lib/easy-groups";
 import {
-  getHomepageSeedDrawings,
-  toPublicDrawingCard,
-  toPublicDrawingDetail,
+  buildRouteMetadata,
+  getCanonicalUrl,
+  getRouteDefinition,
+  isHrefEnabled,
+  SITE_NAME,
+  SITE_ORIGIN,
+} from "@/lib/route-registry";
+import {
+  getVisibleDrawings,
+  toCatalogIndexEntries,
+  toPublicDrawingCards,
 } from "@/lib/drawings";
 
-const PAGE_URL = "https://thingstodrawtoday.com/easy-things-to-draw";
+const ACTIVE_MODE = resolveContentMode();
+const PAGE_URL = getCanonicalUrl(getRouteDefinition("easy-things-to-draw"));
 const PAGE_TITLE = "Easy Things to Draw – Simple Drawing Ideas for Beginners";
 const PAGE_DESCRIPTION =
-  "Start with simple shapes and beginner drawing ideas organized from one-outline doodles to circles, ovals, triangles, and everyday objects.";
+  "Choose a drawing by its first shape. Start with a single line, join two circles or try an easy overlap.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
   description: PAGE_DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
-  robots: { index: false, follow: true },
+  ...buildRouteMetadata("easy-things-to-draw", ACTIVE_MODE),
   openGraph: {
     type: "website",
     locale: "en_US",
     url: PAGE_URL,
-    siteName: "Things to Draw Today",
+    siteName: SITE_NAME,
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     images: [{ url: "/images/branding/og-image.png", width: 1200, height: 630 }],
@@ -45,41 +57,46 @@ const BREADCRUMB_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://thingstodrawtoday.com/" },
-    { "@type": "ListItem", position: 2, name: "Easy Things to Draw", item: PAGE_URL },
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Easy Things to Draw",
+      item: PAGE_URL,
+    },
   ],
 };
 
 const BEGINNER_TIPS = [
   {
     title: "Sketch light guide lines first",
-    body: "Start with loose ovals, boxes, or triangles before pressing harder on the final outline.",
+    body: "Block out ovals, boxes, or triangles lightly before pressing harder on the outline you want to keep.",
   },
   {
-    title: "Keep details to three or four",
-    body: "A recognizable silhouette beats heavy shading. Add just enough stripes, dots, or facial marks to read clearly.",
+    title: "Erase the hidden overlap line",
+    body: "When a cat head meets its body oval, a ring wraps a planet, or two circles form a pear, erase the inner arc tucked behind the front shape so the forms join cleanly.",
   },
   {
     title: "Practice slightly bigger than usual",
-    body: "Tiny doodles hide mistakes, but drawing palm-sized makes rounded curves much easier to control.",
+    body: "Palm-sized sketches give your wrist room to keep curves like a ghost hem, pencil barrel, or rounded berry smooth.",
   },
 ] as const;
 
 const EASY_FAQS = [
   {
+    question: "What can I draw with just a circle?",
+    answer:
+      "A single circle starts a ringed planet, a sleepy cat head, a spotted mushroom cap, a berry body, or the top dome of a turtle shell. Add one curved line or two small dots to turn the plain circle into a finished sketch.",
+  },
+  {
     question: "What are the easiest things to draw for complete beginners?",
     answer:
-      "Start with one-outline subjects such as a happy ghost, then try two-shape drawings like a smiling strawberry, ringed planet, or spotted mushroom.",
+      "Start with one-outline subjects such as a happy ghost contour, then try two-shape overlaps like a smiling strawberry, ringed planet, pear, or short yellow pencil.",
   },
   {
-    question: "Which basic shapes help most when starting a sketch?",
+    question: "Which line should I erase when two shapes meet?",
     answer:
-      "Circles, ovals, triangles, and simple rectangles cover almost every beginner drawing idea on this page, from sleepy cats to paper airplanes.",
-  },
-  {
-    question: "Why is this collection marked as a draft preview?",
-    answer:
-      "We currently have 7 easy draft examples illustrated and verified. Additional reviewed beginner drawings will be added before publishing this collection for search indexing.",
+      "Keep the outline of the shape closer to you and erase the overlapping segment tucked behind it. On a pear, remove the seam between the small top circle and larger base; on a ringed planet, erase the back arc hidden by the sphere.",
   },
 ] as const;
 
@@ -91,36 +108,53 @@ const RELATED_LINKS: readonly RelatedCollectionLink[] = [
     tone: "coral",
   },
   {
-    title: "How to Draw Cute Things",
-    description: "Follow a strawberry tutorial in four consistent steps.",
-    href: "/how-to-draw-cute-things",
-    tone: "yellow",
+    title: "Roll Easy",
+    description: "Open the random drawing generator with Easy preselected.",
+    href: "/random-things-to-draw#preset=easy",
+    tone: "mint",
   },
   {
-    title: "Random Things to Draw",
-    description: "Roll a prompt when you cannot pick your next sketch.",
-    href: "/random-things-to-draw",
-    tone: "mint",
+    title: "Shape Construction Guide",
+    description: "See how a circle and tilted oval become Ringed Planet.",
+    href: "/#how-it-starts",
+    tone: "yellow",
   },
 ];
 
+function formatShapeBadge(shape: string): string {
+  return shape
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}
+
 export default function EasyThingsToDrawPage() {
+  const mode = resolveContentMode();
   const categories = getEnabledCategories();
-  const rawDrawings = getHomepageSeedDrawings();
-  const drawingDetails = rawDrawings.map(toPublicDrawingDetail);
-  const drawingCards = rawDrawings.map(toPublicDrawingCard);
+  const rawDrawings = getVisibleDrawings(mode);
+  const visibleCollectionIds = new Set(
+    getVisibleCollections(mode).map((c) => c.id),
+  );
+  const catalogIndex = toCatalogIndexEntries(rawDrawings, visibleCollectionIds);
+  const drawingCards = toPublicDrawingCards(rawDrawings, visibleCollectionIds);
   const categoryNames = Object.fromEntries(
     categories.map((c) => [c.id, c.name]),
   ) as Record<string, string>;
 
+  const shapesById = new Map<string, readonly string[]>(
+    rawDrawings.map((d) => [d.id, d.startingShapes]),
+  );
   const easyCards = drawingCards.filter((d) => d.difficulty === "easy");
   const byId = new Map(easyCards.map((c) => [c.id, c]));
-
   const featured = byId.get("sleepy-tabby-cat") ?? easyCards[0];
-  const oneOutline = ["happy-ghost"].map((id) => byId.get(id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
-  const circlesOvals = ["ringed-planet", "spotted-mushroom"].map((id) => byId.get(id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
-  const trianglesRects = ["paper-airplane", "short-yellow-pencil"].map((id) => byId.get(id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
-  const easyFood = ["smiling-strawberry"].map((id) => byId.get(id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+  const featuredShapes = featured ? shapesById.get(featured.id) ?? [] : [];
+
+  const { groups, coverage } = buildEasyShapeGroups(drawingCards, shapesById);
+
+  const enabledRelatedLinks = RELATED_LINKS.filter((item) => {
+    const basePath = item.href.split("#")[0] || "/";
+    return isHrefEnabled(basePath, mode);
+  });
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
@@ -138,12 +172,16 @@ export default function EasyThingsToDrawPage() {
       </a>
 
       <AppShell
-        drawings={drawingDetails}
+        catalogIndex={catalogIndex}
         categories={categories}
         categoryNames={categoryNames}
+        contentMode={mode}
       >
         <main id="main-content" className="flex flex-1 flex-col">
-          <section className="border-b border-border bg-mint/35 py-6 sm:py-10">
+          <section
+            id="easy-intro"
+            className="border-b border-border bg-mint/35 py-6 sm:py-10"
+          >
             <Container className="flex flex-col gap-5">
               <PageBreadcrumbs
                 items={[
@@ -152,19 +190,38 @@ export default function EasyThingsToDrawPage() {
                 ]}
               />
               <div className="flex flex-col gap-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="yellow" size="sm">
-                    Draft Collection (7 of 12+ target)
-                  </Badge>
-                </div>
+                {coverage.totalEasy > 0 && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant="mint" size="sm">
+                      {coverage.totalEasy} easy{" "}
+                      {coverage.totalEasy === 1 ? "sketch" : "sketches"} across{" "}
+                      {coverage.categoryCount}{" "}
+                      {coverage.categoryCount === 1 ? "subject" : "subjects"}
+                    </Badge>
+                  </div>
+                )}
                 <h1 className="font-display font-extrabold text-ink">
                   Easy Things to Draw
                 </h1>
                 <p className="max-w-[58ch] text-base leading-6 font-medium text-ink-secondary sm:text-lg sm:leading-7">
-                  Pick simple things to draw grouped by the basic shapes you
-                  already know, from one curved outline to circles, triangles,
-                  and everyday objects.
+                  Choose a simple drawing idea by its first shape. Start with a
+                  single flowing line, join two circles, or try an easy overlap.
                 </p>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-sm font-extrabold">
+                  <Link
+                    href="/random-things-to-draw#preset=easy"
+                    className="inline-flex min-h-9 items-center gap-1.5 text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-teal-hover"
+                  >
+                    <span>Roll an Easy drawing</span>
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/#how-it-starts"
+                    className="inline-flex min-h-9 items-center gap-1.5 text-ink-secondary underline underline-offset-4 [@media(hover:hover)]:hover:text-ink"
+                  >
+                    <span>See the shape guide</span>
+                  </Link>
+                </div>
               </div>
 
               {featured && (
@@ -186,69 +243,69 @@ export default function EasyThingsToDrawPage() {
                     <p className="text-base leading-6 text-ink-secondary">
                       {featured.startingTip}
                     </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      <Badge variant="yellow" size="sm">Oval</Badge>
-                      <Badge variant="yellow" size="sm">Circle</Badge>
-                      <Badge variant="yellow" size="sm">Triangle</Badge>
-                    </div>
+                    <p className="flex items-start gap-2 text-sm leading-5 font-medium text-ink">
+                      <Eraser
+                        className="mt-0.5 size-4 shrink-0 text-teal"
+                        aria-hidden="true"
+                      />
+                      <span>
+                        When the smaller head circle overlaps the larger body
+                        oval, erase the inner curved seam inside the head before
+                        adding ears and stripes.
+                      </span>
+                    </p>
+                    {featuredShapes.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {featuredShapes.map((shape) => (
+                          <Badge key={shape} variant="yellow" size="sm">
+                            {formatShapeBadge(shape)}
+                          </Badge>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               )}
             </Container>
           </section>
 
-          <section className="py-[var(--section-space)]">
-            <Container className="flex flex-col gap-10">
-              {oneOutline.length > 0 && (
-                <div className="flex flex-col gap-4">
-                  <SectionHeading
-                    level={2}
-                    title="One Simple Outline"
-                    description="Start with a single flowing contour and add a simple face."
-                  />
-                  <InteractiveDrawingGrid drawings={oneOutline} categoryNames={categoryNames} />
-                </div>
-              )}
+          {groups.length > 0 && (
+            <section
+              aria-label="Easy drawings by starting shape"
+              className="py-[var(--section-space)]"
+            >
+              <Container className="flex flex-col gap-10">
+                {groups.map((group) => (
+                  <div
+                    key={group.id}
+                    id={group.id}
+                    className="flex flex-col gap-4"
+                  >
+                    <SectionHeading
+                      level={2}
+                      id={`${group.id}-heading`}
+                      title={group.title}
+                      description={group.description}
+                    />
+                    <InteractiveDrawingGrid
+                      drawings={group.drawings}
+                      categoryNames={categoryNames}
+                    />
+                  </div>
+                ))}
+              </Container>
+            </section>
+          )}
 
-              {circlesOvals.length > 0 && (
-                <div className="flex flex-col gap-4">
-                  <SectionHeading
-                    level={2}
-                    title="Circles and Ovals"
-                    description="Combine round shapes for quick space and nature sketches."
-                  />
-                  <InteractiveDrawingGrid drawings={circlesOvals} categoryNames={categoryNames} />
-                </div>
-              )}
-
-              {trianglesRects.length > 0 && (
-                <div className="flex flex-col gap-4">
-                  <SectionHeading
-                    level={2}
-                    title="Triangles and Rectangles"
-                    description="Practice crisp straight edges with everyday objects and gliders."
-                  />
-                  <InteractiveDrawingGrid drawings={trianglesRects} categoryNames={categoryNames} />
-                </div>
-              )}
-
-              {easyFood.length > 0 && (
-                <div className="flex flex-col gap-4">
-                  <SectionHeading
-                    level={2}
-                    title="Easy Food Drawings"
-                    description="Rounded fruit silhouettes with simple leafy crowns and tiny details."
-                  />
-                  <InteractiveDrawingGrid drawings={easyFood} categoryNames={categoryNames} />
-                </div>
-              )}
-            </Container>
-          </section>
-
-          <section className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]">
+          <section
+            id="filter-easy"
+            aria-labelledby="filter-easy-heading"
+            className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]"
+          >
             <Container className="flex flex-col gap-6">
               <SectionHeading
                 level={2}
+                id="filter-easy-heading"
                 title="Filter All Easy Drawings"
                 description="Your Easy scope stays locked even when you clear other filters."
               />
@@ -256,13 +313,22 @@ export default function EasyThingsToDrawPage() {
                 drawings={drawingCards}
                 categories={categories}
                 fixedScope={{ difficulty: "easy" }}
+                requireVerifiedTime={mode === "public"}
               />
             </Container>
           </section>
 
-          <section className="border-t border-border py-[var(--section-space)]">
+          <section
+            id="beginner-tips"
+            aria-labelledby="beginner-tips-heading"
+            className="border-t border-border py-[var(--section-space)]"
+          >
             <Container className="flex flex-col gap-6">
-              <SectionHeading level={2} title="Beginner Drawing Tips" />
+              <SectionHeading
+                level={2}
+                id="beginner-tips-heading"
+                title="Beginner Drawing Tips"
+              />
               <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                 {BEGINNER_TIPS.map((tip) => (
                   <div
@@ -273,36 +339,61 @@ export default function EasyThingsToDrawPage() {
                     <h3 className="font-display text-base font-extrabold text-ink">
                       {tip.title}
                     </h3>
-                    <p className="text-sm leading-6 text-ink-secondary">{tip.body}</p>
+                    <p className="text-sm leading-6 text-ink-secondary">
+                      {tip.body}
+                    </p>
                   </div>
                 ))}
               </div>
             </Container>
           </section>
 
-          <section className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]">
+          <section
+            id="easy-faqs"
+            aria-labelledby="easy-faqs-heading"
+            className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]"
+          >
             <Container size="narrow" className="flex flex-col gap-5">
-              <SectionHeading level={2} title="Beginner Drawing FAQs" />
+              <SectionHeading
+                level={2}
+                id="easy-faqs-heading"
+                title="Beginner Drawing FAQs"
+              />
               <div className="flex flex-col divide-y divide-border overflow-hidden rounded-card-lg border border-border bg-surface shadow-subtle">
                 {EASY_FAQS.map((item) => (
                   <details key={item.question} className="group">
                     <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-display text-base font-extrabold text-ink marker:content-none [&::-webkit-details-marker]:hidden">
                       <span>{item.question}</span>
-                      <ChevronDown className="size-5 shrink-0 text-teal transition-transform group-open:rotate-180" aria-hidden="true" />
+                      <ChevronDown
+                        className="size-5 shrink-0 text-teal transition-transform group-open:rotate-180"
+                        aria-hidden="true"
+                      />
                     </summary>
-                    <p className="px-5 pb-5 text-sm leading-6 text-ink-secondary">{item.answer}</p>
+                    <p className="px-5 pb-5 text-sm leading-6 text-ink-secondary">
+                      {item.answer}
+                    </p>
                   </details>
                 ))}
               </div>
             </Container>
           </section>
 
-          <section className="border-t border-border py-[var(--section-space)]">
-            <Container className="flex flex-col gap-5">
-              <SectionHeading level={2} title="Related Collections" />
-              <CollectionLinksRow links={RELATED_LINKS} />
-            </Container>
-          </section>
+          {enabledRelatedLinks.length > 0 && (
+            <section
+              id="related-collections"
+              aria-labelledby="related-collections-heading"
+              className="border-t border-border py-[var(--section-space)]"
+            >
+              <Container className="flex flex-col gap-5">
+                <SectionHeading
+                  level={2}
+                  id="related-collections-heading"
+                  title="Related Collections"
+                />
+                <CollectionLinksRow links={enabledRelatedLinks} />
+              </Container>
+            </section>
+          )}
         </main>
       </AppShell>
 

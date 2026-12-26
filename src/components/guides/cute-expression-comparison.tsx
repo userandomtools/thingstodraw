@@ -52,11 +52,15 @@ export function CuteExpressionComparison() {
         >
           <svg
             role="img"
-            aria-label={card.label}
+            aria-label={`${card.label}: ${card.note}`}
             viewBox="0 0 140 130"
             fill="none"
             className="w-full max-w-[140px]"
           >
+            <desc>
+              Same rounded outline with a temporary dashed midline showing how
+              moving the eyes and adding blush changes expression. {card.note}
+            </desc>
             {/* Identical base rounded shape */}
             <rect
               x="22"

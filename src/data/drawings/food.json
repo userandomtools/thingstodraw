@@ -20,7 +20,7 @@
     "startingShapes": ["heart", "triangle", "oval"],
     "image": {
       "src": "/images/drawings/food/smiling-strawberry.webp",
-      "alt": "Red strawberry with green leafy crown, tiny teardrop seeds, and a small smile",
+      "alt": "Red strawberry with green leafy crown, tiny teardrop seeds, curved happy eyes, soft blush cheeks, and a small smile",
       "width": 1200,
       "height": 1200
     },
@@ -42,7 +42,7 @@
       {
         "step": 3,
         "title": "Place the face and seeds",
-        "description": "Add two dot eyes and a small mouth in the center, then scatter teardrop seeds around them.",
+        "description": "Add two curved happy eyes, soft blush cheeks, and a small smile in the center, then scatter teardrop seeds around them.",
         "image": null
       }
     ],
@@ -53,7 +53,7 @@
     ],
     "challenge": "Sketch three strawberries tilted at different angles without erasing.",
     "relatedDrawingIds": ["daisy-teacup", "spotted-mushroom", "happy-ghost"],
-    "guideSlug": null,
+    "guideSlug": "how-to-draw-cute-things",
     "featured": true,
     "editorialOrder": 2,
     "status": "draft",

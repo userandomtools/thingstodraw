@@ -15,27 +15,39 @@ import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getEnabledCategories } from "@/lib/categories";
+import { getVisibleCollections } from "@/lib/collections";
+import { resolveContentMode } from "@/lib/content-mode";
+import { buildCuteGroups } from "@/lib/cute-groups";
 import {
-  getHomepageSeedDrawings,
-  toPublicDrawingCard,
-  toPublicDrawingDetail,
+  buildRouteMetadata,
+  getCanonicalUrl,
+  getRouteDefinition,
+  isHrefEnabled,
+  isRouteIdLinkEnabled,
+  SITE_NAME,
+  SITE_ORIGIN,
+} from "@/lib/route-registry";
+import {
+  getVisibleDrawings,
+  toCatalogIndexEntries,
+  toPublicDrawingCards,
 } from "@/lib/drawings";
 
-const PAGE_URL = "https://thingstodrawtoday.com/cute-things-to-draw";
-const PAGE_TITLE = "Cute Things to Draw – Adorable Doodles and Drawing Ideas";
+const ACTIVE_MODE = resolveContentMode();
+const PAGE_URL = getCanonicalUrl(getRouteDefinition("cute-things-to-draw"));
+const PAGE_TITLE = "Cute Things to Draw – Animals, Food & Tiny Doodles";
 const PAGE_DESCRIPTION =
-  "Browse cute drawing ideas with rounded shapes, friendly faces, and cozy details, plus a quick expression comparison to soften any sketch.";
+  "Pick a small animal, smiling snack or friendly object. Try changing the eyes to give it a new expression.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
   description: PAGE_DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
-  robots: { index: false, follow: true },
+  ...buildRouteMetadata("cute-things-to-draw", ACTIVE_MODE),
   openGraph: {
     type: "website",
     locale: "en_US",
     url: PAGE_URL,
-    siteName: "Things to Draw Today",
+    siteName: SITE_NAME,
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     images: [{ url: "/images/branding/og-image.png", width: 1200, height: 630 }],
@@ -46,39 +58,44 @@ const BREADCRUMB_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://thingstodrawtoday.com/" },
-    { "@type": "ListItem", position: 2, name: "Cute Things to Draw", item: PAGE_URL },
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Cute Things to Draw",
+      item: PAGE_URL,
+    },
   ],
 };
 
 const CUTE_FAQS = [
   {
-    question: "How do I make an ordinary doodle look cute?",
+    question: "How can I make a small sketch look cute?",
     answer:
-      "Round off sharp corners, lower and widen the eyes slightly below the center line, and add small blush ovals beside a simple mouth.",
+      "Try this thirty-second eye and cheek exercise: draw the exact same rounded bean three times with a faint midline. Put the eyes on the midline first, then drop them slightly below the midline and space them wider on the second bean, and finally add two soft oval blush marks just outside each eye on the third.",
   },
   {
-    question: "Can objects and food look cute too?",
+    question: "Can everyday objects look cute without adding eyes?",
     answer:
-      "Yes. A smiling strawberry or a floral teacup reads friendly as soon as you simplify the outline and add expressive little details.",
+      "Yes. Softening corners, rounding handles, and adding one small detail like a daisy or steam curl gives a teacup or pencil a friendly feel even without a face.",
   },
   {
-    question: "How many cute drawings are in this draft collection?",
+    question: "Where can I practice step-by-step cute proportions?",
     answer:
-      "Five approved cute illustrations are displayed while additional reviewed cute animals, snacks, and mini doodles are prepared toward the 12+ target.",
+      "Open How to Draw Cute Things for the four-step smiling strawberry lesson, where every stage builds on the same rounded berry outline.",
   },
 ] as const;
 
 const RELATED_LINKS: readonly RelatedCollectionLink[] = [
   {
     title: "How to Draw Cute Things",
-    description: "Step-by-step strawberry tutorial teaching cute proportions.",
+    description: "Follow the separate four-step strawberry lesson.",
     href: "/how-to-draw-cute-things",
     tone: "yellow",
   },
   {
     title: "Easy Things to Draw",
-    description: "Beginner-friendly ideas organized by simple shapes.",
+    description: "Beginner-friendly ideas organized by starting shape.",
     href: "/easy-things-to-draw",
     tone: "mint",
   },
@@ -91,19 +108,25 @@ const RELATED_LINKS: readonly RelatedCollectionLink[] = [
 ];
 
 export default function CuteThingsToDrawPage() {
+  const mode = resolveContentMode();
   const categories = getEnabledCategories();
-  const rawDrawings = getHomepageSeedDrawings();
-  const drawingDetails = rawDrawings.map(toPublicDrawingDetail);
-  const drawingCards = rawDrawings.map(toPublicDrawingCard);
+  const rawDrawings = getVisibleDrawings(mode);
+  const visibleCollectionIds = new Set(
+    getVisibleCollections(mode).map((c) => c.id),
+  );
+  const catalogIndex = toCatalogIndexEntries(rawDrawings, visibleCollectionIds);
+  const drawingCards = toPublicDrawingCards(rawDrawings, visibleCollectionIds);
   const categoryNames = Object.fromEntries(
     categories.map((c) => [c.id, c.name]),
   ) as Record<string, string>;
 
+  const { groups, coverage } = buildCuteGroups(drawingCards);
   const byId = new Map(drawingCards.map((c) => [c.id, c]));
-  const featured = byId.get("smiling-strawberry") ?? drawingCards[0];
-  const animals = ["sleepy-tabby-cat"].map((id) => byId.get(id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
-  const objects = ["daisy-teacup"].map((id) => byId.get(id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
-  const fantasy = ["happy-ghost", "pocket-dragon"].map((id) => byId.get(id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+  const featured =
+    byId.get("smiling-strawberry") ?? groups[0]?.drawings[0] ?? null;
+
+  const showGuideLink = isRouteIdLinkEnabled("how-to-draw-cute-things", mode);
+  const showEasyLink = isRouteIdLinkEnabled("easy-things-to-draw", mode);
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
@@ -121,12 +144,16 @@ export default function CuteThingsToDrawPage() {
       </a>
 
       <AppShell
-        drawings={drawingDetails}
+        catalogIndex={catalogIndex}
         categories={categories}
         categoryNames={categoryNames}
+        contentMode={mode}
       >
         <main id="main-content" className="flex flex-1 flex-col">
-          <section className="border-b border-border bg-coral/25 py-6 sm:py-10">
+          <section
+            id="cute-intro"
+            className="border-b border-border bg-coral/25 py-6 sm:py-10"
+          >
             <Container className="flex flex-col gap-5">
               <PageBreadcrumbs
                 items={[
@@ -135,16 +162,41 @@ export default function CuteThingsToDrawPage() {
                 ]}
               />
               <div className="flex flex-col gap-2">
-                <Badge variant="yellow" size="sm" className="w-fit">
-                  Draft Collection (5 of 12+ target)
-                </Badge>
+                {coverage.totalCute > 0 && (
+                  <Badge variant="coral" size="sm" className="w-fit">
+                    {coverage.totalCute} cute{" "}
+                    {coverage.totalCute === 1 ? "sketch" : "sketches"} across{" "}
+                    {coverage.categoryCount}{" "}
+                    {coverage.categoryCount === 1 ? "subject" : "subjects"}
+                  </Badge>
+                )}
                 <h1 className="font-display font-extrabold text-ink">
                   Cute Things to Draw
                 </h1>
                 <p className="max-w-[54ch] text-base leading-6 font-medium text-ink-secondary sm:text-lg sm:leading-7">
-                  Small cute doodles, smiling food, cozy pets, and expressive
-                  mini creatures built from soft rounded shapes.
+                  Pick a small animal, smiling snack, or friendly object. Try
+                  changing eye height and spacing to give the same outline a new
+                  expression.
                 </p>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-sm font-extrabold">
+                  {showGuideLink && (
+                    <Link
+                      href="/how-to-draw-cute-things"
+                      className="inline-flex min-h-9 items-center gap-1.5 text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-teal-hover"
+                    >
+                      <span>Read the strawberry lesson</span>
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </Link>
+                  )}
+                  {showEasyLink && (
+                    <Link
+                      href="/easy-things-to-draw"
+                      className="inline-flex min-h-9 items-center gap-1.5 text-ink-secondary underline underline-offset-4 [@media(hover:hover)]:hover:text-ink"
+                    >
+                      <span>Browse Easy Things to Draw</span>
+                    </Link>
+                  )}
+                </div>
               </div>
 
               {featured && (
@@ -158,7 +210,7 @@ export default function CuteThingsToDrawPage() {
                   />
                   <div className="flex flex-col gap-3">
                     <Badge variant="coral" size="sm" className="w-fit">
-                      Featured Cute Food
+                      Featured Pick
                     </Badge>
                     <h2 className="font-display text-2xl font-extrabold text-ink">
                       {featured.title}
@@ -166,97 +218,122 @@ export default function CuteThingsToDrawPage() {
                     <p className="text-base leading-6 text-ink-secondary">
                       {featured.description}
                     </p>
-                    <Link
-                      href="/how-to-draw-cute-things"
-                      className="inline-flex w-fit items-center gap-1.5 text-sm font-extrabold text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-teal-hover"
-                    >
-                      <span>Follow the 4-step strawberry lesson</span>
-                      <ArrowRight className="size-4" aria-hidden="true" />
-                    </Link>
+                    {showGuideLink && featured.id === "smiling-strawberry" && (
+                      <Link
+                        href="/how-to-draw-cute-things"
+                        className="inline-flex w-fit items-center gap-1.5 text-sm font-extrabold text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-teal-hover"
+                      >
+                        <span>Follow the 4-step strawberry lesson</span>
+                        <ArrowRight className="size-4" aria-hidden="true" />
+                      </Link>
+                    )}
                   </div>
                 </div>
               )}
             </Container>
           </section>
 
-          <section className="py-[var(--section-space)]">
-            <Container className="flex flex-col gap-10">
-              {animals.length > 0 && (
-                <div className="flex flex-col gap-4">
-                  <SectionHeading
-                    level={2}
-                    title="Cute Animals"
-                    description="Cozy sleeping poses and rounded ears keep pet sketches approachable."
-                  />
-                  <InteractiveDrawingGrid drawings={animals} categoryNames={categoryNames} />
-                </div>
-              )}
+          {groups.length > 0 && (
+            <section
+              aria-label="Cute drawings by group"
+              className="py-[var(--section-space)]"
+            >
+              <Container className="flex flex-col gap-10">
+                {groups.map((group) => (
+                  <div
+                    key={group.id}
+                    id={group.id}
+                    className="flex flex-col gap-4"
+                  >
+                    <SectionHeading
+                      level={2}
+                      id={`${group.id}-heading`}
+                      title={group.title}
+                      description={group.description}
+                    />
+                    <InteractiveDrawingGrid
+                      drawings={group.drawings}
+                      categoryNames={categoryNames}
+                    />
+                  </div>
+                ))}
+              </Container>
+            </section>
+          )}
 
-              {objects.length > 0 && (
-                <div className="flex flex-col gap-4">
-                  <SectionHeading
-                    level={2}
-                    title="Cute Everyday Objects"
-                    description="Pair simple household silhouettes with flowers or tiny steam curls."
-                  />
-                  <InteractiveDrawingGrid drawings={objects} categoryNames={categoryNames} />
-                </div>
-              )}
-
-              {fantasy.length > 0 && (
-                <div className="flex flex-col gap-4">
-                  <SectionHeading
-                    level={2}
-                    title="Cute Fantasy Creatures"
-                    description="Stubby wings, wavy edges, and soft cheek marks keep mythical characters friendly."
-                  />
-                  <InteractiveDrawingGrid drawings={fantasy} categoryNames={categoryNames} />
-                </div>
-              )}
-            </Container>
-          </section>
-
-          <section className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]">
+          <section
+            id="expression-comparison"
+            aria-labelledby="expression-comparison-heading"
+            className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]"
+          >
             <Container className="flex flex-col gap-6">
               <SectionHeading
                 level={2}
-                title="How Expression Changes the Same Shape"
-                description="Watch how moving eye height, spacing, and blush ovals transforms one rounded outline."
+                id="expression-comparison-heading"
+                title="Same Silhouette, Different Expressions"
+                description="Notice how lowering and widening the eyes across the faint dashed midline softens the exact same rounded shape."
               />
               <CuteExpressionComparison />
-              <div>
-                <Link
-                  href="/how-to-draw-cute-things"
-                  className="inline-flex min-h-10 items-center gap-1.5 text-sm font-extrabold text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-teal-hover"
-                >
-                  <span>Open the full How to Draw Cute Things lesson</span>
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
-              </div>
+              {showGuideLink && (
+                <div>
+                  <Link
+                    href="/how-to-draw-cute-things"
+                    className="inline-flex min-h-10 items-center gap-1.5 text-sm font-extrabold text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-teal-hover"
+                  >
+                    <span>Open the full How to Draw Cute Things lesson</span>
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              )}
             </Container>
           </section>
 
-          <section className="border-t border-border py-[var(--section-space)]">
+          <section
+            id="cute-faqs"
+            aria-labelledby="cute-faqs-heading"
+            className="border-t border-border py-[var(--section-space)]"
+          >
             <Container size="narrow" className="flex flex-col gap-5">
-              <SectionHeading level={2} title="Cute Drawing FAQs" />
+              <SectionHeading
+                level={2}
+                id="cute-faqs-heading"
+                title="Cute Drawing FAQs"
+              />
               <div className="flex flex-col divide-y divide-border overflow-hidden rounded-card-lg border border-border bg-surface shadow-subtle">
                 {CUTE_FAQS.map((item) => (
                   <details key={item.question} className="group">
                     <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-display text-base font-extrabold text-ink marker:content-none [&::-webkit-details-marker]:hidden">
                       <span>{item.question}</span>
-                      <ChevronDown className="size-5 shrink-0 text-teal transition-transform group-open:rotate-180" aria-hidden="true" />
+                      <ChevronDown
+                        className="size-5 shrink-0 text-teal transition-transform group-open:rotate-180"
+                        aria-hidden="true"
+                      />
                     </summary>
-                    <p className="px-5 pb-5 text-sm leading-6 text-ink-secondary">{item.answer}</p>
+                    <p className="px-5 pb-5 text-sm leading-6 text-ink-secondary">
+                      {item.answer}
+                    </p>
                   </details>
                 ))}
               </div>
             </Container>
           </section>
 
-          <section className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]">
+          <section
+            id="related-collections"
+            aria-labelledby="related-collections-heading"
+            className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]"
+          >
             <Container className="flex flex-col gap-5">
-              <SectionHeading level={2} title="Related Collections" />
-              <CollectionLinksRow links={RELATED_LINKS} />
+              <SectionHeading
+                level={2}
+                id="related-collections-heading"
+                title="Related Collections"
+              />
+              <CollectionLinksRow
+                links={RELATED_LINKS.filter((item) =>
+                  isHrefEnabled(item.href, mode),
+                )}
+              />
             </Container>
           </section>
         </main>

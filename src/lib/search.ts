@@ -1,12 +1,17 @@
-import type { Category, PublicDrawingCard } from "@/types/content";
+import type { CatalogIndexEntry, Category } from "@/types/content";
+
+export type SearchableDrawing = Pick<
+  CatalogIndexEntry,
+  "id" | "title" | "shortTitle" | "category" | "tags" | "styles"
+> & { aliases?: readonly string[] };
 
 export interface SearchDrawingsResult {
   query: string;
-  items: PublicDrawingCard[];
+  items: SearchableDrawing[];
 }
 
 function scoreDrawing(
-  drawing: PublicDrawingCard,
+  drawing: SearchableDrawing,
   normalized: string,
   categoryName: string,
 ): number {
@@ -57,7 +62,7 @@ function scoreDrawing(
  * Case-insensitive drawing search prioritizing exact title, aliases, category,
  * tags, and style matches. Accepts trimmed or untrimmed queries.
  */
-export function searchDrawings<T extends PublicDrawingCard>(
+export function searchDrawings<T extends SearchableDrawing>(
   pool: readonly T[],
   categories: readonly Category[],
   rawQuery: string,

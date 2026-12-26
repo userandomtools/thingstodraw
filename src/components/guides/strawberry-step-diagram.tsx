@@ -98,6 +98,15 @@ export function StrawberryStepDiagram({
       fill="none"
       className={cn("mx-auto aspect-square w-full max-w-[210px]", className)}
     >
+      <desc>
+        {step === 1
+          ? "Step 1 rounded strawberry silhouette with a temporary dashed center guide line to erase once the crown and eyes are placed."
+          : step === 2
+            ? "Step 2 adds the leafy crown and short tilted stem over the same contour; the temporary center guide line is removed."
+            : step === 3
+              ? `Step 3 adds low, wide ${expression} eyes, blush ovals, and a small mouth on the same outline.`
+              : `Step 4 shades the berry coral-red with warm yellow teardrop seeds and a small upper-left highlight, using the ${expression} expression.`}
+      </desc>
       {/* Subtle vertical guide axis on step 1 */}
       {step === 1 && (
         <line

@@ -6,12 +6,14 @@ import objectsRaw from "@/data/drawings/objects.json";
 import spaceRaw from "@/data/drawings/space.json";
 import { drawingListSchema } from "@/schemas/drawing.schema";
 import type {
+  CatalogIndexEntry,
   CategoryId,
   Drawing,
   DrawingQueryOptions,
   PublicDrawingCard,
   PublicDrawingDetail,
 } from "@/types/content";
+import { isPreviewMode, resolveContentMode, type ContentMode } from "./content-mode";
 
 const CATEGORY_FILES: Record<CategoryId, unknown> = {
   animals: animalsRaw,
@@ -61,44 +63,105 @@ const DRAWINGS_BY_ID = new Map(ALL_DRAWINGS.map((d) => [d.id, d]));
 const DRAWINGS_BY_SLUG = new Map(ALL_DRAWINGS.map((d) => [d.slug, d]));
 
 /**
- * Draft previews are restricted to non-production environments so unapproved
- * records never ship in production pages.
+ * Draft previews are restricted to explicit private preview mode so
+ * unapproved records never ship in public production builds.
  */
-export function isDraftPreviewAllowed(): boolean {
-  return process.env.NODE_ENV !== "production";
+export function isDraftPreviewAllowed(mode?: ContentMode): boolean {
+  return isPreviewMode(mode);
 }
 
-function resolveIncludeDrafts(requested?: boolean): boolean {
+function resolveIncludeDrafts(requested?: boolean, mode?: ContentMode): boolean {
   if (!requested) return false;
-  return isDraftPreviewAllowed();
+  return isPreviewMode(mode);
+}
+
+function isDrawingEligibleForMode(drawing: Drawing, mode: ContentMode): boolean {
+  if (drawing.status === "published") return true;
+  if (mode === "preview") return drawing.review.illustrationApproved;
+  return false;
 }
 
 function isDrawingVisible(drawing: Drawing, includeDrafts: boolean): boolean {
   return drawing.status === "published" || includeDrafts;
 }
 
+function sortDrawings(records: Drawing[]): Drawing[] {
+  return records.sort(
+    (a, b) => a.editorialOrder - b.editorialOrder || a.title.localeCompare(b.title),
+  );
+}
+
+/**
+ * Pure selector used by both runtime loaders and isolated fixture tests.
+ * Deduplicates by ID (preferring published over non-published on collision).
+ *
+ * - `"public"`: strictly `status === "published"`
+ * - `"preview"`: `status === "published"` OR `review.illustrationApproved`
+ */
+export function selectVisibleDrawings(
+  records: readonly Drawing[],
+  mode: ContentMode = resolveContentMode(),
+): Drawing[] {
+  const byId = new Map<string, Drawing>();
+
+  for (const drawing of records) {
+    if (!isDrawingEligibleForMode(drawing, mode)) continue;
+    const existing = byId.get(drawing.id);
+    if (!existing || (existing.status !== "published" && drawing.status === "published")) {
+      byId.set(drawing.id, drawing);
+    }
+  }
+
+  return sortDrawings(Array.from(byId.values()));
+}
+
+/**
+ * Returns drawings eligible for the active content mode (`preview` or `public`).
+ * Publishing one record never removes illustration-approved preview records
+ * in preview mode, and drafts never appear in public mode.
+ */
+export function getVisibleDrawings(
+  mode: ContentMode = resolveContentMode(),
+): Drawing[] {
+  return selectVisibleDrawings(ALL_DRAWINGS, mode);
+}
+
 /**
  * Returns every validated drawing record for server-side tooling, validation,
- * and explicit development checks. Prefer `getPublishedDrawings()` or
- * `filterDrawings()` for rendered routes.
+ * and explicit development checks. Prefer `getVisibleDrawings()` or
+ * `getPublishedDrawings()` for rendered routes.
  */
 export function getAllDrawings(): readonly Drawing[] {
   return ALL_DRAWINGS;
 }
 
 export function getPublishedDrawings(): Drawing[] {
-  return ALL_DRAWINGS.filter((drawing) => drawing.status === "published");
+  return selectVisibleDrawings(ALL_DRAWINGS, "public");
 }
 
 /**
- * Returns published drawings when available, falling back to
- * illustration-approved seed drawings so pre-launch homepage builds remain
- * complete without altering draft editorial statuses.
+ * Backward-compatible alias delegating to `getVisibleDrawings(mode)`.
+ * Never shrinks preview inventory when a single drawing is published.
  */
-export function getHomepageSeedDrawings(): Drawing[] {
-  const published = getPublishedDrawings();
-  if (published.length > 0) return published;
-  return ALL_DRAWINGS.filter((drawing) => drawing.review.illustrationApproved);
+export function getHomepageSeedDrawings(
+  mode: ContentMode = resolveContentMode(),
+): Drawing[] {
+  return getVisibleDrawings(mode);
+}
+
+/**
+ * Resolves the first available preferred drawing ID, falling back to the
+ * first visible drawing or `""` when inventory is empty.
+ */
+export function resolveDefaultDrawingId(
+  drawings: readonly Pick<Drawing, "id">[],
+  preferredIds: readonly string[],
+): string {
+  const available = new Set(drawings.map((d) => d.id));
+  for (const id of preferredIds) {
+    if (available.has(id)) return id;
+  }
+  return drawings[0]?.id ?? "";
 }
 
 export function isDrawingPublishable(drawing: Drawing): boolean {
@@ -148,10 +211,12 @@ export function filterDrawings(options: DrawingQueryOptions = {}): Drawing[] {
     maxMinutes,
     featuredOnly = false,
     includeDrafts = false,
+    requireVerifiedTime,
     search,
   } = options;
 
   const allowDrafts = resolveIncludeDrafts(includeDrafts);
+  const enforceVerifiedTime = requireVerifiedTime ?? !allowDrafts;
   const normalizedQuery = search?.trim().toLowerCase();
 
   return ALL_DRAWINGS.filter((drawing) => {
@@ -163,8 +228,9 @@ export function filterDrawings(options: DrawingQueryOptions = {}): Drawing[] {
     if (style && !drawing.styles.includes(style)) return false;
     if (mood && !drawing.moods.includes(mood)) return false;
     if (tag && !drawing.tags.includes(tag)) return false;
-    if (maxMinutes !== undefined && drawing.estimatedMinutes > maxMinutes) {
-      return false;
+    if (maxMinutes !== undefined) {
+      if (enforceVerifiedTime && !drawing.review.timeVerified) return false;
+      if (drawing.estimatedMinutes > maxMinutes) return false;
     }
 
     if (normalizedQuery) {
@@ -219,6 +285,11 @@ export function getRelatedDrawings(
     });
 }
 
+export {
+  selectRelatedDrawingIds,
+  type RelatableDrawing,
+} from "./related-drawings";
+
 /**
  * Selects a random drawing from the matching pool while optionally avoiding
  * repeating the immediately previous result.
@@ -241,10 +312,53 @@ export function getRandomDrawing(
 }
 
 /**
- * Projects a drawing record into a lightweight client-safe card payload,
- * stripping internal editorial, review, and asset-source metadata.
+ * Projects a drawing record into the compact selection index entry used by
+ * client-side generators, search, saved-ID validation, and dialog lookups.
+ * Deliberately excludes descriptions, tips, instructions, variations,
+ * challenges, related IDs, image metadata, and internal review fields.
  */
-export function toPublicDrawingCard(drawing: Drawing): PublicDrawingCard {
+export function toCatalogIndexEntry(
+  drawing: Drawing,
+  visibleCollectionIds?: ReadonlySet<string>,
+): CatalogIndexEntry {
+  return {
+    id: drawing.id,
+    title: drawing.title,
+    shortTitle: drawing.shortTitle,
+    category: drawing.category,
+    collections: visibleCollectionIds
+      ? drawing.collections.filter((id) => visibleCollectionIds.has(id))
+      : [...drawing.collections],
+    difficulty: drawing.difficulty,
+    estimatedMinutes: drawing.estimatedMinutes,
+    verifiedMinutes: drawing.review.timeVerified
+      ? drawing.estimatedMinutes
+      : null,
+    styles: [...drawing.styles],
+    moods: [...drawing.moods],
+    tags: [...drawing.tags],
+    aliases: [...drawing.aliases],
+  };
+}
+
+export function toCatalogIndexEntries(
+  drawings: readonly Drawing[],
+  visibleCollectionIds?: ReadonlySet<string>,
+): CatalogIndexEntry[] {
+  return drawings.map((drawing) =>
+    toCatalogIndexEntry(drawing, visibleCollectionIds),
+  );
+}
+
+/**
+ * Projects a drawing record into a lightweight client-safe card payload,
+ * stripping internal editorial, review, and asset-source metadata. When
+ * `visibleCollectionIds` is supplied, unpublished collection IDs are stripped.
+ */
+export function toPublicDrawingCard(
+  drawing: Drawing,
+  visibleCollectionIds?: ReadonlySet<string>,
+): PublicDrawingCard {
   return {
     id: drawing.id,
     slug: drawing.slug,
@@ -252,9 +366,14 @@ export function toPublicDrawingCard(drawing: Drawing): PublicDrawingCard {
     shortTitle: drawing.shortTitle,
     description: drawing.description,
     category: drawing.category,
-    collections: [...drawing.collections],
+    collections: visibleCollectionIds
+      ? drawing.collections.filter((id) => visibleCollectionIds.has(id))
+      : [...drawing.collections],
     difficulty: drawing.difficulty,
     estimatedMinutes: drawing.estimatedMinutes,
+    verifiedMinutes: drawing.review.timeVerified
+      ? drawing.estimatedMinutes
+      : null,
     styles: [...drawing.styles],
     moods: [...drawing.moods],
     tags: [...drawing.tags],
@@ -266,27 +385,56 @@ export function toPublicDrawingCard(drawing: Drawing): PublicDrawingCard {
 
 export function toPublicDrawingCards(
   drawings: readonly Drawing[],
+  visibleCollectionIds?: ReadonlySet<string>,
 ): PublicDrawingCard[] {
-  return drawings.map(toPublicDrawingCard);
+  return drawings.map((drawing) =>
+    toPublicDrawingCard(drawing, visibleCollectionIds),
+  );
 }
 
 /**
  * Projects a drawing record into a client-safe detail payload without internal
  * editorial workflow metadata (`status`, `review`, `assetSource`, `editorialOrder`).
+ * When `visibleDrawingIds` / `visibleCollectionIds` are supplied, references to
+ * non-visible records are filtered out so draft IDs never leak to clients.
  */
-export function toPublicDrawingDetail(drawing: Drawing): PublicDrawingDetail {
+export function toPublicDrawingDetail(
+  drawing: Drawing,
+  options: {
+    visibleDrawingIds?: ReadonlySet<string>;
+    visibleCollectionIds?: ReadonlySet<string>;
+  } = {},
+): PublicDrawingDetail {
+  const { visibleDrawingIds, visibleCollectionIds } = options;
+
   return {
-    ...toPublicDrawingCard(drawing),
+    ...toPublicDrawingCard(drawing, visibleCollectionIds),
     aliases: [...drawing.aliases],
     startingShapes: [...drawing.startingShapes],
     outlineImage: drawing.outlineImage,
     instructions: drawing.instructions.map((step) => ({ ...step })),
     variations: [...drawing.variations],
     challenge: drawing.challenge,
-    relatedDrawingIds: [...drawing.relatedDrawingIds],
+    relatedDrawingIds: visibleDrawingIds
+      ? drawing.relatedDrawingIds.filter((id) => visibleDrawingIds.has(id))
+      : [...drawing.relatedDrawingIds],
     guideSlug: drawing.guideSlug,
-    verifiedMinutes: drawing.review.timeVerified
-      ? drawing.estimatedMinutes
-      : null,
   };
+}
+
+/**
+ * Batch projection that automatically constrains `relatedDrawingIds` to the
+ * provided visible drawing list and `collections` to `visibleCollectionIds`.
+ */
+export function toPublicDrawingDetails(
+  drawings: readonly Drawing[],
+  visibleCollectionIds?: ReadonlySet<string>,
+): PublicDrawingDetail[] {
+  const visibleDrawingIds = new Set(drawings.map((d) => d.id));
+  return drawings.map((drawing) =>
+    toPublicDrawingDetail(drawing, {
+      visibleDrawingIds,
+      visibleCollectionIds,
+    }),
+  );
 }

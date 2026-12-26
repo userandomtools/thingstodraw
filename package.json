@@ -5,9 +5,14 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:preview": "TTD_CONTENT_MODE=preview next build",
     "start": "next start",
+    "start:preview": "TTD_CONTENT_MODE=preview next start",
     "lint": "eslint",
     "validate:data": "node scripts/validate-data.mjs",
+    "validate:release": "node scripts/validate-data.mjs --strict-assets --release",
+    "import:batch": "node scripts/import-reviewed-batch.mjs",
+    "report:coverage": "node scripts/report-catalog-coverage.mjs",
     "test:readiness": "node scripts/test-production-readiness.mjs"
   },
   "dependencies": {

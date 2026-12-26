@@ -7,12 +7,22 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { getEnabledCategories } from "@/lib/categories";
+import { getVisibleCollections } from "@/lib/collections";
+import { resolveContentMode } from "@/lib/content-mode";
 import {
-  getHomepageSeedDrawings,
-  toPublicDrawingDetail,
+  buildRouteMetadata,
+  getCanonicalUrl,
+  getRouteDefinition,
+  isRouteIdLinkEnabled,
+  SITE_ORIGIN,
+} from "@/lib/route-registry";
+import {
+  getVisibleDrawings,
+  toCatalogIndexEntries,
 } from "@/lib/drawings";
 
-const PAGE_URL = "https://thingstodrawtoday.com/about";
+const ACTIVE_MODE = resolveContentMode();
+const PAGE_URL = getCanonicalUrl(getRouteDefinition("about"));
 const PAGE_TITLE = "About Things to Draw Today";
 const PAGE_DESCRIPTION =
   "Learn the purpose of ThingsToDrawToday.com and how our illustrated sketchbook prompts are organized for beginners and casual sketchers.";
@@ -20,25 +30,33 @@ const PAGE_DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
   description: PAGE_DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
-  robots: { index: false, follow: true },
+  ...buildRouteMetadata("about", ACTIVE_MODE),
 };
 
 const BREADCRUMB_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://thingstodrawtoday.com" },
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
     { "@type": "ListItem", position: 2, name: "About", item: PAGE_URL },
   ],
 };
 
 export default function AboutPage() {
+  const mode = resolveContentMode();
   const categories = getEnabledCategories();
-  const drawingDetails = getHomepageSeedDrawings().map(toPublicDrawingDetail);
+  const visibleCollectionIds = new Set(
+    getVisibleCollections(mode).map((c) => c.id),
+  );
+  const catalogIndex = toCatalogIndexEntries(
+    getVisibleDrawings(mode),
+    visibleCollectionIds,
+  );
   const categoryNames = Object.fromEntries(
     categories.map((c) => [c.id, c.name]),
   ) as Record<string, string>;
+
+  const showEditorialLink = isRouteIdLinkEnabled("editorial-approach", mode);
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
@@ -49,9 +67,10 @@ export default function AboutPage() {
         }}
       />
       <AppShell
-        drawings={drawingDetails}
+        catalogIndex={catalogIndex}
         categories={categories}
         categoryNames={categoryNames}
+        contentMode={mode}
       >
         <main id="main-content" className="flex-1 py-8 sm:py-12">
           <Container size="narrow" className="flex flex-col gap-6">
@@ -93,13 +112,15 @@ export default function AboutPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-4 text-sm font-extrabold text-teal">
-              <Link
-                href="/editorial-approach"
-                className="inline-flex items-center gap-1.5 underline underline-offset-4 [@media(hover:hover)]:hover:text-teal-hover"
-              >
-                <span>Read our editorial approach</span>
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
+              {showEditorialLink && (
+                <Link
+                  href="/editorial-approach"
+                  className="inline-flex items-center gap-1.5 underline underline-offset-4 [@media(hover:hover)]:hover:text-teal-hover"
+                >
+                  <span>Read our editorial approach</span>
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              )}
               <Link
                 href="/random-things-to-draw"
                 className="inline-flex items-center gap-1.5 underline underline-offset-4 [@media(hover:hover)]:hover:text-teal-hover"

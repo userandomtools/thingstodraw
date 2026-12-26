@@ -6,7 +6,6 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -15,11 +14,10 @@ import {
   readSavedDrawingIds,
   writeSavedDrawingIds,
 } from "@/lib/saved-drawings";
-import type { PublicDrawingCard } from "@/types/content";
+import type { CatalogIndexEntry } from "@/types/content";
 
 interface SavedDrawingsContextValue {
   savedIds: readonly string[];
-  savedDrawings: readonly PublicDrawingCard[];
   storageAvailable: boolean;
   isHydrated: boolean;
   isSaved: (drawingId: string) => boolean;
@@ -43,7 +41,11 @@ export function useSavedDrawings(): SavedDrawingsContextValue {
 }
 
 export interface SavedDrawingsProviderProps {
-  drawings: readonly PublicDrawingCard[];
+  /**
+   * Compact catalog index covering ALL eligible IDs across page boundaries so
+   * saved IDs beyond page one are preserved instead of pruned.
+   */
+  catalogIndex: readonly CatalogIndexEntry[];
   children: ReactNode;
 }
 
@@ -53,23 +55,21 @@ export interface SavedDrawingsProviderProps {
  * and announces changes via a polite live region.
  */
 export function SavedDrawingsProvider({
-  drawings,
+  catalogIndex,
   children,
 }: SavedDrawingsProviderProps) {
   const [savedIds, setSavedIds] = useState<string[]>([]);
   const [storageAvailable, setStorageAvailable] = useState(true);
   const [isHydrated, setIsHydrated] = useState(false);
   const [announcement, setAnnouncement] = useState("");
-  const lastAnnouncementRef = useRef(0);
 
   const byId = useMemo(
-    () => new Map(drawings.map((d) => [d.id, d])),
-    [drawings],
+    () => new Map(catalogIndex.map((d) => [d.id, d])),
+    [catalogIndex],
   );
   const validIds = useMemo(() => new Set(byId.keys()), [byId]);
 
   const announce = useCallback((message: string) => {
-    lastAnnouncementRef.current += 1;
     setAnnouncement("");
     requestAnimationFrame(() => setAnnouncement(message));
   }, []);
@@ -80,7 +80,6 @@ export function SavedDrawingsProvider({
     setStorageAvailable(result.available);
     setIsHydrated(true);
 
-    // Prune stale/removed IDs from storage if any were filtered out
     if (result.available) {
       const raw = readSavedDrawingIds();
       if (raw.ids.length !== result.ids.length) {
@@ -152,18 +151,9 @@ export function SavedDrawingsProvider({
     [savedSet],
   );
 
-  const savedDrawings = useMemo(
-    () =>
-      savedIds
-        .map((id) => byId.get(id))
-        .filter((item): item is PublicDrawingCard => Boolean(item)),
-    [byId, savedIds],
-  );
-
   const value = useMemo<SavedDrawingsContextValue>(
     () => ({
       savedIds,
-      savedDrawings,
       storageAvailable,
       isHydrated,
       isSaved,
@@ -176,7 +166,6 @@ export function SavedDrawingsProvider({
       isHydrated,
       isSaved,
       removeSaved,
-      savedDrawings,
       savedIds,
       storageAvailable,
       toggleSaved,

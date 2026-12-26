@@ -4,29 +4,43 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import { DrawingCard } from "@/components/drawings/drawing-card";
 import { SaveDrawingButton } from "@/components/drawings/save-drawing-button";
+import { Button } from "@/components/ui/button";
+import { fetchDrawingBatch } from "@/lib/drawing-client-cache";
 import { searchDrawings } from "@/lib/search";
-import type { Category, PublicDrawingDetail } from "@/types/content";
+import type {
+  CatalogIndexEntry,
+  Category,
+  PublicDrawingCard,
+} from "@/types/content";
 
 export interface SearchDialogProps {
   open: boolean;
-  drawings: readonly PublicDrawingDetail[];
+  catalogIndex: readonly CatalogIndexEntry[];
   categories: readonly Category[];
   onOpenDrawing: (drawingId: string) => void;
   onClose: () => void;
 }
 
+const MAX_HYDRATED_RESULTS = 12;
+
 /**
- * Accessible header-triggered search dialog powered strictly by the local
- * drawing database. Does not create indexable search URLs.
+ * Accessible header-triggered search dialog powered by the compact local
+ * catalog index. Hydrates matched drawing cards on demand via the cached
+ * batch endpoint without shipping full lesson payloads on initial load.
  */
 export function SearchDialog({
   open,
-  drawings,
+  catalogIndex,
   categories,
   onOpenDrawing,
   onClose,
 }: SearchDialogProps) {
   const [query, setQuery] = useState("");
+  const [hydratedCards, setHydratedCards] = useState<PublicDrawingCard[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [retryToken, setRetryToken] = useState(0);
+
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const titleId = useId();
@@ -54,10 +68,43 @@ export function SearchDialog({
   }, [open]);
 
   const trimmed = query.trim();
-  const results = useMemo(
-    () => searchDrawings(drawings, categories, query),
-    [categories, drawings, query],
+  const matchedEntries = useMemo(
+    () => searchDrawings(catalogIndex, categories, query),
+    [catalogIndex, categories, query],
   );
+  const matchedIds = useMemo(
+    () => matchedEntries.slice(0, MAX_HYDRATED_RESULTS).map((e) => e.id),
+    [matchedEntries],
+  );
+  const matchedKey = matchedIds.join(",");
+
+  useEffect(() => {
+    if (!open || matchedIds.length === 0) {
+      setHydratedCards([]);
+      setIsLoading(false);
+      setLoadError(null);
+      return;
+    }
+
+    const controller = new AbortController();
+    setIsLoading(true);
+    setLoadError(null);
+
+    fetchDrawingBatch(matchedIds, controller.signal)
+      .then((items) => {
+        if (controller.signal.aborted) return;
+        setHydratedCards(items);
+        setIsLoading(false);
+      })
+      .catch((err) => {
+        if (controller.signal.aborted || err?.name === "AbortError") return;
+        setIsLoading(false);
+        setLoadError("Could not load matching drawing cards right now.");
+      });
+
+    return () => controller.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, matchedKey, retryToken]);
 
   return (
     <dialog
@@ -132,12 +179,28 @@ export function SearchDialog({
           >
             {trimmed.length === 0
               ? "Search by title, alias, category, tag, or style."
-              : `${results.length} ${results.length === 1 ? "drawing matches" : "drawings match"} “${trimmed}”`}
+              : `${matchedEntries.length} ${matchedEntries.length === 1 ? "drawing matches" : "drawings match"} “${trimmed}”`}
           </p>
         </div>
 
         <div className="flex flex-1 flex-col gap-5 p-4 sm:p-6">
-          {trimmed.length === 0 || results.length === 0 ? (
+          {loadError && (
+            <div
+              role="alert"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-button border border-border bg-yellow/35 px-3.5 py-2.5 text-sm text-ink"
+            >
+              <span>{loadError}</span>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setRetryToken((t) => t + 1)}
+              >
+                Retry
+              </Button>
+            </div>
+          )}
+
+          {trimmed.length === 0 || matchedEntries.length === 0 ? (
             <div className="flex flex-col gap-4">
               {trimmed.length > 0 && (
                 <p className="rounded-card border border-border bg-surface px-4 py-4 text-sm text-ink-secondary">
@@ -168,12 +231,19 @@ export function SearchDialog({
                 </div>
               </div>
             </div>
+          ) : isLoading && hydratedCards.length === 0 ? (
+            <p
+              role="status"
+              className="py-6 text-center text-sm font-medium text-ink-secondary"
+            >
+              Loading matching drawings…
+            </p>
           ) : (
             <ul
               role="list"
               className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3 sm:gap-4"
             >
-              {results.map((drawing) => (
+              {hydratedCards.map((drawing) => (
                 <li key={drawing.id} className="min-w-0">
                   <DrawingCard
                     drawing={drawing}

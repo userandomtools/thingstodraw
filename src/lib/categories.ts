@@ -1,7 +1,8 @@
 import categoriesRaw from "@/data/categories.json";
 import { categoryListSchema } from "@/schemas/category.schema";
 import type { Category, CategoryId, Drawing } from "@/types/content";
-import { getDrawingById } from "./drawings";
+import type { ContentMode } from "./content-mode";
+import { getVisibleDrawings } from "./drawings";
 
 function loadValidatedCategories(): readonly Category[] {
   const parsed = categoryListSchema.parse(categoriesRaw);
@@ -44,6 +45,11 @@ export function getCategoryBySlug(slug: string): Category | undefined {
 
 export function getCategoryThumbnailDrawing(
   category: Category,
+  mode?: ContentMode,
 ): Drawing | undefined {
-  return getDrawingById(category.thumbnailDrawingId);
+  const visible = getVisibleDrawings(mode);
+  return (
+    visible.find((d) => d.id === category.thumbnailDrawingId) ??
+    visible.find((d) => d.category === category.id)
+  );
 }

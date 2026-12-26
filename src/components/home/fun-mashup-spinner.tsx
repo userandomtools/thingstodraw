@@ -59,8 +59,13 @@ export function FunMashupSpinner({ drawings }: FunMashupSpinnerProps) {
   const { openDrawing } = useDrawingDialog();
   const [index, setIndex] = useState(0);
   const byId = new Map(drawings.map((d) => [d.id, d]));
+  const availableMashups = MASHUPS.filter(
+    (item) => byId.has(item.firstId) && byId.has(item.secondId),
+  );
 
-  const current = MASHUPS[index % MASHUPS.length];
+  if (availableMashups.length === 0) return null;
+
+  const current = availableMashups[index % availableMashups.length];
   const first = byId.get(current.firstId);
   const second = byId.get(current.secondId);
 
@@ -115,7 +120,9 @@ export function FunMashupSpinner({ drawings }: FunMashupSpinnerProps) {
             variant="primary"
             size="md"
             leftIcon={<Shuffle className="size-4" />}
-            onClick={() => setIndex((prev) => (prev + 1) % MASHUPS.length)}
+            onClick={() =>
+              setIndex((prev) => (prev + 1) % availableMashups.length)
+            }
           >
             Spin Another Combo
           </Button>

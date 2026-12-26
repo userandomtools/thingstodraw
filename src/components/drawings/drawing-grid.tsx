@@ -10,6 +10,7 @@ export interface DrawingGridProps {
   renderSaveSlot?: (drawing: PublicDrawingCard) => ReactNode;
   eagerCount?: number;
   className?: string;
+  itemClassName?: (index: number) => string | undefined;
 }
 
 /**
@@ -23,6 +24,7 @@ export function DrawingGrid({
   renderSaveSlot,
   eagerCount = 0,
   className,
+  itemClassName,
 }: DrawingGridProps) {
   return (
     <ul
@@ -33,7 +35,7 @@ export function DrawingGrid({
       )}
     >
       {drawings.map((drawing, index) => (
-        <li key={drawing.id} className="min-w-0">
+        <li key={drawing.id} className={cn("min-w-0", itemClassName?.(index))}>
           <DrawingCard
             drawing={drawing}
             categoryName={categoryNames?.[drawing.category]}

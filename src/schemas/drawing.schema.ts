@@ -56,9 +56,18 @@ export const drawingImageSchema = z
       .string()
       .trim()
       .min(1, "Image src must not be empty")
-      .refine((value) => value.startsWith("/images/"), {
-        message: "Image src must start with /images/",
-      }),
+      .refine(
+        (value) =>
+          value.startsWith("/images/") &&
+          !value.includes("..") &&
+          !value.includes("\\") &&
+          !value.includes("?") &&
+          !value.includes("#"),
+        {
+          message:
+            "Image src must be a clean /images/ path without traversal or query strings",
+        },
+      ),
     alt: nonEmptyText("Image alt text"),
     width: z.number().int().positive("Image width must be a positive integer"),
     height: z
@@ -157,6 +166,40 @@ export const drawingSchema = z
         code: "custom",
         path: ["collections"],
         message: `Drawing "${drawing.id}" contains duplicate collection ids`,
+      });
+    }
+
+    if (new Set(drawing.styles).size !== drawing.styles.length) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["styles"],
+        message: `Drawing "${drawing.id}" contains duplicate styles`,
+      });
+    }
+
+    if (new Set(drawing.moods).size !== drawing.moods.length) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["moods"],
+        message: `Drawing "${drawing.id}" contains duplicate moods`,
+      });
+    }
+
+    if (new Set(drawing.tags).size !== drawing.tags.length) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["tags"],
+        message: `Drawing "${drawing.id}" contains duplicate tags`,
+      });
+    }
+
+    if (
+      new Set(drawing.startingShapes).size !== drawing.startingShapes.length
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["startingShapes"],
+        message: `Drawing "${drawing.id}" contains duplicate startingShapes`,
       });
     }
 

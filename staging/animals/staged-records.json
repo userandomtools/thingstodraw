@@ -1,0 +1,76 @@
+[
+  {
+    "id": "loaf-rabbit",
+    "slug": "loaf-rabbit",
+    "title": "Loaf Rabbit",
+    "shortTitle": "Loaf Rabbit",
+    "description": "Draw a round little rabbit tucked neatly into a cozy loaf pose with its ears resting back.",
+    "category": "animals",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": ["doodle", "colored-pencil"],
+    "moods": ["calm", "cozy"],
+    "tags": ["rabbit", "bunny", "pet", "animal", "cute", "loaf"],
+    "aliases": ["bunny loaf", "sitting bunny", "round rabbit"],
+    "startingShapes": ["oval", "circle", "teardrop"],
+    "image": {
+      "src": "/images/drawings/animals/loaf-rabbit.webp",
+      "alt": "Warm cream rabbit tucked in a compact loaf pose facing right with long rounded peach-lined ears folded back, closed smiling eyes, pink nose, coral blush cheeks, and a small fluffy tail",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Start with one wide plump oval for the loaf body, then overlap a smaller round circle on the right edge for the head.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the loaf body",
+        "description": "Sketch a wide horizontal oval flattened softly along the bottom edge so the rabbit rests solidly on the page.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Add the head and cheeks",
+        "description": "Overlap a smaller rounded circle onto the right side of the body, nudging the chin slightly forward.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Place the folded ears",
+        "description": "Attach two long rounded teardrop ears along the top of the head angled backward parallel to the back curve.",
+        "image": null
+      },
+      {
+        "step": 4,
+        "title": "Add the face and fluffy tail",
+        "description": "Draw closed upward-curved eyes, a tiny pink Y-shaped nose with smile, soft coral blush cheeks, and a small scalloped puff tail on the left rear edge.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Tilt one ear straight up while keeping the other folded back.",
+      "Add soft light-gray or coral-spotted patches across the back."
+    ],
+    "challenge": "Sketch the same loaf rabbit facing left using only three main shapes before adding the face.",
+    "relatedDrawingIds": ["sleepy-tabby-cat", "happy-ghost", "pocket-dragon"],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 10,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  }
+]

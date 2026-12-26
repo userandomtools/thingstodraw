@@ -44,7 +44,13 @@
       {
         "step": 4,
         "title": "Draw the daisy",
-        "description": "Place a small circle on the front center and ring it with rounded petals.",
+        "description": "Place a small yellow circle on the front center and ring it with eight rounded cream petals.",
+        "image": null
+      },
+      {
+        "step": 5,
+        "title": "Add saucer and steam",
+        "description": "Set the cup inside a wide tilted oval saucer, fill the top with warm tea, and float two curly steam lines above the rim.",
         "image": null
       }
     ],

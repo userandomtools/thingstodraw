@@ -8,11 +8,12 @@ import { cn } from "@/lib/cn";
 import {
   FEATURE_FLAGS,
   HEADER_CTA,
-  getActiveNavItems,
+  type NavLinkItem,
 } from "@/lib/navigation";
 import { BrandMark } from "./brand-mark";
 
 export interface SiteHeaderProps {
+  navItems?: readonly NavLinkItem[];
   savedCount?: number;
   onOpenSearch?: () => void;
   onOpenSaved?: () => void;
@@ -24,6 +25,7 @@ export interface SiteHeaderProps {
  * accessible mobile menu.
  */
 export function SiteHeader({
+  navItems = [],
   savedCount = 0,
   onOpenSearch,
   onOpenSaved,
@@ -33,8 +35,6 @@ export function SiteHeader({
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const wasOpenRef = useRef(false);
-
-  const navItems = getActiveNavItems();
 
   useEffect(() => {
     if (menuOpen) {

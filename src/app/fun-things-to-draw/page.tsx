@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Sparkles, Users } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Sparkles, User, Users } from "lucide-react";
 import {
   CollectionLinksRow,
   type RelatedCollectionLink,
@@ -16,30 +17,44 @@ import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getEnabledCategories } from "@/lib/categories";
-import { getAllChallenges } from "@/lib/challenges";
+import { filterVisibleChallenges, getAllChallenges } from "@/lib/challenges";
+import { getVisibleCollections } from "@/lib/collections";
+import { resolveContentMode } from "@/lib/content-mode";
 import {
-  getHomepageSeedDrawings,
-  toPublicDrawingCard,
-  toPublicDrawingDetail,
+  FUN_GAMES,
+  ODD_COMBO_COLUMNS,
+  ONE_LINE_FUN_CHALLENGES,
+} from "@/lib/fun-games";
+import {
+  buildRouteMetadata,
+  getCanonicalUrl,
+  getRouteDefinition,
+  isHrefEnabled,
+  SITE_NAME,
+  SITE_ORIGIN,
+} from "@/lib/route-registry";
+import {
+  getVisibleDrawings,
+  toCatalogIndexEntries,
+  toPublicDrawingCards,
 } from "@/lib/drawings";
 import type { PublicDrawingCard } from "@/types/content";
 
-const PAGE_URL = "https://thingstodrawtoday.com/fun-things-to-draw";
-const PAGE_TITLE =
-  "Fun Things to Draw – Playful Prompts, Combos & Drawing Games";
+const ACTIVE_MODE = resolveContentMode();
+const PAGE_URL = getCanonicalUrl(getRouteDefinition("fun-things-to-draw"));
+const PAGE_TITLE = "Fun Things to Draw – Sketch Games and Funny Combinations";
 const PAGE_DESCRIPTION =
-  "Spark creative play with two-object drawing mashups, tiny creature formulas, one-line challenges, and screen-free drawing games for two people.";
+  "Invent a cloud pet, trade a drawing with a friend or turn an ordinary object into a character.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
   description: PAGE_DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
-  robots: { index: false, follow: true },
+  ...buildRouteMetadata("fun-things-to-draw", ACTIVE_MODE),
   openGraph: {
     type: "website",
     locale: "en_US",
     url: PAGE_URL,
-    siteName: "Things to Draw Today",
+    siteName: SITE_NAME,
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     images: [{ url: "/images/branding/og-image.png", width: 1200, height: 630 }],
@@ -50,42 +65,20 @@ const BREADCRUMB_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://thingstodrawtoday.com/" },
-    { "@type": "ListItem", position: 2, name: "Fun Things to Draw", item: PAGE_URL },
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Fun Things to Draw",
+      item: PAGE_URL,
+    },
   ],
 };
-
-const TWO_PLAYER_GAMES = [
-  {
-    title: "Fold-and-Pass Creature",
-    rule: "Fold paper into thirds. Person 1 draws a head and neck marks; Person 2 draws the body; Person 1 finishes the feet and unfolds the reveal.",
-  },
-  {
-    title: "One-Shape Relay",
-    rule: "Start with one squiggle or oval. Take turns adding a single line or shape until both players agree the doodle is finished.",
-  },
-  {
-    title: "Blind Swap Sketch",
-    rule: "Describe an everyday object out loud using only basic shapes while your partner draws it without naming the object.",
-  },
-] as const;
-
-const ONE_LINE_CHALLENGES = [
-  "Trace a sleepy cat curled into one continuous spiral.",
-  "Draw a teacup and steam curl without lifting your pencil.",
-  "Sketch a mushroom cap, stem, and grass tufts in a single path.",
-] as const;
-
-const PERSONALITY_OBJECTS = [
-  "Give a short yellow pencil sleepy eyebrows and a tired sigh.",
-  "Draw a teacup pretending to be a royal teapot with a tiny crown.",
-  "Give a folded paper airplane determined eyes racing toward a star.",
-] as const;
 
 const RELATED_LINKS: readonly RelatedCollectionLink[] = [
   {
     title: "Things to Draw When Bored",
-    description: "Quick pace-based prompts when you want an instant start.",
+    description: "Quick solo tasks with exact first marks and finish cues.",
     href: "/things-to-draw-when-bored",
     tone: "mint",
   },
@@ -104,17 +97,28 @@ const RELATED_LINKS: readonly RelatedCollectionLink[] = [
 ];
 
 export default function FunThingsToDrawPage() {
+  const mode = resolveContentMode();
   const categories = getEnabledCategories();
-  const rawDrawings = getHomepageSeedDrawings();
-  const rawChallenges = getAllChallenges();
-  const drawingDetails = rawDrawings.map(toPublicDrawingDetail);
-  const drawingCards = rawDrawings.map(toPublicDrawingCard);
+  const rawDrawings = getVisibleDrawings(mode);
+  const visibleDrawingIds = new Set(rawDrawings.map((d) => d.id));
+  const visibleCollectionIds = new Set(
+    getVisibleCollections(mode).map((c) => c.id),
+  );
+  const rawChallenges = filterVisibleChallenges(
+    getAllChallenges(),
+    visibleDrawingIds,
+  );
+  const catalogIndex = toCatalogIndexEntries(rawDrawings, visibleCollectionIds);
+  const drawingCards = toPublicDrawingCards(rawDrawings, visibleCollectionIds);
   const cardById = new Map<string, PublicDrawingCard>(
     drawingCards.map((c) => [c.id, c]),
   );
   const categoryNames = Object.fromEntries(
     categories.map((c) => [c.id, c.name]),
   ) as Record<string, string>;
+
+  const soloGames = FUN_GAMES.filter((g) => g.mode === "solo");
+  const twoPlayerGames = FUN_GAMES.filter((g) => g.mode === "two-player");
 
   const challengeItems: FiveMinuteChallengeItem[] = rawChallenges
     .map((challenge) => {
@@ -140,13 +144,17 @@ export default function FunThingsToDrawPage() {
       </a>
 
       <AppShell
-        drawings={drawingDetails}
+        catalogIndex={catalogIndex}
         categories={categories}
         categoryNames={categoryNames}
+        contentMode={mode}
       >
         <main id="main-content" className="flex flex-1 flex-col">
-          {/* 1–3. Featured playful combo spinner */}
-          <section className="border-b border-border bg-yellow/25 py-6 sm:py-10">
+          {/* 1. Intro & playful mashup spinner */}
+          <section
+            id="fun-intro"
+            className="border-b border-border bg-yellow/25 py-6 sm:py-10"
+          >
             <Container className="flex flex-col gap-5">
               <PageBreadcrumbs
                 items={[
@@ -155,70 +163,93 @@ export default function FunThingsToDrawPage() {
                 ]}
               />
               <div className="flex flex-col gap-2">
-                <Badge variant="mint" size="sm" className="w-fit">
-                  Draft Collection · Creative Play
+                <Badge variant="yellow" size="sm" className="w-fit">
+                  {FUN_GAMES.length} sketch games · {soloGames.length} solo,{" "}
+                  {twoPlayerGames.length} two-player
                 </Badge>
                 <h1 className="font-display font-extrabold text-ink">
                   Fun Things to Draw
                 </h1>
                 <p className="max-w-[56ch] text-base leading-6 font-medium text-ink-secondary sm:text-lg sm:leading-7">
-                  Combine two unexpected subjects, invent tiny creatures, or
-                  play quick pen-and-paper games with a friend.
+                  Invent a cloud pet, trade a drawing with a friend, or turn an
+                  ordinary object into a character using playful rules.
                 </p>
+                {isHrefEnabled("/things-to-draw-when-bored", mode) && (
+                  <Link
+                    href="/things-to-draw-when-bored"
+                    className="inline-flex w-fit min-h-9 items-center gap-1.5 text-sm font-extrabold text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-teal-hover"
+                  >
+                    <span>Need quick solo sketches instead? Open Bored</span>
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
+                )}
               </div>
 
               <FunMashupSpinner drawings={drawingCards} />
             </Container>
           </section>
 
-          {/* 4. Invent a tiny creature */}
-          <section className="py-[var(--section-space)]">
+          {/* 2. Solo games */}
+          <section
+            id="solo-games"
+            aria-labelledby="solo-games-heading"
+            className="py-[var(--section-space)]"
+          >
             <Container className="flex flex-col gap-6">
               <SectionHeading
                 level={2}
-                title="Invent a Tiny Creature"
-                description="Mix one pick from each column to design an original sketchbook character."
+                id="solo-games-heading"
+                eyebrow={
+                  <Badge
+                    variant="mint"
+                    icon={<User className="size-3.5" aria-hidden="true" />}
+                  >
+                    Solo Games
+                  </Badge>
+                }
+                title="Solo games"
+                description="Three playful character-building prompts you can run on any open margin."
               />
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="rounded-card-lg border border-border bg-mint/45 p-5">
-                  <h3 className="mb-2 font-display text-sm font-extrabold tracking-[0.04em] text-teal uppercase">
-                    1. Pick a Body Shape
-                  </h3>
-                  <ul className="flex flex-col gap-1.5 text-sm font-semibold text-ink">
-                    <li>Plump pear</li>
-                    <li>Floating arch</li>
-                    <li>Wide oval bean</li>
-                  </ul>
-                </div>
-                <div className="rounded-card-lg border border-border bg-coral/30 p-5">
-                  <h3 className="mb-2 font-display text-sm font-extrabold tracking-[0.04em] text-ink uppercase">
-                    2. Add One Feature
-                  </h3>
-                  <ul className="flex flex-col gap-1.5 text-sm font-semibold text-ink">
-                    <li>Stubby dragon wings</li>
-                    <li>Oversized mushroom cap</li>
-                    <li>Curled tabby tail</li>
-                  </ul>
-                </div>
-                <div className="rounded-card-lg border border-border bg-lavender/65 p-5">
-                  <h3 className="mb-2 font-display text-sm font-extrabold tracking-[0.04em] text-ink uppercase">
-                    3. Give It a Prop
-                  </h3>
-                  <ul className="flex flex-col gap-1.5 text-sm font-semibold text-ink">
-                    <li>Tiny daisy teacup</li>
-                    <li>Short yellow pencil</li>
-                    <li>Orbiting yellow star</li>
-                  </ul>
-                </div>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                {soloGames.map((game) => (
+                  <article
+                    key={game.id}
+                    className="flex flex-col gap-2.5 rounded-card-lg border border-border bg-surface p-5 shadow-subtle"
+                  >
+                    <Badge variant="mint" size="sm" className="w-fit">
+                      {game.participants}
+                    </Badge>
+                    <h3 className="font-display text-lg leading-6 font-extrabold text-ink">
+                      {game.title}
+                    </h3>
+                    <p className="text-sm leading-5 text-ink-secondary">
+                      <span className="font-bold text-ink">Rules:</span>{" "}
+                      {game.rules}
+                    </p>
+                    <p className="text-sm leading-5 text-ink-secondary">
+                      <span className="font-bold text-ink">Stop when:</span>{" "}
+                      {game.stoppingPoint}
+                    </p>
+                    <p className="mt-auto rounded-button bg-mint/45 px-3 py-2 text-xs leading-5 text-ink">
+                      <span className="font-bold">Example result:</span>{" "}
+                      {game.workedResult}
+                    </p>
+                  </article>
+                ))}
               </div>
             </Container>
           </section>
 
-          {/* 5. Drawing games for two people */}
-          <section className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]">
+          {/* 3. Two-player swaps */}
+          <section
+            id="two-player-swaps"
+            aria-labelledby="two-player-swaps-heading"
+            className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]"
+          >
             <Container className="flex flex-col gap-6">
               <SectionHeading
                 level={2}
+                id="two-player-swaps-heading"
                 eyebrow={
                   <Badge
                     variant="lavender"
@@ -227,20 +258,32 @@ export default function FunThingsToDrawPage() {
                     Two Players
                   </Badge>
                 }
-                title="Drawing Games for Two People"
-                description="All you need is one sheet of paper and two pencils."
+                title="Two-player swaps"
+                description="Grab one sheet of paper each (or fold one sheet into thirds) and trade half-finished doodles."
               />
               <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                {TWO_PLAYER_GAMES.map((game) => (
+                {twoPlayerGames.map((game) => (
                   <article
-                    key={game.title}
-                    className="flex flex-col gap-2 rounded-card-lg border border-border bg-surface p-5 shadow-subtle"
+                    key={game.id}
+                    className="flex flex-col gap-2.5 rounded-card-lg border border-border bg-surface p-5 shadow-subtle"
                   >
-                    <h3 className="font-display text-lg font-extrabold text-ink">
+                    <Badge variant="lavender" size="sm" className="w-fit">
+                      {game.participants}
+                    </Badge>
+                    <h3 className="font-display text-lg leading-6 font-extrabold text-ink">
                       {game.title}
                     </h3>
-                    <p className="text-sm leading-6 text-ink-secondary">
-                      {game.rule}
+                    <p className="text-sm leading-5 text-ink-secondary">
+                      <span className="font-bold text-ink">Rules:</span>{" "}
+                      {game.rules}
+                    </p>
+                    <p className="text-sm leading-5 text-ink-secondary">
+                      <span className="font-bold text-ink">Stop when:</span>{" "}
+                      {game.stoppingPoint}
+                    </p>
+                    <p className="mt-auto rounded-button bg-lavender/60 px-3 py-2 text-xs leading-5 text-ink">
+                      <span className="font-bold">Example result:</span>{" "}
+                      {game.workedResult}
                     </p>
                   </article>
                 ))}
@@ -248,51 +291,113 @@ export default function FunThingsToDrawPage() {
             </Container>
           </section>
 
-          {/* 6–7. One-line challenges & objects with personality */}
-          <section className="border-t border-border py-[var(--section-space)]">
-            <Container className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              <div className="flex flex-col gap-3 rounded-card-lg border border-border bg-surface p-5 shadow-subtle sm:p-6">
-                <h2 className="font-display text-xl font-extrabold text-ink">
-                  One-Line Drawing Challenges
-                </h2>
-                <ul className="flex flex-col gap-2.5 text-sm leading-6 text-ink-secondary">
-                  {ONE_LINE_CHALLENGES.map((line) => (
-                    <li key={line} className="flex items-start gap-2">
-                      <Sparkles className="mt-1 size-4 shrink-0 text-teal" aria-hidden="true" />
-                      <span>{line}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          {/* 4. One-line challenges */}
+          <section
+            id="one-line-challenges"
+            aria-labelledby="one-line-challenges-heading"
+            className="border-t border-border py-[var(--section-space)]"
+          >
+            <Container className="flex flex-col gap-6">
+              <SectionHeading
+                level={2}
+                id="one-line-challenges-heading"
+                title="One-line challenges"
+                description="Keep your pencil tip touching the paper from start to finish."
+              />
+              <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                {ONE_LINE_FUN_CHALLENGES.map((item) => (
+                  <li
+                    key={item.id}
+                    className="flex flex-col gap-2 rounded-card-lg border border-border bg-surface p-5 shadow-subtle"
+                  >
+                    <Sparkles
+                      className="size-5 text-teal"
+                      aria-hidden="true"
+                    />
+                    <p className="text-sm leading-6 font-bold text-ink">
+                      {item.prompt}
+                    </p>
+                    <p className="text-xs leading-5 text-ink-secondary">
+                      {item.stop}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </Container>
+          </section>
 
-              <div className="flex flex-col gap-3 rounded-card-lg border border-border bg-surface p-5 shadow-subtle sm:p-6">
-                <h2 className="font-display text-xl font-extrabold text-ink">
-                  Draw an Object With a Personality
-                </h2>
-                <ul className="flex flex-col gap-2.5 text-sm leading-6 text-ink-secondary">
-                  {PERSONALITY_OBJECTS.map((line) => (
-                    <li key={line} className="flex items-start gap-2">
-                      <Sparkles className="mt-1 size-4 shrink-0 text-teal" aria-hidden="true" />
-                      <span>{line}</span>
-                    </li>
-                  ))}
-                </ul>
+          {/* 5. Odd combinations */}
+          <section
+            id="odd-combinations"
+            aria-labelledby="odd-combinations-heading"
+            className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]"
+          >
+            <Container className="flex flex-col gap-6">
+              <SectionHeading
+                level={2}
+                id="odd-combinations-heading"
+                title="Odd combinations"
+                description="Mix one pick from each column to invent a cloud pet or unusual mashup."
+              />
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div className="rounded-card-lg border border-border bg-mint/45 p-5">
+                  <h3 className="mb-2 font-display text-sm font-extrabold tracking-[0.04em] text-teal uppercase">
+                    1. Pick a Body Shape
+                  </h3>
+                  <ul className="flex flex-col gap-1.5 text-sm font-semibold text-ink">
+                    {ODD_COMBO_COLUMNS.bodies.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="rounded-card-lg border border-border bg-coral/30 p-5">
+                  <h3 className="mb-2 font-display text-sm font-extrabold tracking-[0.04em] text-ink uppercase">
+                    2. Add One Feature
+                  </h3>
+                  <ul className="flex flex-col gap-1.5 text-sm font-semibold text-ink">
+                    {ODD_COMBO_COLUMNS.features.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="rounded-card-lg border border-border bg-lavender/65 p-5">
+                  <h3 className="mb-2 font-display text-sm font-extrabold tracking-[0.04em] text-ink uppercase">
+                    3. Give It a Prop
+                  </h3>
+                  <ul className="flex flex-col gap-1.5 text-sm font-semibold text-ink">
+                    {ODD_COMBO_COLUMNS.props.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </Container>
           </section>
 
-          {/* 8. Random fun challenge */}
+          {/* 6. Five-minute challenge */}
           {challengeItems.length > 0 && (
-            <div className="border-t border-border bg-paper-muted/45">
+            <div id="fun-challenges" className="border-t border-border">
               <FiveMinuteChallenge items={challengeItems} />
             </div>
           )}
 
-          {/* 9. Related collections */}
-          <section className="border-t border-border py-[var(--section-space)]">
+          {/* 7. Related collections */}
+          <section
+            id="related-collections"
+            aria-labelledby="related-collections-heading"
+            className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]"
+          >
             <Container className="flex flex-col gap-5">
-              <SectionHeading level={2} title="Related Collections" />
-              <CollectionLinksRow links={RELATED_LINKS} />
+              <SectionHeading
+                level={2}
+                id="related-collections-heading"
+                title="Related Collections"
+              />
+              <CollectionLinksRow
+                links={RELATED_LINKS.filter((item) =>
+                  isHrefEnabled(item.href, mode),
+                )}
+              />
             </Container>
           </section>
         </main>

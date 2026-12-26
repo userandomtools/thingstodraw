@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight, Dices, Shuffle } from "lucide-react";
 import { useDrawingDialog } from "@/components/drawings/drawing-dialog-provider";
@@ -8,41 +8,61 @@ import { GeneratorFiltersControl } from "@/components/generator/generator-filter
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import {
+  fetchDrawingDetail,
+  getCachedDrawingDetail,
+  seedDrawingCache,
+} from "@/lib/drawing-client-cache";
+import {
   EMPTY_GENERATOR_FILTERS,
+  cloneFilters,
   countActiveFilters,
   createInitialGeneratorState,
   filterGeneratorDrawings,
   getAvailableFilterOptions,
+  getFilterKey,
   rollNextDrawing,
   rollSurpriseDrawing,
   stepBackHistory,
   type GeneratorFilters,
 } from "@/lib/generator";
-import type { Category, PublicDrawingDetail } from "@/types/content";
+import type {
+  CatalogIndexEntry,
+  Category,
+  DrawingImage,
+  PublicDrawingDetail,
+} from "@/types/content";
 import { DrawingResultCard } from "./drawing-result-card";
 import { HeroIntroduction } from "./hero-introduction";
 
 export interface HomeHeroProps {
   title: string;
   description: string;
-  drawings: readonly PublicDrawingDetail[];
+  catalogIndex: readonly CatalogIndexEntry[];
+  initialDrawing: PublicDrawingDetail | null;
+  categoryThumbnails: Readonly<Record<string, DrawingImage>>;
   categories: readonly Category[];
   defaultDrawingId: string;
+  requireVerifiedTime?: boolean;
 }
 
 /**
- * Image-first homepage hero with integrated Roll a Drawing generator.
- * Server-renders the default drawing immediately so useful content works even
- * without JavaScript. Mobile orders H1 -> supporting copy -> illustration ->
- * primary roll button -> filters -> Browse Ideas link.
+ * Image-first homepage hero with integrated Roll a Drawing generator backed by
+ * the compact `catalogIndex` and on-demand cached detail fetching. Keeps old
+ * content visible while the next drawing loads, aborts stale requests, offers
+ * retry on failure, and preserves focus on the Roll button.
  */
 export function HomeHero({
   title,
   description,
-  drawings,
+  catalogIndex,
+  initialDrawing,
+  categoryThumbnails,
   categories,
   defaultDrawingId,
+  requireVerifiedTime = false,
 }: HomeHeroProps) {
+  if (initialDrawing) seedDrawingCache([initialDrawing]);
+
   const { openDrawing } = useDrawingDialog();
   const [filters, setFilters] = useState<GeneratorFilters>(
     EMPTY_GENERATOR_FILTERS,
@@ -50,13 +70,22 @@ export function HomeHero({
   const [state, setState] = useState(() =>
     createInitialGeneratorState(defaultDrawingId),
   );
+  const [displayedDrawing, setDisplayedDrawing] =
+    useState<PublicDrawingDetail | null>(initialDrawing);
+  const [isLoading, setIsLoading] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [pendingRetryId, setPendingRetryId] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState("");
   const [diceSpinKey, setDiceSpinKey] = useState(0);
   const rollButtonRef = useRef<HTMLButtonElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const reqSeqRef = useRef(0);
 
-  const byId = useMemo(
-    () => new Map(drawings.map((d) => [d.id, d])),
-    [drawings],
+  useEffect(() => () => abortRef.current?.abort(), []);
+
+  const indexById = useMemo(
+    () => new Map(catalogIndex.map((d) => [d.id, d])),
+    [catalogIndex],
   );
   const categoryNames = useMemo(
     () =>
@@ -66,42 +95,81 @@ export function HomeHero({
       >,
     [categories],
   );
-  const thumbnailByDrawingId = useMemo(
-    () => Object.fromEntries(drawings.map((d) => [d.id, d])),
-    [drawings],
-  );
   const filterOptions = useMemo(
-    () => getAvailableFilterOptions(drawings),
-    [drawings],
+    () => getAvailableFilterOptions(catalogIndex, { requireVerifiedTime }),
+    [catalogIndex, requireVerifiedTime],
   );
-  const matchingDrawings = useMemo(
-    () => filterGeneratorDrawings(drawings, filters),
-    [drawings, filters],
+  const matchingEntries = useMemo(
+    () =>
+      filterGeneratorDrawings(catalogIndex, filters, { requireVerifiedTime }),
+    [catalogIndex, filters, requireVerifiedTime],
   );
 
+  const isInventoryEmpty = catalogIndex.length === 0;
   const activeCount = countActiveFilters(filters);
-  const currentDrawing = byId.get(state.currentId) ?? null;
-  const visibleDrawing =
-    state.isSurprise ||
-    matchingDrawings.length === 0 ||
-    matchingDrawings.some((d) => d.id === state.currentId)
-      ? matchingDrawings.length === 0 && !state.isSurprise
-        ? null
-        : currentDrawing
-      : (matchingDrawings[0] ?? null);
+  const hasFilterEmptyState =
+    !isInventoryEmpty && matchingEntries.length === 0 && !state.isSurprise;
 
   const announce = (message: string) => {
     setAnnouncement("");
     requestAnimationFrame(() => setAnnouncement(message));
   };
 
+  const loadDrawing = (id: string, announcePrefix?: string) => {
+    abortRef.current?.abort();
+    const seq = ++reqSeqRef.current;
+    const cached = getCachedDrawingDetail(id);
+
+    if (cached) {
+      setDisplayedDrawing(cached);
+      setIsLoading(false);
+      setLoadError(null);
+      setPendingRetryId(null);
+      if (announcePrefix) {
+        announce(`${announcePrefix}: ${cached.title}, ${cached.difficulty}.`);
+      }
+      return;
+    }
+
+    const controller = new AbortController();
+    abortRef.current = controller;
+    setIsLoading(true);
+    setLoadError(null);
+    setPendingRetryId(id);
+
+    fetchDrawingDetail(id, controller.signal)
+      .then((detail) => {
+        if (controller.signal.aborted || reqSeqRef.current !== seq) return;
+        setDisplayedDrawing(detail);
+        setIsLoading(false);
+        setPendingRetryId(null);
+        if (announcePrefix) {
+          announce(`${announcePrefix}: ${detail.title}, ${detail.difficulty}.`);
+        }
+      })
+      .catch((err) => {
+        if (
+          controller.signal.aborted ||
+          err?.name === "AbortError" ||
+          reqSeqRef.current !== seq
+        ) {
+          return;
+        }
+        setIsLoading(false);
+        setLoadError(
+          "Could not load the next drawing right now. Keeping the previous sketch visible.",
+        );
+      });
+  };
+
   const handleRoll = () => {
-    const next = rollNextDrawing(state, drawings, filters);
+    const next = rollNextDrawing(state, catalogIndex, filters, Math.random, {
+      requireVerifiedTime,
+    });
     setState(next);
     setDiceSpinKey((k) => k + 1);
-    const picked = byId.get(next.currentId);
-    if (picked && matchingDrawings.length > 0) {
-      announce(`New drawing: ${picked.title}, ${picked.difficulty}.`);
+    if (matchingEntries.length > 0 && indexById.has(next.currentId)) {
+      loadDrawing(next.currentId, "New drawing");
     } else {
       announce("No drawings match those choices yet.");
     }
@@ -109,15 +177,21 @@ export function HomeHero({
   };
 
   const handleSurprise = () => {
-    const next = rollSurpriseDrawing(state, drawings, filters);
+    const next = rollSurpriseDrawing(
+      state,
+      catalogIndex,
+      filters,
+      Math.random,
+      { requireVerifiedTime },
+    );
     setState(next);
     setDiceSpinKey((k) => k + 1);
-    const picked = byId.get(next.currentId);
-    if (picked) {
-      announce(
+    if (indexById.has(next.currentId)) {
+      loadDrawing(
+        next.currentId,
         next.surpriseOutsideFilters
-          ? `Surprise drawing outside your filters: ${picked.title}.`
-          : `Surprise drawing: ${picked.title}.`,
+          ? "Surprise drawing outside your filters"
+          : "Surprise drawing",
       );
     }
     rollButtonRef.current?.focus();
@@ -126,30 +200,51 @@ export function HomeHero({
   const handlePrevious = () => {
     const next = stepBackHistory(state);
     setState(next);
-    const picked = byId.get(next.currentId);
-    if (picked) {
-      announce(`Back to ${picked.title}.`);
+    setFilters(next.filters);
+    if (indexById.has(next.currentId)) {
+      loadDrawing(next.currentId, "Back to");
     }
   };
 
   const handleFiltersChange = (nextFilters: GeneratorFilters) => {
-    setFilters(nextFilters);
-    const nextMatching = filterGeneratorDrawings(drawings, nextFilters);
+    const committed = cloneFilters(nextFilters);
+    const nextKey = getFilterKey(committed);
+    setFilters(committed);
+    const nextMatching = filterGeneratorDrawings(catalogIndex, committed, {
+      requireVerifiedTime,
+    });
     if (
       nextMatching.length > 0 &&
       !nextMatching.some((d) => d.id === state.currentId)
     ) {
       setState((prev) => ({
         ...prev,
+        filters: committed,
+        bagIds: prev.bagFilterKey === nextKey ? prev.bagIds : [],
+        bagFilterKey: nextKey,
         currentId: nextMatching[0].id,
         isSurprise: false,
         surpriseOutsideFilters: false,
       }));
+      loadDrawing(nextMatching[0].id);
     } else if (nextMatching.length === 0) {
+      abortRef.current?.abort();
+      setIsLoading(false);
+      setLoadError(null);
       setState((prev) => ({
         ...prev,
+        filters: committed,
+        bagIds: [],
+        bagFilterKey: nextKey,
         isSurprise: false,
         surpriseOutsideFilters: false,
+      }));
+    } else {
+      setState((prev) => ({
+        ...prev,
+        filters: committed,
+        bagIds: prev.bagFilterKey === nextKey ? prev.bagIds : [],
+        bagFilterKey: nextKey,
       }));
     }
   };
@@ -176,7 +271,8 @@ export function HomeHero({
     return null;
   })();
 
-  const isSingleMatch = !state.isSurprise && matchingDrawings.length === 1;
+  const isSingleMatch = !state.isSurprise && matchingEntries.length === 1;
+  const visibleDrawing = hasFilterEmptyState ? null : displayedDrawing;
 
   return (
     <section
@@ -184,7 +280,6 @@ export function HomeHero({
       aria-labelledby="hero-heading"
       className="relative overflow-x-clip border-b border-border bg-mint/35 py-6 sm:py-10 lg:py-14"
     >
-      {/* Subtle decorative sketchbook marks kept well away from artwork and copy */}
       <svg
         aria-hidden="true"
         viewBox="0 0 80 80"
@@ -221,7 +316,6 @@ export function HomeHero({
         </div>
 
         <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-[minmax(0,44fr)_minmax(0,56fr)] lg:gap-10">
-          {/* Mobile top: H1 + supporting copy (desktop left column top) */}
           <div className="order-1 lg:col-start-1 lg:row-start-1 lg:self-end">
             <HeroIntroduction
               id="hero-heading"
@@ -230,7 +324,6 @@ export function HomeHero({
             />
           </div>
 
-          {/* Mobile middle: prominent illustration card (desktop right column spanning both rows) */}
           <div className="order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <DrawingResultCard
               drawing={visibleDrawing}
@@ -241,6 +334,14 @@ export function HomeHero({
               }
               isSurpriseOutsideFilters={state.surpriseOutsideFilters}
               isSingleMatch={isSingleMatch}
+              isInventoryEmpty={isInventoryEmpty}
+              isLoading={isLoading}
+              loadError={loadError}
+              onRetry={
+                pendingRetryId
+                  ? () => loadDrawing(pendingRetryId, "New drawing")
+                  : undefined
+              }
               hasActiveFilters={activeCount > 0}
               onShowMeHow={openDrawing}
               onResetFilters={handleResetFilters}
@@ -258,54 +359,58 @@ export function HomeHero({
             />
           </div>
 
-          {/* Mobile bottom: Roll button -> filters -> Browse Ideas link (desktop left column bottom) */}
           <div className="order-3 flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-2 lg:self-start">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Button
-                ref={rollButtonRef}
-                variant="primary"
-                size="lg"
-                onClick={handleRoll}
-                leftIcon={
-                  <Dices
-                    key={diceSpinKey}
-                    className="size-5 motion-safe:animate-[dice-nudge_200ms_var(--ease-out)]"
-                  />
-                }
-              >
-                {state.hasRolled ? "Roll Again" : "Roll a Drawing"}
-              </Button>
+            {!isInventoryEmpty && (
+              <>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <Button
+                    ref={rollButtonRef}
+                    variant="primary"
+                    size="lg"
+                    onClick={handleRoll}
+                    leftIcon={
+                      <Dices
+                        key={diceSpinKey}
+                        className="size-5 motion-safe:animate-[dice-nudge_200ms_var(--ease-out)]"
+                      />
+                    }
+                  >
+                    {state.hasRolled ? "Roll Again" : "Roll a Drawing"}
+                  </Button>
 
-              {state.history.length > 0 && (
-                <Button
-                  variant="ghost"
-                  size="md"
-                  onClick={handlePrevious}
-                  leftIcon={<ArrowLeft className="size-4" />}
-                >
-                  Previous
-                </Button>
-              )}
+                  {state.history.length > 0 && (
+                    <Button
+                      variant="ghost"
+                      size="md"
+                      onClick={handlePrevious}
+                      leftIcon={<ArrowLeft className="size-4" />}
+                    >
+                      Previous
+                    </Button>
+                  )}
 
-              <Button
-                variant="secondary"
-                size="md"
-                onClick={handleSurprise}
-                leftIcon={<Shuffle className="size-4" />}
-              >
-                Surprise Me
-              </Button>
-            </div>
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    onClick={handleSurprise}
+                    leftIcon={<Shuffle className="size-4" />}
+                  >
+                    Surprise Me
+                  </Button>
+                </div>
 
-            <GeneratorFiltersControl
-              filters={filters}
-              pool={drawings}
-              options={filterOptions}
-              categories={categories}
-              thumbnailByDrawingId={thumbnailByDrawingId}
-              onChange={handleFiltersChange}
-              onReset={handleResetFilters}
-            />
+                <GeneratorFiltersControl
+                  filters={filters}
+                  pool={catalogIndex}
+                  options={filterOptions}
+                  categories={categories}
+                  thumbnailByDrawingId={categoryThumbnails}
+                  requireVerifiedTime={requireVerifiedTime}
+                  onChange={handleFiltersChange}
+                  onReset={handleResetFilters}
+                />
+              </>
+            )}
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <a
@@ -320,7 +425,7 @@ export function HomeHero({
                 href="/random-things-to-draw"
                 className="inline-flex min-h-10 items-center gap-1.5 rounded-button-sm text-sm font-extrabold text-ink-secondary underline underline-offset-4 transition-colors [@media(hover:hover)]:hover:text-ink"
               >
-                <span>Full Generator</span>
+                <span>Random drawing generator</span>
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
