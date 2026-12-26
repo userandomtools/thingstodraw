@@ -9,6 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import type { PublicDrawingCard } from "@/types/content";
 
@@ -24,6 +25,14 @@ export function SeeHowItStarts({ drawing }: SeeHowItStartsProps) {
   const [stageIndex, setStageIndex] = useState(0);
   const currentStage = PLANET_STAGES[stageIndex];
   const isFinal = currentStage.id === "final";
+
+  const selectStage = (index: number) => {
+    setStageIndex(index);
+    trackEvent("step_reveal", {
+      drawingId: drawing.id,
+      step: index + 1,
+    });
+  };
 
   return (
     <section
@@ -45,7 +54,7 @@ export function SeeHowItStarts({ drawing }: SeeHowItStartsProps) {
               variant={!isFinal ? "primary" : "outline"}
               size="sm"
               aria-pressed={!isFinal}
-              onClick={() => setStageIndex(0)}
+              onClick={() => selectStage(0)}
             >
               Starting Shapes
             </Button>
@@ -53,7 +62,7 @@ export function SeeHowItStarts({ drawing }: SeeHowItStartsProps) {
               variant={isFinal ? "primary" : "outline"}
               size="sm"
               aria-pressed={isFinal}
-              onClick={() => setStageIndex(PLANET_STAGES.length - 1)}
+              onClick={() => selectStage(PLANET_STAGES.length - 1)}
             >
               Finished Drawing
             </Button>
@@ -89,7 +98,7 @@ export function SeeHowItStarts({ drawing }: SeeHowItStartsProps) {
                     <button
                       type="button"
                       aria-pressed={selected}
-                      onClick={() => setStageIndex(index)}
+                      onClick={() => selectStage(index)}
                       className={cn(
                         "flex w-full items-start gap-3 rounded-button border px-3.5 py-2.5 text-left transition-colors",
                         selected

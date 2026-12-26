@@ -41,6 +41,27 @@ export const GUIDE_REGISTRY: readonly GuideRegistryEntry[] = [
     subjectDrawingIds: ["smiling-strawberry"],
     exactCtaLabel: "Read the strawberry step-by-step guide",
   },
+  {
+    id: "how-to-draw-a-moon",
+    routeId: "how-to-draw-a-moon",
+    title: "How to Draw a Moon",
+    subjectDrawingIds: ["crescent-moon", "cratered-full-moon"],
+    exactCtaLabel: "Read the moon step-by-step guide",
+  },
+  {
+    id: "how-to-draw-a-star",
+    routeId: "how-to-draw-a-star",
+    title: "How to Draw a Star",
+    subjectDrawingIds: ["five-point-star", "small-constellation"],
+    exactCtaLabel: "Read the star step-by-step guide",
+  },
+  {
+    id: "drawing-with-basic-shapes",
+    routeId: "drawing-with-shapes",
+    title: "Drawing With Basic Shapes",
+    subjectDrawingIds: ["sleepy-tabby-cat", "paper-airplane", "spotted-mushroom"],
+    exactCtaLabel: "Open the basic shapes guide",
+  },
 ] as const;
 
 const GUIDES_BY_ID = new Map(GUIDE_REGISTRY.map((entry) => [entry.id, entry]));

@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { trackEvent } from "@/lib/analytics";
 import {
   SAVED_DRAWINGS_STORAGE_KEY,
   readSavedDrawingIds,
@@ -114,6 +115,10 @@ export function SavedDrawingsProvider({
           ? prev.filter((id) => id !== drawingId)
           : [drawingId, ...prev];
         persist(next);
+        trackEvent(
+          exists ? "remove_saved_drawing" : "save_drawing",
+          { drawingId, source: "toggle" },
+        );
         announce(
           exists
             ? `Removed ${label} from saved drawings.`
@@ -131,6 +136,10 @@ export function SavedDrawingsProvider({
       setSavedIds((prev) => {
         const next = prev.filter((id) => id !== drawingId);
         persist(next);
+        trackEvent("remove_saved_drawing", {
+          drawingId,
+          source: "saved-dialog",
+        });
         announce(`Removed ${label} from saved drawings.`);
         return next;
       });

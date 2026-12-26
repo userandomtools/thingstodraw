@@ -9,6 +9,7 @@ import { SaveDrawingButton } from "@/components/drawings/save-drawing-button";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { trackEvent } from "@/lib/analytics";
 import { dedupeById, SUBJECT_PAGE_SIZE } from "@/lib/homepage-shelves";
 import type { Category, CategoryId, PublicDrawingCard } from "@/types/content";
 import { CategoryCard } from "./category-card";
@@ -102,7 +103,16 @@ export function CategoryExplorer({
   );
 
   const handleToggleCategory = (categoryId: CategoryId) => {
-    setSelectedCategoryId((prev) => (prev === categoryId ? null : categoryId));
+    setSelectedCategoryId((prev) => {
+      const next = prev === categoryId ? null : categoryId;
+      if (next !== null) {
+        trackEvent("category_select", {
+          categoryId: next,
+          resultCount: countsByCategory[next] ?? 0,
+        });
+      }
+      return next;
+    });
     setVisibleCount(SUBJECT_PAGE_SIZE);
   };
 
@@ -143,25 +153,41 @@ export function CategoryExplorer({
           role="list"
           className="grid grid-cols-2 gap-3 min-[360px]:grid-cols-3 lg:grid-cols-6 lg:gap-4"
         >
-          {visibleCategories.map((category) => (
-            <li key={category.id} className="min-w-0">
-              <CategoryCard
-                category={category}
-                thumbnail={
-                  byId.get(category.thumbnailDrawingId) ??
-                  firstByCategory.get(category.id) ??
-                  null
-                }
-                count={countsByCategory[category.id] ?? 0}
-                selected={selectedCategoryId === category.id}
-                onSelect={handleToggleCategory}
-                buttonRef={(node) => {
-                  if (node) triggerRefs.current.set(category.id, node);
-                  else triggerRefs.current.delete(category.id);
-                }}
-              />
-            </li>
-          ))}
+          {visibleCategories.map((category) => {
+            const tileHubHref = categoryRoutes[category.id] ?? null;
+            return (
+              <li
+                key={category.id}
+                className="flex min-w-0 flex-col items-center gap-1.5"
+              >
+                <div className="w-full flex-1">
+                  <CategoryCard
+                    category={category}
+                    thumbnail={
+                      byId.get(category.thumbnailDrawingId) ??
+                      firstByCategory.get(category.id) ??
+                      null
+                    }
+                    count={countsByCategory[category.id] ?? 0}
+                    selected={selectedCategoryId === category.id}
+                    onSelect={handleToggleCategory}
+                    buttonRef={(node) => {
+                      if (node) triggerRefs.current.set(category.id, node);
+                      else triggerRefs.current.delete(category.id);
+                    }}
+                  />
+                </div>
+                {tileHubHref && (
+                  <Link
+                    href={tileHubHref}
+                    className="inline-flex min-h-9 max-w-full items-center justify-center rounded-button-sm px-1.5 py-1 text-center text-[11px] leading-4 font-bold text-teal underline-offset-4 transition-colors sm:text-xs [@media(hover:hover)]:hover:text-ink [@media(hover:hover)]:hover:underline"
+                  >
+                    All {category.name} drawings
+                  </Link>
+                )}
+              </li>
+            );
+          })}
         </ul>
 
         {selectedCategory && (

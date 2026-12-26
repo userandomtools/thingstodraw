@@ -10,6 +10,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { trackEvent } from "@/lib/analytics";
 import type { ContentMode } from "@/lib/content-mode";
 import {
   fetchDrawingBatch,
@@ -106,6 +107,10 @@ export function DrawingDialogProvider({
       }
       setStack((prev) => {
         if (prev.length === 0) {
+          trackEvent("drawing_open", {
+            drawingId,
+            source: "reference-dialog",
+          });
           triggerRef.current =
             document.activeElement instanceof HTMLElement
               ? document.activeElement
@@ -119,6 +124,10 @@ export function DrawingDialogProvider({
           return [drawingId];
         }
         if (prev[prev.length - 1] === drawingId) return prev;
+        trackEvent("related_drawing_click", {
+          fromDrawingId: prev[prev.length - 1],
+          toDrawingId: drawingId,
+        });
         return [...prev, drawingId];
       });
     },

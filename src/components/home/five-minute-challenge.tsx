@@ -1,13 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { BookOpen, RefreshCw, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BookOpen, RefreshCw, Sparkles } from "lucide-react";
 import { useDrawingDialog } from "@/components/drawings/drawing-dialog-provider";
 import { DrawingImage } from "@/components/drawings/drawing-image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { trackEvent } from "@/lib/analytics";
 import type { DrawingChallenge, PublicDrawingCard } from "@/types/content";
 
 export interface FiveMinuteChallengeItem {
@@ -17,13 +19,17 @@ export interface FiveMinuteChallengeItem {
 
 export interface FiveMinuteChallengeProps {
   items: readonly FiveMinuteChallengeItem[];
+  promptGeneratorHref?: string | null;
 }
 
 /**
  * Curated five-minute creative twist prompt paired with its matching drawing
  * reference. No mandatory timer, sign-in, or scoring.
  */
-export function FiveMinuteChallenge({ items }: FiveMinuteChallengeProps) {
+export function FiveMinuteChallenge({
+  items,
+  promptGeneratorHref = null,
+}: FiveMinuteChallengeProps) {
   const { openDrawing } = useDrawingDialog();
   const [index, setIndex] = useState(0);
   const [announcement, setAnnouncement] = useState("");
@@ -35,6 +41,10 @@ export function FiveMinuteChallenge({ items }: FiveMinuteChallengeProps) {
   const handleNext = () => {
     const nextIndex = (index + 1) % items.length;
     setIndex(nextIndex);
+    trackEvent("challenge_start", {
+      challengeId: items[nextIndex].challenge.id,
+      drawingId: items[nextIndex].drawing.id,
+    });
     setAnnouncement("");
     requestAnimationFrame(() =>
       setAnnouncement(
@@ -107,6 +117,15 @@ export function FiveMinuteChallenge({ items }: FiveMinuteChallengeProps) {
               >
                 View {active.drawing.shortTitle}
               </Button>
+              {promptGeneratorHref && (
+                <Link
+                  href={promptGeneratorHref}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-button px-2 text-sm font-extrabold text-teal underline underline-offset-4 transition-colors [@media(hover:hover)]:hover:text-ink"
+                >
+                  <span>Build a full scene prompt</span>
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              )}
             </div>
           </div>
         </div>

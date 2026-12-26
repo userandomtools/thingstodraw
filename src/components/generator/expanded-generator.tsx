@@ -7,6 +7,7 @@ import { GeneratorFiltersControl } from "@/components/generator/generator-filter
 import { DrawingResultCard } from "@/components/home/drawing-result-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { trackEvent } from "@/lib/analytics";
 import {
   fetchDrawingDetail,
   getCachedDrawingDetail,
@@ -82,8 +83,18 @@ export function ExpandedGenerator({
   const rollButtonRef = useRef<HTMLButtonElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const reqSeqRef = useRef(0);
+  const rollSeqRef = useRef(0);
+  const discoveryTrackedRef = useRef(false);
 
   useEffect(() => () => abortRef.current?.abort(), []);
+  useEffect(() => {
+    if (discoveryTrackedRef.current) return;
+    discoveryTrackedRef.current = true;
+    trackEvent("discovery_view", {
+      surface: "random-page",
+      itemCount: catalogIndex.length,
+    });
+  }, [catalogIndex.length]);
 
   const indexById = useMemo(
     () => new Map(catalogIndex.map((d) => [d.id, d])),
@@ -153,7 +164,11 @@ export function ExpandedGenerator({
     requestAnimationFrame(() => setAnnouncement(msg));
   };
 
-  const loadDrawing = (id: string, announcePrefix?: string) => {
+  const loadDrawing = (
+    id: string,
+    announcePrefix?: string,
+    rollMeta?: { seq: number; outsideFilters?: boolean },
+  ) => {
     abortRef.current?.abort();
     const seq = ++reqSeqRef.current;
     const cached = getCachedDrawingDetail(id);
@@ -163,6 +178,17 @@ export function ExpandedGenerator({
       setIsLoading(false);
       setLoadError(null);
       setPendingRetryId(null);
+      if (rollMeta) {
+        trackEvent(
+          "roll_result",
+          {
+            drawingId: cached.id,
+            category: cached.category,
+            outsideFilters: rollMeta.outsideFilters,
+          },
+          { dedupeKey: `roll_result:random-page:${rollMeta.seq}` },
+        );
+      }
       if (announcePrefix) {
         announce(`${announcePrefix}: ${cached.title}, ${cached.difficulty}.`);
       }
@@ -181,6 +207,17 @@ export function ExpandedGenerator({
         setDisplayedDrawing(detail);
         setIsLoading(false);
         setPendingRetryId(null);
+        if (rollMeta) {
+          trackEvent(
+            "roll_result",
+            {
+              drawingId: detail.id,
+              category: detail.category,
+              outsideFilters: rollMeta.outsideFilters,
+            },
+            { dedupeKey: `roll_result:random-page:${rollMeta.seq}` },
+          );
+        }
         if (announcePrefix) {
           announce(`${announcePrefix}: ${detail.title}, ${detail.difficulty}.`);
         }
@@ -201,20 +238,39 @@ export function ExpandedGenerator({
   };
 
   const handleRoll = () => {
+    const rollSeq = ++rollSeqRef.current;
+    trackEvent(
+      "roll_request",
+      { surface: "random-page", hasFilters: activeCount > 0 },
+      { dedupeKey: `roll_request:random-page:${rollSeq}` },
+    );
     const next = rollNextDrawing(state, catalogIndex, filters, Math.random, {
       requireVerifiedTime,
     });
     setState(next);
     setDiceSpinKey((k) => k + 1);
     if (matchingEntries.length > 0 && indexById.has(next.currentId)) {
-      loadDrawing(next.currentId, "New drawing prompt");
+      loadDrawing(next.currentId, "New drawing prompt", {
+        seq: rollSeq,
+        outsideFilters: false,
+      });
     } else {
+      trackEvent("zero_results", {
+        surface: "generator",
+        activeFilterCount: activeCount,
+      });
       announce("No drawings match those choices yet.");
     }
     rollButtonRef.current?.focus();
   };
 
   const handleSurprise = () => {
+    const rollSeq = ++rollSeqRef.current;
+    trackEvent(
+      "roll_request",
+      { surface: "random-page", hasFilters: activeCount > 0, isSurprise: true },
+      { dedupeKey: `roll_request:random-page:${rollSeq}` },
+    );
     const next = rollSurpriseDrawing(
       state,
       catalogIndex,
@@ -230,6 +286,7 @@ export function ExpandedGenerator({
         next.surpriseOutsideFilters
           ? "Surprise drawing outside your filters"
           : "Surprise drawing",
+        { seq: rollSeq, outsideFilters: next.surpriseOutsideFilters },
       );
     }
     rollButtonRef.current?.focus();
@@ -251,6 +308,18 @@ export function ExpandedGenerator({
     const nextMatching = filterGeneratorDrawings(catalogIndex, committed, {
       requireVerifiedTime,
     });
+    const nextActiveCount = countActiveFilters(committed);
+    trackEvent("filter_apply", {
+      surface: "random-page",
+      filterKey: nextKey,
+      activeCount: nextActiveCount,
+    });
+    if (nextMatching.length === 0 && nextActiveCount > 0) {
+      trackEvent("zero_results", {
+        surface: "generator",
+        activeFilterCount: nextActiveCount,
+      });
+    }
     if (
       nextMatching.length > 0 &&
       !nextMatching.some((d) => d.id === state.currentId)

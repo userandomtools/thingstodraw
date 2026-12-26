@@ -94,10 +94,22 @@ const RELATED_LINKS: readonly RelatedCollectionLink[] = [
     tone: "yellow",
   },
   {
+    title: "Animals to Draw",
+    description: "Pets, garden visitors, birds, and wildlife shape studies.",
+    href: "/animals-to-draw",
+    tone: "mint",
+  },
+  {
+    title: "Food Drawing Ideas",
+    description: "Fruit wedges, nested-oval doughnuts, snacks, and drinks.",
+    href: "/food-drawing-ideas",
+    tone: "coral",
+  },
+  {
     title: "Easy Things to Draw",
     description: "Beginner-friendly ideas organized by starting shape.",
     href: "/easy-things-to-draw",
-    tone: "mint",
+    tone: "lavender",
   },
   {
     title: "Fun Things to Draw",

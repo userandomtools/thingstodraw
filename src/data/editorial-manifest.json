@@ -1073,6 +1073,521 @@
       "poseBrief": "Four hardcover books stacked at varied rotations in two-point perspective showing angled spines, cream page blocks, slight overhangs, and cast shadow.",
       "stage": "briefed",
       "notes": "Wave-2 objects (13-20). Hard rotated two-point perspective & shading challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "rolling-ocean-wave",
+      "proposedTitle": "Rolling Ocean Wave",
+      "category": "nature",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Single curling periwinkle-and-mint ocean wave viewed in side-three-quarter profile with an arching crest, overlapping foam curls, cream spray droplets, and layered water contour lines.",
+      "stage": "briefed",
+      "notes": "Wave-2 nature (13-20). Medium curling crest overlap & layered water flow challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "water-lily",
+      "proposedTitle": "Water Lily",
+      "category": "nature",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cute-things-to-draw",
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Layered coral-and-cream water lily blossom resting on a notched soft-mint lily pad from a slightly elevated angle with overlapping pointed petals, warm yellow center stamens, and a gentle ripple oval.",
+      "stage": "briefed",
+      "notes": "Wave-2 nature (13-20). Medium radial petal overlap resting on a flat notched pad. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "dandelion-clock",
+      "proposedTitle": "Dandelion Clock",
+      "category": "nature",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Tilted soft-mint dandelion stem crowned by a round airy seed head of overlapping radiating parachute tufts with dark-indigo seed tips and three loose seeds drifting gently to the right.",
+      "stage": "briefed",
+      "notes": "Wave-2 nature (13-20). Medium radiating stem overlap & asymmetric drifting seeds. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "pine-cone",
+      "proposedTitle": "Pine Cone",
+      "category": "nature",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Slightly tilted ovoid warm-orange-and-cream pine cone showing staggered overlapping rounded scales spiraling from base to tip, shaded lightly inside each gap in dark indigo, with one tiny stem nub.",
+      "stage": "briefed",
+      "notes": "Wave-2 nature (13-20). Medium staggered diagonal scale overlap & tucked crevice shading. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "waterfall-over-rocks",
+      "proposedTitle": "Waterfall Over Rocks",
+      "category": "nature",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Compact isolated vignette of a periwinkle waterfall spilling in two overlapping ribbon bands over rounded cream-and-indigo stacked rocks into a small ruffled mint foam pool with splashing droplets.",
+      "stage": "briefed",
+      "notes": "Wave-2 nature (13-20). Medium overlapping rock ledges & curving liquid ribbon fall. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "twisted-oak",
+      "proposedTitle": "Twisted Oak",
+      "category": "nature",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Sturdy warm-orange-and-indigo oak tree with a gnarled twisting trunk tapering upward into three overlapping primary boughs, flared roots grounding the base, and softly layered mint-and-yellow leaf canopy clusters.",
+      "stage": "briefed",
+      "notes": "Wave-2 nature (13-20). Hard organic taper, trunk torsion & layered canopy depth challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "desert-arch",
+      "proposedTitle": "Desert Arch",
+      "category": "nature",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Isolated coral-orange-and-cream sandstone rock arch viewed from a low three-quarter angle showing inner vault perspective, horizontal strata lines curving around the stone mass, shaded underside, and two tiny mint scrub tufts at the base.",
+      "stage": "briefed",
+      "notes": "Wave-2 nature (13-20). Hard inner-vault perspective, curved strata & cast shadow shading challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "rose-in-bloom",
+      "proposedTitle": "Rose in Bloom",
+      "category": "nature",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Upright coral-red rose in three-quarter bloom showing a tight spiral inner bud unfolding into cupped overlapping outer petals with rolled edges, delicate sepal curls, shaded petal folds, and a short mint stem with two serrated leaves.",
+      "stage": "briefed",
+      "notes": "Wave-2 nature (13-20). Hard spiral petal nesting, rolled edges & soft interior shading challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "stack-of-pancakes",
+      "proposedTitle": "Stack of Pancakes",
+      "category": "food",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cute-things-to-draw",
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Three thick warm-yellow-and-cream pancakes stacked slightly askew on a shallow periwinkle plate, topped with one tilted melting butter square and wavy coral-orange syrup drips overlapping the rounded edges.",
+      "stage": "briefed",
+      "notes": "Wave-2 food & drinks (13-20). Medium stacked ellipse & syrup drip overlap challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "open-avocado",
+      "proposedTitle": "Open Avocado",
+      "category": "food",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cute-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Halved soft-mint-and-cream avocado angled slightly forward with thick textured outer rind, curved inner rim lip, and one glossy round warm-orange pit sitting deeply inside the hollow with a tiny cast edge shadow.",
+      "stage": "briefed",
+      "notes": "Wave-2 food & drinks (13-20). Medium recessed cavity & curved pit overlap challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "taco-with-lettuce",
+      "proposedTitle": "Taco with Lettuce",
+      "category": "food",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "fun-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Upright curved warm-yellow crunchy taco shell viewed in three-quarter profile packed with overlapping ruffled soft-mint lettuce leaves, diced coral tomatoes, and shredded cream-yellow cheese peeking past the rim.",
+      "stage": "briefed",
+      "notes": "Wave-2 food & drinks (13-20). Medium folded U-shell enclosing layered fillings challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "bowl-of-noodles",
+      "proposedTitle": "Bowl of Noodles",
+      "category": "food",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cute-things-to-draw",
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Rounded periwinkle ceramic bowl filled with cream broth, swirling overlapping warm-yellow noodle strands, half a soft-boiled egg, two mint scallion rings, and diagonal indigo chopsticks lifting one tidy loop of noodles.",
+      "stage": "briefed",
+      "notes": "Wave-2 food & drinks (13-20). Medium elliptical rim, layered swirls & chopstick lift overlap. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "layered-sandwich",
+      "proposedTitle": "Layered Sandwich",
+      "category": "food",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Thick triangular cut sandwich resting on its crust edge in three-quarter angle showing two cream bread slices sandwiching wavy mint lettuce, overlapping coral tomato rounds, melted yellow cheese corners, and a tilted wooden pick.",
+      "stage": "briefed",
+      "notes": "Wave-2 food & drinks (13-20). Medium angled triangular depth & stacked filling offsets. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "glass-of-lemonade",
+      "proposedTitle": "Glass of Lemonade",
+      "category": "food",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Tall slightly tapered clear glass seen in subtle perspective filled with warm-yellow lemonade, three tilted ice cubes floating across the liquid ellipse, a halved lemon wheel perched on the rim, one coral-striped bent straw showing refraction shift, and a soft base reflection.",
+      "stage": "briefed",
+      "notes": "Wave-2 food & drinks (13-20). Hard transparency, straw refraction & submerged cube perspective challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "braided-loaf",
+      "proposedTitle": "Braided Loaf",
+      "category": "food",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Plump golden-orange braided bread loaf angled in three-quarter view showing three interlocking curved dough strands tucking rhythmically over and under one another, glossy warm cream highlights, tiny scattered sesame seeds, and soft crevice shading.",
+      "stage": "briefed",
+      "notes": "Wave-2 food & drinks (13-20). Hard three-strand interlocking weave & rounded tonal shading challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "fruit-market-basket",
+      "proposedTitle": "Fruit Market Basket",
+      "category": "food",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Woven cream-and-orange wicker basket with a curved handle angled in three-quarter perspective overflowing with overlapping fruit — a pear, apple, cluster of grapes, sliced citrus edge, and tucked mint leaves — demonstrating crisscross weave wrapping and layered occlusion.",
+      "stage": "briefed",
+      "notes": "Wave-2 food & drinks (13-20). Hard curved basket-weave wrapping & multi-object occlusion depth challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "astronaut-helmet",
+      "proposedTitle": "Astronaut Helmet",
+      "category": "space",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "cute-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Chunky cream rounded astronaut helmet angled in three-quarter view with a large domed periwinkle visor reflecting a tiny yellow crescent star, recessed collar ring, side light nubs, and subtle coral stripe trim.",
+      "stage": "briefed",
+      "notes": "Wave-2 space (13-20). Medium domed visor ellipse & layered neck ring overlap. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "telescope-on-tripod",
+      "proposedTitle": "Telescope on Tripod",
+      "category": "space",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Tilted periwinkle-and-cream refractor telescope aiming diagonally up-right on three overlapping tripod legs with a coral lens band, center pivot hinge, eyepiece tube, and small warm-yellow star twinkle near the lens.",
+      "stage": "briefed",
+      "notes": "Wave-2 space (13-20). Medium diagonal cylinder & three-point tripod stance overlap. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "earth-from-orbit",
+      "proposedTitle": "Earth from Orbit",
+      "category": "space",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Tilted periwinkle globe with simplified curving mint-and-cream continents, two wispy overlapping white cloud bands wrapping the sphere contour, and a soft dark-indigo crescent shadow along the lower-right edge.",
+      "stage": "briefed",
+      "notes": "Wave-2 space (13-20). Medium wrapped continents, cloud bands & spherical shading. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "binary-stars",
+      "proposedTitle": "Binary Stars",
+      "category": "space",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Paired unequal space stars — one larger warm-yellow glowing star and one smaller coral-orange companion — orbiting on tilted overlapping elliptical paths with delicate dashed trails, soft halo rays, and tiny sparkle dots.",
+      "stage": "briefed",
+      "notes": "Wave-2 space (13-20). Medium interlocking tilted orbital rings & paired scale balance. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "lunar-rover",
+      "proposedTitle": "Lunar Rover",
+      "category": "space",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Compact retro cream-and-orange wheeled lunar rover angled in three-quarter view with four chunky dark-indigo mesh tires, angled solar deck, round dish antenna, and paired camera mast overlapping the body.",
+      "stage": "briefed",
+      "notes": "Wave-2 space (13-20). Medium four-wheel ground alignment & three-quarter chassis overlap. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "space-station",
+      "proposedTitle": "Space Station",
+      "category": "space",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Modular orbital space station angled sharply in three-quarter perspective showing cylindrical cream habitation modules linked along a dark-indigo truss, four tilted gridded periwinkle solar arrays, docking hatch ellipses, and soft underside shading.",
+      "stage": "briefed",
+      "notes": "Wave-2 space (13-20). Hard cylindrical truss perspective & repeated angled solar arrays challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "astronaut-on-a-tether",
+      "proposedTitle": "Astronaut on a Tether",
+      "category": "space",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Weightless astronaut floating diagonally with tucked bent knees, reaching forward arms, boxy backpack life-support pack, domed helmet visor, and a looping S-curved coral safety tether trailing behind the waist.",
+      "stage": "briefed",
+      "notes": "Wave-2 space (13-20). Hard floating human proportion, foreshortened limbs & twisting tether challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "nebula-over-mountains",
+      "proposedTitle": "Nebula Over Mountains",
+      "category": "space",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Compact rounded diamond vignette featuring layered jagged dark-indigo-and-cream mountain ridges framing swirling overlapping periwinkle, coral, and warm-yellow nebula cloud wisps dotted with fine pinprick stars.",
+      "stage": "briefed",
+      "notes": "Wave-2 space (13-20). Hard atmospheric layering, backlit ridge contrast & soft pencil blending challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "forest-sprite",
+      "proposedTitle": "Forest Sprite",
+      "category": "fantasy",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cute-things-to-draw",
+        "cool-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Small perched woodland sprite with a pointed soft-mint leaf cap, short cream tunic, overlapping translucent periwinkle leaf-vein wings, dangling legs, and one glowing warm-yellow acorn lantern held forward.",
+      "stage": "briefed",
+      "notes": "Wave-2 fantasy (13-20). Medium overlapping leaf wings & perched balance challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "stone-golem",
+      "proposedTitle": "Stone Golem",
+      "category": "fantasy",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Stocky gentle fantasy stone golem facing three-quarter front built from chunky overlapping cream-and-periwinkle boulder blocks, mossy soft-mint shoulder tufts, one tiny glowing yellow eye-band slit, and heavy rounded forearms resting forward.",
+      "stage": "briefed",
+      "notes": "Wave-2 fantasy (13-20). Medium stacked blocky volume overlaps & faceted rock planes. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "enchanted-door",
+      "proposedTitle": "Enchanted Door",
+      "category": "fantasy",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "cute-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Compact isolated arched wooden fairy door framed by stacked mossy cream-and-periwinkle stones, curved plank grain, oversized warm-yellow brass ring knocker, tiny coral lantern sconce, and curling mint ivy vines wrapping one side.",
+      "stage": "briefed",
+      "notes": "Wave-2 fantasy (13-20). Medium concentric arch recess, stone border overlap & trailing vine wrap. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "floating-island",
+      "proposedTitle": "Floating Island",
+      "category": "fantasy",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Levitating teardrop rock island angled slightly from below with flat soft-mint grassy cap, one small leaning tree and stone arch on top, dangling cream rootlets, rocky faceted underside cone, and two tiny orbiting pebble chunks.",
+      "stage": "briefed",
+      "notes": "Wave-2 fantasy (13-20). Medium grassy top plane paired with inverted tapered rock underside. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "mermaid-on-a-rock",
+      "proposedTitle": "Mermaid on a Rock",
+      "category": "fantasy",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cute-things-to-draw",
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Friendly cartoon mermaid seated sideways on a rounded cream sea rock with flowing coral hair draping across one shoulder, soft-mint curving scaly tail looping gracefully down the rock edge with forked fluke fins, and one tiny starfish perched nearby.",
+      "stage": "briefed",
+      "notes": "Wave-2 fantasy (13-20). Medium torso-to-tail flow draping over rounded rock form. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "unicorn-in-motion",
+      "proposedTitle": "Unicorn in Motion",
+      "category": "fantasy",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Graceful cream unicorn captured mid-bound in side-three-quarter view with tucked bent forelegs, extended hind hooves, spiraling warm-yellow horn, arching neck, and layered periwinkle-and-coral mane and tail ribbons swept back by motion.",
+      "stage": "briefed",
+      "notes": "Wave-2 fantasy (13-20). Hard equine stride anatomy, curved joints & flowing mane overlap challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "castle-on-a-cliff",
+      "proposedTitle": "Castle on a Cliff",
+      "category": "fantasy",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Compact storybook fantasy castle perched atop a jagged stepped cream-and-indigo cliff face seen from a low three-quarter angle with cylindrical turrets, pointed coral roofs, crenellated curtain walls, arched gate bridge, and soft cliffside shadow planes.",
+      "stage": "briefed",
+      "notes": "Wave-2 fantasy (13-20). Hard low-angle architectural perspective, turret cylinders & cliffside shading challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "phoenix-rising",
+      "proposedTitle": "Phoenix Rising",
+      "category": "fantasy",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Original stylized coral-and-warm-yellow phoenix ascending diagonally with an S-curved neck, sweeping layered wing feathers fanned wide in foreshortened view, tucked talons, head crest plumes, and looping golden flame tail ribbons trailing downward.",
+      "stage": "briefed",
+      "notes": "Wave-2 fantasy (13-20). Hard layered avian wing anatomy, foreshortened sweep & dynamic ribbon challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+    },
+    {
+      "briefId": "binder-clip-side",
+      "proposedTitle": "Binder Clip (Side View)",
+      "category": "objects",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Original binder clip seen from the side, matching the attached project master’s indigo pencil line, grain, framing and palette. Show the dark-indigo triangular spring body, flared lip edge, and twin folded wire handles clearly. One subject centered on pure white, no clipping, unrelated scenery, text or watermark.",
+      "stage": "briefed",
+      "notes": "Batch 41 Objects (21-28 toward 108). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, expected reset ~2026-12-26T14:55Z / 20:25 IST). Easy side-profile triangle and simple looped wire arms."
+    },
+    {
+      "briefId": "wooden-clothespin",
+      "proposedTitle": "Wooden Clothespin",
+      "category": "objects",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Original wooden clothespin in angled side-three-quarter view, matching the attached project master’s indigo pencil line, grain, framing and palette. Show the twin tapered cream-and-warm-orange wooden levers and coiled metal center spring clearly. One subject centered on pure white, no clipping, unrelated scenery, text or watermark.",
+      "stage": "briefed",
+      "notes": "Batch 41 Objects (21-28 toward 108). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, expected reset ~2026-12-26T14:55Z / 20:25 IST). Easy mirrored wedge shapes joined by one tight circular coil."
+    },
+    {
+      "briefId": "handheld-mirror",
+      "proposedTitle": "Handheld Mirror",
+      "category": "objects",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Original handheld mirror tilted gently diagonally, matching the attached project master’s indigo pencil line, grain, framing and palette. Show the rounded warm-yellow oval rim, diagonal periwinkle glass sheen lines, and tapered scalloped handle clearly. One subject centered on pure white, no clipping, unrelated scenery, text or watermark.",
+      "stage": "briefed",
+      "notes": "Batch 41 Objects (21-28 toward 108). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, expected reset ~2026-12-26T14:55Z / 20:25 IST). Easy nested ovals with one balanced handle shape."
+    },
+    {
+      "briefId": "pocket-compass",
+      "proposedTitle": "Pocket Compass",
+      "category": "objects",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Original pocket compass opened in three-quarter view, matching the attached project master’s indigo pencil line, grain, framing and palette. Show the hinged warm-yellow lid, top loop ring, recessed circular dial with simple tick marks (no numbers or letters), and coral-red north needle clearly. One subject centered on pure white, no clipping, unrelated scenery, text or watermark.",
+      "stage": "briefed",
+      "notes": "Batch 41 Objects (21-28 toward 108). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, expected reset ~2026-12-26T14:55Z / 20:25 IST). Medium hinged ellipse overlap and centered radial needle alignment."
+    },
+    {
+      "briefId": "camping-lantern",
+      "proposedTitle": "Camping Lantern",
+      "category": "objects",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Original camping lantern upright in three-quarter view, matching the attached project master’s indigo pencil line, grain, framing and palette. Show the domed soft-mint cap, curved wire bail handle, clear glass chimney with warm-yellow flame glow, side guard bars, and ribbed fuel base clearly. One subject centered on pure white, no clipping, unrelated scenery, text or watermark.",
+      "stage": "briefed",
+      "notes": "Batch 41 Objects (21-28 toward 108). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, expected reset ~2026-12-26T14:55Z / 20:25 IST). Medium stacked cylinder ellipses and symmetric wire cage bars."
+    },
+    {
+      "briefId": "rotary-egg-whisk",
+      "proposedTitle": "Rotary Egg Whisk",
+      "category": "objects",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "fun-things-to-draw",
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Original rotary egg whisk angled in three-quarter view, matching the attached project master’s indigo pencil line, grain, framing and palette. Show the curved side hand crank, beveled metal drive gear wheel, twin central rods, and overlapping teardrop beater loops clearly. One subject centered on pure white, no clipping, unrelated scenery, text or watermark.",
+      "stage": "briefed",
+      "notes": "Batch 41 Objects (21-28 toward 108). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, expected reset ~2026-12-26T14:55Z / 20:25 IST). Medium mechanical gear overlap and intersecting curved loops."
+    },
+    {
+      "briefId": "open-toolbox",
+      "proposedTitle": "Open Toolbox",
+      "category": "objects",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Original open toolbox in three-quarter perspective view, matching the attached project master’s indigo pencil line, grain, framing and palette. Show the split hinged coral-red lids swung open, recessed cantilevered inner tray, centered carry handle bar, and two simple tool handles peeking inside clearly. One subject centered on pure white, no clipping, unrelated scenery, text or watermark.",
+      "stage": "briefed",
+      "notes": "Batch 41 Objects (21-28 toward 108). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, expected reset ~2026-12-26T14:55Z / 20:25 IST). Hard two-point open box perspective, hinged lid planes, and interior occlusion."
+    },
+    {
+      "briefId": "wind-up-metronome",
+      "proposedTitle": "Wind-Up Metronome",
+      "category": "objects",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Original wind-up metronome in angled three-quarter view, matching the attached project master’s indigo pencil line, grain, framing and palette. Show the tapered pyramid wooden body, recessed dark-indigo front cavity, swinging diagonal pendulum rod with sliding trapezoid weight, and side winding key clearly. One subject centered on pure white, no clipping, unrelated scenery, text or watermark.",
+      "stage": "briefed",
+      "notes": "Batch 41 Objects (21-28 toward 108). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, expected reset ~2026-12-26T14:55Z / 20:25 IST). Hard tapered pyramid foreshortening, recessed face depth, and diagonal rod alignment."
     }
   ],
   "reviewEvidence": []

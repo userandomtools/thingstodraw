@@ -31,6 +31,7 @@ import {
 } from "@/lib/homepage-shelves";
 import {
   getEnabledCollectionRouteMap,
+  getEnabledSubjectHubRouteMap,
   getRouteDefinition,
   isRouteIdLinkEnabled,
   SITE_NAME,
@@ -44,6 +45,7 @@ import {
   toPublicDrawingDetail,
 } from "@/lib/drawings";
 import { filterVisibleMiniGuides, getAllMiniGuides } from "@/lib/guides";
+import { getGuideEntry } from "@/lib/guide-registry";
 import { getHomepageContent } from "@/lib/validate-database";
 import type { DrawingImage, PublicDrawingCard } from "@/types/content";
 
@@ -122,6 +124,39 @@ export default function HomePage() {
     ? getRouteDefinition("easy-things-to-draw").path
     : null;
   const collectionRoutes = getEnabledCollectionRouteMap(mode);
+  const categoryRoutes: Record<string, string> = {
+    ...getEnabledSubjectHubRouteMap(categories, mode),
+    ...(mode === "preview" &&
+    isRouteIdLinkEnabled("objects-to-draw", mode)
+      ? { objects: "/objects-to-draw" }
+      : {}),
+    ...(mode === "preview" &&
+    isRouteIdLinkEnabled("animals-to-draw", mode)
+      ? { animals: "/animals-to-draw" }
+      : {}),
+    ...(mode === "preview" &&
+    isRouteIdLinkEnabled("nature-drawing-ideas", mode)
+      ? { nature: "/nature-drawing-ideas" }
+      : {}),
+    ...(mode === "preview" &&
+    isRouteIdLinkEnabled("space-drawing-ideas", mode)
+      ? { space: "/space-drawing-ideas" }
+      : {}),
+    ...(mode === "preview" &&
+    isRouteIdLinkEnabled("food-drawing-ideas", mode)
+      ? { food: "/food-drawing-ideas" }
+      : {}),
+    ...(mode === "preview" &&
+    isRouteIdLinkEnabled("fantasy-drawing-ideas", mode)
+      ? { fantasy: "/fantasy-drawing-ideas" }
+      : {}),
+  };
+  const promptGeneratorHref = isRouteIdLinkEnabled(
+    "drawing-prompt-generator",
+    mode,
+  )
+    ? getRouteDefinition("drawing-prompt-generator").path
+    : null;
 
   const defaultDrawingId = resolveDefaultDrawingId(rawDrawings, [
     "sleepy-tabby-cat",
@@ -183,10 +218,15 @@ export default function HomePage() {
     .filter((item): item is FiveMinuteChallengeItem => item !== null);
 
   const guideItems: DrawingGuideItem[] = rawGuides
-    .map((guide) => {
+    .map((guide): DrawingGuideItem | null => {
       const illustration = cardById.get(guide.illustrationDrawingId);
       if (!illustration) return null;
-      return { guide, illustration };
+      const entry = getGuideEntry(guide.id);
+      const fullGuideHref =
+        entry && isRouteIdLinkEnabled(entry.routeId, mode)
+          ? getRouteDefinition(entry.routeId).path
+          : null;
+      return { guide, illustration, fullGuideHref };
     })
     .filter((item): item is DrawingGuideItem => item !== null);
 
@@ -227,6 +267,7 @@ export default function HomePage() {
           <CategoryExplorer
             categories={categories}
             drawings={drawingCards}
+            categoryRoutes={categoryRoutes}
             hideEmptyCategories={mode === "public"}
           />
 
@@ -246,7 +287,10 @@ export default function HomePage() {
           {ringedPlanetCard && <SeeHowItStarts drawing={ringedPlanetCard} />}
 
           {challengeItems.length > 0 && (
-            <FiveMinuteChallenge items={challengeItems} />
+            <FiveMinuteChallenge
+              items={challengeItems}
+              promptGeneratorHref={promptGeneratorHref}
+            />
           )}
 
           {guideItems.length > 0 && <DrawingGuidesSection items={guideItems} />}

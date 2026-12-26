@@ -1,6 +1,6 @@
 # Deployment Checklist & Rollback Plan
 
-> No hosting provider is currently configured in this repository (no `.env*`, `vercel.json`, `wrangler.*`, or git remote). Do **not** deploy to production until explicit owner authorization and required credentials/details are supplied.
+> No hosting provider is currently configured in this repository (no `.env*`, `vercel.json`, or `wrangler.*`). Do **not** deploy to production until explicit owner authorization and required credentials/details are supplied.
 
 ## Pre-Deployment Checklist
 
@@ -15,7 +15,7 @@
 - [ ] **Trailing-slash policy**: Site uses Next.js default no-trailing-slash URLs consistently across canonicals, `sitemap.xml`, `robots.txt`, and JSON-LD.
 - [ ] **Asset & cache check**: Verify `public/images/drawings/*/*.webp` and `public/images/branding/og-image.png` are served with cache headers and Next.js Image Optimization works on the chosen host.
 - [ ] **Draft safety**: Confirm `getPublishedDrawings()` and `filterDrawings()` block drafts in production (note `getHomepageSeedDrawings()` intentionally serves `illustrationApproved` items during pre-launch review until records are published).
-- [ ] **Starter asset cleanup**: Remove unused template SVGs (`public/{file,globe,next,vercel,window}.svg`) and generic `src/app/favicon.ico` if undesired (`src/app/icon.svg` and `src/app/apple-icon.png` are already branded).
+- [x] **Starter asset cleanup**: Removed unused template SVGs (`public/{file,globe,next,vercel,window}.svg`) and generic Next.js `src/app/favicon.ico`; branded `src/app/icon.svg` and `src/app/apple-icon.png` are preserved.
 
 ## Quality Gates Before Release
 

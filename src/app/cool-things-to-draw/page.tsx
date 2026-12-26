@@ -68,22 +68,28 @@ const BREADCRUMB_JSON_LD = {
 
 const RELATED_LINKS: readonly RelatedCollectionLink[] = [
   {
-    title: "Easy Things to Draw",
-    description: "Master basic circles, ovals, and triangles first.",
-    href: "/easy-things-to-draw",
+    title: "Space Drawing Ideas",
+    description: "Ringed planets, offset-circle crescents, rockets, and star spacing.",
+    href: "/space-drawing-ideas",
+    tone: "lavender",
+  },
+  {
+    title: "Nature Drawing Ideas",
+    description: "Leaf veins, petal symmetry, layered peaks, and bark swatches.",
+    href: "/nature-drawing-ideas",
     tone: "mint",
   },
   {
-    title: "Explore by Subject",
-    description: "Jump straight to Space, Objects, and Fantasy subjects.",
-    href: "/#explore",
-    tone: "lavender",
+    title: "Easy Things to Draw",
+    description: "Master basic circles, ovals, and triangles first.",
+    href: "/easy-things-to-draw",
+    tone: "yellow",
   },
   {
     title: "Random Things to Draw",
     description: "Roll a prompt to test occlusion, shadows, or tilt.",
     href: "/random-things-to-draw",
-    tone: "yellow",
+    tone: "coral",
   },
 ];
 

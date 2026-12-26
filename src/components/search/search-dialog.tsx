@@ -5,6 +5,7 @@ import { Search, X } from "lucide-react";
 import { DrawingCard } from "@/components/drawings/drawing-card";
 import { SaveDrawingButton } from "@/components/drawings/save-drawing-button";
 import { Button } from "@/components/ui/button";
+import { trackEvent } from "@/lib/analytics";
 import { fetchDrawingBatch } from "@/lib/drawing-client-cache";
 import { searchDrawings } from "@/lib/search";
 import type {
@@ -77,6 +78,24 @@ export function SearchDialog({
     [matchedEntries],
   );
   const matchedKey = matchedIds.join(",");
+
+  useEffect(() => {
+    if (!open || trimmed.length === 0) return;
+    const timer = window.setTimeout(() => {
+      trackEvent("search_complete", {
+        queryLength: trimmed.length,
+        resultCount: matchedEntries.length,
+        hasMatches: matchedEntries.length > 0,
+      });
+      if (matchedEntries.length === 0) {
+        trackEvent("zero_results", {
+          surface: "search",
+          queryLength: trimmed.length,
+        });
+      }
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [open, trimmed.length, matchedEntries.length]);
 
   useEffect(() => {
     if (!open || matchedIds.length === 0) {

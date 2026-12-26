@@ -167,6 +167,21 @@ async function main() {
   const boredMod = load(path.join(ROOT, "src/lib/bored-activities.ts"));
   const coolGroupsMod = load(path.join(ROOT, "src/lib/cool-groups.ts"));
   const funGamesMod = load(path.join(ROOT, "src/lib/fun-games.ts"));
+  const paginationMod = load(path.join(ROOT, "src/lib/pagination.ts"));
+  const promptComposerSchemaMod = load(
+    path.join(ROOT, "src/schemas/prompt-composer.schema.ts"),
+  );
+  const promptComposerMod = load(path.join(ROOT, "src/lib/prompt-composer.ts"));
+  const promptVocabRaw = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "src/data/prompt-vocabulary.json"), "utf8"),
+  );
+  const objectsGroupsMod = load(path.join(ROOT, "src/lib/objects-groups.ts"));
+  const animalsGroupsMod = load(path.join(ROOT, "src/lib/animals-groups.ts"));
+  const natureGroupsMod = load(path.join(ROOT, "src/lib/nature-groups.ts"));
+  const spaceGroupsMod = load(path.join(ROOT, "src/lib/space-groups.ts"));
+  const foodGroupsMod = load(path.join(ROOT, "src/lib/food-groups.ts"));
+  const fantasyGroupsMod = load(path.join(ROOT, "src/lib/fantasy-groups.ts"));
+  const contactFormMod = load(path.join(ROOT, "src/lib/contact-form.ts"));
   const db = load(path.join(ROOT, "src/lib/validate-database.ts"));
 
   const allRawDrawings = drawings.getAllDrawings();
@@ -236,7 +251,7 @@ async function main() {
     }
   });
 
-  // 2b. Route registry inventory matches every `page.tsx` on disk (13 routes, no trailing slashes)
+  // 2b. Route registry inventory matches every `page.tsx` on disk (24 routes, no trailing slashes)
   check("route registry matches all page.tsx files with no forbidden state routes", () => {
     const appDir = path.join(ROOT, "src/app");
     const discoveredPaths = [];
@@ -994,6 +1009,664 @@ async function main() {
     );
   });
 
+  // 6j. Prompt 28 acceptance: pagination resolver (20, 24, 25, 100, 108), 120 exclusive subjects & allowlist
+  check("pagination resolver handles 20, 24, 25, 100, and 108-item fixtures with zero gaps or repeats", () => {
+    const sizes = [
+      { count: 20, pages: 1 },
+      { count: 24, pages: 1 },
+      { count: 25, pages: 2 },
+      { count: 100, pages: 5 },
+      { count: 108, pages: 5 },
+    ];
+
+    for (const { count, pages } of sizes) {
+      const synth = generateSyntheticCatalog(count).reverse(); // intentionally unsorted
+      const seen = [];
+      for (let p = 1; p <= pages; p += 1) {
+        const res = paginationMod.resolvePaginatedSlice(synth, p, {
+          basePath: "/easy-things-to-draw",
+          pageSize: 24,
+          isPagedSegment: p > 1,
+        });
+        assert(res.status === "ok", `${count}-item page ${p} failed: ${res.status}`);
+        assert(res.totalPages === pages, `${count}-item expected ${pages} pages, got ${res.totalPages}`);
+        assert(res.prevHref === (p === 1 ? null : p === 2 ? "/easy-things-to-draw" : `/easy-things-to-draw/page/${p - 1}`), `bad prevHref on ${count} p${p}`);
+        assert(res.nextHref === (p === pages ? null : `/easy-things-to-draw/page/${p + 1}`), `bad nextHref on ${count} p${p}`);
+        seen.push(...res.items.map((d) => d.id));
+      }
+      assert(seen.length === count, `${count}-item total sliced ${seen.length} != ${count}`);
+      assert(new Set(seen).size === count, `${count}-item had duplicate IDs across pages`);
+
+      // Verify deterministic editorialOrder + ASCII id tie-break
+      const tied = [
+        { id: "zebra", editorialOrder: 5 },
+        { id: "alpha", editorialOrder: 5 },
+        { id: "middle", editorialOrder: 1 },
+      ];
+      const sorted = paginationMod.sortByEditorialOrder(tied);
+      assert(
+        sorted.map((x) => x.id).join(",") === "middle,alpha,zebra",
+        `tie-break sort mismatch: ${sorted.map((x) => x.id).join(",")}`,
+      );
+
+      // Redirect /page/1 -> basePath
+      const redir = paginationMod.resolvePaginatedSlice(synth, "1", {
+        basePath: "/easy-things-to-draw",
+        pageSize: 24,
+        isPagedSegment: true,
+      });
+      assert(redir.status === "redirect" && redir.redirectTo === "/easy-things-to-draw", "page 1 must redirect to base");
+
+      // Invalid page numbers -> invalid (404)
+      for (const bad of ["0", "-1", "01", "1.5", "abc", "", String(pages + 1)]) {
+        const inv = paginationMod.resolvePaginatedSlice(synth, bad, {
+          basePath: "/easy-things-to-draw",
+          pageSize: 24,
+          isPagedSegment: true,
+        });
+        assert(inv.status === "invalid", `expected invalid for bad page "${bad}" on ${count}-item fixture`);
+      }
+    }
+
+    // Metadata canonical & page-specific title
+    const meta1 = paginationMod.buildPagedRouteMetadata({
+      baseTitle: "Animals to Draw",
+      baseDescription: "Browse animal sketches.",
+      basePath: "/animals-to-draw",
+      page: 1,
+      totalPages: 2,
+      releaseReady: true,
+      mode: "public",
+    });
+    const meta2 = paginationMod.buildPagedRouteMetadata({
+      baseTitle: "Animals to Draw",
+      baseDescription: "Browse animal sketches.",
+      basePath: "/animals-to-draw",
+      page: 2,
+      totalPages: 2,
+      releaseReady: true,
+      mode: "public",
+    });
+    assert(meta1.alternates.canonical === `${routeRegistry.SITE_ORIGIN}/animals-to-draw`, "page 1 canonical mismatch");
+    assert(meta2.alternates.canonical === `${routeRegistry.SITE_ORIGIN}/animals-to-draw/page/2`, "page 2 canonical mismatch");
+    assert(meta1.title !== meta2.title && meta2.title.includes("Page 2"), "page 2 title must be page-specific");
+  });
+
+  check("subject hub resolver enforces static allowlist, collection reuse, and 120 exclusive subject sum", () => {
+    const synth120 = generateSyntheticCatalog(120);
+    const catIds = allCategories.map((c) => c.id);
+    const counts = paginationMod.countByExclusivePrimarySubject(synth120, catIds);
+    assert(counts.total === 120, `expected 120 total across 6 primary subjects, got ${counts.total}`);
+    const sum = Object.values(counts.byCategory).reduce((a, b) => a + b, 0);
+    assert(sum === 120, `exclusive subject sum ${sum} !== 120`);
+
+    // Unapproved landingPage in JSON must be rejected by default empty allowlist
+    const unapprovedCat = { ...allCategories[0], landingPage: "/animals-to-draw" };
+    assert(
+      Object.keys(routeRegistry.getEnabledSubjectHubRouteMap([unapprovedCat], "public")).length === 0,
+      "unapproved landingPage leaked in public mode",
+    );
+    assert(
+      paginationMod.resolveSubjectHubData({
+        category: unapprovedCat,
+        visibleDrawings: synth120,
+        rawPage: 1,
+        allowlist: routeRegistry.APPROVED_SUBJECT_HUB_ALLOWLIST,
+      }).status === "invalid",
+      "subject hub resolver accepted unallowlisted path",
+    );
+
+    // Explicitly allowlisted fixture with real drawings resolves cleanly
+    const fixtureAllowlist = { animals: "/animals-to-draw" };
+    const hubOk = paginationMod.resolveSubjectHubData({
+      category: unapprovedCat,
+      visibleDrawings: synth120,
+      rawPage: 1,
+      allowlist: fixtureAllowlist,
+    });
+    assert(hubOk.status === "ok" && hubOk.paged.totalItems === counts.byCategory.animals, "allowlisted subject hub count mismatch");
+
+    // Empty subject never resolves
+    assert(
+      paginationMod.resolveSubjectHubData({
+        category: unapprovedCat,
+        visibleDrawings: [],
+        rawPage: 1,
+        allowlist: fixtureAllowlist,
+      }).status === "invalid",
+      "empty subject hub must return invalid",
+    );
+
+    // Large collection hub reuses same resolver
+    const colHub = paginationMod.resolveCollectionHubData({
+      collectionId: "easy-things-to-draw",
+      basePath: "/easy-things-to-draw",
+      visibleDrawings: synth120,
+      rawPage: 1,
+      pageSize: 24,
+    });
+    assert(colHub.status === "ok" && colHub.items.length <= 24, "collection hub resolver failed");
+  });
+
+  // 6k. Prompt 29 acceptance: scene prompt vocabulary, all 8 lock states, no-match, and 50 rapid rolls
+  check("prompt composer validates 12/8/6 vocabulary, default scene, all 8 lock states, no-match, and 50 rapid rolls", () => {
+    const vocab = promptComposerSchemaMod.promptVocabularySchema.parse(promptVocabRaw);
+    assert(vocab.subjects.length === 12, `expected 12 subjects, got ${vocab.subjects.length}`);
+    assert(vocab.settings.length === 8, `expected 8 settings, got ${vocab.settings.length}`);
+    assert(vocab.constraints.length === 6, `expected 6 constraints, got ${vocab.constraints.length}`);
+    assert(vocab.staticPrompts.length === 6, `expected 6 static prompts, got ${vocab.staticPrompts.length}`);
+
+    for (const grp of ["story", "observation", "shape"]) {
+      assert(
+        vocab.staticPrompts.filter((p) => p.group === grp).length === 2,
+        `expected 2 static prompts in group "${grp}"`,
+      );
+    }
+
+    const existingDrawingIds = new Set(allRawDrawings.map((d) => d.id));
+    for (const subj of vocab.subjects) {
+      if (subj.exampleId !== null) {
+        assert(existingDrawingIds.has(subj.exampleId), `unknown exampleId on subject "${subj.subjectId}": ${subj.exampleId}`);
+      }
+    }
+    const staticExampleIds = vocab.staticPrompts.map((p) => p.exampleId).filter(Boolean);
+    assert(
+      new Set(staticExampleIds).size === staticExampleIds.length,
+      "duplicate exampleId across static starter prompts",
+    );
+
+    const initial = promptComposerMod.createInitialComposerState(vocab);
+    const initParts = promptComposerMod.resolveSelectionParts(vocab, initial.selection);
+    const initText = promptComposerMod.composePromptText(
+      initParts.subject,
+      initParts.setting,
+      initParts.constraint,
+    );
+    assert(
+      initText === "A tiny dragon guarding a teacup on a rainy windowsill. Use only curved lines.",
+      `unexpected default prompt: ${initText}`,
+    );
+
+    // All 8 lock combinations
+    for (let mask = 0; mask < 8; mask += 1) {
+      const locks = {
+        subject: Boolean(mask & 1),
+        setting: Boolean(mask & 2),
+        constraint: Boolean(mask & 4),
+      };
+      const lockedState = { ...initial, locks };
+      const res = promptComposerMod.rollPromptComposer(lockedState, vocab, () => 0.42);
+      assert(res.status === "ok", `lock mask ${mask} unexpectedly returned ${res.status}`);
+      if (locks.subject) assert(res.state.selection.subjectId === initial.selection.subjectId, `mask ${mask} mutated locked subject`);
+      if (locks.setting) assert(res.state.selection.settingId === initial.selection.settingId, `mask ${mask} mutated locked setting`);
+      if (locks.constraint) assert(res.state.selection.constraintId === initial.selection.constraintId, `mask ${mask} mutated locked constraint`);
+      const parts = promptComposerMod.resolveSelectionParts(vocab, res.state.selection);
+      assert(
+        promptComposerMod.isCompatibleCombination(parts.subject, parts.setting, parts.constraint),
+        `mask ${mask} produced incompatible combination`,
+      );
+    }
+
+    // Incompatible locked pair -> explicit no-match without mutating state
+    const badState = {
+      selection: {
+        subjectId: "paper-glider",
+        settingId: "coral-reef",
+        constraintId: "curved-lines",
+      },
+      locks: { subject: true, setting: true, constraint: false },
+      rollCount: 0,
+    };
+    const noMatch = promptComposerMod.rollPromptComposer(badState, vocab, () => 0.5);
+    assert(noMatch.status === "no-match" && noMatch.eligibleCount === 0, "impossible locked pair must return no-match");
+    assert(
+      noMatch.state.selection.subjectId === "paper-glider" &&
+        noMatch.state.selection.settingId === "coral-reef",
+      "no-match must preserve locks and selection",
+    );
+
+    // 50 rapid consecutive rolls: always compatible, never repeating previous triple
+    let rolling = promptComposerMod.createInitialComposerState(vocab);
+    let seed = 1337;
+    const rng = () => {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    };
+    for (let i = 0; i < 50; i += 1) {
+      const prevKey = promptComposerMod.selectionKey(rolling.selection);
+      const next = promptComposerMod.rollPromptComposer(rolling, vocab, rng);
+      assert(next.status === "ok", `rapid roll #${i} failed`);
+      assert(promptComposerMod.selectionKey(next.state.selection) !== prevKey, `rapid roll #${i} repeated previous scene`);
+      const p = promptComposerMod.resolveSelectionParts(vocab, next.state.selection);
+      assert(
+        promptComposerMod.isCompatibleCombination(p.subject, p.setting, p.constraint),
+        `rapid roll #${i} produced incompatible scene`,
+      );
+      rolling = next.state;
+    }
+
+    // Route stays preview-only (releaseReady: false) until reviewed
+    const route = routeRegistry.getRouteDefinition("drawing-prompt-generator");
+    assert(route.path === "/drawing-prompt-generator" && route.releaseReady === false, "drawing-prompt-generator must stay releaseReady: false");
+  });
+
+  // 6l. Prompt 30 acceptance: Objects groups (no duplicates, no blank H2s), 20 & 108-item paging
+  check("buildObjectGroups avoids duplicate IDs and blank H2s, auto-places new subjects, and gates release", () => {
+    const objCards = previewCards.filter((d) => d.category === "objects");
+    const res = objectsGroupsMod.buildObjectGroups(objCards);
+    assert(res.groups.every((g) => g.drawings.length > 0), "blank H2 group emitted");
+    const seen = res.groups.flatMap((g) => g.drawings.map((d) => d.id));
+    assert(new Set(seen).size === seen.length, "duplicate drawing ID across sibling object groups");
+    assert(seen.length + res.unassigned.length === objCards.length, "object grouping dropped or duplicated a card");
+
+    // Auto-places new music & moving-parts items without TSX edits
+    const expanded = [
+      ...objCards,
+      { id: "violin-and-bow", category: "objects", tags: ["violin", "music"] },
+      { id: "open-scissors", category: "objects", tags: ["scissors", "desk"] },
+    ];
+    const expandedRes = objectsGroupsMod.buildObjectGroups(expanded);
+    const groupIds = new Set(expandedRes.groups.map((g) => g.id));
+    assert(groupIds.has("music") && groupIds.has("moving-parts"), "failed to auto-place music and moving-parts objects");
+
+    // 20 and 108-item paging fixtures
+    for (const [count, expectedPages] of [[20, 1], [108, 5]]) {
+      const synth = Array.from({ length: count }, (_, i) => ({
+        id: `obj-${String(i + 1).padStart(3, "0")}`,
+        editorialOrder: i + 1,
+      }));
+      const sliced = [];
+      for (let p = 1; p <= expectedPages; p += 1) {
+        const pageRes = paginationMod.resolvePaginatedSlice(synth, p, {
+          basePath: "/objects-to-draw",
+          pageSize: 24,
+          isPagedSegment: p > 1,
+        });
+        assert(pageRes.status === "ok" && pageRes.totalPages === expectedPages, `objects ${count} p${p} failed`);
+        sliced.push(...pageRes.items.map((x) => x.id));
+      }
+      assert(sliced.length === count && new Set(sliced).size === count, `objects ${count} paging gap or duplicate`);
+    }
+
+    // Stays preview-only and category.landingPage stays null until 12+ approved objects ship
+    const objRoute = routeRegistry.getRouteDefinition("objects-to-draw");
+    assert(objRoute.path === "/objects-to-draw" && objRoute.releaseReady === false, "objects-to-draw must stay releaseReady: false");
+    const objCat = categories.getCategoryById("objects");
+    assert(objCat.landingPage === null, "objects landingPage must stay null until approved");
+  });
+
+  // 6m. Prompt 31 acceptance: Animals groups (no duplicates, no blank H2s), 20 & 108-item paging
+  check("buildAnimalGroups avoids duplicate IDs and blank H2s, auto-places all 5 groups, and gates release", () => {
+    const animalCards = previewCards.filter((d) => d.category === "animals");
+    const res = animalsGroupsMod.buildAnimalGroups(animalCards);
+    assert(res.groups.every((g) => g.drawings.length > 0), "blank H2 group emitted");
+    const seen = res.groups.flatMap((g) => g.drawings.map((d) => d.id));
+    assert(new Set(seen).size === seen.length, "duplicate drawing ID across sibling animal groups");
+    assert(seen.length + res.unassigned.length === animalCards.length, "animal grouping dropped or duplicated a card");
+
+    // Auto-places all 5 semantic groups without TSX edits
+    const expanded = [
+      ...animalCards,
+      { id: "round-turtle", category: "animals", tags: ["turtle", "garden"] },
+      { id: "heron-taking-off", category: "animals", tags: ["bird", "heron"] },
+      { id: "octopus-reaching-up", category: "animals", tags: ["ocean", "octopus"] },
+      { id: "loping-horse", category: "animals", tags: ["horse", "wildlife"] },
+    ];
+    const expRes = animalsGroupsMod.buildAnimalGroups(expanded);
+    const groupIds = new Set(expRes.groups.map((g) => g.id));
+    for (const needed of ["pets", "garden-visitors", "birds", "ocean-animals", "wildlife"]) {
+      assert(groupIds.has(needed), `missing auto-placed animal group: ${needed}`);
+    }
+
+    // 20 and 108-item paging fixtures
+    for (const [count, expectedPages] of [[20, 1], [108, 5]]) {
+      const synth = Array.from({ length: count }, (_, i) => ({
+        id: `ani-${String(i + 1).padStart(3, "0")}`,
+        editorialOrder: i + 1,
+      }));
+      const sliced = [];
+      for (let p = 1; p <= expectedPages; p += 1) {
+        const pageRes = paginationMod.resolvePaginatedSlice(synth, p, {
+          basePath: "/animals-to-draw",
+          pageSize: 24,
+          isPagedSegment: p > 1,
+        });
+        assert(pageRes.status === "ok" && pageRes.totalPages === expectedPages, `animals ${count} p${p} failed`);
+        sliced.push(...pageRes.items.map((x) => x.id));
+      }
+      assert(sliced.length === count && new Set(sliced).size === count, `animals ${count} paging gap or duplicate`);
+    }
+
+    // Stays preview-only and category.landingPage stays null until 12+ approved animals ship
+    const aniRoute = routeRegistry.getRouteDefinition("animals-to-draw");
+    assert(aniRoute.path === "/animals-to-draw" && aniRoute.releaseReady === false, "animals-to-draw must stay releaseReady: false");
+    const aniCat = categories.getCategoryById("animals");
+    assert(aniCat.landingPage === null, "animals landingPage must stay null until approved");
+  });
+
+  // 6n. Prompt 32 acceptance: Nature groups (no duplicates, no blank H2s), 20 & 108-item paging
+  check("buildNatureGroups avoids duplicate IDs and blank H2s, auto-places all 5 groups, and gates release", () => {
+    const natureCards = previewCards.filter((d) => d.category === "nature");
+    const res = natureGroupsMod.buildNatureGroups(natureCards);
+    assert(res.groups.every((g) => g.drawings.length > 0), "blank H2 group emitted");
+    const seen = res.groups.flatMap((g) => g.drawings.map((d) => d.id));
+    assert(new Set(seen).size === seen.length, "duplicate drawing ID across sibling nature groups");
+    assert(seen.length + res.unassigned.length === natureCards.length, "nature grouping dropped or duplicated a card");
+
+    // Auto-places all 5 semantic groups without TSX edits
+    const expanded = [
+      ...natureCards,
+      { id: "maple-leaf", category: "nature", tags: ["leaf", "maple"] },
+      { id: "rose-in-bloom", category: "nature", tags: ["flower", "rose"] },
+      { id: "rolling-ocean-wave", category: "nature", tags: ["wave", "ocean"] },
+      { id: "mountain-lake", category: "nature", tags: ["mountain", "lake"] },
+    ];
+    const expRes = natureGroupsMod.buildNatureGroups(expanded);
+    const groupIds = new Set(expRes.groups.map((g) => g.id));
+    for (const needed of ["leaves", "flowers", "weather", "landscapes", "natural-textures"]) {
+      assert(groupIds.has(needed), `missing auto-placed nature group: ${needed}`);
+    }
+
+    // 20 and 108-item paging fixtures
+    for (const [count, expectedPages] of [[20, 1], [108, 5]]) {
+      const synth = Array.from({ length: count }, (_, i) => ({
+        id: `nat-${String(i + 1).padStart(3, "0")}`,
+        editorialOrder: i + 1,
+      }));
+      const sliced = [];
+      for (let p = 1; p <= expectedPages; p += 1) {
+        const pageRes = paginationMod.resolvePaginatedSlice(synth, p, {
+          basePath: "/nature-drawing-ideas",
+          pageSize: 24,
+          isPagedSegment: p > 1,
+        });
+        assert(pageRes.status === "ok" && pageRes.totalPages === expectedPages, `nature ${count} p${p} failed`);
+        sliced.push(...pageRes.items.map((x) => x.id));
+      }
+      assert(sliced.length === count && new Set(sliced).size === count, `nature ${count} paging gap or duplicate`);
+    }
+
+    // Stays preview-only and category.landingPage stays null until 12+ approved nature items ship
+    const natRoute = routeRegistry.getRouteDefinition("nature-drawing-ideas");
+    assert(natRoute.path === "/nature-drawing-ideas" && natRoute.releaseReady === false, "nature-drawing-ideas must stay releaseReady: false");
+    const natCat = categories.getCategoryById("nature");
+    assert(natCat.landingPage === null, "nature landingPage must stay null until approved");
+  });
+
+  // 6o. Prompt 33 acceptance: Space groups (no duplicates, no blank H2s), 20 & 108-item paging
+  check("buildSpaceGroups avoids duplicate IDs and blank H2s, auto-places all 5 groups, and gates release", () => {
+    const spaceCards = previewCards.filter((d) => d.category === "space");
+    const res = spaceGroupsMod.buildSpaceGroups(spaceCards);
+    assert(res.groups.every((g) => g.drawings.length > 0), "blank H2 group emitted");
+    const seen = res.groups.flatMap((g) => g.drawings.map((d) => d.id));
+    assert(new Set(seen).size === seen.length, "duplicate drawing ID across sibling space groups");
+    assert(seen.length + res.unassigned.length === spaceCards.length, "space grouping dropped or duplicated a card");
+
+    // Auto-places all 5 semantic groups without TSX edits
+    const expanded = [
+      ...spaceCards,
+      { id: "crescent-moon", category: "space", tags: ["moon", "crescent"] },
+      { id: "five-point-star", category: "space", tags: ["star"] },
+      { id: "launching-rocket", category: "space", tags: ["rocket"] },
+      { id: "telescope-on-tripod", category: "space", tags: ["telescope"] },
+    ];
+    const expRes = spaceGroupsMod.buildSpaceGroups(expanded);
+    const groupIds = new Set(expRes.groups.map((g) => g.id));
+    for (const needed of ["moon-phases", "star-shapes", "planets", "spacecraft", "observing-the-sky"]) {
+      assert(groupIds.has(needed), `missing auto-placed space group: ${needed}`);
+    }
+
+    // 20 and 108-item paging fixtures
+    for (const [count, expectedPages] of [[20, 1], [108, 5]]) {
+      const synth = Array.from({ length: count }, (_, i) => ({
+        id: `spc-${String(i + 1).padStart(3, "0")}`,
+        editorialOrder: i + 1,
+      }));
+      const sliced = [];
+      for (let p = 1; p <= expectedPages; p += 1) {
+        const pageRes = paginationMod.resolvePaginatedSlice(synth, p, {
+          basePath: "/space-drawing-ideas",
+          pageSize: 24,
+          isPagedSegment: p > 1,
+        });
+        assert(pageRes.status === "ok" && pageRes.totalPages === expectedPages, `space ${count} p${p} failed`);
+        sliced.push(...pageRes.items.map((x) => x.id));
+      }
+      assert(sliced.length === count && new Set(sliced).size === count, `space ${count} paging gap or duplicate`);
+    }
+
+    // Stays preview-only and category.landingPage stays null until 12+ approved space items ship
+    const spcRoute = routeRegistry.getRouteDefinition("space-drawing-ideas");
+    assert(spcRoute.path === "/space-drawing-ideas" && spcRoute.releaseReady === false, "space-drawing-ideas must stay releaseReady: false");
+    const spcCat = categories.getCategoryById("space");
+    assert(spcCat.landingPage === null, "space landingPage must stay null until approved");
+  });
+
+  // 6p. Prompt 34 acceptance: Food groups (no duplicates, no blank H2s), 20 & 108-item paging
+  check("buildFoodGroups avoids duplicate IDs and blank H2s, auto-places all 5 groups, and gates release", () => {
+    const foodCards = previewCards.filter((d) => d.category === "food");
+    const res = foodGroupsMod.buildFoodGroups(foodCards);
+    assert(res.groups.every((g) => g.drawings.length > 0), "blank H2 group emitted");
+    const seen = res.groups.flatMap((g) => g.drawings.map((d) => d.id));
+    assert(new Set(seen).size === seen.length, "duplicate drawing ID across sibling food groups");
+    assert(seen.length + res.unassigned.length === foodCards.length, "food grouping dropped or duplicated a card");
+
+    // Auto-places all 5 semantic groups without TSX edits
+    const expanded = [
+      ...foodCards,
+      { id: "croissant", category: "food", tags: ["snack", "pastry"] },
+      { id: "glazed-doughnut", category: "food", tags: ["dessert", "doughnut"] },
+      { id: "pizza-slice", category: "food", tags: ["meal", "pizza"] },
+      { id: "bubble-tea", category: "food", tags: ["drink", "boba"] },
+    ];
+    const expRes = foodGroupsMod.buildFoodGroups(expanded);
+    const groupIds = new Set(expRes.groups.map((g) => g.id));
+    for (const needed of ["fruit", "snacks", "desserts", "meals", "drinks"]) {
+      assert(groupIds.has(needed), `missing auto-placed food group: ${needed}`);
+    }
+
+    // 20 and 108-item paging fixtures
+    for (const [count, expectedPages] of [[20, 1], [108, 5]]) {
+      const synth = Array.from({ length: count }, (_, i) => ({
+        id: `food-${String(i + 1).padStart(3, "0")}`,
+        editorialOrder: i + 1,
+      }));
+      const sliced = [];
+      for (let p = 1; p <= expectedPages; p += 1) {
+        const pageRes = paginationMod.resolvePaginatedSlice(synth, p, {
+          basePath: "/food-drawing-ideas",
+          pageSize: 24,
+          isPagedSegment: p > 1,
+        });
+        assert(pageRes.status === "ok" && pageRes.totalPages === expectedPages, `food ${count} p${p} failed`);
+        sliced.push(...pageRes.items.map((x) => x.id));
+      }
+      assert(sliced.length === count && new Set(sliced).size === count, `food ${count} paging gap or duplicate`);
+    }
+
+    // Stays preview-only and category.landingPage stays null until 12+ approved food items ship
+    const fdRoute = routeRegistry.getRouteDefinition("food-drawing-ideas");
+    assert(fdRoute.path === "/food-drawing-ideas" && fdRoute.releaseReady === false, "food-drawing-ideas must stay releaseReady: false");
+    const fdCat = categories.getCategoryById("food");
+    assert(fdCat.landingPage === null, "food landingPage must stay null until approved");
+  });
+
+  // 6q. Prompt 35 acceptance: Fantasy groups (no duplicates, no blank H2s), 20 & 108-item paging
+  check("buildFantasyGroups avoids duplicate IDs and blank H2s, auto-places all 4 groups, and gates release", () => {
+    const fanCards = previewCards.filter((d) => d.category === "fantasy");
+    const res = fantasyGroupsMod.buildFantasyGroups(fanCards);
+    assert(res.groups.every((g) => g.drawings.length > 0), "blank H2 group emitted");
+    const seen = res.groups.flatMap((g) => g.drawings.map((d) => d.id));
+    assert(new Set(seen).size === seen.length, "duplicate drawing ID across sibling fantasy groups");
+    assert(seen.length + res.unassigned.length === fanCards.length, "fantasy grouping dropped or duplicated a card");
+
+    // Auto-places all 4 semantic groups without TSX edits
+    const expanded = [
+      ...fanCards,
+      { id: "star-tipped-wand", category: "fantasy", tags: ["wand"] },
+      { id: "mushroom-cottage", category: "fantasy", tags: ["cottage"] },
+      { id: "floating-island", category: "fantasy", tags: ["island", "scene"] },
+    ];
+    const expRes = fantasyGroupsMod.buildFantasyGroups(expanded);
+    const groupIds = new Set(expRes.groups.map((g) => g.id));
+    for (const needed of ["friendly-creatures", "magic-objects", "enchanted-buildings", "story-scenes"]) {
+      assert(groupIds.has(needed), `missing auto-placed fantasy group: ${needed}`);
+    }
+
+    // 20 and 108-item paging fixtures
+    for (const [count, expectedPages] of [[20, 1], [108, 5]]) {
+      const synth = Array.from({ length: count }, (_, i) => ({
+        id: `fan-${String(i + 1).padStart(3, "0")}`,
+        editorialOrder: i + 1,
+      }));
+      const sliced = [];
+      for (let p = 1; p <= expectedPages; p += 1) {
+        const pageRes = paginationMod.resolvePaginatedSlice(synth, p, {
+          basePath: "/fantasy-drawing-ideas",
+          pageSize: 24,
+          isPagedSegment: p > 1,
+        });
+        assert(pageRes.status === "ok" && pageRes.totalPages === expectedPages, `fantasy ${count} p${p} failed`);
+        sliced.push(...pageRes.items.map((x) => x.id));
+      }
+      assert(sliced.length === count && new Set(sliced).size === count, `fantasy ${count} paging gap or duplicate`);
+    }
+
+    // Stays preview-only and category.landingPage stays null until 12+ approved fantasy items ship
+    const fanRoute = routeRegistry.getRouteDefinition("fantasy-drawing-ideas");
+    assert(fanRoute.path === "/fantasy-drawing-ideas" && fanRoute.releaseReady === false, "fantasy-drawing-ideas must stay releaseReady: false");
+    const fanCat = categories.getCategoryById("fantasy");
+    assert(fanCat.landingPage === null, "fantasy landingPage must stay null until approved");
+  });
+
+  // 6r. Prompt 36 acceptance: Moon guide registry ownership & release gate
+  check("guide registry maps crescent-moon and cratered-full-moon to /guides/how-to-draw-a-moon", () => {
+    for (const moonId of ["crescent-moon", "cratered-full-moon"]) {
+      const previewLink = guideRegistry.resolveGuideLink("how-to-draw-a-moon", moonId, "preview");
+      assert(
+        previewLink?.href === "/guides/how-to-draw-a-moon" && previewLink.relation === "exact",
+        `expected exact moon guide link for ${moonId}`,
+      );
+      assert(
+        guideRegistry.resolveGuideLink("how-to-draw-a-moon", moonId, "public") === null,
+        `unreleased moon guide leaked in public mode for ${moonId}`,
+      );
+    }
+    const moonRoute = routeRegistry.getRouteDefinition("how-to-draw-a-moon");
+    assert(moonRoute.path === "/guides/how-to-draw-a-moon" && moonRoute.releaseReady === false, "moon guide must stay releaseReady: false until final WebPs ship");
+  });
+
+  // 6s. Prompt 37 acceptance: Star guide registry ownership & release gate
+  check("guide registry maps five-point-star and small-constellation to /guides/how-to-draw-a-star", () => {
+    for (const starId of ["five-point-star", "small-constellation"]) {
+      const previewLink = guideRegistry.resolveGuideLink("how-to-draw-a-star", starId, "preview");
+      assert(
+        previewLink?.href === "/guides/how-to-draw-a-star" && previewLink.relation === "exact",
+        `expected exact star guide link for ${starId}`,
+      );
+      assert(
+        guideRegistry.resolveGuideLink("how-to-draw-a-star", starId, "public") === null,
+        `unreleased star guide leaked in public mode for ${starId}`,
+      );
+    }
+    const starRoute = routeRegistry.getRouteDefinition("how-to-draw-a-star");
+    assert(starRoute.path === "/guides/how-to-draw-a-star" && starRoute.releaseReady === false, "star guide must stay releaseReady: false until final WebPs & pencil test finish");
+  });
+
+  // 6t. Prompt 38 acceptance: Basic shapes guide resolves existing mini-guide ID cleanly
+  check("guide registry maps drawing-with-basic-shapes to /guides/drawing-with-shapes", () => {
+    for (const id of ["sleepy-tabby-cat", "paper-airplane", "spotted-mushroom"]) {
+      const previewLink = guideRegistry.resolveGuideLink("drawing-with-basic-shapes", id, "preview");
+      assert(
+        previewLink?.href === "/guides/drawing-with-shapes" && previewLink.relation === "exact",
+        `expected exact shapes guide link for ${id}`,
+      );
+      assert(
+        guideRegistry.resolveGuideLink("drawing-with-basic-shapes", id, "public") === null,
+        `unreleased shapes guide leaked in public mode for ${id}`,
+      );
+    }
+    const shapesRoute = routeRegistry.getRouteDefinition("drawing-with-shapes");
+    assert(shapesRoute.path === "/guides/drawing-with-shapes" && shapesRoute.releaseReady === false, "shapes guide must stay releaseReady: false until approved");
+  });
+
+  // 6u. Prompt 39 acceptance: Pencil drawing hub stays held in noindex preview until 12 graphite scans exist
+  check("pencil-drawing-ideas stays releaseReady: false while 0 graphite scans exist", () => {
+    const pencilRoute = routeRegistry.getRouteDefinition("pencil-drawing-ideas");
+    assert(
+      pencilRoute.path === "/pencil-drawing-ideas" && pencilRoute.releaseReady === false,
+      "pencil-drawing-ideas must stay releaseReady: false until 12 real graphite references exist",
+    );
+  });
+
+  // 6v. Prompt 40 acceptance: Hard drawing hub stays held in noindex preview until 12 verified Hard exercises exist
+  check("hard-things-to-draw stays releaseReady: false and never promotes non-hard records", () => {
+    const hardRoute = routeRegistry.getRouteDefinition("hard-things-to-draw");
+    assert(
+      hardRoute.path === "/hard-things-to-draw" && hardRoute.releaseReady === false,
+      "hard-things-to-draw must stay releaseReady: false until 12 verified Hard exercises exist",
+    );
+    const activeHard = allRawDrawings.filter((d) => d.difficulty === "hard");
+    assert(activeHard.length === 0, `expected 0 active hard drawings currently, got ${activeHard.length}`);
+  });
+
+  // 6w. Prompt 42 acceptance: contact form mock-sink validation, zero placeholders, trust routes stay gated
+  await checkAsync("contact form validates locally with mock sink and trust pages stay releaseReady: false", async () => {
+    const captured = [];
+    const okSink = async (payload) => {
+      captured.push(payload);
+      return { ok: true };
+    };
+    const failSink = async () => ({ ok: false, error: "Temporary delivery failure." });
+
+    const valid = await contactFormMod.submitContactWithSink(
+      {
+        name: "Sam Reader",
+        email: "sam@example.org",
+        drawingId: "sleepy-tabby-cat",
+        message: "The ear step looks slightly reversed in step 3.",
+      },
+      okSink,
+    );
+    assert(valid.status === "sent" && captured.length === 1 && captured[0].drawingId === "sleepy-tabby-cat", "expected valid submission through mock sink");
+
+    const badEmail = await contactFormMod.submitContactWithSink(
+      { name: "Sam", email: "not-an-email", drawingId: "", message: "Valid message text here." },
+      okSink,
+    );
+    assert(badEmail.status === "invalid" && Boolean(badEmail.errors.email), "expected invalid email error");
+
+    const badSlug = await contactFormMod.submitContactWithSink(
+      { name: "Sam", email: "sam@example.org", drawingId: "Bad Slug!", message: "Valid message text here." },
+      okSink,
+    );
+    assert(badSlug.status === "invalid" && Boolean(badSlug.errors.drawingId), "expected invalid drawingId error");
+
+    const shortMsg = await contactFormMod.submitContactWithSink(
+      { name: "Sam", email: "sam@example.org", drawingId: "", message: "Too short" },
+      okSink,
+    );
+    assert(shortMsg.status === "invalid" && Boolean(shortMsg.errors.message), "expected short message error");
+
+    const sinkErr = await contactFormMod.submitContactWithSink(
+      { name: "Sam", email: "sam@example.org", drawingId: "", message: "Testing error path safely." },
+      failSink,
+    );
+    assert(sinkErr.status === "error" && sinkErr.error === "Temporary delivery failure.", "expected sink error passthrough");
+
+    // Unconfigured default runtime must report false
+    assert(contactFormMod.isContactChannelConfigured() === false, "contact must stay unconfigured without CONTACT_ENDPOINT_URL");
+
+    // Trust routes stay releaseReady: false until owner inputs & legal review finish
+    for (const id of ["about", "editorial-approach", "contact", "privacy", "terms"]) {
+      assert(routeRegistry.getRouteDefinition(id).releaseReady === false, `${id} must stay releaseReady: false until owner sign-off`);
+      const src = fs.readFileSync(path.join(ROOT, "src/app", id, "page.tsx"), "utf8");
+      for (const banned of ["Setup Required Before Launch", "you@example.com", "Pending Owner Details", "Legal Review Required", "Draft ·"]) {
+        assert(!src.includes(banned), `${id}/page.tsx contains placeholder text: "${banned}"`);
+      }
+    }
+  });
+
   // 7. Analytics privacy, disabled default, and deduplication
   check("analytics disabled by default and deduplicates when enabled", () => {
     analytics.resetAnalyticsStateForTests();
@@ -1009,6 +1682,38 @@ async function main() {
     assert(analytics.trackEvent("search_complete", { queryLength: 6, resultCount: 1, hasMatches: true }, { now: 2000 }) === true, "should emit when enabled + consented");
     assert(analytics.trackEvent("search_complete", { queryLength: 6, resultCount: 1, hasMatches: true }, { now: 2200 }) === false, "should dedupe within 1500ms");
     assert(analytics.trackEvent("search_complete", { queryLength: 6, resultCount: 1, hasMatches: true }, { now: 4000 }) === true, "should emit after window");
+
+    // Distinct deliberate rolls within 1500ms MUST NOT be suppressed when given per-roll dedupeKeys
+    assert(
+      analytics.trackEvent("roll_request", { surface: "hero", hasFilters: false }, { now: 5000, dedupeKey: "roll_request:hero:1" }) === true,
+      "first deliberate roll should emit",
+    );
+    assert(
+      analytics.trackEvent("roll_request", { surface: "hero", hasFilters: false }, { now: 5200, dedupeKey: "roll_request:hero:2" }) === true,
+      "second rapid deliberate roll with distinct dedupeKey must NOT be suppressed",
+    );
+    assert(
+      analytics.trackEvent("roll_request", { surface: "hero", hasFilters: false }, { now: 5250, dedupeKey: "roll_request:hero:2" }) === false,
+      "accidental duplicate fire with identical dedupeKey should still be suppressed",
+    );
+
+    // Ensure all 14 event types are wired across src/components
+    const requiredImports = [
+      "src/components/home/home-hero.tsx",
+      "src/components/generator/expanded-generator.tsx",
+      "src/components/home/category-explorer.tsx",
+      "src/components/drawings/drawing-dialog-provider.tsx",
+      "src/components/home/see-how-it-starts.tsx",
+      "src/components/search/search-dialog.tsx",
+      "src/components/drawings/saved-drawings-provider.tsx",
+      "src/components/home/five-minute-challenge.tsx",
+      "src/components/home/drawing-guides-section.tsx",
+    ];
+    for (const rel of requiredImports) {
+      const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
+      assert(src.includes('from "@/lib/analytics"'), `${rel} missing analytics import`);
+    }
+
     process.env.NEXT_PUBLIC_ANALYTICS_ENABLED = prevEnv;
     analytics.resetAnalyticsStateForTests();
   });

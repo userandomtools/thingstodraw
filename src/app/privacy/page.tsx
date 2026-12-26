@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { AppShell } from "@/components/layout/app-shell";
 import { PageBreadcrumbs } from "@/components/layout/page-breadcrumbs";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { getEnabledCategories } from "@/lib/categories";
 import { getVisibleCollections } from "@/lib/collections";
@@ -22,7 +21,7 @@ const ACTIVE_MODE = resolveContentMode();
 const PAGE_URL = getCanonicalUrl(getRouteDefinition("privacy"));
 const PAGE_TITLE = "Privacy Policy – Things to Draw Today";
 const PAGE_DESCRIPTION =
-  "Plain-language overview of local browser storage, analytics configuration, and data handling on ThingsToDrawToday.com.";
+  "Plain-language overview of device-local saved drawings, delete controls, local search, and analytics behavior on ThingsToDrawToday.com.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -61,6 +60,12 @@ export default function PrivacyPage() {
           __html: JSON.stringify(BREADCRUMB_JSON_LD).replace(/</g, "\\u003c"),
         }}
       />
+      <a
+        href="#main-content"
+        className="sr-only fixed top-3 left-3 z-50 rounded-button bg-ink px-4 py-2.5 text-sm font-bold text-paper shadow-card focus:not-sr-only focus:outline-2 focus:outline-offset-2 focus:outline-yellow"
+      >
+        Skip to main content
+      </a>
       <AppShell
         catalogIndex={catalogIndex}
         categories={categories}
@@ -73,14 +78,9 @@ export default function PrivacyPage() {
               items={[{ label: "Home", href: "/" }, { label: "Privacy" }]}
             />
 
-            <div className="flex flex-col gap-2">
-              <Badge variant="yellow" size="sm" className="w-fit">
-                Draft · Legal Review Required
-              </Badge>
-              <h1 className="font-display font-extrabold text-ink">
-                Privacy Policy
-              </h1>
-            </div>
+            <h1 className="font-display font-extrabold text-ink">
+              Privacy Policy
+            </h1>
 
             <div className="flex flex-col gap-5 rounded-card-lg border border-border bg-surface p-6 text-sm leading-6 text-ink-secondary shadow-subtle sm:p-8 sm:text-base sm:leading-7">
               <section className="flex flex-col gap-1.5">
@@ -88,25 +88,31 @@ export default function PrivacyPage() {
                   No accounts required
                 </h2>
                 <p>
-                  ThingsToDrawToday.com does not ask you to register, sign in,
-                  or share personal profile details to browse ideas or use the
-                  drawing generator.
+                  ThingsToDrawToday.com does not require registration, sign-in,
+                  or a user profile to browse drawing ideas, search the catalog,
+                  or roll a random prompt.
                 </p>
               </section>
 
               <section className="flex flex-col gap-1.5">
                 <h2 className="font-display text-lg font-extrabold text-ink">
-                  Local browser storage (Saved Drawings)
+                  Saved drawings on this device
                 </h2>
                 <p>
-                  When you tap the heart icon on a drawing, your browser saves
-                  only the list of drawing IDs under the localStorage key{" "}
+                  When you tap the heart icon on a drawing, your browser stores
+                  only the array of drawing IDs under the localStorage key{" "}
                   <code className="rounded bg-paper-muted px-1.5 py-0.5 text-sm text-ink">
                     ttd:saved-drawings:v1
                   </code>
-                  . That list stays on your current device and is not synced to
-                  a server. You can remove items or clear the entire list at any
-                  time from the Saved Drawings panel.
+                  . That list stays on your current device and is never synced
+                  to a server.
+                </p>
+                <p>
+                  You can delete individual items anytime by tapping the heart
+                  icon again, remove every saved drawing at once using the{" "}
+                  <strong className="font-bold text-ink">Clear saved</strong>{" "}
+                  button inside the Saved Drawings dialog, or clear site data in
+                  your browser settings.
                 </p>
               </section>
 
@@ -116,23 +122,21 @@ export default function PrivacyPage() {
                 </h2>
                 <p>
                   Search runs locally inside your browser against the bundled
-                  drawing list. Third-party analytics are disabled by default
-                  and are only activated after explicit site configuration and
-                  applicable consent settings. Any future analytics abstraction
-                  excludes raw search query text.
+                  catalog index. Third-party analytics are disabled by default
+                  and only activate if explicitly enabled with user consent and
+                  a registered transport adapter. The event abstraction never
+                  includes raw search query text, names, or email addresses.
                 </p>
               </section>
 
               <section className="flex flex-col gap-1.5">
                 <h2 className="font-display text-lg font-extrabold text-ink">
-                  Hosting logs and pre-launch notice
+                  Hosting request logs
                 </h2>
                 <p>
-                  Once hosted publicly, standard web hosting servers may collect
-                  basic technical logs (such as IP address and request paths)
-                  for security and uptime. Owner entity name, jurisdiction,
-                  privacy contact email, and any final analytics disclosures
-                  must be reviewed and filled in before publication.
+                  When served by a web host, standard HTTP server logs (such as
+                  requested paths and IP addresses) may be recorded by the
+                  hosting provider for uptime and security.
                 </p>
               </section>
             </div>

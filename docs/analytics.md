@@ -6,7 +6,19 @@ ThingsToDrawToday.com uses a privacy-conscious event abstraction in `src/lib/ana
 2. Applicable user consent is granted via `setAnalyticsConsent(true)`.
 3. A concrete transport adapter is registered via `registerAnalyticsAdapter(...)`.
 
-No raw personal search query strings, names, emails, or account identifiers are allowed in event payloads. Duplicate events sharing the same key within `1500ms` are suppressed automatically.
+No raw personal search query strings, names, emails, or account identifiers are allowed in event payloads. Duplicate events sharing the same key within `1500ms` are suppressed automatically. Distinct deliberate rolls in `HomeHero` and `ExpandedGenerator` pass a monotonic per-click `dedupeKey` (`roll_request:<surface>:<seq>` and `roll_result:<surface>:<seq>`) so consecutive rapid rolls are never suppressed.
+
+## Wired Components
+
+- `HomeHero` (`src/components/home/home-hero.tsx`): `discovery_view`, `roll_request`, `roll_result`, `filter_apply`, `zero_results`
+- `ExpandedGenerator` (`src/components/generator/expanded-generator.tsx`): `discovery_view`, `roll_request`, `roll_result`, `filter_apply`, `zero_results`
+- `CategoryExplorer` (`src/components/home/category-explorer.tsx`): `category_select`
+- `DrawingDialogProvider` (`src/components/drawings/drawing-dialog-provider.tsx`): `drawing_open`, `related_drawing_click`
+- `SeeHowItStarts` (`src/components/home/see-how-it-starts.tsx`): `step_reveal`
+- `SearchDialog` (`src/components/search/search-dialog.tsx`): `search_complete`, `zero_results` (debounced `350ms`, zero raw query text)
+- `SavedDrawingsProvider` (`src/components/drawings/saved-drawings-provider.tsx`): `save_drawing`, `remove_saved_drawing`
+- `FiveMinuteChallenge` (`src/components/home/five-minute-challenge.tsx`): `challenge_start`
+- `DrawingGuidesSection` (`src/components/home/drawing-guides-section.tsx`): `guide_open`
 
 ## Supported Events
 

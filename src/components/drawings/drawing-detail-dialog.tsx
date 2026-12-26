@@ -24,6 +24,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { resolveGuideLink } from "@/lib/guide-registry";
+import { isHrefEnabled } from "@/lib/route-registry";
 import type { ContentMode } from "@/lib/content-mode";
 import type { PublicDrawingDetail } from "@/types/content";
 import { DifficultyBadge } from "./difficulty-badge";
@@ -586,7 +587,18 @@ export function DrawingDetailDialog({
               </section>
             )}
 
-            <div className="flex justify-end border-t border-border pt-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
+              {isHrefEnabled("/contact", contentMode) ? (
+                <Link
+                  href={`/contact?drawing=${encodeURIComponent(drawing.id)}`}
+                  onClick={onClose}
+                  className="text-xs font-bold text-ink-secondary underline underline-offset-4 [@media(hover:hover)]:hover:text-teal"
+                >
+                  Report an issue with this drawing
+                </Link>
+              ) : (
+                <span />
+              )}
               <Button variant="outline" size="sm" onClick={onClose}>
                 Done
               </Button>

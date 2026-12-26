@@ -1,0 +1,374 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import { CrawlablePagination } from "@/components/drawings/crawlable-pagination";
+import { DrawingImage } from "@/components/drawings/drawing-image";
+import { InteractiveDrawingGrid } from "@/components/drawings/interactive-drawing-grid";
+import { SpaceStudyTrio } from "@/components/guides/space-study-diagrams";
+import {
+  CollectionLinksRow,
+  type RelatedCollectionLink,
+} from "@/components/home/collection-links-row";
+import { AppShell } from "@/components/layout/app-shell";
+import { PageBreadcrumbs } from "@/components/layout/page-breadcrumbs";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { Badge } from "@/components/ui/badge";
+import { Container } from "@/components/ui/container";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { getEnabledCategories } from "@/lib/categories";
+import { getVisibleCollections } from "@/lib/collections";
+import { resolveContentMode } from "@/lib/content-mode";
+import {
+  getVisibleDrawings,
+  toCatalogIndexEntries,
+  toPublicDrawingCards,
+} from "@/lib/drawings";
+import { HUB_PAGE_SIZE, resolvePaginatedSlice } from "@/lib/pagination";
+import {
+  buildRouteMetadata,
+  getCanonicalUrl,
+  getRouteDefinition,
+  isHrefEnabled,
+  SITE_NAME,
+  SITE_ORIGIN,
+} from "@/lib/route-registry";
+import { buildSpaceGroups } from "@/lib/space-groups";
+
+const ACTIVE_MODE = resolveContentMode();
+const PAGE_ROUTE = getRouteDefinition("space-drawing-ideas");
+const PAGE_URL = getCanonicalUrl(PAGE_ROUTE);
+const PAGE_TITLE = "Space Drawing Ideas – Moons, Stars and Rockets";
+const PAGE_DESCRIPTION =
+  "Show the hidden edge of a ring, crescent construction and star spacing. Browse illustrated references and try a variation.";
+
+export const metadata: Metadata = {
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
+  ...buildRouteMetadata("space-drawing-ideas", ACTIVE_MODE),
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: PAGE_URL,
+    siteName: SITE_NAME,
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [
+      {
+        url: "/images/branding/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Space drawing ideas showing ringed planet, crescent moon, and star spacing diagrams",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: ["/images/branding/og-image.png"],
+  },
+};
+
+const BREADCRUMB_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Space Drawing Ideas",
+      item: PAGE_URL,
+    },
+  ],
+};
+
+const GROUP_TINTS = {
+  mint: "bg-mint/25",
+  yellow: "bg-yellow/20",
+  lavender: "bg-lavender/30",
+  coral: "bg-coral/20",
+  neutral: "bg-paper-muted/45",
+} as const;
+
+const RELATED_LINKS: readonly RelatedCollectionLink[] = [
+  {
+    title: "How to Draw a Moon",
+    description: "Two-circle crescent lesson, full moon craters, and reflection challenge.",
+    href: "/guides/how-to-draw-a-moon",
+    tone: "yellow",
+  },
+  {
+    title: "How to Draw a Star",
+    description: "Five-point crossing guide, rounded sparkle, and constellation exercise.",
+    href: "/guides/how-to-draw-a-star",
+    tone: "mint",
+  },
+  {
+    title: "Cool Things to Draw",
+    description: "Wrap-around rings, shadows, and bold graphic contrast.",
+    href: "/cool-things-to-draw",
+    tone: "lavender",
+  },
+];
+
+export default function SpaceDrawingIdeasPage() {
+  const mode = resolveContentMode();
+  const categories = getEnabledCategories();
+  const rawDrawings = getVisibleDrawings(mode);
+  const visibleCollectionIds = new Set(
+    getVisibleCollections(mode).map((c) => c.id),
+  );
+  const catalogIndex = toCatalogIndexEntries(rawDrawings, visibleCollectionIds);
+  const allCards = toPublicDrawingCards(rawDrawings, visibleCollectionIds);
+  const categoryNames = Object.fromEntries(
+    categories.map((c) => [c.id, c.name]),
+  ) as Record<string, string>;
+
+  const spaceCards = allCards.filter((card) => card.category === "space");
+  const paged = resolvePaginatedSlice(spaceCards, 1, {
+    basePath: "/space-drawing-ideas",
+    pageSize: HUB_PAGE_SIZE,
+  });
+  const firstSlice = paged.status === "ok" ? paged.items : [];
+  const featuredSpace = firstSlice[0] ?? null;
+  const remainingSpace = firstSlice.slice(1);
+  const grouped = buildSpaceGroups(remainingSpace);
+  const allGroupCount = buildSpaceGroups(firstSlice).coverage.groupCount;
+
+  return (
+    <div className="flex min-h-dvh flex-col bg-paper text-ink">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(BREADCRUMB_JSON_LD).replace(/</g, "\\u003c"),
+        }}
+      />
+      <a
+        href="#main-content"
+        className="sr-only fixed top-3 left-3 z-50 rounded-button bg-ink px-4 py-2.5 text-sm font-bold text-paper shadow-card focus:not-sr-only focus:outline-2 focus:outline-offset-2 focus:outline-yellow"
+      >
+        Skip to main content
+      </a>
+
+      <AppShell
+        catalogIndex={catalogIndex}
+        categories={categories}
+        categoryNames={categoryNames}
+        contentMode={mode}
+      >
+        <main id="main-content" className="flex flex-1 flex-col">
+          {/* 1. Breadcrumbs, H1, and first drawing BEFORE explanatory copy */}
+          <section
+            aria-labelledby="space-heading"
+            className="border-b border-border bg-lavender/35 py-6 sm:py-10"
+          >
+            <Container className="flex flex-col gap-5">
+              <PageBreadcrumbs
+                items={[
+                  { label: "Home", href: "/" },
+                  { label: "Space Drawing Ideas" },
+                ]}
+              />
+
+              <div className="flex flex-col gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="lavender">
+                    {spaceCards.length}{" "}
+                    {spaceCards.length === 1 ? "space sketch" : "space sketches"}
+                    {allGroupCount > 0 &&
+                      ` across ${allGroupCount} ${allGroupCount === 1 ? "group" : "groups"}`}
+                  </Badge>
+                </div>
+                <h1
+                  id="space-heading"
+                  className="font-display font-extrabold text-ink"
+                >
+                  Space Drawing Ideas
+                </h1>
+              </div>
+
+              {featuredSpace ? (
+                <div className="grid grid-cols-1 items-center gap-5 rounded-card-lg border border-ink/10 bg-surface p-5 shadow-card sm:p-6 md:grid-cols-[minmax(0,220px)_minmax(0,1fr)] md:gap-7">
+                  <div className="mx-auto w-full max-w-[220px] overflow-hidden rounded-card border border-ink/10 bg-surface shadow-subtle">
+                    <DrawingImage
+                      image={featuredSpace.image}
+                      variant="generator-reference"
+                      eager
+                      preload
+                      fetchPriority="high"
+                      className="rounded-none p-3"
+                    />
+                  </div>
+                  <div className="flex min-w-0 flex-col gap-2.5">
+                    <Badge variant="yellow" className="self-start">
+                      Featured space sketch
+                    </Badge>
+                    <h2 className="font-display text-2xl leading-7 font-extrabold text-ink sm:text-3xl sm:leading-9">
+                      {featuredSpace.title}
+                    </h2>
+                    <p className="max-w-[54ch] text-base leading-6 text-ink-secondary">
+                      {featuredSpace.startingTip}
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                <div className="rounded-card-lg border border-border bg-surface px-6 py-8 text-center">
+                  <p className="font-display text-lg font-extrabold text-ink">
+                    No published space references are available yet.
+                  </p>
+                  <p className="mt-1 text-sm text-ink-secondary">
+                    New planet, moon, star, and rocket illustrations are
+                    awaiting review before publication.
+                  </p>
+                </div>
+              )}
+            </Container>
+          </section>
+
+          {/* 2. Dynamic non-empty subject groups (never renders blank H2s) */}
+          {grouped.groups.map((group) => (
+            <section
+              key={group.id}
+              id={group.id}
+              aria-labelledby={`${group.id}-heading`}
+              className={`border-b border-border py-[var(--section-space)] ${GROUP_TINTS[group.tone]}`}
+            >
+              <Container className="flex flex-col gap-5">
+                <SectionHeading
+                  level={2}
+                  id={`${group.id}-heading`}
+                  title={group.heading}
+                  description={group.description}
+                />
+                <InteractiveDrawingGrid
+                  drawings={group.drawings}
+                  categoryNames={categoryNames}
+                />
+              </Container>
+            </section>
+          ))}
+
+          {grouped.unassigned.length > 0 && (
+            <section
+              id="more-space"
+              aria-labelledby="more-space-heading"
+              className="border-b border-border py-[var(--section-space)]"
+            >
+              <Container className="flex flex-col gap-5">
+                <SectionHeading
+                  level={2}
+                  id="more-space-heading"
+                  title="More Space Ideas"
+                />
+                <InteractiveDrawingGrid
+                  drawings={grouped.unassigned}
+                  categoryNames={categoryNames}
+                />
+              </Container>
+            </section>
+          )}
+
+          {paged.status === "ok" && paged.totalPages > 1 && (
+            <div className="border-b border-border py-6">
+              <Container>
+                <CrawlablePagination
+                  currentPage={paged.page}
+                  totalPages={paged.totalPages}
+                  prevHref={paged.prevHref}
+                  nextHref={paged.nextHref}
+                  pageLinks={paged.pageLinks}
+                  label="Space Drawing Ideas pages"
+                />
+              </Container>
+            </div>
+          )}
+
+          {/* 3. Hidden ring edge, crescent moon & star spacing */}
+          <section
+            id="space-construction"
+            aria-labelledby="space-construction-heading"
+            className="border-b border-border py-[var(--section-space)]"
+          >
+            <Container className="flex flex-col gap-5">
+              <SectionHeading
+                level={2}
+                id="space-construction-heading"
+                title="Three Space Construction Tricks"
+                description="Clean wrap-around rings, offset-circle crescents, and three-size star spacing keep sky sketches sharp."
+              />
+              <SpaceStudyTrio />
+            </Container>
+          </section>
+
+          {/* 4. Practical construction Q&A */}
+          <section
+            id="space-qa"
+            aria-labelledby="space-qa-heading"
+            className="border-b border-border bg-paper-muted/45 py-[var(--section-space)]"
+          >
+            <Container size="narrow" className="flex flex-col gap-5">
+              <SectionHeading
+                level={2}
+                id="space-qa-heading"
+                title="Common Construction Question"
+              />
+              <div className="overflow-hidden rounded-card-lg border border-border bg-surface shadow-subtle">
+                <details className="group" open>
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-display text-base leading-6 font-extrabold text-ink marker:content-none [&::-webkit-details-marker]:hidden [@media(hover:hover)]:hover:bg-paper/60">
+                    <span>
+                      Why do the left and right halves of my planet ring look
+                      disconnected?
+                    </span>
+                    <ChevronDown
+                      className="size-5 shrink-0 text-teal transition-transform duration-[var(--duration-fast)] group-open:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <p className="px-5 pb-5 text-sm leading-6 text-ink-secondary sm:text-base">
+                    Drawing the two side arcs separately almost always tilts one
+                    end higher than the other. Sketch one complete tilted oval
+                    right across the planet in light pencil first, then erase
+                    only the short back segment hidden behind the sphere.
+                  </p>
+                </details>
+              </div>
+            </Container>
+          </section>
+
+          {/* 5. Related collections */}
+          <section
+            aria-labelledby="space-related-heading"
+            className="py-[var(--section-space)]"
+          >
+            <Container className="flex flex-col gap-5">
+              <SectionHeading
+                level={2}
+                id="space-related-heading"
+                title="Keep Exploring"
+              />
+              <CollectionLinksRow
+                links={RELATED_LINKS.filter((item) =>
+                  isHrefEnabled(item.href, mode),
+                )}
+              />
+              <p className="text-sm font-medium text-ink-secondary">
+                Want to practice Ringed Planet step by step?{" "}
+                <Link
+                  href="/#how-it-starts"
+                  className="inline-flex items-center gap-1 font-extrabold text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-ink"
+                >
+                  <span>Open See How It Starts</span>
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                </Link>
+                .
+              </p>
+            </Container>
+          </section>
+        </main>
+      </AppShell>
+
+      <SiteFooter />
+    </div>
+  );
+}

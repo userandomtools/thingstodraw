@@ -1,20 +1,68 @@
 import type { Metadata } from "next";
+import type { Category, CategoryId } from "@/types/content";
 import type { ContentMode } from "./content-mode";
 
 export const SITE_ORIGIN = "https://thingstodrawtoday.com" as const;
 export const SITE_NAME = "Things to Draw Today" as const;
+
+/**
+ * Static allowlist of approved subject hub routes (`categoryId` -> canonical
+ * path). Keep empty until a subject hub route has real published inventory and
+ * passes QA. JSON `category.landingPage` values outside this allowlist are ignored.
+ */
+export const APPROVED_SUBJECT_HUB_ALLOWLIST: Readonly<
+  Partial<Record<CategoryId, string>>
+> = {};
+
+/**
+ * Resolves enabled subject hub links strictly from the static allowlist plus
+ * `category.landingPage`. In public mode, also requires the route registry entry
+ * (when registered) to be `releaseReady: true`.
+ */
+export function getEnabledSubjectHubRouteMap(
+  categories: readonly Pick<Category, "id" | "landingPage" | "enabled">[],
+  mode: ContentMode,
+  allowlist: Readonly<
+    Partial<Record<CategoryId, string>>
+  > = APPROVED_SUBJECT_HUB_ALLOWLIST,
+  registry: readonly RouteDefinition[] = ROUTE_REGISTRY,
+): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const category of categories) {
+    if (!category.enabled || !category.landingPage) continue;
+    const allowedPath = allowlist[category.id];
+    if (!allowedPath || category.landingPage !== allowedPath) continue;
+    const registered = getRouteByPath(allowedPath, registry);
+    if (registered && !isRouteLinkEnabled(registered, mode)) continue;
+    if (!registered && mode === "public") continue;
+    map[category.id] = allowedPath;
+  }
+  return map;
+}
 
 export type RouteKind = "core" | "tool" | "collection" | "guide" | "info";
 
 export type RouteId =
   | "home"
   | "random-things-to-draw"
+  | "drawing-prompt-generator"
   | "easy-things-to-draw"
   | "cute-things-to-draw"
   | "things-to-draw-when-bored"
   | "cool-things-to-draw"
   | "fun-things-to-draw"
   | "how-to-draw-cute-things"
+  | "how-to-draw-a-moon"
+  | "how-to-draw-a-star"
+  | "drawing-with-shapes"
+  | "pencil-drawing-ideas"
+  | "hard-things-to-draw"
+  | "objects-to-draw"
+  | "animals-to-draw"
+  | "nature-drawing-ideas"
+  | "space-drawing-ideas"
+  | "food-drawing-ideas"
+  | "fantasy-drawing-ideas"
   | "about"
   | "editorial-approach"
   | "contact"
@@ -38,7 +86,7 @@ export interface RouteDefinition {
 }
 
 /**
- * Single typed inventory of all 13 `page.tsx` routes in the application.
+ * Single typed inventory of all registered `page.tsx` routes in the application.
  * Filter, saved, dialog, generator-result, and internal search states are
  * intentionally excluded and must never be registered here.
  */
@@ -60,6 +108,15 @@ export const ROUTE_REGISTRY: readonly RouteDefinition[] = [
     releaseReady: true,
     changeFrequency: "weekly",
     priority: 0.9,
+  },
+  {
+    id: "drawing-prompt-generator",
+    path: "/drawing-prompt-generator",
+    label: "Drawing Prompt Generator",
+    kind: "tool",
+    releaseReady: false,
+    changeFrequency: "weekly",
+    priority: 0.85,
   },
   {
     id: "easy-things-to-draw",
@@ -119,6 +176,105 @@ export const ROUTE_REGISTRY: readonly RouteDefinition[] = [
     releaseReady: false,
     changeFrequency: "monthly",
     priority: 0.7,
+  },
+  {
+    id: "how-to-draw-a-moon",
+    path: "/guides/how-to-draw-a-moon",
+    label: "How to Draw a Moon",
+    kind: "guide",
+    releaseReady: false,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  },
+  {
+    id: "how-to-draw-a-star",
+    path: "/guides/how-to-draw-a-star",
+    label: "How to Draw a Star",
+    kind: "guide",
+    releaseReady: false,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  },
+  {
+    id: "drawing-with-shapes",
+    path: "/guides/drawing-with-shapes",
+    label: "Drawing With Basic Shapes",
+    kind: "guide",
+    releaseReady: false,
+    changeFrequency: "monthly",
+    priority: 0.75,
+  },
+  {
+    id: "pencil-drawing-ideas",
+    path: "/pencil-drawing-ideas",
+    label: "Pencil Drawing Ideas",
+    kind: "collection",
+    releaseReady: false,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  },
+  {
+    id: "hard-things-to-draw",
+    path: "/hard-things-to-draw",
+    label: "Hard Things to Draw",
+    kind: "collection",
+    releaseReady: false,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  },
+  {
+    id: "objects-to-draw",
+    path: "/objects-to-draw",
+    label: "Objects to Draw",
+    kind: "collection",
+    releaseReady: false,
+    changeFrequency: "weekly",
+    priority: 0.75,
+  },
+  {
+    id: "animals-to-draw",
+    path: "/animals-to-draw",
+    label: "Animals to Draw",
+    kind: "collection",
+    releaseReady: false,
+    changeFrequency: "weekly",
+    priority: 0.75,
+  },
+  {
+    id: "nature-drawing-ideas",
+    path: "/nature-drawing-ideas",
+    label: "Nature Drawing Ideas",
+    kind: "collection",
+    releaseReady: false,
+    changeFrequency: "weekly",
+    priority: 0.75,
+  },
+  {
+    id: "space-drawing-ideas",
+    path: "/space-drawing-ideas",
+    label: "Space Drawing Ideas",
+    kind: "collection",
+    releaseReady: false,
+    changeFrequency: "weekly",
+    priority: 0.75,
+  },
+  {
+    id: "food-drawing-ideas",
+    path: "/food-drawing-ideas",
+    label: "Food Drawing Ideas",
+    kind: "collection",
+    releaseReady: false,
+    changeFrequency: "weekly",
+    priority: 0.75,
+  },
+  {
+    id: "fantasy-drawing-ideas",
+    path: "/fantasy-drawing-ideas",
+    label: "Fantasy Drawing Ideas",
+    kind: "collection",
+    releaseReady: false,
+    changeFrequency: "weekly",
+    priority: 0.75,
   },
   {
     id: "about",

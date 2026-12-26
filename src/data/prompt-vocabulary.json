@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "defaultSelection": {
+    "subjectId": "tiny-dragon",
+    "settingId": "rainy-windowsill",
+    "constraintId": "curved-lines"
+  },
+  "subjects": [
+    {
+      "subjectId": "tiny-dragon",
+      "label": "A tiny dragon",
+      "action": "guarding a teacup",
+      "compatibleTags": ["cozy", "fantasy", "indoor", "outdoor", "night", "playful"],
+      "excludedTags": ["underwater"],
+      "exampleId": "pocket-dragon"
+    },
+    {
+      "subjectId": "sleepy-cat",
+      "label": "A sleepy tabby cat",
+      "action": "curled beside a stack of books",
+      "compatibleTags": ["cozy", "indoor", "night", "quiet", "playful"],
+      "excludedTags": ["underwater", "outer-space"],
+      "exampleId": "sleepy-tabby-cat"
+    },
+    {
+      "subjectId": "friendly-ghost",
+      "label": "A friendly ghost",
+      "action": "carrying a paper lantern",
+      "compatibleTags": ["cozy", "fantasy", "indoor", "outdoor", "night", "playful"],
+      "excludedTags": ["sunlit-dry"],
+      "exampleId": "happy-ghost"
+    },
+    {
+      "subjectId": "smiling-strawberry",
+      "label": "A smiling strawberry",
+      "action": "wearing a tiny rain hat",
+      "compatibleTags": ["cozy", "playful", "indoor", "outdoor", "quiet"],
+      "excludedTags": ["outer-space", "fire"],
+      "exampleId": "smiling-strawberry"
+    },
+    {
+      "subjectId": "spotted-mushroom",
+      "label": "A spotted mushroom",
+      "action": "sheltering a beetle from sprinkles",
+      "compatibleTags": ["cozy", "outdoor", "quiet", "fantasy", "indoor"],
+      "excludedTags": ["outer-space", "underwater"],
+      "exampleId": "spotted-mushroom"
+    },
+    {
+      "subjectId": "daisy-teacup",
+      "label": "A daisy teacup",
+      "action": "steaming with tiny floating stars",
+      "compatibleTags": ["cozy", "indoor", "quiet", "fantasy", "playful"],
+      "excludedTags": ["underwater", "storm"],
+      "exampleId": "daisy-teacup"
+    },
+    {
+      "subjectId": "yellow-pencil",
+      "label": "A short yellow pencil",
+      "action": "sketching a winding trail behind it",
+      "compatibleTags": ["playful", "indoor", "quiet", "outdoor", "fantasy"],
+      "excludedTags": ["underwater", "fire"],
+      "exampleId": "short-yellow-pencil"
+    },
+    {
+      "subjectId": "paper-glider",
+      "label": "A folded paper airplane",
+      "action": "looping gently above the scene",
+      "compatibleTags": ["playful", "outdoor", "indoor", "quiet", "night"],
+      "excludedTags": ["underwater", "fire"],
+      "exampleId": "paper-airplane"
+    },
+    {
+      "subjectId": "ringed-planet",
+      "label": "A miniature ringed planet",
+      "action": "drifting past three four-point stars",
+      "compatibleTags": ["outer-space", "night", "fantasy", "quiet", "playful"],
+      "excludedTags": ["underwater", "fire"],
+      "exampleId": "ringed-planet"
+    },
+    {
+      "subjectId": "curious-fox",
+      "label": "A small red fox",
+      "action": "listening to a wind chime",
+      "compatibleTags": ["cozy", "outdoor", "quiet", "night", "playful"],
+      "excludedTags": ["underwater", "outer-space"],
+      "exampleId": null
+    },
+    {
+      "subjectId": "sea-turtle",
+      "label": "A speckled sea turtle",
+      "action": "gliding beneath drifting bubbles",
+      "compatibleTags": ["underwater", "quiet", "playful", "fantasy"],
+      "excludedTags": ["fire", "sunlit-dry", "indoor"],
+      "exampleId": null
+    },
+    {
+      "subjectId": "clockwork-owl",
+      "label": "A round brass owl",
+      "action": "perched with one eye half-open",
+      "compatibleTags": ["fantasy", "indoor", "night", "quiet", "cozy", "outdoor"],
+      "excludedTags": ["underwater", "outer-space"],
+      "exampleId": null
+    }
+  ],
+  "settings": [
+    {
+      "id": "rainy-windowsill",
+      "label": "on a rainy windowsill",
+      "compatibleTags": ["cozy", "indoor", "quiet"],
+      "excludedTags": ["underwater", "outer-space", "sunlit-dry"]
+    },
+    {
+      "id": "mossy-treehouse",
+      "label": "beside a mossy treehouse door",
+      "compatibleTags": ["outdoor", "fantasy", "cozy", "quiet"],
+      "excludedTags": ["underwater", "outer-space"]
+    },
+    {
+      "id": "cloud-balcony",
+      "label": "on a floating cloud balcony",
+      "compatibleTags": ["fantasy", "night", "playful", "quiet"],
+      "excludedTags": ["underwater"]
+    },
+    {
+      "id": "library-shelf",
+      "label": "tucked on a quiet library shelf",
+      "compatibleTags": ["indoor", "cozy", "quiet"],
+      "excludedTags": ["underwater", "outer-space", "storm"]
+    },
+    {
+      "id": "lantern-market",
+      "label": "near a sleepy lantern stall",
+      "compatibleTags": ["outdoor", "night", "cozy", "playful"],
+      "excludedTags": ["underwater", "outer-space"]
+    },
+    {
+      "id": "sunlit-garden-pot",
+      "label": "by a warm terracotta plant pot",
+      "compatibleTags": ["outdoor", "sunlit-dry", "playful", "quiet"],
+      "excludedTags": ["underwater", "outer-space", "night"]
+    },
+    {
+      "id": "coral-reef",
+      "label": "above a swaying coral reef",
+      "compatibleTags": ["underwater", "quiet", "playful"],
+      "excludedTags": ["fire", "paper", "indoor", "sunlit-dry"]
+    },
+    {
+      "id": "starlight-observatory",
+      "label": "below an open observatory dome",
+      "compatibleTags": ["outer-space", "night", "quiet", "fantasy"],
+      "excludedTags": ["underwater"]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "curved-lines",
+      "label": "Use only curved lines.",
+      "compatibleTags": ["cozy", "playful", "quiet", "fantasy", "underwater", "outer-space", "indoor", "outdoor", "night"],
+      "excludedTags": []
+    },
+    {
+      "id": "three-shapes",
+      "label": "Start everything from circles, ovals, and triangles.",
+      "compatibleTags": ["cozy", "playful", "quiet", "fantasy", "underwater", "outer-space", "indoor", "outdoor", "night"],
+      "excludedTags": []
+    },
+    {
+      "id": "two-colors",
+      "label": "Color it using only two shades plus dark indigo ink.",
+      "compatibleTags": ["cozy", "playful", "quiet", "fantasy", "underwater", "outer-space", "indoor", "outdoor", "night"],
+      "excludedTags": []
+    },
+    {
+      "id": "single-shadow",
+      "label": "Add one soft shadow pointing toward the left edge.",
+      "compatibleTags": ["cozy", "quiet", "indoor", "outdoor", "sunlit-dry", "night"],
+      "excludedTags": ["outer-space"]
+    },
+    {
+      "id": "tiny-thumbnail",
+      "label": "Keep the whole drawing small enough to fit inside a postage-stamp box.",
+      "compatibleTags": ["playful", "cozy", "quiet", "indoor", "outdoor", "underwater", "outer-space"],
+      "excludedTags": []
+    },
+    {
+      "id": "no-straight-ruler",
+      "label": "Draw it loosely without lifting your pencil more than five times.",
+      "compatibleTags": ["playful", "cozy", "fantasy", "outdoor", "indoor", "night", "underwater"],
+      "excludedTags": []
+    }
+  ],
+  "staticPrompts": [
+    {
+      "id": "story-window-dragon",
+      "group": "story",
+      "title": "Rainy-Day Guardian",
+      "prompt": "A tiny dragon guarding a teacup on a rainy windowsill. Use only curved lines.",
+      "startingHint": "Block in the teacup handle first, then curve the dragon's tail around the base.",
+      "exampleId": "pocket-dragon"
+    },
+    {
+      "id": "story-ghost-post",
+      "group": "story",
+      "title": "Midnight Letter Run",
+      "prompt": "A friendly ghost delivering a folded paper airplane past a glowing street lantern.",
+      "startingHint": "Draw the tall ghost dome tilted forward so it looks like it is rushing ahead.",
+      "exampleId": "happy-ghost"
+    },
+    {
+      "id": "obs-cat-shadow",
+      "group": "observation",
+      "title": "Morning Nap Silhouette",
+      "prompt": "Look at a real pillow or folded scarf and tuck a sleeping cat shape right against its crease.",
+      "startingHint": "Sketch the lightest shadow edge first before drawing the ears or stripes.",
+      "exampleId": "sleepy-tabby-cat"
+    },
+    {
+      "id": "obs-desk-pencil",
+      "group": "observation",
+      "title": "From Across the Desk",
+      "prompt": "Place one real cup and pencil on your table and draw their overlapping outlines from eye level.",
+      "startingHint": "Notice where the cup rim flattens into a narrow oval rather than a full circle.",
+      "exampleId": "daisy-teacup"
+    },
+    {
+      "id": "shape-berry-buddies",
+      "group": "shape",
+      "title": "Three-Shape Berry Family",
+      "prompt": "Combine one heart, one semicircle, and three tiny ovals into a cheerful little berry patch.",
+      "startingHint": "Vary the tilt of each shape so none of them sit straight up and down.",
+      "exampleId": "smiling-strawberry"
+    },
+    {
+      "id": "shape-planet-mobile",
+      "group": "shape",
+      "title": "Orbiting Ring Study",
+      "prompt": "Sketch a ringed planet using only one circle and two overlapping ovals at opposite angles.",
+      "startingHint": "Draw the full ovals lightly first, then erase only the short arc behind the sphere.",
+      "exampleId": "ringed-planet"
+    }
+  ]
+}

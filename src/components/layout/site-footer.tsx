@@ -23,6 +23,7 @@ const FOOTER_GROUPS: readonly FooterLinkGroup[] = [
     heading: "Drawing Tools",
     links: [
       { label: "Random Drawing Generator", href: "/random-things-to-draw" },
+      { label: "Drawing Prompt Generator", href: "/drawing-prompt-generator" },
       { label: "Things to Draw When Bored", href: "/things-to-draw-when-bored" },
       { label: "Five-Minute Challenge", href: "/#challenge" },
     ],

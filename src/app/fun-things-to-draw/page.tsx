@@ -77,6 +77,18 @@ const BREADCRUMB_JSON_LD = {
 
 const RELATED_LINKS: readonly RelatedCollectionLink[] = [
   {
+    title: "Fantasy Drawing Ideas",
+    description: "Pocket dragons, friendly ghosts, wands, and mushroom cottages.",
+    href: "/fantasy-drawing-ideas",
+    tone: "lavender",
+  },
+  {
+    title: "Drawing Prompt Generator",
+    description: "Mix a subject, setting, and twist — lock a part and re-roll.",
+    href: "/drawing-prompt-generator",
+    tone: "mint",
+  },
+  {
     title: "Things to Draw When Bored",
     description: "Quick solo tasks with exact first marks and finish cues.",
     href: "/things-to-draw-when-bored",
@@ -86,7 +98,7 @@ const RELATED_LINKS: readonly RelatedCollectionLink[] = [
     title: "Cool Things to Draw",
     description: "Visual tricks for motion, wrap-around depth, and shading.",
     href: "/cool-things-to-draw",
-    tone: "lavender",
+    tone: "yellow",
   },
   {
     title: "Cute Things to Draw",
@@ -377,7 +389,14 @@ export default function FunThingsToDrawPage() {
           {/* 6. Five-minute challenge */}
           {challengeItems.length > 0 && (
             <div id="fun-challenges" className="border-t border-border">
-              <FiveMinuteChallenge items={challengeItems} />
+              <FiveMinuteChallenge
+                items={challengeItems}
+                promptGeneratorHref={
+                  isHrefEnabled("/drawing-prompt-generator", mode)
+                    ? "/drawing-prompt-generator"
+                    : null
+                }
+              />
             </div>
           )}
 

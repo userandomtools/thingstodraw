@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
 import { PageBreadcrumbs } from "@/components/layout/page-breadcrumbs";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { getEnabledCategories } from "@/lib/categories";
 import { getVisibleCollections } from "@/lib/collections";
@@ -25,7 +24,7 @@ const ACTIVE_MODE = resolveContentMode();
 const PAGE_URL = getCanonicalUrl(getRouteDefinition("about"));
 const PAGE_TITLE = "About Things to Draw Today";
 const PAGE_DESCRIPTION =
-  "Learn the purpose of ThingsToDrawToday.com and how our illustrated sketchbook prompts are organized for beginners and casual sketchers.";
+  "Learn the purpose of ThingsToDrawToday.com and how its illustrated sketchbook prompts are organized for beginners and casual sketchers.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -66,6 +65,12 @@ export default function AboutPage() {
           __html: JSON.stringify(BREADCRUMB_JSON_LD).replace(/</g, "\\u003c"),
         }}
       />
+      <a
+        href="#main-content"
+        className="sr-only fixed top-3 left-3 z-50 rounded-button bg-ink px-4 py-2.5 text-sm font-bold text-paper shadow-card focus:not-sr-only focus:outline-2 focus:outline-offset-2 focus:outline-yellow"
+      >
+        Skip to main content
+      </a>
       <AppShell
         catalogIndex={catalogIndex}
         categories={categories}
@@ -78,37 +83,27 @@ export default function AboutPage() {
               items={[{ label: "Home", href: "/" }, { label: "About" }]}
             />
 
-            <div className="flex flex-col gap-2">
-              <Badge variant="yellow" size="sm" className="w-fit">
-                Draft · Pending Owner Details
-              </Badge>
-              <h1 className="font-display font-extrabold text-ink">
-                About Things to Draw Today
-              </h1>
-            </div>
+            <h1 className="font-display font-extrabold text-ink">
+              About Things to Draw Today
+            </h1>
 
             <div className="flex flex-col gap-4 rounded-card-lg border border-border bg-surface p-6 text-base leading-7 text-ink-secondary shadow-subtle sm:p-8">
               <p>
                 ThingsToDrawToday.com is an image-first drawing inspiration site
-                designed for beginners, students, hobby sketchers, and anyone
-                staring at a blank page.
+                built for beginners, students, hobby sketchers, and anyone
+                looking at a blank page.
               </p>
               <p>
-                Instead of long lists of text prompts, every idea pairs a
-                friendly illustration with clear starting shapes, a short tip,
-                and simple variations you can try right away.
+                Each drawing record pairs an illustration with starting shapes,
+                a short first step, and simple variations so you can begin
+                sketching without wading through long text lists.
               </p>
               <p>
-                You can roll a random prompt without setting up an account, save
-                favorite ideas directly on your own device, or browse themed
-                collections built around everyday subjects.
+                Every gallery card, search result, and random prompt reads from
+                one central structured catalog. You can roll a random idea
+                without creating an account and save favorites directly on your
+                own device.
               </p>
-              <div className="border-t border-border pt-4">
-                <p className="text-sm text-ink-secondary">
-                  Owner biography, founding details, and direct contact
-                  information are pending final review before publication.
-                </p>
-              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-4 text-sm font-extrabold text-teal">

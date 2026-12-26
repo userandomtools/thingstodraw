@@ -114,10 +114,28 @@ const RELATED_LINKS: readonly RelatedCollectionLink[] = [
     tone: "mint",
   },
   {
-    title: "Shape Construction Guide",
-    description: "See how a circle and tilted oval become Ringed Planet.",
-    href: "/#how-it-starts",
+    title: "Objects to Draw",
+    description: "Everyday shapes, cup angles, and silhouette-to-detail comparisons.",
+    href: "/objects-to-draw",
     tone: "yellow",
+  },
+  {
+    title: "How to Draw a Moon",
+    description: "Use two circles to sketch a crescent and full moon craters.",
+    href: "/guides/how-to-draw-a-moon",
+    tone: "lavender",
+  },
+  {
+    title: "Drawing With Basic Shapes",
+    description: "Build a cat, plane, and mushroom from familiar shapes.",
+    href: "/guides/drawing-with-shapes",
+    tone: "mint",
+  },
+  {
+    title: "Hard Things to Draw",
+    description: "Ready to stretch? Compare simple starts with hard finishes.",
+    href: "/hard-things-to-draw",
+    tone: "coral",
   },
 ];
 

@@ -1,4 +1,8 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
+
+const PROJECT_ROOT = path.dirname(fileURLToPath(import.meta.url));
 
 function isPreviewBuild(): boolean {
   const envMode = process.env.TTD_CONTENT_MODE?.trim().toLowerCase();
@@ -17,6 +21,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
+    root: PROJECT_ROOT,
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

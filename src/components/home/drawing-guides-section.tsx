@@ -1,16 +1,19 @@
 "use client";
 
-import { BookOpen, ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BookOpen, ChevronDown } from "lucide-react";
 import { useDrawingDialog } from "@/components/drawings/drawing-dialog-provider";
 import { DrawingImage } from "@/components/drawings/drawing-image";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { trackEvent } from "@/lib/analytics";
 import type { MiniGuide, PublicDrawingCard } from "@/types/content";
 
 export interface DrawingGuideItem {
   guide: MiniGuide;
   illustration: PublicDrawingCard;
+  fullGuideHref?: string | null;
 }
 
 export interface DrawingGuidesSectionProps {
@@ -40,7 +43,7 @@ export function DrawingGuidesSection({ items }: DrawingGuidesSectionProps) {
         />
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
-          {items.map(({ guide, illustration }) => (
+          {items.map(({ guide, illustration, fullGuideHref }) => (
             <article
               key={guide.id}
               className="flex h-full min-w-0 flex-col gap-4 rounded-card-lg border border-border bg-surface p-4 shadow-subtle sm:p-5"
@@ -63,7 +66,15 @@ export function DrawingGuidesSection({ items }: DrawingGuidesSectionProps) {
               </div>
 
               <details className="group mt-auto rounded-card border border-border bg-paper/70">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2.5 text-sm font-bold text-teal marker:content-none [&::-webkit-details-marker]:hidden">
+                <summary
+                  onClick={() =>
+                    trackEvent("guide_open", {
+                      guideId: guide.id,
+                      source: "home-mini-guide",
+                    })
+                  }
+                  className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2.5 text-sm font-bold text-teal marker:content-none [&::-webkit-details-marker]:hidden"
+                >
                   <span>Read quick tips</span>
                   <ChevronDown
                     className="size-4 shrink-0 transition-transform duration-[var(--duration-fast)] group-open:rotate-180"
@@ -83,7 +94,7 @@ export function DrawingGuidesSection({ items }: DrawingGuidesSectionProps) {
                     ))}
                   </ol>
 
-                  <div>
+                  <div className="flex flex-wrap items-center gap-2">
                     <Button
                       variant="outline"
                       size="sm"
@@ -92,6 +103,21 @@ export function DrawingGuidesSection({ items }: DrawingGuidesSectionProps) {
                     >
                       {guide.tryLabel}
                     </Button>
+                    {fullGuideHref && (
+                      <Link
+                        href={fullGuideHref}
+                        onClick={() =>
+                          trackEvent("guide_open", {
+                            guideId: guide.id,
+                            source: "home-full-guide-link",
+                          })
+                        }
+                        className="inline-flex min-h-9 items-center gap-1 text-xs font-extrabold text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-ink"
+                      >
+                        <span>Read full guide</span>
+                        <ArrowRight className="size-3.5" aria-hidden="true" />
+                      </Link>
+                    )}
                   </div>
                 </div>
               </details>

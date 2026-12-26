@@ -184,6 +184,12 @@ export default function RandomThingsToDrawPage() {
 
   const showEasyLink = isRouteIdLinkEnabled("easy-things-to-draw", mode);
   const showCuteLink = isRouteIdLinkEnabled("cute-things-to-draw", mode);
+  const promptGeneratorHref = isRouteIdLinkEnabled(
+    "drawing-prompt-generator",
+    mode,
+  )
+    ? getRouteDefinition("drawing-prompt-generator").path
+    : null;
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
@@ -342,7 +348,10 @@ export default function RandomThingsToDrawPage() {
           {/* 6. Creative combination challenges */}
           {challengeItems.length > 0 && (
             <div className="border-t border-border bg-paper-muted/45">
-              <FiveMinuteChallenge items={challengeItems} />
+              <FiveMinuteChallenge
+                items={challengeItems}
+                promptGeneratorHref={promptGeneratorHref}
+              />
             </div>
           )}
 
@@ -371,6 +380,19 @@ export default function RandomThingsToDrawPage() {
                   difficulty chips to cycle through matching prompts with no
                   immediate repeats until the pool runs out, or press Surprise
                   Me to pull outside your filters without clearing them.
+                  {promptGeneratorHref && (
+                    <>
+                      {" "}
+                      Want a full scene with a place and a twist? Try the{" "}
+                      <Link
+                        href={promptGeneratorHref}
+                        className="font-bold text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-ink"
+                      >
+                        Drawing Prompt Generator
+                      </Link>
+                      .
+                    </>
+                  )}
                 </p>
               </div>
             </Container>
