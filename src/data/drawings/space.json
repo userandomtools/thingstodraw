@@ -1,0 +1,71 @@
+[
+  {
+    "id": "ringed-planet",
+    "slug": "ringed-planet",
+    "title": "Ringed Planet",
+    "shortTitle": "Ringed Planet",
+    "description": "Sketch a tilted striped planet encircled by clean elliptical rings and small stars.",
+    "category": "space",
+    "collections": [
+      "easy-things-to-draw",
+      "cool-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": ["doodle", "shaded"],
+    "moods": ["curious", "calm"],
+    "tags": ["planet", "saturn", "space", "rings", "stars"],
+    "aliases": ["saturn doodle", "planet with rings", "space planet"],
+    "startingShapes": ["circle", "oval", "line"],
+    "image": {
+      "src": "/images/drawings/space/ringed-planet.webp",
+      "alt": "Tilted planet with periwinkle-blue, orange, and cream stripes, a warm yellow elliptical ring, and three four-point stars",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Draw the full tilted oval lightly first so the front and back ring arcs line up naturally.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the sphere",
+        "description": "Sketch a round circle near the middle of your drawing area.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Wrap the ring",
+        "description": "Draw a tilted narrow oval across the sphere and erase the back section hidden behind it.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add stripes and stars",
+        "description": "Curve two soft stripes across the planet face and dot small stars around the outside.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Add a second thin outer ring band.",
+      "Draw two tiny moons orbiting near the edge.",
+      "Lightly shade the lower-left curve of the sphere."
+    ],
+    "challenge": "Draw three planets with their rings tilted at noticeably different angles.",
+    "relatedDrawingIds": ["paper-airplane", "short-yellow-pencil", "pocket-dragon"],
+    "guideSlug": null,
+    "featured": true,
+    "editorialOrder": 3,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  }
+]

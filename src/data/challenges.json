@@ -1,0 +1,37 @@
+[
+  {
+    "id": "teacup-tiny-house",
+    "drawingId": "daisy-teacup",
+    "title": "Teacup House",
+    "prompt": "Turn a teacup into a tiny house.",
+    "startingSuggestion": "Keep the teacup silhouette intact, then swap the daisy for an arched wooden door and two tiny round windows."
+  },
+  {
+    "id": "mushroom-woodland-cafe",
+    "drawingId": "spotted-mushroom",
+    "title": "Mushroom Cafe",
+    "prompt": "Turn a spotted mushroom into a tiny woodland cafe.",
+    "startingSuggestion": "Draw a small counter window in the curved stem and hang a tiny teacup sign from the underside of the cap."
+  },
+  {
+    "id": "paper-airplane-message",
+    "drawingId": "paper-airplane",
+    "title": "Message Glider",
+    "prompt": "Draw a paper airplane carrying a folded note across the sky.",
+    "startingSuggestion": "Tuck a tiny envelope under the lower fold and sketch a looping dashed trail behind the tail."
+  },
+  {
+    "id": "pocket-dragon-treasure",
+    "drawingId": "pocket-dragon",
+    "title": "Button Guardian",
+    "prompt": "Draw a pocket dragon curling protectively around a giant button.",
+    "startingSuggestion": "Place a large circle with four stitch holes beside the dragon's front paws so it feels extra tiny."
+  },
+  {
+    "id": "ringed-planet-carousel",
+    "drawingId": "ringed-planet",
+    "title": "Planet Carousel",
+    "prompt": "Turn a ringed planet into a miniature space carousel.",
+    "startingSuggestion": "Keep the tilted ring flat and wide, then balance three tiny shapes or stars orbiting along the edge."
+  }
+]

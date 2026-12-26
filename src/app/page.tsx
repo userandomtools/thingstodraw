@@ -1,69 +1,193 @@
-import Image from "next/image";
+import { AppShell } from "@/components/layout/app-shell";
+import { CategoryExplorer } from "@/components/home/category-explorer";
+import {
+  DrawingGuidesSection,
+  type DrawingGuideItem,
+} from "@/components/home/drawing-guides-section";
+import { EasyDrawingsSection } from "@/components/home/easy-drawings-section";
+import { FaqSection } from "@/components/home/faq-section";
+import {
+  FeaturedCollections,
+  type FeaturedCollectionItem,
+} from "@/components/home/featured-collections";
+import {
+  FiveMinuteChallenge,
+  type FiveMinuteChallengeItem,
+} from "@/components/home/five-minute-challenge";
+import { HomeHero } from "@/components/home/home-hero";
+import { SeeHowItStarts } from "@/components/home/see-how-it-starts";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { getEnabledCategories } from "@/lib/categories";
+import { getAllChallenges } from "@/lib/challenges";
+import { getHomepageSeedCollections } from "@/lib/collections";
+import {
+  getHomepageSeedDrawings,
+  toPublicDrawingCard,
+  toPublicDrawingDetail,
+} from "@/lib/drawings";
+import { getAllMiniGuides } from "@/lib/guides";
+import { getHomepageContent } from "@/lib/validate-database";
+import type { Drawing, PublicDrawingCard } from "@/types/content";
 
-export default function Home() {
+const WEBSITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Things to Draw Today",
+  url: "https://thingstodrawtoday.com",
+  description:
+    "Browse illustrated drawing ideas, roll a surprise prompt or pick an easy sketch. See the first shapes and try a playful variation.",
+};
+
+export default function HomePage() {
+  const homepage = getHomepageContent();
+  const categories = getEnabledCategories();
+  const rawDrawings = getHomepageSeedDrawings();
+  const rawCollections = getHomepageSeedCollections();
+  const rawChallenges = getAllChallenges();
+  const rawGuides = getAllMiniGuides();
+
+  const drawingDetails = rawDrawings.map(toPublicDrawingDetail);
+  const drawingCards = rawDrawings.map(toPublicDrawingCard);
+  const cardById = new Map<string, PublicDrawingCard>(
+    drawingCards.map((card) => [card.id, card]),
+  );
+  const rawById = new Map<string, Drawing>(
+    rawDrawings.map((drawing) => [drawing.id, drawing]),
+  );
+
+  const categoryNames = Object.fromEntries(
+    categories.map((category) => [category.id, category.name]),
+  ) as Record<string, string>;
+
+  const defaultDrawingId =
+    rawDrawings.find((d) => d.id === "sleepy-tabby-cat")?.id ??
+    homepage.hero.featuredDrawingIds.find((id) => rawById.has(id)) ??
+    rawDrawings[0]?.id ??
+    "";
+
+  const easyDrawingsAll = drawingCards.filter(
+    (drawing) => drawing.difficulty === "easy",
+  );
+  const initialEasyDrawings = homepage.starterDrawingIds
+    .map((id) => cardById.get(id))
+    .filter(
+      (item): item is PublicDrawingCard =>
+        item !== undefined && item.difficulty === "easy",
+    );
+
+  const collectionById = new Map(
+    rawCollections.map((collection) => [collection.id, collection]),
+  );
+
+  const featuredCollectionItems: FeaturedCollectionItem[] =
+    homepage.featuredCollectionIds
+      .map((id) => collectionById.get(id))
+      .filter((item): item is NonNullable<typeof item> => Boolean(item))
+      .map((collection) => {
+        const coverDrawings = collection.coverDrawingIds
+          .map((id) => cardById.get(id))
+          .filter((item): item is PublicDrawingCard => Boolean(item));
+
+        const seen = new Set<string>();
+        const memberCards: PublicDrawingCard[] = [];
+        const addCard = (card: PublicDrawingCard | undefined) => {
+          if (!card || seen.has(card.id)) return;
+          seen.add(card.id);
+          memberCards.push(card);
+        };
+
+        for (const id of collection.curatedDrawingIds) {
+          addCard(cardById.get(id));
+        }
+        for (const card of drawingCards) {
+          if (card.collections.includes(collection.id)) {
+            addCard(card);
+          }
+        }
+
+        return {
+          collection,
+          coverDrawings,
+          drawings: memberCards,
+        };
+      });
+
+  const ringedPlanetCard = cardById.get("ringed-planet") ?? null;
+
+  const challengeItems: FiveMinuteChallengeItem[] = rawChallenges
+    .map((challenge) => {
+      const drawing = cardById.get(challenge.drawingId);
+      if (!drawing) return null;
+      return { challenge, drawing };
+    })
+    .filter((item): item is FiveMinuteChallengeItem => item !== null);
+
+  const guideItems: DrawingGuideItem[] = rawGuides
+    .map((guide) => {
+      const illustration = cardById.get(guide.illustrationDrawingId);
+      if (!illustration) return null;
+      return { guide, illustration };
+    })
+    .filter((item): item is DrawingGuideItem => item !== null);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="flex min-h-dvh flex-col bg-paper text-ink">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(WEBSITE_JSON_LD).replace(/</g, "\\u003c"),
+        }}
+      />
+      <a
+        href="#main-content"
+        className="sr-only fixed top-3 left-3 z-50 rounded-button bg-ink px-4 py-2.5 text-sm font-bold text-paper shadow-card focus:not-sr-only focus:outline-2 focus:outline-offset-2 focus:outline-yellow"
+      >
+        Skip to main content
+      </a>
+
+      <AppShell
+        drawings={drawingDetails}
+        categories={categories}
+        categoryNames={categoryNames}
+      >
+        <main id="main-content" className="flex flex-1 flex-col">
+          <HomeHero
+            title={homepage.hero.title}
+            description={homepage.hero.description}
+            drawings={drawingDetails}
+            categories={categories}
+            defaultDrawingId={defaultDrawingId}
+          />
+
+          <CategoryExplorer
+            categories={categories}
+            drawings={drawingCards}
+          />
+
+          <EasyDrawingsSection
+            initialDrawings={initialEasyDrawings}
+            allEasyDrawings={easyDrawingsAll}
+            categoryNames={categoryNames}
+          />
+
+          <FeaturedCollections
+            items={featuredCollectionItems}
+            categoryNames={categoryNames}
+          />
+
+          {ringedPlanetCard && <SeeHowItStarts drawing={ringedPlanetCard} />}
+
+          {challengeItems.length > 0 && (
+            <FiveMinuteChallenge items={challengeItems} />
+          )}
+
+          {guideItems.length > 0 && <DrawingGuidesSection items={guideItems} />}
+
+          <FaqSection />
+        </main>
+      </AppShell>
+
+      <SiteFooter />
     </div>
   );
 }

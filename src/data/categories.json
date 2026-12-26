@@ -1,0 +1,68 @@
+[
+  {
+    "id": "animals",
+    "name": "Animals",
+    "slug": "animals",
+    "description": "Discover animals to sketch, from sleepy cats to tiny woodland creatures.",
+    "thumbnailDrawingId": "sleepy-tabby-cat",
+    "theme": "mint",
+    "editorialOrder": 1,
+    "landingPage": null,
+    "enabled": true
+  },
+  {
+    "id": "objects",
+    "name": "Objects",
+    "slug": "objects",
+    "description": "Practice clean everyday shapes with teacups, pencils, and folded paper gliders.",
+    "thumbnailDrawingId": "daisy-teacup",
+    "theme": "yellow",
+    "editorialOrder": 2,
+    "landingPage": null,
+    "enabled": true
+  },
+  {
+    "id": "nature",
+    "name": "Nature",
+    "slug": "nature",
+    "description": "Sketch woodland mushrooms, leaves, flowers, and quiet outdoor details.",
+    "thumbnailDrawingId": "spotted-mushroom",
+    "theme": "teal",
+    "editorialOrder": 3,
+    "landingPage": null,
+    "enabled": true
+  },
+  {
+    "id": "food",
+    "name": "Food",
+    "slug": "food",
+    "description": "Draw simple fruit, bakery treats, drinks, and everyday kitchen favorites.",
+    "thumbnailDrawingId": "smiling-strawberry",
+    "theme": "coral",
+    "editorialOrder": 4,
+    "landingPage": null,
+    "enabled": true
+  },
+  {
+    "id": "space",
+    "name": "Space",
+    "slug": "space",
+    "description": "Draw ringed planets and simple sky shapes built from circles and ovals.",
+    "thumbnailDrawingId": "ringed-planet",
+    "theme": "neutral",
+    "editorialOrder": 5,
+    "landingPage": null,
+    "enabled": true
+  },
+  {
+    "id": "fantasy",
+    "name": "Fantasy",
+    "slug": "fantasy",
+    "description": "Explore pocket dragons and friendly ghosts for imaginative sketchbook pages.",
+    "thumbnailDrawingId": "pocket-dragon",
+    "theme": "lavender",
+    "editorialOrder": 6,
+    "landingPage": null,
+    "enabled": true
+  }
+]

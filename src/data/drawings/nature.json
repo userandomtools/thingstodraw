@@ -1,0 +1,73 @@
+[
+  {
+    "id": "spotted-mushroom",
+    "slug": "spotted-mushroom",
+    "title": "Spotted Mushroom",
+    "shortTitle": "Mushroom",
+    "description": "Sketch a woodland mushroom with a rounded dotted cap and a stubby stem.",
+    "category": "nature",
+    "collections": ["easy-things-to-draw", "things-to-draw-when-bored"],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": ["line-art", "sketch"],
+    "moods": ["calm", "curious"],
+    "tags": ["mushroom", "forest", "nature", "woodland", "plant"],
+    "aliases": ["toadstool", "red mushroom", "forest mushroom"],
+    "startingShapes": ["semicircle", "rectangle", "oval"],
+    "image": {
+      "src": "/images/drawings/nature/spotted-mushroom.webp",
+      "alt": "Woodland mushroom with a coral-red spotted cap, thick cream stem, striped gills, and small mint grass tufts at the base",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Draw the cap like a wide dome tilted slightly to one side before anchoring the stem underneath.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block in the stem",
+        "description": "Draw a short curved stem that widens slightly at the base.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Add the cap",
+        "description": "Sketch a rounded dome over the top of the stem and close the underside with a flat oval.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add gills and spots",
+        "description": "Draw short lines radiating under the cap, then place uneven circles across the top.",
+        "image": null
+      },
+      {
+        "step": 4,
+        "title": "Ground the base",
+        "description": "Add a few curved grass blades tucked around the bottom edge.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Add two tiny companion mushrooms beside the main stem.",
+      "Draw a small window and door to turn it into a cottage.",
+      "Place a curled leaf resting against the base."
+    ],
+    "challenge": "Draw three mushrooms side by side using narrow, wide, and tall cap shapes.",
+    "relatedDrawingIds": ["daisy-teacup", "pocket-dragon", "smiling-strawberry"],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 5,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  }
+]

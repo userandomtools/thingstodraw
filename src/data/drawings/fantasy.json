@@ -1,0 +1,148 @@
+[
+  {
+    "id": "pocket-dragon",
+    "slug": "pocket-dragon",
+    "title": "Pocket Dragon",
+    "shortTitle": "Pocket Dragon",
+    "description": "Sketch a tiny friendly dragon small enough to curl inside a coat pocket.",
+    "category": "fantasy",
+    "collections": [
+      "cute-things-to-draw",
+      "cool-things-to-draw",
+      "fun-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "medium",
+    "estimatedMinutes": 10,
+    "styles": ["sketch", "colored-pencil"],
+    "moods": ["adventurous", "playful"],
+    "tags": ["dragon", "fantasy", "creature", "tiny", "cute"],
+    "aliases": ["mini dragon", "baby dragon", "small dragon"],
+    "startingShapes": ["oval", "circle", "triangle"],
+    "image": {
+      "src": "/images/drawings/fantasy/pocket-dragon.webp",
+      "alt": "Soft mint dragon sitting sideways with stubby yellow horns, cream belly, small wings, and a curled tail",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Block in a plump pear-shaped body and a slightly oversized head so the dragon reads small and playful.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the body and head",
+        "description": "Sketch a soft pear shape with a rounded circle perched at the top.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Add horns and snout",
+        "description": "Place a short oval muzzle at the front and two small curved triangles on the crown.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Sketch folded wings",
+        "description": "Draw two scalloped triangle wings tucked neatly against the back.",
+        "image": null
+      },
+      {
+        "step": 4,
+        "title": "Finish tail and paws",
+        "description": "Add two short legs, a curling spade-tipped tail, and curved belly lines.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Draw the dragon peeking out of a stitched shirt pocket.",
+      "Add a tiny puff of smoke drifting from its nose.",
+      "Swap the smooth back for small rounded ridge spikes."
+    ],
+    "challenge": "Redraw the dragon in a curious standing pose looking at a pebble.",
+    "relatedDrawingIds": ["happy-ghost", "sleepy-tabby-cat", "paper-airplane"],
+    "guideSlug": null,
+    "featured": true,
+    "editorialOrder": 4,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "happy-ghost",
+    "slug": "happy-ghost",
+    "title": "Happy Ghost",
+    "shortTitle": "Happy Ghost",
+    "description": "Draw a friendly floating ghost with wavy edges and stubby raised arms.",
+    "category": "fantasy",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "fun-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 3,
+    "styles": ["doodle", "line-art"],
+    "moods": ["playful", "cozy"],
+    "tags": ["ghost", "fantasy", "spooky", "cute", "floating"],
+    "aliases": ["cute ghost", "friendly ghost", "sheet ghost"],
+    "startingShapes": ["semicircle", "curve", "circle"],
+    "image": {
+      "src": "/images/drawings/fantasy/happy-ghost.webp",
+      "alt": "Friendly floating ghost with round eyes, small raised arms, and a wavy sheet hem",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Draw a tall upside-down U shape first, then connect the bottom with three rolling waves.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Sketch the dome",
+        "description": "Draw a tall arch that widens slightly as it drops down.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Wave the bottom edge",
+        "description": "Join the sides with three soft rounded waves to suggest floating fabric.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add arms and face",
+        "description": "Draw two short curved arms, round dot eyes, and a simple happy smile.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Place a tiny flower crown on the top curve.",
+      "Let the ghost hold a small teacup.",
+      "Add three small sparkles drifting around it."
+    ],
+    "challenge": "Draw three ghosts showing happy, sleepy, and surprised expressions.",
+    "relatedDrawingIds": ["pocket-dragon", "sleepy-tabby-cat", "smiling-strawberry"],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 8,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  }
+]

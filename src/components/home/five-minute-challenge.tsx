@@ -1,0 +1,116 @@
+"use client";
+
+import { useState } from "react";
+import { BookOpen, RefreshCw, Sparkles } from "lucide-react";
+import { useDrawingDialog } from "@/components/drawings/drawing-dialog-provider";
+import { DrawingImage } from "@/components/drawings/drawing-image";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Container } from "@/components/ui/container";
+import { SectionHeading } from "@/components/ui/section-heading";
+import type { DrawingChallenge, PublicDrawingCard } from "@/types/content";
+
+export interface FiveMinuteChallengeItem {
+  challenge: DrawingChallenge;
+  drawing: PublicDrawingCard;
+}
+
+export interface FiveMinuteChallengeProps {
+  items: readonly FiveMinuteChallengeItem[];
+}
+
+/**
+ * Curated five-minute creative twist prompt paired with its matching drawing
+ * reference. No mandatory timer, sign-in, or scoring.
+ */
+export function FiveMinuteChallenge({ items }: FiveMinuteChallengeProps) {
+  const { openDrawing } = useDrawingDialog();
+  const [index, setIndex] = useState(0);
+  const [announcement, setAnnouncement] = useState("");
+
+  if (items.length === 0) return null;
+
+  const active = items[index % items.length];
+
+  const handleNext = () => {
+    const nextIndex = (index + 1) % items.length;
+    setIndex(nextIndex);
+    setAnnouncement("");
+    requestAnimationFrame(() =>
+      setAnnouncement(
+        `New challenge: ${items[nextIndex].challenge.prompt}`,
+      ),
+    );
+  };
+
+  return (
+    <section
+      id="challenge"
+      aria-labelledby="challenge-heading"
+      className="py-[var(--section-space)]"
+    >
+      <Container className="flex flex-col gap-6">
+        <div
+          className="sr-only"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          {announcement}
+        </div>
+
+        <SectionHeading
+          level={2}
+          id="challenge-heading"
+          eyebrow={
+            <Badge
+              variant="yellow"
+              icon={<Sparkles className="size-3.5" aria-hidden="true" />}
+            >
+              Optional Twist
+            </Badge>
+          }
+          title="Try a Five-Minute Drawing Challenge"
+        />
+
+        <div className="grid grid-cols-1 items-center gap-6 rounded-card-lg border border-ink/10 bg-yellow/35 p-5 shadow-subtle sm:p-6 md:grid-cols-[minmax(0,220px)_minmax(0,1fr)] md:gap-8">
+          <div className="mx-auto w-full max-w-[220px] overflow-hidden rounded-card border border-ink/10 bg-surface shadow-card">
+            <DrawingImage
+              image={active.drawing.image}
+              variant="gallery-thumbnail"
+              className="rounded-none p-3"
+            />
+          </div>
+
+          <div className="flex min-w-0 flex-col gap-3">
+            <p className="font-display text-2xl leading-7 font-extrabold text-ink sm:text-3xl sm:leading-9">
+              {active.challenge.prompt}
+            </p>
+            <p className="max-w-[56ch] text-base leading-6 text-ink-secondary">
+              {active.challenge.startingSuggestion}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <Button
+                variant="primary"
+                size="md"
+                leftIcon={<RefreshCw className="size-4" />}
+                onClick={handleNext}
+              >
+                Try Another Challenge
+              </Button>
+              <Button
+                variant="outline"
+                size="md"
+                leftIcon={<BookOpen className="size-4" />}
+                onClick={() => openDrawing(active.drawing.id)}
+              >
+                View {active.drawing.shortTitle}
+              </Button>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}

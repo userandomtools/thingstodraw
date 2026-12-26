@@ -1,0 +1,461 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, Check, ChevronDown, Pencil } from "lucide-react";
+import { DrawingImage } from "@/components/drawings/drawing-image";
+import { InteractiveDrawingGrid } from "@/components/drawings/interactive-drawing-grid";
+import {
+  StrawberryStepDiagram,
+  type StrawberryExpression,
+  type StrawberryStep,
+} from "@/components/guides/strawberry-step-diagram";
+import {
+  CollectionLinksRow,
+  type RelatedCollectionLink,
+} from "@/components/home/collection-links-row";
+import { AppShell } from "@/components/layout/app-shell";
+import { PageBreadcrumbs } from "@/components/layout/page-breadcrumbs";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { Badge } from "@/components/ui/badge";
+import { Container } from "@/components/ui/container";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { getEnabledCategories } from "@/lib/categories";
+import {
+  getHomepageSeedDrawings,
+  toPublicDrawingCard,
+  toPublicDrawingDetail,
+} from "@/lib/drawings";
+
+const PAGE_URL = "https://thingstodrawtoday.com/how-to-draw-cute-things";
+const PAGE_TITLE = "How to Draw Cute Things – A Strawberry in Four Steps";
+const PAGE_DESCRIPTION =
+  "Learn how rounded silhouettes, low eye placement, and simple cheeks turn a basic berry shape into a cute strawberry in four clear steps.";
+
+export const metadata: Metadata = {
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
+  robots: { index: false, follow: true },
+  openGraph: {
+    type: "article",
+    locale: "en_US",
+    url: PAGE_URL,
+    siteName: "Things to Draw Today",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [{ url: "/images/branding/og-image.png", width: 1200, height: 630 }],
+  },
+};
+
+const STRUCTURED_DATA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://thingstodrawtoday.com/" },
+      { "@type": "ListItem", position: 2, name: "How to Draw Cute Things", item: PAGE_URL },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    mainEntityOfPage: PAGE_URL,
+    publisher: {
+      "@type": "Organization",
+      name: "Things to Draw Today",
+      url: "https://thingstodrawtoday.com/",
+    },
+  },
+];
+
+const STEPS: readonly {
+  step: StrawberryStep;
+  title: string;
+  action: string;
+  explanation: string;
+  tip: string;
+}[] = [
+  {
+    step: 1,
+    title: "Step 1: Draw a rounded triangle",
+    action: "Sketch a plump heart-like berry silhouette along a light center guide.",
+    explanation: "Softening every corner gives the strawberry a friendly, approachable base before adding details.",
+    tip: "Avoid making the bottom point sharp. A broad curved tip reads warmer and softer.",
+  },
+  {
+    step: 2,
+    title: "Step 2: Add the leafy crown",
+    action: "Layer five rounded leaf points across the top edge and add a short curved stem.",
+    explanation: "Let the center leaf dip slightly lower so the crown hugs the round upper curve naturally.",
+    tip: "Tilt the stem slightly sideways to add personality without changing the berry body.",
+  },
+  {
+    step: 3,
+    title: "Step 3: Add eyes and a smile",
+    action: "Place two curved eyes slightly below the middle line with a small smile and two blush ovals.",
+    explanation: "Lower, wider eye spacing is the single fastest shortcut for making simple shapes look cute.",
+    tip: "Keep the mouth small and centered between the eyes so the expression stays calm.",
+  },
+  {
+    step: 4,
+    title: "Step 4: Add seeds and finishing details",
+    action: "Scatter teardrop seeds around the face, thicken the outer contour, and tint softly.",
+    explanation: "Leaving a clear space around the eyes and cheeks keeps the expression readable even at thumbnail size.",
+    tip: "Use a soft colored-pencil fill and one small cream highlight near the upper-left curve.",
+  },
+];
+
+const EXPRESSIONS: readonly { id: StrawberryExpression; label: string; note: string }[] = [
+  { id: "happy", label: "Happy", note: "Upward curved eyes and a gentle U-shaped smile." },
+  { id: "sleepy", label: "Sleepy", note: "Downward eye arcs for a cozy, resting expression." },
+  { id: "surprised", label: "Surprised", note: "Round dot eyes with tiny white highlights and an oval mouth." },
+];
+
+const COMMON_MISTAKES = [
+  {
+    mistake: "Eyes placed too high",
+    fix: "Drop both eyes down below the midpoint of the berry so the crown frames a roomy forehead.",
+  },
+  {
+    mistake: "Too many seeds near the face",
+    fix: "Leave a quiet halo around the eyes, cheeks, and smile so the expression stands out first.",
+  },
+  {
+    mistake: "Sharp, rigid outline corners",
+    fix: "Trace the berry and leaves as smooth continuous curves rather than straight polygon lines.",
+  },
+] as const;
+
+const MATERIALS = [
+  "Plain sketchbook paper or any smooth notebook page",
+  "One standard graphite pencil for light construction lines",
+  "A dark indigo or black pen for final outlines",
+  "Soft colored pencils (coral red, mint green, warm yellow)",
+] as const;
+
+const GUIDE_FAQS = [
+  {
+    question: "Can I use these four steps for other cute subjects?",
+    answer:
+      "Yes. Round the main silhouette, drop the eyes below the middle line, space them slightly wide, and keep extra texture away from the face.",
+  },
+  {
+    question: "Why do all four steps share the same SVG outline?",
+    answer:
+      "Reusing one consistent geometry prevents shifting proportions between stages so beginners can trace each step straight from the previous one.",
+  },
+] as const;
+
+const RELATED_LINKS: readonly RelatedCollectionLink[] = [
+  {
+    title: "Cute Things to Draw",
+    description: "Browse more rounded doodles, snacks, and friendly creatures.",
+    href: "/cute-things-to-draw",
+    tone: "coral",
+  },
+  {
+    title: "Easy Things to Draw",
+    description: "Practice beginner shapes from one outline to simple objects.",
+    href: "/easy-things-to-draw",
+    tone: "mint",
+  },
+  {
+    title: "Random Things to Draw",
+    description: "Roll a fresh illustrated prompt to practice these rules.",
+    href: "/random-things-to-draw",
+    tone: "yellow",
+  },
+];
+
+export default function HowToDrawCuteThingsPage() {
+  const categories = getEnabledCategories();
+  const rawDrawings = getHomepageSeedDrawings();
+  const drawingDetails = rawDrawings.map(toPublicDrawingDetail);
+  const drawingCards = rawDrawings.map(toPublicDrawingCard);
+  const categoryNames = Object.fromEntries(
+    categories.map((c) => [c.id, c.name]),
+  ) as Record<string, string>;
+
+  const byId = new Map(drawingCards.map((c) => [c.id, c]));
+  const strawberry = byId.get("smiling-strawberry");
+  const teacup = byId.get("daisy-teacup");
+  const practiceDrawings = ["sleepy-tabby-cat", "happy-ghost", "pocket-dragon"]
+    .map((id) => byId.get(id))
+    .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+  return (
+    <div className="flex min-h-dvh flex-col bg-paper text-ink">
+      {STRUCTURED_DATA.map((schema, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+          }}
+        />
+      ))}
+      <a
+        href="#main-content"
+        className="sr-only fixed top-3 left-3 z-50 rounded-button bg-ink px-4 py-2.5 text-sm font-bold text-paper focus:not-sr-only"
+      >
+        Skip to main content
+      </a>
+
+      <AppShell
+        drawings={drawingDetails}
+        categories={categories}
+        categoryNames={categoryNames}
+      >
+        <main id="main-content" className="flex flex-1 flex-col">
+          {/* 1. Intro & finished drawing example */}
+          <section className="border-b border-border bg-yellow/25 py-6 sm:py-10">
+            <Container className="flex flex-col gap-5">
+              <PageBreadcrumbs
+                items={[
+                  { label: "Home", href: "/" },
+                  { label: "How to Draw Cute Things" },
+                ]}
+              />
+
+              <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,320px)] md:gap-10">
+                <div className="flex flex-col gap-3">
+                  <Badge variant="yellow" size="sm" className="w-fit">
+                    Draft Mini Lesson · Pending Editorial Review
+                  </Badge>
+                  <h1 className="font-display font-extrabold text-ink">
+                    How to Draw Cute Things
+                  </h1>
+                  <p className="max-w-[50ch] text-base leading-6 font-medium text-ink-secondary sm:text-lg sm:leading-7">
+                    Learn how simple rounded shapes, lower eye placement, and
+                    gentle details turn a basic strawberry into a friendly
+                    sketchbook character in four steps.
+                  </p>
+                  <p className="text-xs font-semibold text-ink-secondary">
+                    Published by Things to Draw Today
+                  </p>
+                </div>
+
+                {strawberry && (
+                  <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-card-lg border border-ink/10 bg-surface p-3 shadow-card">
+                    <DrawingImage
+                      image={strawberry.image}
+                      variant="generator-reference"
+                      preload
+                      fetchPriority="high"
+                      className="rounded-none p-2"
+                    />
+                  </div>
+                )}
+              </div>
+            </Container>
+          </section>
+
+          {/* 2–3. Materials & Core Concept */}
+          <section className="py-[var(--section-space)]">
+            <Container className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div className="flex flex-col gap-3 rounded-card-lg border border-border bg-surface p-5 shadow-subtle sm:p-6">
+                <h2 className="flex items-center gap-2 font-display text-xl font-extrabold text-ink">
+                  <Pencil className="size-5 text-teal" aria-hidden="true" />
+                  <span>Materials Needed</span>
+                </h2>
+                <ul className="flex flex-col gap-2 text-sm leading-6 text-ink-secondary">
+                  {MATERIALS.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <Check className="mt-1 size-4 shrink-0 text-teal" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="flex flex-col gap-3 rounded-card-lg border border-border bg-mint/45 p-5 shadow-subtle sm:p-6">
+                <h2 className="font-display text-xl font-extrabold text-ink">
+                  How Simple Shapes Become Cute
+                </h2>
+                <p className="text-sm leading-6 text-ink-secondary sm:text-base">
+                  Cuteness mostly comes from three tiny adjustments: round off
+                  sharp angles, keep the face slightly lower and wider than
+                  usual, and leave plenty of calm breathing room around the eyes
+                  and smile.
+                </p>
+                <Link
+                  href="/cute-things-to-draw"
+                  className="mt-auto inline-flex w-fit items-center gap-1.5 text-sm font-extrabold text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-teal-hover"
+                >
+                  <span>See more cute drawing examples</span>
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </Container>
+          </section>
+
+          {/* 4–7. Four coherent unified-geometry steps */}
+          <section className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]">
+            <Container className="flex flex-col gap-6">
+              <SectionHeading
+                level={2}
+                title="Four-Step Smiling Strawberry"
+                description="Every diagram below builds directly on the exact same contour so proportions never shift."
+              />
+
+              <ol className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {STEPS.map((item) => (
+                  <li
+                    key={item.step}
+                    className="flex flex-col gap-3 rounded-card-lg border border-border bg-surface p-4 shadow-subtle"
+                  >
+                    <div className="rounded-card border border-border/70 bg-paper/45 p-3">
+                      <StrawberryStepDiagram
+                        step={item.step}
+                        label={`${item.title}: ${item.action}`}
+                      />
+                    </div>
+                    <h3 className="font-display text-base leading-6 font-extrabold text-ink">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm leading-5 font-semibold text-ink">
+                      {item.action}
+                    </p>
+                    <p className="text-sm leading-5 text-ink-secondary">
+                      {item.explanation}
+                    </p>
+                    <p className="mt-auto rounded-button bg-mint/55 px-3 py-2 text-xs leading-5 text-ink">
+                      <span className="font-bold">Tip:</span> {item.tip}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </Container>
+          </section>
+
+          {/* 8. Common mistakes */}
+          <section className="border-t border-border py-[var(--section-space)]">
+            <Container className="flex flex-col gap-5">
+              <SectionHeading level={2} title="Common Mistakes to Watch For" />
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                {COMMON_MISTAKES.map((item) => (
+                  <div
+                    key={item.mistake}
+                    className="flex flex-col gap-2 rounded-card-lg border border-border bg-surface p-5 shadow-subtle"
+                  >
+                    <h3 className="font-display text-base font-extrabold text-ink">
+                      {item.mistake}
+                    </h3>
+                    <p className="text-sm leading-6 text-ink-secondary">
+                      {item.fix}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </Container>
+          </section>
+
+          {/* 9. Alternative facial expressions */}
+          <section className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]">
+            <Container className="flex flex-col gap-6">
+              <SectionHeading
+                level={2}
+                title="Alternative Facial Expressions"
+                description="Swap only the eyes and mouth on the exact same strawberry outline."
+              />
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                {EXPRESSIONS.map((expr) => (
+                  <figure
+                    key={expr.id}
+                    className="flex flex-col items-center gap-3 rounded-card-lg border border-border bg-surface p-4 text-center shadow-subtle"
+                  >
+                    <StrawberryStepDiagram
+                      step={4}
+                      expression={expr.id}
+                      label={`Smiling Strawberry with ${expr.label.toLowerCase()} expression`}
+                      className="max-w-[170px]"
+                    />
+                    <figcaption className="flex flex-col gap-1">
+                      <span className="font-display text-base font-extrabold text-ink">
+                        {expr.label}
+                      </span>
+                      <span className="text-xs leading-5 text-ink-secondary">
+                        {expr.note}
+                      </span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </Container>
+          </section>
+
+          {/* 10. Apply technique to a teacup */}
+          {teacup && (
+            <section className="border-t border-border py-[var(--section-space)]">
+              <Container>
+                <div className="grid grid-cols-1 items-center gap-6 rounded-card-lg border border-border bg-lavender/45 p-5 shadow-subtle sm:p-6 md:grid-cols-[minmax(0,240px)_minmax(0,1fr)] md:gap-8">
+                  <div className="mx-auto w-full max-w-[240px] overflow-hidden rounded-card border border-ink/10 bg-surface p-2 shadow-card">
+                    <DrawingImage
+                      image={teacup.image}
+                      variant="gallery-thumbnail"
+                      className="rounded-none p-2"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-3">
+                    <h2 className="font-display text-2xl font-extrabold text-ink">
+                      Apply the Technique to a Teacup
+                    </h2>
+                    <p className="text-base leading-6 text-ink-secondary">
+                      Once the strawberry feels comfortable, try the exact same
+                      rules on this daisy teacup: keep the rim and bowl softly
+                      rounded, place the flower slightly low on the front wall,
+                      and add just two playful steam curls.
+                    </p>
+                  </div>
+                </div>
+              </Container>
+            </section>
+          )}
+
+          {/* 11. Practice drawings */}
+          <section className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]">
+            <Container className="flex flex-col gap-6">
+              <SectionHeading
+                level={2}
+                title="Practice Drawings"
+                description="Try low eye spacing and soft rounded corners on these three companions."
+              />
+              <InteractiveDrawingGrid
+                drawings={practiceDrawings}
+                categoryNames={categoryNames}
+              />
+            </Container>
+          </section>
+
+          {/* 12–13. FAQs & Related Collections */}
+          <section className="border-t border-border py-[var(--section-space)]">
+            <Container size="narrow" className="flex flex-col gap-5">
+              <SectionHeading level={2} title="Guide FAQs" />
+              <div className="flex flex-col divide-y divide-border overflow-hidden rounded-card-lg border border-border bg-surface shadow-subtle">
+                {GUIDE_FAQS.map((item) => (
+                  <details key={item.question} className="group">
+                    <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-display text-base font-extrabold text-ink marker:content-none [&::-webkit-details-marker]:hidden">
+                      <span>{item.question}</span>
+                      <ChevronDown className="size-5 shrink-0 text-teal transition-transform group-open:rotate-180" aria-hidden="true" />
+                    </summary>
+                    <p className="px-5 pb-5 text-sm leading-6 text-ink-secondary">{item.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </Container>
+          </section>
+
+          <section className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]">
+            <Container className="flex flex-col gap-5">
+              <SectionHeading level={2} title="Related Collections" />
+              <CollectionLinksRow links={RELATED_LINKS} />
+            </Container>
+          </section>
+        </main>
+      </AppShell>
+
+      <SiteFooter />
+    </div>
+  );
+}

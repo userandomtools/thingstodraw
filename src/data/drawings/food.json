@@ -1,0 +1,71 @@
+[
+  {
+    "id": "smiling-strawberry",
+    "slug": "smiling-strawberry",
+    "title": "Smiling Strawberry",
+    "shortTitle": "Strawberry",
+    "description": "Draw a plump strawberry with tiny seeds, a leafy cap, and a small smile.",
+    "category": "food",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "fun-things-to-draw"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 4,
+    "styles": ["doodle", "colored-pencil"],
+    "moods": ["playful", "cozy"],
+    "tags": ["strawberry", "fruit", "food", "cute", "berry"],
+    "aliases": ["cute strawberry", "berry doodle", "smiling fruit"],
+    "startingShapes": ["heart", "triangle", "oval"],
+    "image": {
+      "src": "/images/drawings/food/smiling-strawberry.webp",
+      "alt": "Red strawberry with green leafy crown, tiny teardrop seeds, and a small smile",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Shape the berry like a rounded heart with a slightly flat top.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the berry body",
+        "description": "Sketch a wide rounded heart that tapers gently toward the bottom.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Add the leafy cap",
+        "description": "Draw five scalloped leaf points across the top and a short stem.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Place the face and seeds",
+        "description": "Add two dot eyes and a small mouth in the center, then scatter teardrop seeds around them.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Draw a halved strawberry beside the whole one.",
+      "Dip the bottom tip in chocolate.",
+      "Hang two berries from one forked stem."
+    ],
+    "challenge": "Sketch three strawberries tilted at different angles without erasing.",
+    "relatedDrawingIds": ["daisy-teacup", "spotted-mushroom", "happy-ghost"],
+    "guideSlug": null,
+    "featured": true,
+    "editorialOrder": 2,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  }
+]

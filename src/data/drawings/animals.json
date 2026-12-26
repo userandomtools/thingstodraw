@@ -1,0 +1,77 @@
+[
+  {
+    "id": "sleepy-tabby-cat",
+    "slug": "sleepy-tabby-cat",
+    "title": "Sleepy Tabby Cat",
+    "shortTitle": "Sleepy Cat",
+    "description": "Draw a little orange cat curled into a cozy ball.",
+    "category": "animals",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": ["doodle", "colored-pencil"],
+    "moods": ["calm", "cozy", "playful"],
+    "tags": ["cat", "kitten", "pet", "sleeping", "animal", "cute"],
+    "aliases": ["sleeping kitten", "curled cat", "cute orange cat"],
+    "startingShapes": ["oval", "circle", "triangle"],
+    "image": {
+      "src": "/images/drawings/animals/sleepy-tabby-cat.webp",
+      "alt": "Orange tabby cat sleeping with its striped tail curled around its front paws",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Start with a wide oval for the body and a smaller circle for the head.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the body",
+        "description": "Sketch a wide horizontal oval.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Add the head",
+        "description": "Draw a smaller circle overlapping the left side of the oval.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Draw the ears and face",
+        "description": "Add two rounded triangles and two curved lines for closed eyes.",
+        "image": null
+      },
+      {
+        "step": 4,
+        "title": "Finish the tail",
+        "description": "Curve the tail around the front of the body and add a few stripes.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Give the cat a tiny blanket.",
+      "Draw it sleeping inside a cardboard box.",
+      "Replace its stripes with spots."
+    ],
+    "challenge": "Draw the same sleeping cat using only five main shapes.",
+    "relatedDrawingIds": ["pocket-dragon", "happy-ghost", "daisy-teacup"],
+    "guideSlug": null,
+    "featured": true,
+    "editorialOrder": 1,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  }
+]

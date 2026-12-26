@@ -1,0 +1,102 @@
+/* ThingsToDrawToday.com — Design System Tokens
+ * Hallmark · component: foundation-tokens · genre: playful · theme: custom-sketchbook
+ * contrast: verified WCAG 2.2 AA+ across all declared text/surface pairs
+ */
+
+:root {
+  /* Tier 1 & 2: Brand palette */
+  --color-paper: #f9f7ef;
+  --color-paper-muted: #efece2;
+  --color-paper-active: #e5e1d4;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f4f2ea;
+
+  --color-ink: #222849;
+  --color-ink-secondary: #47536b;
+
+  --color-teal: #14645d;
+  --color-teal-hover: #0f4e48;
+  --color-teal-active: #0b3d38;
+  --color-on-teal: #ffffff;
+
+  --color-mint: #d9f2e8;
+  --color-yellow: #ffcb59;
+  --color-yellow-hover: #f3bc40;
+  --color-yellow-active: #e5ae30;
+  --color-lavender: #e6e6fe;
+  --color-coral: #ffad95;
+
+  /* Neutrals, borders, interactive feedback */
+  --color-border: #e2ded2;
+  --color-border-strong: #6e788e;
+  --color-focus: #222849;
+  --color-disabled-bg: #eceae2;
+  --color-disabled-ink: #5c657a;
+  --color-error: #a62c22;
+
+  /* Typography — font-family supplied by next/font/google on <html> */
+  --font-display: var(--font-nunito-sans), ui-rounded, system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-nunito-sans), ui-rounded, system-ui, -apple-system, sans-serif;
+
+  /* Fluid type scale (320px -> 1200px) */
+  --text-h1: clamp(2.125rem, 1.716rem + 2.045vw, 3.25rem);     /* 34px -> 52px */
+  --leading-h1: clamp(2.5rem, 2.136rem + 1.818vw, 3.5rem);     /* 40px -> 56px */
+
+  --text-h2: clamp(1.625rem, 1.489rem + 0.682vw, 2rem);        /* 26px -> 32px */
+  --leading-h2: clamp(2rem, 1.864rem + 0.682vw, 2.375rem);     /* 32px -> 38px */
+
+  --text-h3: clamp(1.25rem, 1.205rem + 0.227vw, 1.375rem);     /* 20px -> 22px */
+  --leading-h3: clamp(1.625rem, 1.58rem + 0.227vw, 1.75rem);   /* 26px -> 28px */
+
+  --text-body: 1rem;                                            /* 16px */
+  --leading-body: 1.5rem;                                       /* 24px */
+
+  --text-small: 0.875rem;                                       /* 14px */
+  --leading-small: 1.25rem;                                     /* 20px */
+
+  --text-caption: 0.75rem;                                      /* 12px */
+  --leading-caption: 1rem;                                      /* 16px */
+
+  /* Spacing system (8px base, 4px adjustments) */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-20: 5rem;    /* 80px */
+
+  /* Layout metrics */
+  --container-max: 75rem; /* 1200px */
+  --container-narrow: 48rem;
+  --gutter-mobile: var(--space-4);  /* 16px */
+  --gutter-tablet: var(--space-6);  /* 24px */
+  --gutter-desktop: var(--space-8); /* 32px */
+  --section-space: clamp(2rem, 1.273rem + 3.636vw, 4rem);       /* 32px -> 64px */
+  --section-space-lg: clamp(3rem, 2.273rem + 3.636vw, 5rem);    /* 48px -> 80px */
+
+  /* Shapes */
+  --radius-card-sm: 1.125rem; /* 18px */
+  --radius-card: 1.25rem;     /* 20px */
+  --radius-card-lg: 1.5rem;   /* 24px */
+  --radius-button-sm: 0.75rem; /* 12px */
+  --radius-button: 0.875rem;   /* 14px */
+  --radius-button-lg: 1rem;    /* 16px */
+  --radius-pill: 9999px;
+
+  /* Restrained sketchbook elevation */
+  --shadow-subtle: 0 1px 2px rgb(34 40 73 / 0.06);
+  --shadow-card: 0 6px 18px -10px rgb(34 40 73 / 0.14), 0 1px 3px rgb(34 40 73 / 0.05);
+  --shadow-button-hover: 0 6px 14px -8px rgb(34 40 73 / 0.24);
+  --shadow-button-primary: 0 2px 0 rgb(11 61 56 / 0.38);
+  --shadow-button-secondary: 0 2px 0 rgb(34 40 73 / 0.18);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+}

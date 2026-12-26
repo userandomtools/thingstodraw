@@ -1,0 +1,68 @@
+[
+  {
+    "id": "how-to-draw-cute-things",
+    "title": "How to Draw Cute Things",
+    "summary": "Small proportion shifts turn simple shapes into friendly characters.",
+    "illustrationDrawingId": "smiling-strawberry",
+    "tips": [
+      {
+        "heading": "Keep faces low and wide",
+        "body": "Place the eyes slightly below the halfway line of the shape and space them a bit wider than usual."
+      },
+      {
+        "heading": "Round every sharp corner",
+        "body": "Soften ears, stems, paws, and tails into smooth curves so the silhouette feels approachable."
+      },
+      {
+        "heading": "Add one tiny detail",
+        "body": "Two soft cheek marks, a small smile, or closed curved eyes usually do more than extra shading."
+      }
+    ],
+    "tryDrawingId": "smiling-strawberry",
+    "tryLabel": "Practice with Smiling Strawberry"
+  },
+  {
+    "id": "drawing-with-basic-shapes",
+    "title": "Drawing With Basic Shapes",
+    "summary": "Block in circles, ovals, and triangles before worrying about outlines.",
+    "illustrationDrawingId": "sleepy-tabby-cat",
+    "tips": [
+      {
+        "heading": "Find the largest shape first",
+        "body": "Start with the biggest oval or box in the subject so your drawing fits comfortably on the page."
+      },
+      {
+        "heading": "Overlap simple guides",
+        "body": "Connect a head circle, body oval, and triangle ears lightly before tracing the final contour."
+      },
+      {
+        "heading": "Save details for last",
+        "body": "Wait until the main proportions look balanced before adding stripes, spots, petals, or facial lines."
+      }
+    ],
+    "tryDrawingId": "sleepy-tabby-cat",
+    "tryLabel": "Practice with Sleepy Tabby Cat"
+  },
+  {
+    "id": "make-simple-drawings-interesting",
+    "title": "How to Make Simple Drawings Look More Interesting",
+    "summary": "Small choices in tilt, line weight, and texture lift everyday doodles.",
+    "illustrationDrawingId": "short-yellow-pencil",
+    "tips": [
+      {
+        "heading": "Tilt the angle",
+        "body": "Draw a pencil, cup, or airplane at a gentle diagonal instead of straight across the page."
+      },
+      {
+        "heading": "Vary your outline weight",
+        "body": "Keep the outer silhouette bold and switch to lighter, shorter lines for folds, gills, or stripes."
+      },
+      {
+        "heading": "Add minimal hatching",
+        "body": "Three to five tiny parallel ticks along a shadowed edge add depth without hiding the simple shape."
+      }
+    ],
+    "tryDrawingId": "short-yellow-pencil",
+    "tryLabel": "Practice with Short Yellow Pencil"
+  }
+]

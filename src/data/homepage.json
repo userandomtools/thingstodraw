@@ -1,0 +1,33 @@
+{
+  "hero": {
+    "eyebrow": "Creative Sketchbook",
+    "title": "Things to Draw",
+    "description": "Find a sketch you can start right now.",
+    "featuredDrawingIds": [
+      "sleepy-tabby-cat",
+      "smiling-strawberry",
+      "ringed-planet",
+      "pocket-dragon"
+    ]
+  },
+  "featuredCategoryIds": [
+    "animals",
+    "objects",
+    "nature",
+    "food",
+    "space",
+    "fantasy"
+  ],
+  "featuredCollectionIds": [
+    "cute-things-to-draw",
+    "cool-things-to-draw",
+    "things-to-draw-when-bored",
+    "fun-things-to-draw"
+  ],
+  "starterDrawingIds": [
+    "happy-ghost",
+    "smiling-strawberry",
+    "paper-airplane",
+    "ringed-planet"
+  ]
+}

@@ -1,0 +1,214 @@
+[
+  {
+    "id": "daisy-teacup",
+    "slug": "daisy-teacup",
+    "title": "Daisy Teacup",
+    "shortTitle": "Daisy Teacup",
+    "description": "Draw a periwinkle-blue ceramic teacup and saucer with a daisy, warm tea, and two steam curls.",
+    "category": "objects",
+    "collections": ["cute-things-to-draw"],
+    "difficulty": "medium",
+    "estimatedMinutes": 6,
+    "styles": ["line-art", "colored-pencil"],
+    "moods": ["calm", "cozy"],
+    "tags": ["teacup", "tea", "daisy", "flower", "object"],
+    "aliases": ["flower mug", "tea cup", "ceramic mug"],
+    "startingShapes": ["oval", "semicircle", "circle"],
+    "image": {
+      "src": "/images/drawings/objects/daisy-teacup.webp",
+      "alt": "Periwinkle-blue ceramic teacup on a matching saucer with a cream-and-yellow daisy, warm tea inside, and two steam curls",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Draw a shallow oval for the rim first so the cup walls curve smoothly beneath it.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Sketch the rim",
+        "description": "Draw a wide, thin horizontal oval for the open top of the cup.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Curve the cup body",
+        "description": "Connect the left and right edges of the oval with a deep rounded bowl shape.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add handle and base",
+        "description": "Attach a C-shaped loop on one side and a short curved foot along the bottom.",
+        "image": null
+      },
+      {
+        "step": 4,
+        "title": "Draw the daisy",
+        "description": "Place a small circle on the front center and ring it with rounded petals.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Rest the teacup on a matching scalloped saucer.",
+      "Add two curly lines of steam above the rim.",
+      "Repeat smaller daisies around the rim band."
+    ],
+    "challenge": "Draw the teacup tilted slightly downward so you can see the tea inside.",
+    "relatedDrawingIds": ["sleepy-tabby-cat", "smiling-strawberry", "short-yellow-pencil"],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 6,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "short-yellow-pencil",
+    "slug": "short-yellow-pencil",
+    "title": "Short Yellow Pencil",
+    "shortTitle": "Yellow Pencil",
+    "description": "Sketch a well-used wooden pencil tilted diagonally with a metal collar and stubby eraser.",
+    "category": "objects",
+    "collections": ["easy-things-to-draw", "things-to-draw-when-bored"],
+    "difficulty": "easy",
+    "estimatedMinutes": 4,
+    "styles": ["sketch", "shaded"],
+    "moods": ["calm", "curious"],
+    "tags": ["pencil", "stationery", "school", "sketchbook", "object"],
+    "aliases": ["mini pencil", "wooden pencil", "drawing pencil"],
+    "startingShapes": ["rectangle", "triangle", "line"],
+    "image": {
+      "src": "/images/drawings/objects/short-yellow-pencil.webp",
+      "alt": "Short sharpened yellow pencil drawn diagonally with a ridged metal ferrule and rounded pink eraser",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Draw two parallel guide lines first, then split the sides into three subtle stripes to show flat facets.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the barrel",
+        "description": "Sketch a short tilted rectangle and add two inner lines parallel to the long edges.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Add the sharpened cone",
+        "description": "Draw a triangle at one end with a scalloped wood border and a dark graphite tip.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Finish collar and eraser",
+        "description": "Add a narrow band with two ridges at the back, topped by a rounded eraser cap.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Draw a loose curl of pencil shaving beside the tip.",
+      "Shade the bottom facet darker to show hexagonal sides.",
+      "Add tiny wear marks on the eraser edge."
+    ],
+    "challenge": "Use three pencil values: light on the top face, medium in the middle, and dark on the bottom.",
+    "relatedDrawingIds": ["paper-airplane", "daisy-teacup", "ringed-planet"],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 7,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "paper-airplane",
+    "slug": "paper-airplane",
+    "title": "Paper Airplane",
+    "shortTitle": "Paper Airplane",
+    "description": "Draw a folded paper airplane gliding upward with a crisp center crease and dashed trail.",
+    "category": "objects",
+    "collections": [
+      "easy-things-to-draw",
+      "cool-things-to-draw",
+      "fun-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 3,
+    "styles": ["line-art", "sketch"],
+    "moods": ["playful", "adventurous"],
+    "tags": ["airplane", "paper", "origami", "flight", "object"],
+    "aliases": ["folded plane", "glider", "paper plane"],
+    "startingShapes": ["triangle", "line", "curve"],
+    "image": {
+      "src": "/images/drawings/objects/paper-airplane.webp",
+      "alt": "Folded warm cream paper airplane angled upward with a periwinkle-blue inner crease, mint underside accent, and looping dashed trail",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Start with one long diagonal line pointing where the plane is flying, then build the wings around it.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Set the nose and top wing",
+        "description": "Draw a sharp wedge pointing toward the upper right corner.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Fold the center crease",
+        "description": "Draw a narrow downward V-shape from the nose tip to form the underbody fold.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add the far wing",
+        "description": "Draw a matching straight edge slightly lower behind the nose to complete the far side.",
+        "image": null
+      },
+      {
+        "step": 4,
+        "title": "Draw the flight path",
+        "description": "Trail a looping dashed line behind the tail to show motion.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Draw the plane passing through two small clouds.",
+      "Shade the tucked belly fold to make the wings stand out.",
+      "Write a tiny pattern line along the outer wing edge."
+    ],
+    "challenge": "Sketch the same plane turning left, diving down, and seen from straight above.",
+    "relatedDrawingIds": ["ringed-planet", "short-yellow-pencil", "pocket-dragon"],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 9,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  }
+]

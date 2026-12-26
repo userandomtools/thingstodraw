@@ -1,0 +1,141 @@
+[
+  {
+    "id": "easy-things-to-draw",
+    "title": "Easy Things to Draw",
+    "slug": "easy-things-to-draw",
+    "description": "Start with simple shapes and beginner-friendly drawing ideas.",
+    "primaryKeyword": "easy things to draw",
+    "seo": {
+      "title": "Easy Things to Draw – Simple Drawing Ideas for Beginners",
+      "description": "Explore easy drawing ideas with original illustrations, starting shapes and simple tips for beginners."
+    },
+    "coverDrawingIds": [
+      "happy-ghost",
+      "smiling-strawberry",
+      "paper-airplane"
+    ],
+    "filters": {
+      "difficulty": ["easy"]
+    },
+    "curatedDrawingIds": [
+      "happy-ghost",
+      "smiling-strawberry",
+      "paper-airplane",
+      "ringed-planet",
+      "sleepy-tabby-cat",
+      "spotted-mushroom",
+      "short-yellow-pencil"
+    ],
+    "indexable": false,
+    "status": "draft"
+  },
+  {
+    "id": "cute-things-to-draw",
+    "title": "Cute Things to Draw",
+    "slug": "cute-things-to-draw",
+    "description": "Smiling food, cozy pets, and expressive little creatures.",
+    "primaryKeyword": "cute things to draw",
+    "seo": {
+      "title": "Cute Things to Draw – Cozy Sketch Ideas",
+      "description": "Browse cute drawing ideas including sleepy cats, smiling fruit, friendly ghosts, and daisy teacups."
+    },
+    "coverDrawingIds": [
+      "smiling-strawberry",
+      "sleepy-tabby-cat",
+      "daisy-teacup"
+    ],
+    "filters": {
+      "tags": ["cute"]
+    },
+    "curatedDrawingIds": [
+      "smiling-strawberry",
+      "sleepy-tabby-cat",
+      "daisy-teacup",
+      "happy-ghost",
+      "pocket-dragon"
+    ],
+    "indexable": false,
+    "status": "draft"
+  },
+  {
+    "id": "cool-things-to-draw",
+    "title": "Cool Things to Draw",
+    "slug": "cool-things-to-draw",
+    "description": "Space scenes, folded gliders, and imaginative creatures.",
+    "primaryKeyword": "cool things to draw",
+    "seo": {
+      "title": "Cool Things to Draw – Creative Sketch Ideas",
+      "description": "Discover cool drawing ideas featuring planets, dragons, and clean geometric shapes."
+    },
+    "coverDrawingIds": [
+      "ringed-planet",
+      "pocket-dragon",
+      "paper-airplane"
+    ],
+    "filters": {
+      "moods": ["curious", "adventurous"]
+    },
+    "curatedDrawingIds": [
+      "ringed-planet",
+      "pocket-dragon",
+      "paper-airplane"
+    ],
+    "indexable": false,
+    "status": "draft"
+  },
+  {
+    "id": "things-to-draw-when-bored",
+    "title": "Things to Draw When Bored",
+    "slug": "things-to-draw-when-bored",
+    "description": "Quick sketches you can finish on an open corner of paper.",
+    "primaryKeyword": "things to draw when bored",
+    "seo": {
+      "title": "Things to Draw When Bored – Quick Sketchbook Prompts",
+      "description": "Pick a quick drawing prompt across objects, space, nature, and fantasy to break creative block."
+    },
+    "coverDrawingIds": [
+      "short-yellow-pencil",
+      "spotted-mushroom",
+      "sleepy-tabby-cat"
+    ],
+    "filters": {
+      "maxMinutes": 5
+    },
+    "curatedDrawingIds": [
+      "short-yellow-pencil",
+      "spotted-mushroom",
+      "sleepy-tabby-cat",
+      "paper-airplane",
+      "happy-ghost"
+    ],
+    "indexable": false,
+    "status": "draft"
+  },
+  {
+    "id": "fun-things-to-draw",
+    "title": "Fun Things to Draw",
+    "slug": "fun-things-to-draw",
+    "description": "Playful characters and simple objects with room to customize.",
+    "primaryKeyword": "fun things to draw",
+    "seo": {
+      "title": "Fun Things to Draw – Playful Sketchbook Ideas",
+      "description": "Try playful drawing ideas like friendly ghosts, pocket dragons, and folded paper gliders."
+    },
+    "coverDrawingIds": [
+      "happy-ghost",
+      "paper-airplane",
+      "pocket-dragon"
+    ],
+    "filters": {
+      "moods": ["playful"]
+    },
+    "curatedDrawingIds": [
+      "happy-ghost",
+      "paper-airplane",
+      "pocket-dragon",
+      "smiling-strawberry"
+    ],
+    "indexable": false,
+    "status": "draft"
+  }
+]
