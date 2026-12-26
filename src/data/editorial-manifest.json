@@ -180,7 +180,7 @@
       ],
       "poseBrief": "Diagonal vintage brass key with rounded heart/circle cutout bow, collar ring, straight shaft, and two squared teeth.",
       "stage": "briefed",
-      "notes": "Generation blocked by image-generator HTTP 503 (No capacity available for model gemini-nano-banana-3). Retry when capacity recovers."
+      "notes": "Generation blocked by image-generator HTTP 503 (No capacity available for model gemini-nano-banana-3). Retry when capacity recovers. Queued in Batch 46-A (resume after 2026-12-26T14:55:04Z / 20:25:04 IST)."
     },
     {
       "briefId": "desk-lamp",
@@ -193,7 +193,7 @@
       ],
       "poseBrief": "Classic bent-arm desk lamp with oval base, angled dome shade, tiny bulb peek, and simple pull switch.",
       "stage": "briefed",
-      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
+      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3. Queued in Batch 46-A (resume after 2026-12-26T14:55:04Z / 20:25:04 IST)."
     },
     {
       "briefId": "alarm-clock",
@@ -207,7 +207,7 @@
       ],
       "poseBrief": "Round twin-bell alarm clock with two stubby feet, simple hands (no numbers), top hammer, and tiny motion ticks.",
       "stage": "briefed",
-      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
+      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3. Queued in Batch 46-A (resume after 2026-12-26T14:55:04Z / 20:25:04 IST)."
     },
     {
       "briefId": "folded-umbrella",
@@ -220,7 +220,7 @@
       ],
       "poseBrief": "Slightly tilted closed umbrella with scalloped fabric folds, snug button strap, pointed ferrule tip, and J-shaped curved handle.",
       "stage": "briefed",
-      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
+      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3. Queued in Batch 46-A (resume after 2026-12-26T14:55:04Z / 20:25:04 IST)."
     },
     {
       "briefId": "laced-sneaker",
@@ -234,7 +234,7 @@
       ],
       "poseBrief": "Side-profile low-top canvas sneaker with thick cream rubber sole, rounded toe cap, simple crisscrossed laces, and curved side stripe.",
       "stage": "briefed",
-      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
+      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3. Queued in Batch 46-A (resume after 2026-12-26T14:55:04Z / 20:25:04 IST)."
     },
     {
       "briefId": "wooden-chair",
@@ -247,7 +247,7 @@
       ],
       "poseBrief": "Simple slatted wooden chair in three-quarter view with rounded backrest slats, flat seat plane, and four slightly tapered legs.",
       "stage": "briefed",
-      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
+      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3. Queued in Batch 46-A (resume after 2026-12-26T14:55:04Z / 20:25:04 IST)."
     },
     {
       "briefId": "instant-camera",
@@ -493,7 +493,7 @@
       ],
       "poseBrief": "Rounded-top striped ice popsicle tilted diagonally with coral-red, warm yellow, and soft mint horizontal bands, subtle vertical grooves, and cream wooden stick.",
       "stage": "briefed",
-      "notes": "First attempt hit HTTP 503 and retry hit HTTP 429 RESOURCE_EXHAUSTED on gemini-nano-banana-3 (quota resets after ~3h 9m). Retry when quota resets."
+      "notes": "Batch 46-A probe #1 at 2026-12-26T14:10:48Z (19:40:48 IST): HTTP 429 RESOURCE_EXHAUSTED, quota resets after 44m16s (~2026-12-26T14:55:04Z / 20:25:04 IST). Resume here first."
     },
     {
       "briefId": "pizza-slice",
@@ -521,7 +521,7 @@
       ],
       "poseBrief": "Arched toasted bread slice tilted gently upright with golden-brown rim crust and glossy wavy coral-red jam spread with tiny highlights.",
       "stage": "briefed",
-      "notes": "First attempt hit HTTP 503 on gemini-nano-banana-3; held back after HTTP 429 RESOURCE_EXHAUSTED on striped-popsicle retry. Retry when quota resets."
+      "notes": "First attempt hit HTTP 503 on gemini-nano-banana-3; held back after HTTP 429 RESOURCE_EXHAUSTED on striped-popsicle retry. Retry when quota resets. Queued in Batch 46-A (resume after 2026-12-26T14:55:04Z / 20:25:04 IST)."
     },
     {
       "briefId": "bubble-tea",
