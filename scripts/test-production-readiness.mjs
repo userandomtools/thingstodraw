@@ -10,6 +10,7 @@ const require = createRequire(import.meta.url);
 const ROOT = process.cwd();
 const BASE_URL = process.env.TEST_BASE_URL || null;
 const TEST_CONTENT_MODE = process.env.TEST_CONTENT_MODE || "public";
+const REQUIRE_PUBLIC_CONTENT = process.env.TEST_REQUIRE_PUBLIC_CONTENT === "1";
 
 function createTsLoader() {
   const cache = new Map();
@@ -1819,16 +1820,64 @@ async function main() {
     });
 
     if (isPreviewRun) {
-      await checkAsync("preview homepage matches 9-record demo headings", async () => {
+      await checkAsync("preview homepage restores complete 9-drawing demo experience with noindex", async () => {
         const res = await fetch(`${BASE_URL}/`);
         const html = await res.text();
+        assert(!html.includes("No published drawings are available right now."), "preview homepage must NOT show empty-state message");
+        const visiblePreview = drawings.getVisibleDrawings("preview");
+        assert(visiblePreview.length >= 9, `expected >= 9 preview drawings, got ${visiblePreview.length}`);
         for (const heading of snapshot.homeSectionHeadings) {
           assert(html.includes(heading), `missing preview heading: ${heading}`);
         }
         assert(html.includes("Sleepy Tabby Cat"), "missing Sleepy Tabby Cat on preview home");
+        assert(html.includes("Roll a Drawing"), "missing Roll a Drawing CTA on preview home");
+        assert(html.includes("Surprise Me"), "missing Surprise Me control on preview home");
+        assert(html.includes("Browse Ideas"), "missing Browse Ideas link on preview home");
+        for (const cat of ["Animals", "Objects", "Nature", "Food", "Space", "Fantasy"]) {
+          assert(html.includes(cat), `missing category ${cat} on preview home`);
+        }
+        assert(/<img\b/i.test(html), "preview homepage must render server-side illustration <img>");
+        // Verify all 9 expected drawing IDs resolve cleanly via the cached detail endpoint
+        const requiredIds = [
+          "sleepy-tabby-cat",
+          "smiling-strawberry",
+          "ringed-planet",
+          "pocket-dragon",
+          "spotted-mushroom",
+          "daisy-teacup",
+          "short-yellow-pencil",
+          "happy-ghost",
+          "paper-airplane",
+        ];
+        for (const id of requiredIds) {
+          const apiRes = await fetch(`${BASE_URL}/api/drawings/${id}`);
+          assert(apiRes.status === 200, `expected 200 for /api/drawings/${id}, got ${apiRes.status}`);
+          const detail = await apiRes.json();
+          assert(detail.id === id && detail.image?.src, `invalid payload for ${id}`);
+        }
+      });
+    } else if (REQUIRE_PUBLIC_CONTENT) {
+      await checkAsync("strict public release readiness requires published drawings and live homepage", async () => {
+        const pubDrawings = drawings.getPublishedDrawings();
+        assert(pubDrawings.length > 0, `Public release FAILED: ${pubDrawings.length} published drawings exist (at least 1 required).`);
+        const res = await fetch(`${BASE_URL}/`);
+        const html = await res.text();
+        assert(!html.includes("No published drawings are available right now."), "public release must not display empty inventory message");
+        assert(html.includes("Roll a Drawing"), "public release missing Roll a Drawing control");
+        assert(html.includes("Explore by Subject") || html.includes("Easy Things to Draw"), "public release missing drawing gallery");
+        const imgSrcs = [...html.matchAll(/src="([^"]*\/images\/[^"]+)"/g)].map((m) => m[1]);
+        assert(imgSrcs.length > 0, "public release missing hero/gallery illustration URLs");
+        for (const src of imgSrcs.slice(0, 6)) {
+          const imgRes = await fetch(src.startsWith("http") ? src : `${BASE_URL}${src}`);
+          assert(imgRes.status === 200, `broken public illustration URL ${src}: HTTP ${imgRes.status}`);
+        }
+        const draftIds = drawings.getAllDrawings().filter((d) => d.status !== "published").map((d) => d.id);
+        for (const id of draftIds) {
+          assert(!html.includes(`/images/drawings/${id}`), `draft drawing leaked in public HTML: ${id}`);
+        }
       });
     } else if (drawings.getPublishedDrawings().length === 0) {
-      await checkAsync("public empty-state renders honestly without drafts or unfinished links", async () => {
+      await checkAsync("public empty-state edge case renders honestly without drafts or unfinished links", async () => {
         const res = await fetch(`${BASE_URL}/`);
         const html = await res.text();
         assert(

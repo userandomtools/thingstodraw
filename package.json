@@ -13,7 +13,8 @@
     "validate:release": "node scripts/validate-data.mjs --strict-assets --release",
     "import:batch": "node scripts/import-reviewed-batch.mjs",
     "report:coverage": "node scripts/report-catalog-coverage.mjs",
-    "test:readiness": "node scripts/test-production-readiness.mjs"
+    "test:readiness": "node scripts/test-production-readiness.mjs",
+    "test:release": "TEST_CONTENT_MODE=public TEST_REQUIRE_PUBLIC_CONTENT=1 node scripts/test-production-readiness.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
