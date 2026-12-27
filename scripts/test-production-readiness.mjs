@@ -285,18 +285,21 @@ async function main() {
 
   // 2c. Flipping Easy to releaseReady updates links, robots, and sitemap together
   check("route registry fixture: flipping Easy to ready updates nav, links, robots, and sitemap together", () => {
-    const baselinePublicSitemap = routeRegistry.getSitemapRoutes("public").map((r) => r.path);
+    const gatedRegistry = routeRegistry.ROUTE_REGISTRY.map((r) =>
+      r.id === "easy-things-to-draw" ? { ...r, releaseReady: false } : r,
+    );
+    const baselinePublicSitemap = routeRegistry.getSitemapRoutes("public", gatedRegistry).map((r) => r.path);
     assert(!baselinePublicSitemap.includes("/easy-things-to-draw"), "Easy must start gated off");
     assert(
-      !navigation.getActiveNavItems("public").some((item) => item.id === "easy"),
+      !navigation.getActiveNavItems("public", gatedRegistry).some((item) => item.id === "easy"),
       "Easy nav link must be hidden in public while not ready",
     );
     assert(
-      navigation.getActiveNavItems("preview").some((item) => item.id === "easy"),
+      navigation.getActiveNavItems("preview", gatedRegistry).some((item) => item.id === "easy"),
       "Easy nav link must stay visible in preview",
     );
 
-    const flippedRegistry = routeRegistry.ROUTE_REGISTRY.map((r) =>
+    const flippedRegistry = gatedRegistry.map((r) =>
       r.id === "easy-things-to-draw" ? { ...r, releaseReady: true } : r,
     );
     const easyFlipped = routeRegistry.getRouteDefinition("easy-things-to-draw", flippedRegistry);
