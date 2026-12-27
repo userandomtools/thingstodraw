@@ -46,6 +46,7 @@ import {
 } from "@/lib/drawings";
 import { filterVisibleMiniGuides, getAllMiniGuides } from "@/lib/guides";
 import { getGuideEntry } from "@/lib/guide-registry";
+import { getAllSketchIdeasByCategory } from "@/lib/sketch-ideas";
 import { getHomepageContent } from "@/lib/validate-database";
 import type { DrawingImage, PublicDrawingCard } from "@/types/content";
 
@@ -119,6 +120,7 @@ export default function HomePage() {
   const categoryNames = Object.fromEntries(
     categories.map((category) => [category.id, category.name]),
   ) as Record<string, string>;
+  const ideasByCategory = getAllSketchIdeasByCategory();
 
   const easyExploreHref = isRouteIdLinkEnabled("easy-things-to-draw", mode)
     ? getRouteDefinition("easy-things-to-draw").path
@@ -267,6 +269,7 @@ export default function HomePage() {
           <CategoryExplorer
             categories={categories}
             drawings={drawingCards}
+            ideasByCategory={ideasByCategory}
             categoryRoutes={categoryRoutes}
             hideEmptyCategories={mode === "public"}
           />

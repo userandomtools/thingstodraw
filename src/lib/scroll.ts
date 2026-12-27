@@ -8,7 +8,9 @@ export function scrollElementToResults(
   options: { onlyIfOutsideViewport?: boolean; headerOffset?: number } = {},
 ): void {
   if (!el || typeof window === "undefined") return;
-  const { onlyIfOutsideViewport = false, headerOffset = 88 } = options;
+  const defaultOffset = window.innerWidth < 768 ? 72 : 88;
+  const { onlyIfOutsideViewport = false, headerOffset = defaultOffset } =
+    options;
 
   if (onlyIfOutsideViewport) {
     const rect = el.getBoundingClientRect();

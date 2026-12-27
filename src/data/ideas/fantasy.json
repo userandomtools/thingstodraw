@@ -1,0 +1,482 @@
+[
+  {
+    "id": "star-tipped-wand",
+    "title": "Star-Tipped Wand",
+    "category": "fantasy",
+    "difficulty": "easy",
+    "description": "Sketch a playful wooden wand crowned with a crisp star and floating sparkles.",
+    "startingShapes": ["Long thin stick", "Five-point star", "Ribbon curl"],
+    "startingTip": "Angle the wand diagonally across the square so it feels dynamic.",
+    "steps": [
+      "Draw one slim gently tapering diagonal rod.",
+      "Crown the upper tip cleanly with a plump five-point star.",
+      "Tie one tiny wavy looping ribbon right below the star base.",
+      "Scatter three or four delicate four-point sparkle dots floating upward."
+    ],
+    "variation": "Carve a gentle spiral twist curving down the slender wooden handle."
+  },
+  {
+    "id": "corked-potion-bottle",
+    "title": "Corked Potion Bottle",
+    "category": "fantasy",
+    "difficulty": "easy",
+    "description": "Draw a plump round potion flask sealed with a chunky tilted cork stopper.",
+    "startingShapes": ["Round bulb", "Short neck", "Trapezoid cork"],
+    "startingTip": "Draw the wavy liquid surface horizontal even when the bottle tilts gently.",
+    "steps": [
+      "Sketch a plump circular base rising smoothly into a short narrow cylinder neck.",
+      "Add a flared rounded rim collar topped with a slightly tilted chunky cork.",
+      "Draw a gently curved glowing liquid wave filling two-thirds of the flask.",
+      "Float three tiny rising bubbles inside and a crisp shine arc along the glass."
+    ],
+    "variation": "Tie a tiny blank parchment tag looped around the glass neck."
+  },
+  {
+    "id": "tiny-slime-creature",
+    "title": "Tiny Slime Creature",
+    "category": "fantasy",
+    "difficulty": "easy",
+    "description": "Turn a soft jelly puddle dome into an expressive tiny slime pal.",
+    "startingShapes": ["Wide dome", "Flat wobble base", "Two dot eyes"],
+    "startingTip": "Set the eyes low and wide apart so the jelly looks instantly adorable.",
+    "steps": [
+      "Draw a flat soft horizontal base rippling gently along the corners.",
+      "Arch a plump smooth dome peaking softly near the upper center.",
+      "Add a tiny glossy jelly highlight bean curving along the upper left.",
+      "Place two wide-set dot eyes, tiny blush ovals, and a small gentle smile."
+    ],
+    "variation": "Sprout one tiny round green leaf poking cheerfully right from the top."
+  },
+  {
+    "id": "winged-heart",
+    "title": "Winged Heart",
+    "category": "fantasy",
+    "difficulty": "easy",
+    "description": "Pair a plump rounded heart with two small scalloped feathered wings.",
+    "startingShapes": ["Plump heart", "Two curved arcs", "Scalloped feathers"],
+    "startingTip": "Balance both wings smoothly on the same shoulder height line.",
+    "steps": [
+      "Sketch a soft chunky heart centered cleanly in the frame.",
+      "Extend two gracefully sweeping upper wing arcs rising outward left and right.",
+      "Close each lower edge using three soft overlapping rounded feather scallops.",
+      "Add one crisp bright highlight curve along the heart's left cheek."
+    ],
+    "variation": "Float two tiny sparkle dots cleanly above each raised wingtip."
+  },
+  {
+    "id": "wizard-hat",
+    "title": "Wizard Hat",
+    "category": "fantasy",
+    "difficulty": "easy",
+    "description": "Top a wide wavy circular brim with a crooked drooping pointed cone.",
+    "startingShapes": ["Wide oval brim", "Bent cone", "Buckle band"],
+    "startingTip": "Bend the tall pointed tip gently sideways so the hat feels lively and worn.",
+    "steps": [
+      "Draw a generous floppy oval brim rippling softly at the outer edge.",
+      "Rise a tall tapering cone bending casually over toward one side.",
+      "Wrap a snug curved ribbon band snugly around the lower crown seam.",
+      "Add one small square buckle and two tiny stitched star accents on the cone."
+    ],
+    "variation": "Tuck a tiny glowing crescent charm dangling off the drooping tip."
+  },
+  {
+    "id": "floating-spell-book",
+    "title": "Floating Spell Book",
+    "category": "fantasy",
+    "difficulty": "easy",
+    "description": "Sketch a chunky leather-bound book hovering open with fluttering pages.",
+    "startingShapes": ["Open V-wings", "Thick covers", "Ribbon tail"],
+    "startingTip": "Arch both open page edges symmetrically away from the center spine dip.",
+    "steps": [
+      "Draw a gently dipping V-shaped central spine angled diagonally.",
+      "Sweep symmetrical curved open pages flaring outward left and right.",
+      "Add thicker rounded cover boards framing the layered cream page blocks.",
+      "Float three tiny sparkle arcs underneath and a wavy ribbon bookmark."
+    ],
+    "variation": "Drift two tiny glowing dots floating up from the open center seam."
+  },
+  {
+    "id": "mushroom-cottage",
+    "title": "Mushroom Cottage",
+    "category": "fantasy",
+    "difficulty": "easy",
+    "description": "Turn a plump spotted toadstool into a cozy tiny woodland home.",
+    "startingShapes": ["Wide dome cap", "Stout curved stem", "Arched door"],
+    "startingTip": "Set the little curved wooden door squarely along the lower base line.",
+    "steps": [
+      "Draw a thick slightly bulging cream stem crowned by a wide scalloped spotted cap.",
+      "Carve a snug arched wooden door with a tiny round brass knob.",
+      "Add one tiny circular mullioned window glowing softly above.",
+      "Poke a tiny stone chimney stub through one upper roof edge with a smoke curl."
+    ],
+    "variation": "Place two flat stepping-stone ovals winding out from the front door."
+  },
+  {
+    "id": "cloud-whale",
+    "title": "Cloud Whale",
+    "category": "fantasy",
+    "difficulty": "easy",
+    "description": "Float a peaceful sky whale wrapped in soft fluffy cloud puffs.",
+    "startingShapes": ["Plump bean whale", "Tail flukes", "Cloud arcs"],
+    "startingTip": "Nestle the whale's lower belly cleanly behind a trio of puffy clouds.",
+    "steps": [
+      "Sketch a gentle plump whale curving slightly upward toward forked tail flukes.",
+      "Add a soft scalloped belly line and one relaxed rounded side flipper.",
+      "Tuck two or three puffy overlapping cloud mounds hugging the underside.",
+      "Finish with gentle closed resting eyes and two tiny stars drifting nearby."
+    ],
+    "variation": "Set a tiny glowing lantern hanging lightly from one side fin."
+  },
+  {
+    "id": "crystal-cluster",
+    "title": "Crystal Cluster",
+    "category": "fantasy",
+    "difficulty": "medium",
+    "description": "Group tall crisp multi-faceted shards radiating cleanly from a rocky base.",
+    "startingShapes": ["Five angled prisms", "Pointed tips", "Facet seams"],
+    "startingTip": "Tilt outer crystals slightly wider apart while keeping the tallest center shard upright.",
+    "steps": [
+      "Sketch one tall slender hexagonal column tapering sharply to a faceted point.",
+      "Cluster four shorter angled prism shards flanking both sides and overlapping front.",
+      "Split every visible front face into clean flat vertical bevel planes.",
+      "Anchor the cluster on a rough blocky pebble base with crisp alternating light/dark faces."
+    ],
+    "variation": "Add three floating pinpoint sparkles hovering right off the tallest tip."
+  },
+  {
+    "id": "fairy-lantern",
+    "title": "Fairy Lantern",
+    "category": "fantasy",
+    "difficulty": "medium",
+    "description": "Build a cozy arched woodland cage lantern glowing softly from within.",
+    "startingShapes": ["Six-sided glass", "Stepped roof", "Top ring"],
+    "startingTip": "Keep every horizontal rim curving softly matching the lantern's eye level.",
+    "steps": [
+      "Draw a tapered hexagonal glass chamber resting atop a sturdy beveled base.",
+      "Cap it with a sloped scalloped fairy roof topped by a tiny curled wire ring.",
+      "Frame crisp front iron ribs separating clean bright glass panes.",
+      "Place one soft glowing orb light inside surrounded by tiny drifting dust specks."
+    ],
+    "variation": "Twine a delicate leafy ivy stem spiralling softly around the handle loop."
+  },
+  {
+    "id": "forest-sprite",
+    "title": "Forest Sprite",
+    "category": "fantasy",
+    "difficulty": "medium",
+    "description": "Sketch a playful miniature woodland spirit crowned with a tiny leaf hood.",
+    "startingShapes": ["Round head", "Leaf cloak", "Acorn cap"],
+    "startingTip": "Keep the silhouette super compact with oversized curious dark eyes.",
+    "steps": [
+      "Draw a large rounded head wearing a pointed scalloped leaf or acorn cap.",
+      "Tuck a small teardrop cloak body wrapped cleanly underneath the chin.",
+      "Add two wispy pointed leaf ears peeking smoothly beside the hood.",
+      "Finish with tiny stubby boots and a small glowing berry held near the chest."
+    ],
+    "variation": "Perched atop a tiny curled fern fiddlehead coil."
+  },
+  {
+    "id": "stone-golem",
+    "title": "Gentle Stone Golem",
+    "category": "fantasy",
+    "difficulty": "medium",
+    "description": "Stack chunky rounded boulders into a sweet moss-covered guardian.",
+    "startingShapes": ["Big chest boulder", "Small head rock", "Chunky arms"],
+    "startingTip": "Make the shoulders wide and heavy while keeping the face tiny and gentle.",
+    "steps": [
+      "Stack one wide beveled chest rock over two thick short rectangular leg blocks.",
+      "Nestle a small rounded head pebble snug between the massive shoulder stones.",
+      "Hang two heavy boxy forearms dipping low past the knees.",
+      "Add soft rounded moss patches along the top shoulders and two tiny glowing dot eyes."
+    ],
+    "variation": "Set one tiny smiling woodland bird resting on its broad flat shoulder."
+  },
+  {
+    "id": "enchanted-door",
+    "title": "Enchanted Tree Door",
+    "category": "fantasy",
+    "difficulty": "medium",
+    "description": "Nestle a recessed curved wooden door deep inside swirling tree roots.",
+    "startingShapes": ["Arched frame", "Plank lines", "Swirling roots"],
+    "startingTip": "Double the curved stone doorframe cleanly to show inviting recessed thickness.",
+    "steps": [
+      "Sketch a sturdy rounded arched doorway framed with chunky uneven fitted stones.",
+      "Recess vertical rounded timber planks inside with a small circular window cutout.",
+      "Add curved iron hinge straps and a chunky center ring handle.",
+      "Wrap organic twisting tree roots and tiny leaf sprigs snugly around the base."
+    ],
+    "variation": "Line the threshold step with three glowing miniature toadstools."
+  },
+  {
+    "id": "floating-island",
+    "title": "Floating Island",
+    "category": "fantasy",
+    "difficulty": "medium",
+    "description": "Balance a lush rounded green cap atop a jagged inverted floating rock cone.",
+    "startingShapes": ["Flat oval top", "Inverted rocky cone", "Tiny tree"],
+    "startingTip": "Let two thin dangling roots hang straight down beneath the rocky point.",
+    "steps": [
+      "Draw a tilted rounded green meadow top with softly overhanging grass lips.",
+      "Drop a rough tapering jagged rock cone converging downward below the rim.",
+      "Place one tiny storybook tree, miniature cottage, or round rock atop the meadow.",
+      "Float two loose mini pebble chunks suspended gently beside the main tip."
+    ],
+    "variation": "Pour one thin white waterfall ribbon tumbling gently off the lower edge."
+  },
+  {
+    "id": "mermaid-on-a-rock",
+    "title": "Mermaid on a Rock",
+    "category": "fantasy",
+    "difficulty": "medium",
+    "description": "Compose an elegant curved S-silhouette perched calmly over a sea boulder.",
+    "startingShapes": ["Rounded boulder", "Sweeping tail arc", "Oval head"],
+    "startingTip": "Plan the flowing spine-to-fin curve in one graceful sweep before detailing scales.",
+    "steps": [
+      "Sketch a sturdy rounded ocean rock jutting gently above horizontal wave ripples.",
+      "Seat a graceful arched torso perched high, sweeping a tapering tail down one side.",
+      "Fan two crisp overlapping wavy tail flukes curling cleanly out past the rock.",
+      "Add long flowing hair locks, simple overlapping scale scallops, and a small shell."
+    ],
+    "variation": "Drop a tiny distant crescent moon shimmering softly across the wave lines."
+  },
+  {
+    "id": "unicorn-in-motion",
+    "title": "Unicorn in Motion",
+    "category": "fantasy",
+    "difficulty": "hard",
+    "description": "Combine graceful bounding equine anatomy with a spiraling horn and flowing mane.",
+    "startingShapes": ["Diagonal bean", "Curved neck", "Spiral horn"],
+    "startingTip": "Keep the body axis steeply angled forward so the leap feels airy and light.",
+    "steps": [
+      "Sketch a dynamic curved line of action from lifted chest through arched rump.",
+      "Build clean wedge planes for the head, muscular neck, tucked front hooves, and hind push.",
+      "Crown the forehead with a sharp tapering spiral horn grooved softly.",
+      "Sweep overlapping ribbon locks flowing smoothly through both mane and streaming tail."
+    ],
+    "variation": "Sprinkle three delicate floating stars trailing behind its lifted hooves."
+  },
+  {
+    "id": "castle-on-a-cliff",
+    "title": "Castle on a Cliff",
+    "category": "fantasy",
+    "difficulty": "hard",
+    "description": "Master low-angle perspective with cylindrical turrets perched atop a stepped cliff.",
+    "startingShapes": ["Stepped rock face", "Tall cylinders", "Cone roofs"],
+    "startingTip": "Keep every horizontal wall line curving subtly along one consistent low eye level.",
+    "steps": [
+      "Sketch a rugged stepped rocky crag rising steeply above distant misty space.",
+      "Cluster three staggered cylindrical towers linked by recessed curtain walls.",
+      "Top each tower with crisp pointed witch-cap cone roofs overlapping cleanly.",
+      "Add tiny arched windows, stone block accents, battlements, and consistent side shadows."
+    ],
+    "variation": "Float one tiny fluttering triangular pennant flag off the tallest spire."
+  },
+  {
+    "id": "phoenix-rising",
+    "title": "Phoenix Rising",
+    "category": "fantasy",
+    "difficulty": "hard",
+    "description": "Layer sweeping foreshortened wing feathers and dynamic looping flame tail ribbons.",
+    "startingShapes": ["S-curve body", "Wide fanned wings", "Curled tail ribbons"],
+    "startingTip": "Flow all tail ribbons smoothly along overlapping figure-eight air currents.",
+    "steps": [
+      "Draw an ascending S-curve linking lifted head crest, proud chest, and tucked talons.",
+      "Fan two sweeping layered arched wings wide in dynamic three-quarter perspective.",
+      "Break trailing wing edges cleanly into bold stepped flame-like primary feathers.",
+      "Trail three long undulating golden tail ribbons curling gracefully downward."
+    ],
+    "variation": "Dot a handful of tiny drifting ember sparks floating around the wings."
+  },
+  {
+    "id": "mini-crown",
+    "title": "Storybook Crown",
+    "category": "fantasy",
+    "difficulty": "easy",
+    "description": "Curve a plump golden crown wrapped around a soft oval rim with jewel dots.",
+    "startingShapes": ["Curved band", "Five peaks", "Tiny gems"],
+    "startingTip": "Curve the bottom rim upward slightly so the crown sits roundly.",
+    "steps": [
+      "Draw a wide gently smiling horizontal band for the base rim.",
+      "Raise five slightly fanned triangular crown points topped with round ball tips.",
+      "Sketch a curved faint back rim arc peeking inside the gap.",
+      "Accent the front band cleanly with three oval diamond and circle gems."
+    ],
+    "variation": "Tilt the tiny crown playfully atop an imagined mushroom or egg."
+  },
+  {
+    "id": "magic-acorn-house",
+    "title": "Acorn Treehouse",
+    "category": "fantasy",
+    "difficulty": "easy",
+    "description": "Convert a chunky capped acorn into a snug woodland fairy hideaway.",
+    "startingShapes": ["Round nut", "Hatch cap", "Arched door"],
+    "startingTip": "Let the textured cap roof overhang slightly like snug cozy eaves.",
+    "steps": [
+      "Draw a plump acorn nut topped cleanly with a rounded crosshatched cap bowl.",
+      "Place a curved miniature wooden door snugly along the lower belly.",
+      "Add one tiny glowing porthole window centered above the door.",
+      "Top the curved cap stem with one soft curled oak leaf."
+    ],
+    "variation": "Add a tiny twisted rope ladder dangling off one side edge."
+  },
+  {
+    "id": "sleeping-pixie-cat",
+    "title": "Winged Kitten",
+    "category": "fantasy",
+    "difficulty": "easy",
+    "description": "Give a simple curled sleeping kitten two tiny soft feathered angel wings.",
+    "startingShapes": ["Oval body", "Round head", "Two scalloped wings"],
+    "startingTip": "Keep the tiny wings resting softly folded right along the rounded back.",
+    "steps": [
+      "Draw a compact horizontal sleeping oval overlapping a smaller round head.",
+      "Add two soft rounded ears, gentle curved eyes, and wrapping striped tail.",
+      "Nestle one neat scalloped feather wing arcing gently along the upper shoulder.",
+      "Peek just the upper tip of the far wing slightly behind."
+    ],
+    "variation": "Add a tiny floating halo ring above its resting ears."
+  },
+  {
+    "id": "magic-scroll",
+    "title": "Rolled Spell Scroll",
+    "category": "fantasy",
+    "difficulty": "easy",
+    "description": "Draw a parchment scroll rolled tightly around a neat crimson ribbon bow.",
+    "startingShapes": ["Slanted cylinder", "Spiral ends", "Ribbon knot"],
+    "startingTip": "Draw tiny tight spirals inside both ends so the paper feels convincingly rolled.",
+    "steps": [
+      "Sketch a chunky tilted cylinder narrowing slightly along the back edge.",
+      "Wind crisp clean spirals on both flat oval paper ends.",
+      "Wrap a thick rounded ribbon band tightly around the pinched center waist.",
+      "Add two cheerful curved bow loops and a tiny dangling round wax seal."
+    ],
+    "variation": "Add tiny worn ragged notches along one loose peeking paper edge."
+  },
+  {
+    "id": "smiling-moon-fairy",
+    "title": "Cloud Spirit",
+    "category": "fantasy",
+    "difficulty": "easy",
+    "description": "Give a floating puffy sky cloud tiny dangling feet and rosy cheeks.",
+    "startingShapes": ["Cloud puff", "Two tiny drops", "Dot eyes"],
+    "startingTip": "Keep the face low and centered so the cloud feels soft and dreamy.",
+    "steps": [
+      "Draw a round fluffy cloud outline mixing three large and two small arcs.",
+      "Hang two tiny rounded stubby feet dangling softly beneath the baseline.",
+      "Add two wide-set peaceful dot eyes, small rosy cheeks, and a soft smile.",
+      "Float a tiny twinkling sparkle star tucked beside its left shoulder."
+    ],
+    "variation": "Draw a miniature paper umbrella held tucked above one puffy bump."
+  },
+  {
+    "id": "treasure-chest",
+    "title": "Treasure Chest",
+    "category": "fantasy",
+    "difficulty": "medium",
+    "description": "Practice hinged box perspective with curved metal straps and overflowing coin glints.",
+    "startingShapes": ["Rounded box", "Open curved lid", "Band straps"],
+    "startingTip": "Keep the domed rear lid tilted cleanly along the exact hinge edge.",
+    "steps": [
+      "Draw a sturdy beveled rectangular wooden box in three-quarter view.",
+      "Swing an arched curved barrel lid open backward along the rear seam.",
+      "Wrap two thick metal strap bands with tiny dot rivets across box and lid.",
+      "Pile simple rounded coin ovals peeking above the rim with a small padlock plate."
+    ],
+    "variation": "Drape one shimmering string of round pearls spilling over the front rim."
+  },
+  {
+    "id": "griffin-cub",
+    "title": "Baby Griffin",
+    "category": "fantasy",
+    "difficulty": "medium",
+    "description": "Blend a chunky sitting lion body with crisp eagle beak, ears, and folded wings.",
+    "startingShapes": ["Seated oval", "Round head", "Two arched wings"],
+    "startingTip": "Keep the beak slightly rounded and ears tufted so it feels playful.",
+    "steps": [
+      "Sketch a plump seated torso with two small rounded cat paws in front.",
+      "Add a round head with alert tufted ears and a neat curved eagle beak.",
+      "Arch two soft feathered wings folding smoothly back behind the shoulders.",
+      "Finish with a tufted feline tail looping playfully forward past its hind leg."
+    ],
+    "variation": "Nestle the griffin cub snugly inside a small twig nest."
+  },
+  {
+    "id": "enchanted-mirror",
+    "title": "Magic Hand Mirror",
+    "category": "fantasy",
+    "difficulty": "medium",
+    "description": "Frame an ornate oval mirror swirling softly with tiny inner mist arcs.",
+    "startingShapes": ["Layered ovals", "Leaf scrolls", "Swirl lines"],
+    "startingTip": "Mirror decorative crest curls evenly along both outer sides of the frame.",
+    "steps": [
+      "Draw a tall rounded oval glass framed by a wide ornate border.",
+      "Crown the upper edge with a tiny diamond gem flanked by soft leaf curls.",
+      "Attach a slender carved tapered handle below.",
+      "Inside the dark glass draw graceful sweeping swirl lines and tiny floating stars."
+    ],
+    "variation": "Peek a tiny glowing crescent moon reflected deep in the glass."
+  },
+  {
+    "id": "flying-broomstick",
+    "title": "Flying Broomstick",
+    "category": "fantasy",
+    "difficulty": "medium",
+    "description": "Balance a crooked slender twig handle ending in a tied sweeping bristle bundle.",
+    "startingShapes": ["Curved stick", "Flared cone", "Twine wrap"],
+    "startingTip": "Curve the wooden handle gently like a soft wave to show storybook charm.",
+    "steps": [
+      "Sketch a slender slightly crooked wooden pole angled diagonally upward.",
+      "Tie a thick rounded collar knot of rope wrapping snugly near the lower end.",
+      "Flare a plump curving cone of bundled straw bristles sweeping backward.",
+      "Break the rear tip into playful layered uneven bristle tufts."
+    ],
+    "variation": "Add a tiny curled ribbon tag fluttering straight behind the rope tie."
+  },
+  {
+    "id": "jackalope-profile",
+    "title": "Jackalope",
+    "category": "fantasy",
+    "difficulty": "medium",
+    "description": "Pair a gentle seated rabbit silhouette with delicate branching mini antlers.",
+    "startingShapes": ["Rabbit ovals", "Y-branch curves", "Puff tail"],
+    "startingTip": "Keep the branching antlers airy and symmetrical behind the tall ears.",
+    "steps": [
+      "Draw a gentle seated rabbit facing three-quarter front with rounded ears.",
+      "Rise two curving symmetrical antler stems cleanly from the upper crown.",
+      "Split each stem into two or three soft tapering outward forks.",
+      "Finish with a calm dot eye, tiny nose, and fluffy rounded tail."
+    ],
+    "variation": "Hang one tiny blooming daisy nestled carefully across one antler fork."
+  },
+  {
+    "id": "clockwork-owl",
+    "title": "Clockwork Owl",
+    "category": "fantasy",
+    "difficulty": "hard",
+    "description": "Combine neat overlapping metal feather plates with delicate exposed chest gears.",
+    "startingShapes": ["Egg body", "Big goggle eyes", "Gear circles"],
+    "startingTip": "Keep the tiny exposed gears limited to two or three crisp interlocking circles.",
+    "steps": [
+      "Draw a stout oval owl body framed by riveted arched wing shields.",
+      "Place oversized double-ringed round brass goggles framing two bright bead eyes.",
+      "Carve one tidy recessed chest window revealing two interlocking notched gears.",
+      "Add crisp overlapping metal scale feathers and neat curled talon perches."
+    ],
+    "variation": "Add a small butterfly winding key sticking cleanly out one side wing."
+  },
+  {
+    "id": "skyship-balloon",
+    "title": "Skyship Air Balloon",
+    "category": "fantasy",
+    "difficulty": "hard",
+    "description": "Balance a billowing striped balloon hull suspending a wooden winged boat gondola.",
+    "startingShapes": ["Huge pear balloon", "Suspension ropes", "Curved hull"],
+    "startingTip": "Drop clean vertical rigging lines first so the boat hangs straight and balanced.",
+    "steps": [
+      "Draw a plump wide teardrop balloon divided with curved vertical panel seams.",
+      "Wrap a decorative rope net band smoothly across the balloon's middle belly.",
+      "Hang thin taut suspension ropes down to a crisp angled wooden ship hull.",
+      "Add tiny round portholes, side steering fin, and a fluttering triangular pennant."
+    ],
+    "variation": "Float two small soft cumulus clouds drifting past the wooden bow."
+  }
+]

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, Dices } from "lucide-react";
+import { CategoryIdeasList } from "@/components/drawings/category-ideas-list";
 import { CrawlablePagination } from "@/components/drawings/crawlable-pagination";
 import { DrawingImage } from "@/components/drawings/drawing-image";
 import { InteractiveDrawingGrid } from "@/components/drawings/interactive-drawing-grid";
@@ -28,6 +29,7 @@ import {
 } from "@/lib/drawings";
 import { buildObjectGroups } from "@/lib/objects-groups";
 import { HUB_PAGE_SIZE, resolvePaginatedSlice } from "@/lib/pagination";
+import { getSketchIdeasByCategory } from "@/lib/sketch-ideas";
 import {
   buildRouteMetadata,
   getCanonicalUrl,
@@ -135,6 +137,7 @@ export default function ObjectsToDrawPage() {
   ) as Record<string, string>;
 
   const objectCards = allCards.filter((card) => card.category === "objects");
+  const guidedIdeas = getSketchIdeasByCategory("objects");
   const paged = resolvePaginatedSlice(objectCards, 1, {
     basePath: "/objects-to-draw",
     pageSize: HUB_PAGE_SIZE,
@@ -192,6 +195,12 @@ export default function ObjectsToDrawPage() {
                       {allGroupCount > 0 &&
                         ` across ${allGroupCount} ${allGroupCount === 1 ? "group" : "groups"}`}
                     </Badge>
+                    <a
+                      href="#step-by-step-ideas"
+                      className="inline-flex min-h-7 items-center rounded-full border border-border bg-surface px-2.5 text-xs font-bold text-teal transition-colors [@media(hover:hover)]:hover:border-teal [@media(hover:hover)]:hover:text-ink"
+                    >
+                      {guidedIdeas.length} guided ideas ↓
+                    </a>
                   </div>
                   <h1
                     id="objects-heading"
@@ -307,6 +316,24 @@ export default function ObjectsToDrawPage() {
               </Container>
             </div>
           )}
+
+          {/* 2b. Full step-by-step guided sketch idea library */}
+          <section
+            id="step-by-step-ideas"
+            aria-label="Step-by-step object ideas"
+            className="scroll-mt-24 border-b border-border bg-surface py-[var(--section-space)]"
+          >
+            <Container>
+              <CategoryIdeasList
+                categoryName="Objects"
+                ideas={guidedIdeas}
+                heading="30 Step-by-Step Object Drawing Ideas"
+                headingLevel={2}
+                hideBorderTop
+                initialLimit={12}
+              />
+            </Container>
+          </section>
 
           {/* 3. Cup from above vs eye level */}
           <section

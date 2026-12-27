@@ -1,0 +1,482 @@
+[
+  {
+    "id": "open-envelope",
+    "title": "Open Envelope",
+    "category": "objects",
+    "difficulty": "easy",
+    "description": "Draw a folded paper envelope with a triangular top flap and letter peeking out.",
+    "startingShapes": ["Rectangle", "Two triangles", "Inner card"],
+    "startingTip": "Draw the outer rectangle lightly before lifting the top flap triangle.",
+    "steps": [
+      "Sketch a horizontal rectangle for the envelope body.",
+      "Add an open V-shaped flap pointing upward from the top corners.",
+      "Draw two diagonal fold lines rising from the bottom corners toward the center.",
+      "Slip a slightly tilted note card halfway out and finish with a tiny heart seal."
+    ],
+    "variation": "Draw a postage stamp outline on the peeking letter corner."
+  },
+  {
+    "id": "brass-key",
+    "title": "Brass Key",
+    "category": "objects",
+    "difficulty": "easy",
+    "description": "Sketch a vintage skeleton key tilted diagonally with a simple cutout bow.",
+    "startingShapes": ["Circle", "Straight shaft", "Two notches"],
+    "startingTip": "Draw one straight diagonal centerline first so the key stays crisp.",
+    "steps": [
+      "Draw a tilted straight guide line and sketch a thick rounded ring at one end.",
+      "Add a tiny decorative inner cutout heart or circle inside the handle bow.",
+      "Build a narrow straight shaft with a small collar bump near the handle.",
+      "Add two simple squared teeth projecting off one side at the tip."
+    ],
+    "variation": "Tie a tiny looped ribbon tag through the key bow."
+  },
+  {
+    "id": "desk-lamp",
+    "title": "Desk Lamp",
+    "category": "objects",
+    "difficulty": "easy",
+    "description": "Build a friendly bent-arm desk lamp from an oval base and angled dome.",
+    "startingShapes": ["Flat oval", "Two straight bars", "Dome shade"],
+    "startingTip": "Set the joint angle so the shade aims warmly toward the base.",
+    "steps": [
+      "Draw a flat oval disk for the weighted base.",
+      "Stack two angled straight arm segments joined by one small round hinge circle.",
+      "Attach a rounded bell dome tilted downward with a small flat opening ellipse.",
+      "Peek half a round lightbulb inside the rim and add a tiny pull switch."
+    ],
+    "variation": "Draw three short glowing lines radiating outward from the bulb."
+  },
+  {
+    "id": "alarm-clock",
+    "title": "Alarm Clock",
+    "category": "objects",
+    "difficulty": "easy",
+    "description": "Sketch a classic twin-bell alarm clock with stubby feet and tiny hands.",
+    "startingShapes": ["Big circle", "Two half circles", "Two short legs"],
+    "startingTip": "Keep the clock face clean with four small tick marks instead of numbers.",
+    "steps": [
+      "Draw a sturdy circle with a thinner inner ring for the face.",
+      "Place two tilted semicircle bells flanking a small hammer knob on top.",
+      "Add two angled short feet beneath the bottom curve.",
+      "Finish with two simple hands pointing to ten and two plus tiny motion arcs."
+    ],
+    "variation": "Draw tiny wavy ring lines buzzing beside each bell."
+  },
+  {
+    "id": "folded-umbrella",
+    "title": "Folded Umbrella",
+    "category": "objects",
+    "difficulty": "easy",
+    "description": "Draw a closed tilted umbrella showing scalloped fabric folds and a J-handle.",
+    "startingShapes": ["Long triangle", "Band ring", "J-hook"],
+    "startingTip": "Taper the folded canopy cleanly toward the pointed ferrule tip.",
+    "steps": [
+      "Sketch a long slender diagonal cone for the rolled fabric.",
+      "Divide the cone with three soft curving fold creases.",
+      "Wrap a snug button strap right around the middle waist.",
+      "Finish with a pointed metal tip above and a thick J-shaped wooden handle below."
+    ],
+    "variation": "Add two tiny raindrops resting on the folded fabric."
+  },
+  {
+    "id": "laced-sneaker",
+    "title": "Laced Sneaker",
+    "category": "objects",
+    "difficulty": "easy",
+    "description": "Draw a side-profile canvas sneaker with a chunky sole and simple laces.",
+    "startingShapes": ["Long rounded box", "Half circle toe", "Zigzag laces"],
+    "startingTip": "Keep the flat rubber sole straight along the bottom edge.",
+    "steps": [
+      "Sketch a flat thick horizontal sole curving gently up at the toe.",
+      "Build the upper canvas shoe shape curving down cleanly to an ankle dip.",
+      "Draw a rounded rubber toe cap separating the front curve.",
+      "Add a short side stripe, four tiny lace loops, and a crisp bow knot."
+    ],
+    "variation": "Turn the sole into a tiny checkerboard side pattern."
+  },
+  {
+    "id": "wooden-chair",
+    "title": "Wooden Chair",
+    "category": "objects",
+    "difficulty": "easy",
+    "description": "Sketch a simple slatted chair in a clean slightly angled three-quarter view.",
+    "startingShapes": ["Flat diamond", "Two vertical slabs", "Four legs"],
+    "startingTip": "Draw the seat plane flat first so every leg meets it cleanly.",
+    "steps": [
+      "Sketch a slightly tilted flat rectangle for the wooden seat.",
+      "Drop four slightly tapered vertical legs, keeping the back legs slightly higher.",
+      "Raise two upright posts behind the seat and connect them with two horizontal slats.",
+      "Add subtle horizontal crossbars between the lower legs for extra stability."
+    ],
+    "variation": "Drape a small cozy folded blanket across one corner of the backrest."
+  },
+  {
+    "id": "binder-clip-side",
+    "title": "Binder Clip (Side View)",
+    "category": "objects",
+    "difficulty": "easy",
+    "description": "See how a binder clip simplifies cleanly to one bold triangle and looped arms.",
+    "startingShapes": ["Tall triangle", "Curved lip", "Two wire ovals"],
+    "startingTip": "Draw the side silhouette cleanly before adding the second hidden wire arm.",
+    "steps": [
+      "Sketch a tall narrow triangle tipped slightly sideways.",
+      "Flare the bottom edge into two tiny rolled curl lips.",
+      "Extend one looped teardrop wire handle folding smoothly upward.",
+      "Tuck a second slightly offset wire edge behind it to suggest depth."
+    ],
+    "variation": "Clip it onto a thin diagonal stack of three paper lines."
+  },
+  {
+    "id": "wooden-clothespin",
+    "title": "Wooden Clothespin",
+    "category": "objects",
+    "difficulty": "easy",
+    "description": "Draw a spring clothespin using two mirrored wedge shapes and one wire coil.",
+    "startingShapes": ["Two slim wedges", "Small circle", "Grip notch"],
+    "startingTip": "Mirror the upper and lower wooden arms around one central circle.",
+    "steps": [
+      "Place a tight small circle right in the center for the metal spring.",
+      "Draw two long tapered wooden levers pinching together on one side and flaring on the other.",
+      "Add a tiny semicircular groove notch near the pinching mouth.",
+      "Wrap two short curved wire arms hooking around the wooden shoulders."
+    ],
+    "variation": "Add a faint wood-grain wavy line down the length of each arm."
+  },
+  {
+    "id": "handheld-mirror",
+    "title": "Handheld Mirror",
+    "category": "objects",
+    "difficulty": "easy",
+    "description": "Combine nested ovals and a soft scalloped handle for a vintage vanity mirror.",
+    "startingShapes": ["Two nested ovals", "Tapered handle", "Diagonal streaks"],
+    "startingTip": "Tilt the mirror slightly diagonally so it feels lively on the page.",
+    "steps": [
+      "Draw a plump rounded oval for the outer frame tilted gently.",
+      "Nest a slightly smaller clean oval inside for the glass surface.",
+      "Attach a slender flaring handle ending in a soft rounded teardrop.",
+      "Draw two or three light parallel diagonal lines across the glass for shine."
+    ],
+    "variation": "Add a tiny bow tied around the narrow neck of the handle."
+  },
+  {
+    "id": "instant-camera",
+    "title": "Instant Camera",
+    "category": "objects",
+    "difficulty": "medium",
+    "description": "Layer a chunky camera body, round lens rings, and a peeking photo card.",
+    "startingShapes": ["Rounded box", "Three rings", "Bottom slot"],
+    "startingTip": "Place the large center lens first and fit flash and buttons around it.",
+    "steps": [
+      "Draw a slightly tilted rounded box with a thin side plane for depth.",
+      "Add two or three concentric circles in the center for the camera lens.",
+      "Place a small rectangular flash window, tiny viewfinder, and round shutter button.",
+      "Extend a clean white photo rectangle emerging halfway from the bottom slot."
+    ],
+    "variation": "Draw a tiny mountain or sun doodle inside the emerging photo frame."
+  },
+  {
+    "id": "watering-can",
+    "title": "Watering Can",
+    "category": "objects",
+    "difficulty": "medium",
+    "description": "Sketch a garden watering can with overlapping spout and arched handle.",
+    "startingShapes": ["Cylinder", "Long cone", "Big C-handle"],
+    "startingTip": "Keep the top and bottom rim ovals equally curved for realistic form.",
+    "steps": [
+      "Draw an upright cylinder with a shallow opening ellipse on top.",
+      "Attach a long diagonal tapered spout overlapping cleanly across the front lower rim.",
+      "Cap the spout tip with a small oval sprinkler head dotted with holes.",
+      "Add a generous curved rear handle linking top rim down to the lower back edge."
+    ],
+    "variation": "Sketch three tiny teardrop water droplets tipping out the spout."
+  },
+  {
+    "id": "open-scissors",
+    "title": "Open Scissors",
+    "category": "objects",
+    "difficulty": "medium",
+    "description": "Practice clean overlapping blades crossing around a tiny center screw.",
+    "startingShapes": ["X-cross lines", "Two blades", "Two rounded loops"],
+    "startingTip": "Draw the two straight guide axes crossing like a thin X first.",
+    "steps": [
+      "Sketch two long crossing centerlines angled at about 35 degrees.",
+      "Thicken the front blade fully and draw the back blade behind where they cross.",
+      "Place a small round pivot dot right at the intersection.",
+      "Attach slightly asymmetric oval finger loops on each handle stem."
+    ],
+    "variation": "Draw a tiny wavy cut ribbon fluttering between the open blades."
+  },
+  {
+    "id": "glass-bottle",
+    "title": "Glass Bottle",
+    "category": "objects",
+    "difficulty": "medium",
+    "description": "Show clear glass volume with stacked rim ovals and quiet shine arcs.",
+    "startingShapes": ["Cylinder", "Two shoulders", "Curved shines"],
+    "startingTip": "Use one vertical center axis so left and right curves match evenly.",
+    "steps": [
+      "Sketch a light vertical centerline and draw two rounded parallel sides.",
+      "Curve the upper shoulders smoothly inward to a slim vertical neck.",
+      "Draw a shallow oval lip on top and a matching faint oval showing the bottom thickness.",
+      "Add two tall curved vertical highlight strips running down one glass side."
+    ],
+    "variation": "Tuck a rolled paper scroll or tiny sprig inside the bottle."
+  },
+  {
+    "id": "headphones",
+    "title": "Headphones",
+    "category": "objects",
+    "difficulty": "medium",
+    "description": "Sketch chunky over-ear headphones angled slightly with padded cups.",
+    "startingShapes": ["Wide arch", "Two thick ovals", "Curled cord"],
+    "startingTip": "Draw the far ear cup slightly smaller and tucked slightly higher.",
+    "steps": [
+      "Draw a smooth padded C-arch headband tapering softly at both ends.",
+      "Attach a rounded oval outer shell and cushioned inner oval on the near side.",
+      "Tuck the far ear cup symmetrically behind the opposite arch end.",
+      "Add a short bouncy spiral cable trailing downward from the near cup."
+    ],
+    "variation": "Draw two tiny floating music notes beside the cushions."
+  },
+  {
+    "id": "violin-and-bow",
+    "title": "Violin and Bow",
+    "category": "objects",
+    "difficulty": "medium",
+    "description": "Combine curved figure-eight bouts with a crisp straight overlapping bow.",
+    "startingShapes": ["Figure-eight", "Straight neck", "Crossing rod"],
+    "startingTip": "Draw the straight centerline first so the curved sides mirror cleanly.",
+    "steps": [
+      "Sketch a tilted figure-eight hourglass shape pinched gently at the waist.",
+      "Extend a straight slim neck topped with a tiny curled scroll pegbox.",
+      "Add two slender S-shaped f-holes, bridge bar, and simple tailpiece.",
+      "Lay a long slim bow rod diagonally right across the strings."
+    ],
+    "variation": "Draw soft curved grain accents along the wooden body edges."
+  },
+  {
+    "id": "rotary-telephone",
+    "title": "Rotary Telephone",
+    "category": "objects",
+    "difficulty": "medium",
+    "description": "Build a chunky retro desk phone with a tilted dial wheel and coiled cord.",
+    "startingShapes": ["Trapezoid base", "Dial ellipse", "Curved handset"],
+    "startingTip": "Keep the dial holes as plain empty circles instead of tiny numbers.",
+    "steps": [
+      "Sketch a stout sloped box base with soft rounded corners.",
+      "Draw a tilted circular dial wheel centered on the front slope with small ring holes.",
+      "Rest a rounded barbell-shaped handset snugly across the top cradle bumps.",
+      "Loop a playful coiled telephone cord down one side of the desk base."
+    ],
+    "variation": "Add a tiny sparkle or curved ring line above the handset."
+  },
+  {
+    "id": "pocket-compass",
+    "title": "Pocket Compass",
+    "category": "objects",
+    "difficulty": "medium",
+    "description": "Draw an open brass compass with a hinged lid and sharp diamond needle.",
+    "startingShapes": ["Two ellipses", "Small top ring", "Diamond needle"],
+    "startingTip": "Align the lid hinge cleanly with the rim of the lower compass bowl.",
+    "steps": [
+      "Draw a shallow tilted oval casing with thin cylindrical thickness below it.",
+      "Swing a matching lid oval open above one edge attached by a small hinge.",
+      "Inside the recessed face add simple cardinal tick marks without tiny letters.",
+      "Center a sharp two-tone diamond needle pointing diagonally."
+    ],
+    "variation": "Add a short knotted twine loop attached to the top crown ring."
+  },
+  {
+    "id": "camping-lantern",
+    "title": "Camping Lantern",
+    "category": "objects",
+    "difficulty": "medium",
+    "description": "Stack symmetrical cylinder bands and protective wire bars around a glowing flame.",
+    "startingShapes": ["Three cylinders", "Wire arch", "Teardrop flame"],
+    "startingTip": "Keep every horizontal rim curving softly at the same gentle arc.",
+    "steps": [
+      "Sketch a wide rounded base tank and a matching domed cap higher up.",
+      "Connect them with a gently curved clear glass chimney cylinder.",
+      "Add two slim vertical side guard bars and a generous looping wire carry handle.",
+      "Nestle a small teardrop flame inside with two soft halo arcs."
+    ],
+    "variation": "Draw two tiny moths fluttering near the warm glass glow."
+  },
+  {
+    "id": "rotary-egg-whisk",
+    "title": "Rotary Egg Whisk",
+    "category": "objects",
+    "difficulty": "medium",
+    "description": "Sketch a vintage crank mixer with intersecting teardrop beater loops.",
+    "startingShapes": ["Big circle gear", "Handle bar", "Teardrop loops"],
+    "startingTip": "Draw the round drive gear flat first so the side handle attaches cleanly.",
+    "steps": [
+      "Draw a slightly tilted round gear wheel with evenly spaced outer bump notches.",
+      "Attach a top grip handle and a small L-shaped crank handle projecting from the gear.",
+      "Extend twin thin rods downward from the center axis.",
+      "Loop two overlapping teardrop wire hoops at the bottom tip of each rod."
+    ],
+    "variation": "Add a tiny dotted spin arc curving gently around the beaters."
+  },
+  {
+    "id": "folding-bicycle",
+    "title": "Folding Bicycle",
+    "category": "objects",
+    "difficulty": "hard",
+    "description": "Practice angled wheel ellipses and aligned mechanical frame tubes.",
+    "startingShapes": ["Two ellipses", "Triangle tubes", "Handlebar T"],
+    "startingTip": "Check that both tire contact points rest along the same tilted ground line.",
+    "steps": [
+      "Sketch two slightly tilted oval wheels aligned on one subtle ground axis.",
+      "Connect the wheel hubs with a low folding hinge bar, seat tube, and stem.",
+      "Add small oval saddle, handlebars, chain ring, and crank pedals.",
+      "Thicken tire rims, add fender arcs, and suggest sparse delicate spokes."
+    ],
+    "variation": "Clip a tiny woven mini basket onto the front handlebar post."
+  },
+  {
+    "id": "vintage-sewing-machine",
+    "title": "Vintage Sewing Machine",
+    "category": "objects",
+    "difficulty": "hard",
+    "description": "Construct a solid 3D arched machine housing with recessed bed plate depth.",
+    "startingShapes": ["Flat slab", "Thick arch", "Handwheel"],
+    "startingTip": "Block the flat angled bed plate first so the upper arm rises squarely above it.",
+    "steps": [
+      "Draw a thick rounded rectangle flat in three-quarter perspective.",
+      "Raise a sturdy curved L-shaped arch from the right edge over to the needle head.",
+      "Add a circular side handwheel, top spool pin, and tiny tension dial.",
+      "Finish with the presser foot, needle bar, and subtle side-plane shading."
+    ],
+    "variation": "Slip a wavy strip of stitched fabric beneath the presser foot."
+  },
+  {
+    "id": "stacked-books-in-perspective",
+    "title": "Stacked Books in Perspective",
+    "category": "objects",
+    "difficulty": "hard",
+    "description": "Stack four hardcover books rotated at different angles in two-point perspective.",
+    "startingShapes": ["Four rotated boxes", "Rounded spines", "Page blocks"],
+    "startingTip": "Make each book's upper edge gently taper backward rather than staying parallel.",
+    "steps": [
+      "Draw one flat rectangular hardcover book resting squarely on a ground line.",
+      "Stack three more slightly smaller books twisted slightly left or right.",
+      "Curve each visible spine edge and recess the cream paper pages inside the covers.",
+      "Add simple spine stripe bands and a soft grounded cast shadow."
+    ],
+    "variation": "Drape a slim ribbon bookmark trailing over the edge of the top book."
+  },
+  {
+    "id": "open-toolbox",
+    "title": "Open Toolbox",
+    "category": "objects",
+    "difficulty": "hard",
+    "description": "Master hinged lid planes and interior occlusion with an open metal toolbox.",
+    "startingShapes": ["Long box", "Two angled flaps", "Inner tray"],
+    "startingTip": "Draw the outer lower box firmly before swinging the two top flaps open.",
+    "steps": [
+      "Sketch a sturdy rectangular box in clean three-quarter view.",
+      "Swing two flat hinged lid flaps outward along opposite upper rims.",
+      "Tuck a narrower recessed inner tray running halfway across the opening.",
+      "Add a round carry handle bar and two simple wooden tool handles peeking out."
+    ],
+    "variation": "Add tiny latch clasps resting neatly across the front wall."
+  },
+  {
+    "id": "wind-up-metronome",
+    "title": "Wind-Up Metronome",
+    "category": "objects",
+    "difficulty": "hard",
+    "description": "Practice tapered pyramid perspective, a recessed cutout, and diagonal rod balance.",
+    "startingShapes": ["Truncated pyramid", "Recessed slot", "Diagonal bar"],
+    "startingTip": "Mark a faint center top-to-base line so all four sloping edges match evenly.",
+    "steps": [
+      "Draw a gently tapering flat-topped pyramid box angled in three-quarter view.",
+      "Carve out a tall rounded recessed window along the front plane.",
+      "Place a slender diagonal pendulum rod swinging past center with a trapezoid weight.",
+      "Finish with a small butterfly winding key sticking out the right side."
+    ],
+    "variation": "Add tiny curved motion arcs flanking the top tip of the pendulum."
+  },
+  {
+    "id": "coffee-mug-stacked-spoons",
+    "title": "Glass Jar of Brushes",
+    "category": "objects",
+    "difficulty": "easy",
+    "description": "Group three simple wooden paintbrushes resting inside a wide mason jar.",
+    "startingShapes": ["Wide cylinder", "Three sticks", "Soft tips"],
+    "startingTip": "Vary the height and tilt of each brush handle so they feel casual.",
+    "steps": [
+      "Draw a squat rounded jar with a shallow threaded rim band.",
+      "Poke three slim angled wooden sticks leaning against opposite rim edges.",
+      "Add small metal ferrules and rounded teardrop bristles at each top.",
+      "Erase the handle segments hidden behind the thick front glass band."
+    ],
+    "variation": "Drop a tiny diagonal dab of color onto the tip of one brush."
+  },
+  {
+    "id": "folded-paper-boat",
+    "title": "Folded Paper Boat",
+    "category": "objects",
+    "difficulty": "easy",
+    "description": "Sketch the crisp angles of a classic origami boat resting on gentle ripples.",
+    "startingShapes": ["Trapezoid", "Center triangle", "Two wave arcs"],
+    "startingTip": "Keep the base line nearly horizontal so the triangular sail pops upward.",
+    "steps": [
+      "Draw a shallow wide trapezoid for the outer folded hull.",
+      "Rise a crisp centered triangle right from the middle horizontal crease.",
+      "Add two subtle side fold seams meeting cleanly at the front point.",
+      "Float the finished boat across two light curved water arcs."
+    ],
+    "variation": "Draw a tiny star sticker folded onto the front hull crease."
+  },
+  {
+    "id": "ceramic-teapot",
+    "title": "Ceramic Teapot",
+    "category": "objects",
+    "difficulty": "medium",
+    "description": "Balance a curvy S-spout and generous ear handle across a plump round pot.",
+    "startingShapes": ["Round oval", "S-spout", "Small dome lid"],
+    "startingTip": "Make sure the spout tip sits level with or slightly higher than the lid rim.",
+    "steps": [
+      "Sketch a plump wide belly sitting evenly on a shallow circular foot ring.",
+      "Cap the opening with a low domed lid topped by a round knob.",
+      "Curve a smooth tapering S-spout out the left side.",
+      "Balance a rounded ear-shaped handle opposite the spout with a tiny steam curl."
+    ],
+    "variation": "Decorate the curved belly with one simple floral band or polka dots."
+  },
+  {
+    "id": "polaroid-stack",
+    "title": "Taped Snapshot",
+    "category": "objects",
+    "difficulty": "easy",
+    "description": "Draw a classic instant photo print pinned diagonally with two strips of tape.",
+    "startingShapes": ["Vertical rectangle", "Inner square", "Two tape tabs"],
+    "startingTip": "Leave a wider clean border along the bottom edge than the sides.",
+    "steps": [
+      "Draw a tall slightly tilted rectangular card with crisp corners.",
+      "Frame a clean square window sitting closer to the top edge.",
+      "Add two short angled tape rectangles overlapping the upper corners.",
+      "Sketch a tiny simple mountain-and-sun scene inside the photo frame."
+    ],
+    "variation": "Curl one lower corner slightly upward with a tiny corner shadow."
+  },
+  {
+    "id": "pocket-notebook",
+    "title": "Open Sketchbook",
+    "category": "objects",
+    "difficulty": "medium",
+    "description": "Show curved open pages and a bookmark ribbon in a relaxed desktop view.",
+    "startingShapes": ["Two curved flaps", "Center gutter", "Small pencil"],
+    "startingTip": "Arch both top and bottom page edges slightly away from the center fold.",
+    "steps": [
+      "Draw a gentle vertical spine line curving slightly near the base.",
+      "Sweep symmetrical curved left and right pages wrapping down to the cover thickness.",
+      "Add two stacked page edge lines around the outer borders.",
+      "Lay a thin wavy ribbon marker escaping beneath the lower seam."
+    ],
+    "variation": "Doodle a miniature smiling star or cloud on the right open page."
+  }
+]

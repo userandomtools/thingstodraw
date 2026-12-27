@@ -1,16 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { DrawingImage } from "@/components/drawings/drawing-image";
 import {
   PLANET_STAGES,
   RingedPlanetDiagram,
 } from "@/components/guides/ringed-planet-step-diagram";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
+import { scrollElementToResults } from "@/lib/scroll";
 import type { PublicDrawingCard } from "@/types/content";
 
 export interface SeeHowItStartsProps {
@@ -23,11 +25,23 @@ export interface SeeHowItStartsProps {
  */
 export function SeeHowItStarts({ drawing }: SeeHowItStartsProps) {
   const [stageIndex, setStageIndex] = useState(0);
+  const [announcement, setAnnouncement] = useState("");
+  const previewRef = useRef<HTMLDivElement>(null);
   const currentStage = PLANET_STAGES[stageIndex];
   const isFinal = currentStage.id === "final";
 
   const selectStage = (index: number) => {
+    const nextStage = PLANET_STAGES[index];
     setStageIndex(index);
+    setAnnouncement("");
+    requestAnimationFrame(() => {
+      setAnnouncement(
+        `Showing step ${index + 1} of ${PLANET_STAGES.length}: ${nextStage.label}`,
+      );
+      scrollElementToResults(previewRef.current, {
+        onlyIfOutsideViewport: true,
+      });
+    });
     trackEvent("step_reveal", {
       drawingId: drawing.id,
       step: index + 1,
@@ -69,9 +83,29 @@ export function SeeHowItStarts({ drawing }: SeeHowItStartsProps) {
           </div>
         </div>
 
+        <div
+          className="sr-only"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          {announcement}
+        </div>
+
         <div className="grid grid-cols-1 items-center gap-6 rounded-card-lg border border-border bg-surface p-4 shadow-card md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:p-6">
-          <div className="flex flex-col items-center gap-2">
-            <div className="mx-auto flex aspect-square w-full max-w-[340px] items-center justify-center rounded-card border border-border/70 bg-surface p-4">
+          <div ref={previewRef} className="flex flex-col items-center gap-2.5">
+            <Badge
+              variant={isFinal ? "mint" : "neutral"}
+              size="sm"
+              className="w-fit"
+            >
+              Step {stageIndex + 1} of {PLANET_STAGES.length} ·{" "}
+              {currentStage.label}
+            </Badge>
+            <div
+              key={currentStage.id}
+              className="mx-auto flex aspect-square w-full max-w-[340px] items-center justify-center rounded-card border border-border/70 bg-surface p-4 motion-safe:animate-[fade-in_180ms_var(--ease-out)]"
+            >
               {currentStage.id === "final" ? (
                 <DrawingImage
                   image={drawing.image}

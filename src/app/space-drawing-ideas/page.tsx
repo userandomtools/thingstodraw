@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
+import { CategoryIdeasList } from "@/components/drawings/category-ideas-list";
 import { CrawlablePagination } from "@/components/drawings/crawlable-pagination";
 import { DrawingImage } from "@/components/drawings/drawing-image";
 import { InteractiveDrawingGrid } from "@/components/drawings/interactive-drawing-grid";
@@ -24,6 +25,7 @@ import {
   toPublicDrawingCards,
 } from "@/lib/drawings";
 import { HUB_PAGE_SIZE, resolvePaginatedSlice } from "@/lib/pagination";
+import { getSketchIdeasByCategory } from "@/lib/sketch-ideas";
 import {
   buildRouteMetadata,
   getCanonicalUrl,
@@ -126,6 +128,7 @@ export default function SpaceDrawingIdeasPage() {
   ) as Record<string, string>;
 
   const spaceCards = allCards.filter((card) => card.category === "space");
+  const guidedIdeas = getSketchIdeasByCategory("space");
   const paged = resolvePaginatedSlice(spaceCards, 1, {
     basePath: "/space-drawing-ideas",
     pageSize: HUB_PAGE_SIZE,
@@ -179,6 +182,12 @@ export default function SpaceDrawingIdeasPage() {
                     {allGroupCount > 0 &&
                       ` across ${allGroupCount} ${allGroupCount === 1 ? "group" : "groups"}`}
                   </Badge>
+                  <a
+                    href="#step-by-step-ideas"
+                    className="inline-flex min-h-7 items-center rounded-full border border-border bg-surface px-2.5 text-xs font-bold text-teal transition-colors [@media(hover:hover)]:hover:border-teal [@media(hover:hover)]:hover:text-ink"
+                  >
+                    {guidedIdeas.length} guided ideas ↓
+                  </a>
                 </div>
                 <h1
                   id="space-heading"
@@ -283,6 +292,24 @@ export default function SpaceDrawingIdeasPage() {
               </Container>
             </div>
           )}
+
+          {/* 2b. Full step-by-step guided sketch idea library */}
+          <section
+            id="step-by-step-ideas"
+            aria-label="Step-by-step space ideas"
+            className="scroll-mt-24 border-b border-border bg-surface py-[var(--section-space)]"
+          >
+            <Container>
+              <CategoryIdeasList
+                categoryName="Space"
+                ideas={guidedIdeas}
+                heading="30 Step-by-Step Space Drawing Ideas"
+                headingLevel={2}
+                hideBorderTop
+                initialLimit={12}
+              />
+            </Container>
+          </section>
 
           {/* 3. Hidden ring edge, crescent moon & star spacing */}
           <section

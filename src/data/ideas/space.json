@@ -1,0 +1,482 @@
+[
+  {
+    "id": "crescent-moon",
+    "title": "Crescent Moon",
+    "category": "space",
+    "difficulty": "easy",
+    "description": "Carve a crisp luminous crescent moon using two simple overlapping circles.",
+    "startingShapes": ["Big circle", "Offset circle", "Three tiny stars"],
+    "startingTip": "Draw both overlapping circles lightly before darkening only the crescent edge.",
+    "steps": [
+      "Sketch a clean round outer circle in the center.",
+      "Overlap a second slightly smaller circle shifted upward and right.",
+      "Erase the inner excess lines keeping the clean curved banana slice.",
+      "Add two tiny round craters and three scattered four-point sparkle stars."
+    ],
+    "variation": "Hang a tiny sleeping star dangling gently from the upper crescent tip."
+  },
+  {
+    "id": "five-point-star",
+    "title": "Five-Point Star",
+    "category": "space",
+    "difficulty": "easy",
+    "description": "Space five sharp star arms cleanly around one faint helper circle.",
+    "startingShapes": ["Helper circle", "Five tick marks", "Straight points"],
+    "startingTip": "Mark top center first, then balance the left and right wings evenly.",
+    "steps": [
+      "Lightly draw one circle and place five evenly spaced dots around its rim.",
+      "Connect the dots in alternating skips like a crisp classic star outline.",
+      "Erase the inner pentagon crossing lines so only the sharp outer silhouette stays.",
+      "Soften corners slightly if you want a plump cozy sketchbook star."
+    ],
+    "variation": "Add a tiny dotted trail and cheeky smiling eyes inside the center."
+  },
+  {
+    "id": "launching-rocket",
+    "title": "Launching Rocket",
+    "category": "space",
+    "difficulty": "easy",
+    "description": "Build a retro toy rocket from one bullet oval, three fins, and a fluffy exhaust puff.",
+    "startingShapes": ["Bullet oval", "Three triangles", "Cloud puff"],
+    "startingTip": "Tilt the rocket diagonally upward to suggest exciting lift-off motion.",
+    "steps": [
+      "Sketch a plump vertical teardrop bullet silhouette tilted diagonally.",
+      "Add a round porthole window near the nose cone with a crisp double ring.",
+      "Attach two wide flared side fins and one short centered front fin.",
+      "Trail a layered wavy exhaust flame dropping into a small puffy smoke cloud."
+    ],
+    "variation": "Add a faint dotted launch arc curving behind the exhaust trail."
+  },
+  {
+    "id": "shooting-star",
+    "title": "Shooting Star",
+    "category": "space",
+    "difficulty": "easy",
+    "description": "Sweep a bright plump star across the page with curving parallel motion ribbons.",
+    "startingShapes": ["Tilted star", "Curved arc bands", "Tiny sparkles"],
+    "startingTip": "Trace the sweeping curved tail first so the star sits cleanly at the head.",
+    "steps": [
+      "Sketch one gentle rainbow arc curving across the frame.",
+      "Place a tilted plump five-point star right at the leading lower tip.",
+      "Thicken the arc into two or three tapering ribbon stripes fanning backward.",
+      "Sprinkle tiny round dust dots and micro sparkles trailing inside the tail."
+    ],
+    "variation": "Split the sweeping tail into three soft pastel stripe ribbons."
+  },
+  {
+    "id": "cratered-full-moon",
+    "title": "Cratered Full Moon",
+    "category": "space",
+    "difficulty": "easy",
+    "description": "Turn a plain circle into a tactile full moon using shallow shaded rim ovals.",
+    "startingShapes": ["Full circle", "Varied ovals", "Crescent shadows"],
+    "startingTip": "Flatten craters near the outer edge into slimmer ellipses to suggest a sphere.",
+    "steps": [
+      "Draw a smooth generous circle for the glowing full moon.",
+      "Place five to seven craters of varied sizes grouped asymmetrically across one side.",
+      "Make edge craters narrower tilted ovals following the outer spherical curve.",
+      "Shade a soft crescent pocket inside the same upper-left side of every crater."
+    ],
+    "variation": "Wrap one whisper-thin cloudy ribbon passing gracefully across the lower moon."
+  },
+  {
+    "id": "lunar-flag",
+    "title": "Lunar Flag",
+    "category": "space",
+    "difficulty": "easy",
+    "description": "Plant a crisp waving pennant atop a tiny curved cratered moon hill.",
+    "startingShapes": ["Curved hill arc", "Straight pole", "Wavy rectangle"],
+    "startingTip": "Give the moon surface a tiny dark pebble crater right beside the flagpole base.",
+    "steps": [
+      "Sketch a gentle domed lunar horizon with one small shallow oval crater.",
+      "Rise a straight crisp flagpole anchored solidly with a tiny mound shadow.",
+      "Extend a gently wavy blank flag rectangle supported along its top rod.",
+      "Add one tiny star dot high in the quiet empty space beside the flag."
+    ],
+    "variation": "Draw two faint curved bootprint ovals stepping toward the pole."
+  },
+  {
+    "id": "solar-eclipse",
+    "title": "Solar Eclipse",
+    "category": "space",
+    "difficulty": "easy",
+    "description": "Contrast a crisp dark centered circle surrounded by a radiant soft corona ring.",
+    "startingShapes": ["Dark center circle", "Glowing halo", "Diamond flare"],
+    "startingTip": "Leave a razor-bright ring right around the dark disk with radiating soft dashes.",
+    "steps": [
+      "Draw one centered bold circle filled darkly for the moon silhouette.",
+      "Ring it tightly with a clean bright halo band.",
+      "Radiate uneven short soft corona flame rays fanning softly outward.",
+      "Accent one single bright diamond-ring flare dot right along the rim edge."
+    ],
+    "variation": "Place four tiny distant pinprick stars in the wide surrounding sky."
+  },
+  {
+    "id": "orbiting-satellite",
+    "title": "Orbiting Satellite",
+    "category": "space",
+    "difficulty": "easy",
+    "description": "Balance one sturdy box hub flanked by two symmetrical gridded solar wings.",
+    "startingShapes": ["Small tilted box", "Two rectangles", "Curved dish"],
+    "startingTip": "Keep both solar wing panels angled parallel along the exact same straight axis.",
+    "steps": [
+      "Draw a small chunky tilted cylinder or box body at the center.",
+      "Extend two flat long rectangular solar wing panels mirrored cleanly left and right.",
+      "Divide each panel crisply into a simple 2-by-4 solar cell grid.",
+      "Add one tiny curved dish antenna and three tiny radio signal arcs."
+    ],
+    "variation": "Curve a faint dashed orbit line sweeping softly underneath."
+  },
+  {
+    "id": "small-constellation",
+    "title": "Small Constellation",
+    "category": "space",
+    "difficulty": "easy",
+    "description": "Connect five to seven varied sparkles along a delicate imaginary night-sky line.",
+    "startingShapes": ["Varied star dots", "Thin straight links", "Tiny cross sparkles"],
+    "startingTip": "Vary dot sizes deliberately so the constellation feels balanced and organic.",
+    "steps": [
+      "Scatter six small stars forming a loose dipper, kite, or drifting crown shape.",
+      "Make two stars clearly larger four-point sparkles and the rest crisp dots.",
+      "Connect neighbors delicately using light thin straight or dashed lines.",
+      "Float a couple unconnected micro-dots nearby for natural sky depth."
+    ],
+    "variation": "Lightly frame the constellation inside a soft rounded oval badge."
+  },
+  {
+    "id": "spiral-galaxy",
+    "title": "Spiral Galaxy",
+    "category": "space",
+    "difficulty": "medium",
+    "description": "Swirl soft curving star arms smoothly around a glowing tilted oval core.",
+    "startingShapes": ["Tilted oval core", "S-curved arms", "Scattered dust dots"],
+    "startingTip": "Squash the galaxy into a tilted ellipse so it feels tilted away in space.",
+    "steps": [
+      "Lightly draw a glowing flat tilted oval right in the center.",
+      "Sweep two major and two minor curving spiral arms outward hugging the tilt.",
+      "Break each outer ribbon arm into loose dots, tiny dashes, and wisps.",
+      "Scatter varied crisp four-point stars around the outer dark sky halo."
+    ],
+    "variation": "Draw one small ringed planet floating far off in the lower corner."
+  },
+  {
+    "id": "meteor-with-a-trail",
+    "title": "Meteor with a Trail",
+    "category": "space",
+    "difficulty": "medium",
+    "description": "Sketch a rugged tumbling space rock trailing blazing streaks and broken embers.",
+    "startingShapes": ["Faceted potato rock", "Tapering cone", "Ember dots"],
+    "startingTip": "Keep the rocky leading head chunky and faceted rather than a smooth ball.",
+    "steps": [
+      "Sketch an uneven blocky faceted rock tilted diagonally downward.",
+      "Add two tiny shaded craters on its dark trailing face.",
+      "Sweep tapered wavy heat flames fanning straight back along its motion line.",
+      "Scatter small broken glowing pebble sparks drifting inside the fading tail."
+    ],
+    "variation": "Add a faint angled entry line emphasizing crisp speed."
+  },
+  {
+    "id": "astronaut-helmet",
+    "title": "Astronaut Helmet",
+    "category": "space",
+    "difficulty": "medium",
+    "description": "Draw a round retro space helmet with a curved glossy visor reflection.",
+    "startingShapes": ["Big circle", "Curved visor oval", "Neck collar ring"],
+    "startingTip": "Keep the dark glossy visor curved snugly inside the round outer shell.",
+    "steps": [
+      "Draw a generous rounded helmet sphere sitting on a thick ribbed collar ring.",
+      "Fit a wide gently arched shield visor oval across the lower front face.",
+      "Add two small circular ear pods flanking the sides plus tiny latches.",
+      "Draw a sweeping curved highlight strip and tiny reflected crescent star in the glass."
+    ],
+    "variation": "Reflect a miniature ringed planet right across the dark curved visor."
+  },
+  {
+    "id": "telescope-on-tripod",
+    "title": "Telescope on Tripod",
+    "category": "space",
+    "difficulty": "medium",
+    "description": "Practice angled cylinder perspective balanced squarely over three splayed tripod legs.",
+    "startingShapes": ["Long tapered tube", "Pivot mount", "Three straight legs"],
+    "startingTip": "Keep the front far tripod leg tucked shorter and lighter behind the near pair.",
+    "steps": [
+      "Draw a long slightly tapered diagonal tube aiming calmly upward.",
+      "Add a thick stepped lens hood up front and a small eyepiece barrel behind.",
+      "Attach a neat round pivot mount right under the tube's balance midpoint.",
+      "Spread three slender straight legs downward ending in small grounded rubber tips."
+    ],
+    "variation": "Add a small secondary finder scope mounted parallel on top."
+  },
+  {
+    "id": "earth-from-orbit",
+    "title": "Earth from Orbit",
+    "category": "space",
+    "difficulty": "medium",
+    "description": "Wrap simplified curved continents and swirling ribbon clouds cleanly around a sphere.",
+    "startingShapes": ["Large circle", "Organic land blobs", "Swirled clouds"],
+    "startingTip": "Narrow continents slightly near the outer circle edge so the globe feels round.",
+    "steps": [
+      "Draw a crisp clean circle for the planet horizon.",
+      "Block three simple curving continent silhouettes wrapping past the outer rim.",
+      "Drape two delicate sweeping white cloud bands overlapping both sea and land.",
+      "Shade a subtle curved night crescent gently along the right outer edge."
+    ],
+    "variation": "Tuck a tiny orbiting satellite dot tracing a faint dashed ring around Earth."
+  },
+  {
+    "id": "binary-stars",
+    "title": "Binary Stars",
+    "category": "space",
+    "difficulty": "medium",
+    "description": "Orbit two mismatched glowing stars connected by a gentle tilted elliptical path.",
+    "startingShapes": ["Big circle", "Small circle", "Tilted orbit oval"],
+    "startingTip": "Use dashed hidden segments where the orbit path slips cleanly behind the larger star.",
+    "steps": [
+      "Draw one wide tilted oval orbit ring crossing cleanly across the page.",
+      "Place one larger bright golden star near one rim and a smaller cool star opposite.",
+      "Erase the orbital line tucked cleanly behind the closer bright star.",
+      "Add gentle concentric halo rings and crisp directional ray sparkles around both."
+    ],
+    "variation": "Add a faint connecting gravity ribbon curling subtly between them."
+  },
+  {
+    "id": "lunar-rover",
+    "title": "Lunar Rover",
+    "category": "space",
+    "difficulty": "medium",
+    "description": "Sketch a playful boxy moon buggy with oversized ribbed mesh wheels and dish mast.",
+    "startingShapes": ["Low angled box", "Four thick wheels", "Thin dish pole"],
+    "startingTip": "Keep all four wheel hubs resting on the same slightly sloping lunar ground line.",
+    "steps": [
+      "Draw a sturdy shallow rectangular chassis sitting slightly angled.",
+      "Attach four chunky rounded wheels with crisp tread ridges along the rims.",
+      "Add a slim folded camera mast, round dish antenna, and simple steering bar.",
+      "Finish with light dusty wheel tracks curving behind across curved crater bumps."
+    ],
+    "variation": "Set a tiny folded antenna flag fluttering neatly off the rear bumper."
+  },
+  {
+    "id": "space-station",
+    "title": "Space Station",
+    "category": "space",
+    "difficulty": "hard",
+    "description": "Construct a modular orbital truss combining angled cylinders and crisp solar arrays.",
+    "startingShapes": ["Long spine truss", "Stacked cylinders", "Paired wing grids"],
+    "startingTip": "Establish one sharp diagonal truss spine first so every wing panel aligns parallel.",
+    "steps": [
+      "Sketch a long straight diagonal spine line running cleanly across the composition.",
+      "Stack cylindrical pressurized habitat pods perpendicular along the spine center.",
+      "Extend four pairs of crisp tilted solar panel wings mirrored cleanly along both ends.",
+      "Add docked cone capsules, tiny dish domes, and consistent crisp directional shadows."
+    ],
+    "variation": "Curve a soft distant blue-white Earth limb arc behind the lower corner."
+  },
+  {
+    "id": "astronaut-on-a-tether",
+    "title": "Astronaut on a Tether",
+    "category": "space",
+    "difficulty": "hard",
+    "description": "Balance weightless foreshortened limbs floating along one sweeping S-curved tether.",
+    "startingShapes": ["Padded torso", "Bent knees", "S-curve cable"],
+    "startingTip": "Tilt the whole figure diagonally off-horizontal so gravity looks truly absent.",
+    "steps": [
+      "Draw a rounded chunky spacesuit torso connected to a wide backpack block.",
+      "Add a round domed helmet facing forward with a crisp dark reflective visor.",
+      "Pose arms reaching loosely and knees gently tucked at varied floating depths.",
+      "Trail a graceful looping S-curve safety tether winding back off the frame edge."
+    ],
+    "variation": "Let one tiny floating wrench drift playfully near the astronaut's glove."
+  },
+  {
+    "id": "nebula-over-mountains",
+    "title": "Nebula Over Mountains",
+    "category": "space",
+    "difficulty": "hard",
+    "description": "Frame jagged dark mountain silhouettes underneath billowing glowing cloud swirls.",
+    "startingShapes": ["Diamond frame", "Layered ridges", "Billowing arcs"],
+    "startingTip": "Keep the foreground mountain ridges solid and dark so the starry cloud pops brightly.",
+    "steps": [
+      "Outline a clean rounded diamond or arched window border.",
+      "Layer two jagged mountain ridge silhouettes cutting across the lower third.",
+      "Swirl soft organic billowing cloud ribbons looping upward through the sky.",
+      "Vary star dots, bright four-point glints, and tiny stippled dust clusters throughout."
+    ],
+    "variation": "Drop a bright crisp comet streaking cleanly above the tallest peak."
+  },
+  {
+    "id": "comet-arc",
+    "title": "Twin-Tail Comet",
+    "category": "space",
+    "difficulty": "easy",
+    "description": "Draw a round bright comet head splitting into one curved dust tail and one straight ray.",
+    "startingShapes": ["Bright circle", "Curved cone", "Straight cone"],
+    "startingTip": "Fan the two tail trails gently apart right behind the glowing core.",
+    "steps": [
+      "Draw a smooth bright round nucleus near the lower-left corner.",
+      "Add one straight tapering thin beam pointing cleanly away to the upper right.",
+      "Add a slightly wider softer curving dust ribbon drifting gently below it.",
+      "Scatter tiny twinkling micro-stars evenly across the surrounding sky."
+    ],
+    "variation": "Add a subtle bright ring halo hugging the glowing icy head."
+  },
+  {
+    "id": "alien-planet-moons",
+    "title": "Planet with Two Moons",
+    "category": "space",
+    "difficulty": "easy",
+    "description": "Contrast one bold striped planet alongside two tiny mismatched orbiting moons.",
+    "startingShapes": ["Big circle", "Two tiny circles", "Curved stripes"],
+    "startingTip": "Curve every stripe band softly downward so the planet stays round, never flat.",
+    "steps": [
+      "Draw a plump main circle centered slightly right.",
+      "Sweep three or four softly arched wavy cloud bands wrapping across its face.",
+      "Tuck one tiny smooth moon high left and a smaller cratered moon low right.",
+      "Link both tiny moons gently with one thin partial orbit curve."
+    ],
+    "variation": "Add one tiny glowing oval storm eye nestled inside the middle band."
+  },
+  {
+    "id": "space-helmet-cat",
+    "title": "Astro-Cat Portrait",
+    "category": "space",
+    "difficulty": "easy",
+    "description": "Pop a cute wide-eyed cat head snugly inside a clear glass bubble helmet.",
+    "startingShapes": ["Glass circle", "Cat head oval", "Two triangles"],
+    "startingTip": "Draw the glass bubble slightly wider than the ears so nothing clips awkwardly.",
+    "steps": [
+      "Draw a chunky round fishbowl helmet anchored on a padded neck ring.",
+      "Inside, sketch a rounded cat face with two soft perky triangular ears.",
+      "Add big curious dot eyes, tiny triangle nose, and three short whisker dashes.",
+      "Sweep one crisp bright curved glass reflection arc along the outer upper dome."
+    ],
+    "variation": "Float two tiny twinkling stars right inside the reflection edge."
+  },
+  {
+    "id": "sun-with-rays",
+    "title": "Sketchbook Sun",
+    "category": "space",
+    "difficulty": "easy",
+    "description": "Alternate crisp long straight rays with short rounded flares around one warm circle.",
+    "startingShapes": ["Center circle", "Alternating triangles", "Soft inner arc"],
+    "startingTip": "Vary ray lengths deliberately so the sun feels handcrafted and cheerful.",
+    "steps": [
+      "Draw a smooth bold circle near the middle.",
+      "Place eight evenly spaced long gently wavy triangular flame rays around the rim.",
+      "Tuck shorter rounded teardrop flares cleanly between every long ray.",
+      "Add soft minimal stipple texture along one lower edge."
+    ],
+    "variation": "Add two peaceful curved resting eyes near the center."
+  },
+  {
+    "id": "ufo-saucer",
+    "title": "Retro Flying Saucer",
+    "category": "space",
+    "difficulty": "easy",
+    "description": "Layer a wide tilted saucer disk under a bright glass dome and glowing beam.",
+    "startingShapes": ["Flat wide oval", "Small dome", "Beam trapezoid"],
+    "startingTip": "Tilt the saucer slightly diagonally so it looks caught mid-zip.",
+    "steps": [
+      "Draw a wide smooth saucer oval resting over a thinner curved lower bowl.",
+      "Cap the center with a crisp transparent glass dome.",
+      "Ring the outer rim band with five evenly spaced tiny oval lights.",
+      "Fan a soft faint light beam trapezoid diagonally beneath the center hatch."
+    ],
+    "variation": "Float one tiny surprised pebble or star up inside the soft beam."
+  },
+  {
+    "id": "planet-cross-section",
+    "title": "Sliced Planet Core",
+    "category": "space",
+    "difficulty": "medium",
+    "description": "Cut a neat quarter-wedge out of a globe to reveal concentric nested layers.",
+    "startingShapes": ["Outer circle", "Wedge slice", "Nested arcs"],
+    "startingTip": "Make sure every inner layer curve bends back cleanly toward the exact center dot.",
+    "steps": [
+      "Draw a full round circle and slice a crisp clean 90-degree front corner wedge.",
+      "Nest three concentric curved shells stepping inward to a bright solid round core.",
+      "Connect each shell layer horizontally across both flat cut interior walls.",
+      "Add minimal stipple dots inside the outer mantle and tiny continent curves outside."
+    ],
+    "variation": "Keep one small orbiting moon floating cleanly beside the open slice."
+  },
+  {
+    "id": "eclipse-phases-strip",
+    "title": "Moon Phases Strip",
+    "category": "space",
+    "difficulty": "medium",
+    "description": "Line up five equal circles tracking crisp shadow arcs from new to full moon.",
+    "startingShapes": ["Five equal circles", "Inner curves", "Clean axis"],
+    "startingTip": "Lightly align all five circles along one straight horizontal midline.",
+    "steps": [
+      "Draw five identical spaced circles in a tidy horizontal row.",
+      "Leave the center circle bright white for the full moon.",
+      "Shade crescent and gibbous inner curve arcs stepping smoothly left and right.",
+      "Darken the outermost pair cleanly so the luminous progression pops at a glance."
+    ],
+    "variation": "Scatter delicate micro-stars above and below the clean strip."
+  },
+  {
+    "id": "space-shuttle-launch",
+    "title": "Gliding Space Shuttle",
+    "category": "space",
+    "difficulty": "medium",
+    "description": "Draw swept delta wings, crisp cockpit windows, and a chunky tail fin in three-quarter view.",
+    "startingShapes": ["Long rounded nose", "Swept delta wings", "Upright fin"],
+    "startingTip": "Keep both swept wing edges aiming evenly toward the same rear horizon.",
+    "steps": [
+      "Sketch a rounded cylindrical fuselage tapering smoothly to a snub nose.",
+      "Add wide swept triangular delta wings extending outward from the lower sides.",
+      "Stand a sharp angled tail stabilizer fin right along the rear centerline.",
+      "Detail small cockpit window slits, cargo bay seam lines, and three round rear nozzles."
+    ],
+    "variation": "Add curved soft re-entry wind streaks rushing past the nose."
+  },
+  {
+    "id": "cosmic-hourglass",
+    "title": "Starry Hourglass",
+    "category": "space",
+    "difficulty": "medium",
+    "description": "Fill two clear symmetrical glass bulbs with tiny twinkling stardust falling downward.",
+    "startingShapes": ["Two teardrop bulbs", "Flat end caps", "Vertical rods"],
+    "startingTip": "Use one vertical center axis so upper and lower bulbs mirror cleanly.",
+    "steps": [
+      "Draw two flat oval end caps connected by two straight outer corner posts.",
+      "Curve two mirrored smooth glass bulbs pinching neatly together at the center waist.",
+      "Fill the bottom curve with a soft mound of stippled stardust.",
+      "Stream a razor-thin dotted glitter line pouring cleanly through the waist."
+    ],
+    "variation": "Float one tiny crescent moon gently inside the upper empty glass bulb."
+  },
+  {
+    "id": "black-hole-disk",
+    "title": "Black Hole & Disk",
+    "category": "space",
+    "difficulty": "hard",
+    "description": "Wrap glowing layered accretion ribbons both behind and across a stark central void.",
+    "startingShapes": ["Black core circle", "Wide flat oval", "Warped top arch"],
+    "startingTip": "Keep the central disk strictly solid flat black so the bright warped bands pop.",
+    "steps": [
+      "Draw a sharp centered black sphere surrounded by a thin bright razor ring.",
+      "Sweep a wide tilted oval ribbon crossing cleanly across the front midline.",
+      "Arch a second curved halo ribbon smoothly up and over the top edge.",
+      "Add concentric speed streaks wrapping around both bands without cluttering the core."
+    ],
+    "variation": "Scatter a few gently curved stretched star streaks far along the outer corners."
+  },
+  {
+    "id": "observatory-dome",
+    "title": "Hilltop Observatory",
+    "category": "space",
+    "difficulty": "hard",
+    "description": "Practice curved slit dome geometry, a peeking telescope barrel, and starlit hill depth.",
+    "startingShapes": ["Cylinder base", "Dome sphere", "Curved slit"],
+    "startingTip": "Curve the open slit shutters strictly along the round sphere centerlines.",
+    "steps": [
+      "Draw a sturdy short cylindrical building anchored solidly atop a smooth curved hill.",
+      "Cap it with a wide hemisphere dome split vertically by a crisp open slit.",
+      "Poke a slim diagonal telescope barrel emerging cleanly past the open shutter edge.",
+      "Add a tiny arched entryway door, window, and scattered pinpoint sky stars."
+    ],
+    "variation": "Add a quiet curved path winding down the rounded hillside."
+  }
+]

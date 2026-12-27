@@ -1,0 +1,482 @@
+[
+  {
+    "id": "maple-leaf",
+    "title": "Maple Leaf",
+    "category": "nature",
+    "difficulty": "easy",
+    "description": "Build a crisp autumn maple leaf around five simple radiating rib lines.",
+    "startingShapes": ["Fan of 5 lines", "Pointed lobes", "Curved stem"],
+    "startingTip": "Sketch the central spine and four angled ribs like a tiny spread hand first.",
+    "steps": [
+      "Draw one vertical center vein with two medium and two short lower side ribs.",
+      "Wrap softly pointed jagged triangles around each outer rib tip.",
+      "Curve smooth rounded notches between each neighboring lobe.",
+      "Extend a slender curved stem downward from the base intersection."
+    ],
+    "variation": "Blend soft warm yellow along the inner veins into coral-orange tips."
+  },
+  {
+    "id": "single-tulip",
+    "title": "Single Tulip",
+    "category": "nature",
+    "difficulty": "easy",
+    "description": "Draw a neat spring tulip using one U-cup, overlapping petals, and curved leaves.",
+    "startingShapes": ["U-cup", "Pointed oval", "S-stem"],
+    "startingTip": "Keep the tulip bud slightly plump near the bottom and pinched up top.",
+    "steps": [
+      "Draw a wide smooth U-shape for the base of the tulip flower.",
+      "Close the top with three gentle overlapping rounded petal points.",
+      "Drop a slightly curved slender stem downward.",
+      "Wrap two long tapered blade leaves curving gracefully up from the base."
+    ],
+    "variation": "Sketch a second tilted tulip bud tucked beside the main stem."
+  },
+  {
+    "id": "raindrop-on-grass",
+    "title": "Raindrop on Grass",
+    "category": "nature",
+    "difficulty": "easy",
+    "description": "Balance one plump shiny dewdrop resting on an arching grass blade.",
+    "startingShapes": ["Long curve", "Small circle", "White shine dot"],
+    "startingTip": "Flatten the bottom edge of the droplet slightly where it hugs the blade.",
+    "steps": [
+      "Draw a sweeping tapered grass blade arching gently sideways.",
+      "Set a small plump oval droplet resting on the curve's outer crest.",
+      "Add a tiny dark shadow crescent directly underneath the drop.",
+      "Leave one bright curved highlight streak near the upper-left glass rim."
+    ],
+    "variation": "Add a second tiny micro-droplet rolling just behind the first."
+  },
+  {
+    "id": "branch-with-acorns",
+    "title": "Branch with Acorns",
+    "category": "nature",
+    "difficulty": "easy",
+    "description": "Pair a slender twig with two plump capped acorns and a ruffled oak leaf.",
+    "startingShapes": ["Curved twig", "Two eggs", "Diamond hatch"],
+    "startingTip": "Draw the acorns tilted at slightly different angles so they hang naturally.",
+    "steps": [
+      "Sketch a gentle curved twig splitting into two short acorn stems.",
+      "Hang a plump rounded acorn nut beneath a thick curving cap bowl.",
+      "Fill each cap loosely with simple crisscrossed diagonal hatch lines.",
+      "Tuck one wavy oak leaf fanning behind the second acorn."
+    ],
+    "variation": "Add a tiny pointed stem tip at the bottom end of each nut."
+  },
+  {
+    "id": "potted-cactus",
+    "title": "Potted Cactus",
+    "category": "nature",
+    "difficulty": "easy",
+    "description": "Draw a cozy round cactus sitting inside a small terracotta pot.",
+    "startingShapes": ["Trapezoid pot", "Oval dome", "Short dashes"],
+    "startingTip": "Add a thick collar rim around the pot top to anchor the whole drawing.",
+    "steps": [
+      "Draw a tapered trapezoid pot topped with a wider rounded collar rectangle.",
+      "Rise a plump oval cactus dome (plus one short side arm if desired).",
+      "Curve three or four vertical rib lines down the rounded body.",
+      "Scatter tiny pairs of short spine V-marks evenly along the ribs."
+    ],
+    "variation": "Crown the top of the cactus with one tiny pink flower."
+  },
+  {
+    "id": "sun-behind-a-cloud",
+    "title": "Sun Behind a Cloud",
+    "category": "nature",
+    "difficulty": "easy",
+    "description": "Layer puffy overlapping arcs in front of a bright rising circle sun.",
+    "startingShapes": ["Flat baseline", "Four puffy arcs", "Partial circle"],
+    "startingTip": "Draw the fluffy cloud completely first so the sun tucks cleanly behind it.",
+    "steps": [
+      "Sketch a flat bottom cloud line capped by three or four uneven rounded bumps.",
+      "Peek half a warm round sun circle up behind the cloud's upper right curve.",
+      "Radiate five to seven short rounded ray dashes around the visible sun rim.",
+      "Keep all inner overlaps clean by erasing hidden sun arcs."
+    ],
+    "variation": "Hang three soft teardrop raindrops evenly below the flat cloud."
+  },
+  {
+    "id": "fern-frond",
+    "title": "Fern Frond",
+    "category": "nature",
+    "difficulty": "easy",
+    "description": "Practice smooth size rhythm along an arching woodland fern stem.",
+    "startingShapes": ["Curved arc", "Paired leaves", "Tiny spiral"],
+    "startingTip": "Gradually shrink the paired leaves as they march toward the curled tip.",
+    "steps": [
+      "Draw a graceful sweeping spine curling gently at its top tip.",
+      "Place long slender leaf pairs along the lower third of the spine.",
+      "Steadily shorten and angle each pair as you climb upward.",
+      "End with tiny soft buds tucked right around the upper curl."
+    ],
+    "variation": "Sketch a second shorter fern curling off the opposite base side."
+  },
+  {
+    "id": "mountain-lake",
+    "title": "Mountain Lake",
+    "category": "nature",
+    "difficulty": "easy",
+    "description": "Build calm landscape depth using three stacked bands and simple water dashes.",
+    "startingShapes": ["Triangle peaks", "Horizontal line", "Short dashes"],
+    "startingTip": "Keep the water horizon crisp and horizontal so the peaks feel tall.",
+    "steps": [
+      "Sketch a straight horizontal lake line across the lower third.",
+      "Stack two or three overlapping soft triangle peaks rising behind it.",
+      "Add simple zigzag snow caps near the highest pointed tips.",
+      "Draw loose horizontal reflection dashes tapering shorter down the water."
+    ],
+    "variation": "Add two tiny triangle pine silhouettes tucked along one shoreline."
+  },
+  {
+    "id": "spiral-seashell",
+    "title": "Spiral Seashell",
+    "category": "nature",
+    "difficulty": "easy",
+    "description": "Draw a swirled conch or sea snail shell from shrinking overlapping loops.",
+    "startingShapes": ["Teardrop", "Stacked arcs", "Open lip"],
+    "startingTip": "Taper each curved shell segment noticeably smaller toward the point.",
+    "steps": [
+      "Sketch a plump rounded shell opening tilted sideways.",
+      "Stack three or four smaller tilted dome segments stepping toward a sharp tip.",
+      "Curve a flared smooth rim lip outlining the dark interior mouth.",
+      "Add subtle curved growth lines following the shell's round contour."
+    ],
+    "variation": "Set a tiny smooth pebble beside the pointed end."
+  },
+  {
+    "id": "sunflower-head",
+    "title": "Sunflower Head",
+    "category": "nature",
+    "difficulty": "medium",
+    "description": "Space layered sunny petals evenly around a textured seed disk.",
+    "startingShapes": ["Two nested circles", "Clock spokes", "Pointed petals"],
+    "startingTip": "Lightly mark an outer guide circle so every petal tip lines up cleanly.",
+    "steps": [
+      "Draw a plump center seed circle surrounded by a wide faint helper ring.",
+      "Arrange one full ring of pointed oval petals evenly around the disk.",
+      "Tuck a second partial row of petal tips peaking between the front gaps.",
+      "Fill the seed center with relaxed diagonal crosshatch diamonds."
+    ],
+    "variation": "Angle the head slightly on a sturdy stem with one heart-shaped leaf."
+  },
+  {
+    "id": "sprouting-seed",
+    "title": "Sprouting Seed",
+    "category": "nature",
+    "difficulty": "medium",
+    "description": "Show tiny growth from a split soil mound with curling fresh cotyledon leaves.",
+    "startingShapes": ["Soft mound", "Split oval", "Two rounded leaves"],
+    "startingTip": "Keep the two baby leaves asymmetric for a fresh natural silhouette.",
+    "steps": [
+      "Sketch a low rounded mound of soil with tiny dot pebbles.",
+      "Nestle a small split teardrop seed shell peeking right at the crest.",
+      "Extend a curved tender green stem lifting straight upward.",
+      "Open two soft rounded leaf pads fanning gently left and right."
+    ],
+    "variation": "Add a second tiny coiled root line peeking downward inside a cross-section view."
+  },
+  {
+    "id": "rolling-ocean-wave",
+    "title": "Rolling Ocean Wave",
+    "category": "nature",
+    "difficulty": "medium",
+    "description": "Sketch a curling wave crest breaking into looping white foam arcs.",
+    "startingShapes": ["C-curl", "Sweeping ramp", "Bubble arcs"],
+    "startingTip": "Follow one smooth spiral wave motion from back trough up over the lip.",
+    "steps": [
+      "Draw a rising sloped wave curve curling forward into a rounded hook.",
+      "Draw the underside hollow curve mirroring back down into flat water.",
+      "Break the top curling edge into irregular scalloped foam loops.",
+      "Add sweeping contour lines along the wave wall and a few spray dots."
+    ],
+    "variation": "Add a tiny distant crescent sun rising behind the calm horizon."
+  },
+  {
+    "id": "water-lily",
+    "title": "Water Lily",
+    "category": "nature",
+    "difficulty": "medium",
+    "description": "Layer open lotus petals in overlapping rings over a notched flat pad.",
+    "startingShapes": ["Flat oval pad", "Star petals", "Small center"],
+    "startingTip": "Squash the lily pad oval flat horizontally so it rests flat on water.",
+    "steps": [
+      "Draw a wide tilted ellipse with one clean V-notch sliced out.",
+      "Place a shallow cupped lotus bloom resting slightly above center.",
+      "Layer overlapping curved spoon-shaped petals stepping outward from the bud.",
+      "Sketch two delicate horizontal ripple rings circling the outer pad."
+    ],
+    "variation": "Add a tiny unopened pink bud peeking beside the full blossom."
+  },
+  {
+    "id": "dandelion-clock",
+    "title": "Dandelion Clock",
+    "category": "nature",
+    "difficulty": "medium",
+    "description": "Sketch a delicate seed head releasing a few tiny floating parachutes.",
+    "startingShapes": ["Faint circle", "Center button", "Star wisps"],
+    "startingTip": "Leave empty gaps along one edge where seeds have just drifted away.",
+    "steps": [
+      "Draw a slender slightly curved stem topped by a small round center knob.",
+      "Lightly guide a wide airy circle around the center.",
+      "Radiate thin spoke lines ending in tiny flared V-tufts evenly inside.",
+      "Lift three or four tiny loose parachute seeds floating diagonally away."
+    ],
+    "variation": "Add a soft sweeping dash line suggesting the breeze path."
+  },
+  {
+    "id": "pine-cone",
+    "title": "Pine Cone",
+    "category": "nature",
+    "difficulty": "medium",
+    "description": "Create layered woody overlapping scales staggered like soft roof tiles.",
+    "startingShapes": ["Egg silhouette", "Diagonal grid", "Scale arcs"],
+    "startingTip": "Start with a loose diagonal crisscross guide so scales spiral convincingly.",
+    "steps": [
+      "Sketch a rounded egg or plump teardrop narrowing slightly upward.",
+      "Draw light diagonal curves crossing left and right across the surface.",
+      "Trace rounded overlapping spoon-shaped scales sitting inside each diamond row.",
+      "Keep the base undersides softly shaded so each tip lifts outward."
+    ],
+    "variation": "Attach one short twig bearing a neat cluster of pine needles."
+  },
+  {
+    "id": "waterfall-over-rocks",
+    "title": "Waterfall Over Rocks",
+    "category": "nature",
+    "difficulty": "medium",
+    "description": "Contrast crisp falling vertical ribbon lines against soft rounded boulders.",
+    "startingShapes": ["Two ledges", "Vertical ribbon", "Cloud puff"],
+    "startingTip": "Use simple rounded boulder shapes on both sides to frame the white cascade.",
+    "steps": [
+      "Sketch two rounded cliff edges flanking a central gap.",
+      "Pour curved vertical parallel lines cleanly down over the lip edge.",
+      "Break the bottom impact into low puffy splash clouds and oval ripples.",
+      "Add short horizontal rock facet lines and tiny grass tufts above."
+    ],
+    "variation": "Add a faint tiny rainbow arc curving across the misty base."
+  },
+  {
+    "id": "twisted-oak",
+    "title": "Twisted Oak",
+    "category": "nature",
+    "difficulty": "hard",
+    "description": "Build a sturdy gnarled oak trunk flaring into roots and layered leaf canopies.",
+    "startingShapes": ["Tapering Y-trunk", "Root flares", "Cloud masses"],
+    "startingTip": "Draw the twisting branch skeleton completely before draping fluffy leaves on top.",
+    "steps": [
+      "Sketch a sturdy curving trunk flaring wide at grounded root toes.",
+      "Split upward into two or three thick gnarled Y-shaped main limbs.",
+      "Group overlapping cloud-like foliage clusters resting over each upper limb.",
+      "Break the outer leaf edges unevenly and add curving bark grooves down the trunk."
+    ],
+    "variation": "Carve one tiny dark round tree hollow nestled near the fork."
+  },
+  {
+    "id": "desert-arch",
+    "title": "Desert Arch",
+    "category": "nature",
+    "difficulty": "hard",
+    "description": "Practice rocky strata shading and low-angle open perspective under a stone bridge.",
+    "startingShapes": ["Thick rainbow", "Stepped cliffs", "Strata bands"],
+    "startingTip": "Frame the empty negative space underneath just as carefully as the rock.",
+    "steps": [
+      "Sketch a bold thick rock arch spanning asymmetrically across a desert floor.",
+      "Break the rounded outer silhouette into rugged blocky ledges and bevels.",
+      "Layer sweeping curved sedimentary strata lines wrapping over the arch.",
+      "Darken the inner underside vault cleanly to pop the bright sky window."
+    ],
+    "variation": "Place one tiny distant saguaro silhouette under the sunlit opening."
+  },
+  {
+    "id": "rose-in-bloom",
+    "title": "Rose in Bloom",
+    "category": "nature",
+    "difficulty": "hard",
+    "description": "Unwrap overlapping cupped petals outward from a tight spiral center bud.",
+    "startingShapes": ["Tight spiral", "Cupped arcs", "Pointed sepals"],
+    "startingTip": "Wrap each outer petal slightly wider and offset from the gap beneath it.",
+    "steps": [
+      "Sketch a neat tight egg spiral near the center for the closed bud.",
+      "Wrap three overlapping cupped heart-like petals snugly around the core.",
+      "Open a wider outer ring with gently curled top edges turning outward.",
+      "Drop pointed green sepal leaves beneath the base and add a curving thorny stem."
+    ],
+    "variation": "Keep one small round dewdrop resting near a curled outer petal rim."
+  },
+  {
+    "id": "round-daisy",
+    "title": "Round Daisy",
+    "category": "nature",
+    "difficulty": "easy",
+    "description": "Draw a classic cheerful daisy with evenly spaced rounded spoon petals.",
+    "startingShapes": ["Center circle", "Outer ring", "Oval petals"],
+    "startingTip": "Place four compass-point petals first, then fill evenly between them.",
+    "steps": [
+      "Draw a small button circle inside a larger faint outer circle.",
+      "Sketch petals at north, south, east, and west for even balance.",
+      "Fill in two matching petals cleanly inside every open quarter.",
+      "Add a slim curved stem and one notched leaf curving downward."
+    ],
+    "variation": "Tilt one petal slightly folded forward toward the viewer."
+  },
+  {
+    "id": "fluffy-cumulus-cloud",
+    "title": "Fluffy Cloud",
+    "category": "nature",
+    "difficulty": "easy",
+    "description": "Build a breezy sky cloud by mixing large and small rounded bump arcs.",
+    "startingShapes": ["Flat baseline", "Uneven arcs", "Shadow dash"],
+    "startingTip": "Make one middle bump tallest so the cloud never feels boxy.",
+    "steps": [
+      "Draw a soft straight horizontal baseline across the bottom.",
+      "Stack one big tall central arc flanked by two smaller lower shoulder puffs.",
+      "Add tiny extra scallops along one side for playful irregularity.",
+      "Tuck one light curved shadow band along the bottom edge."
+    ],
+    "variation": "Sketch a smaller companion puff drifting off the right edge."
+  },
+  {
+    "id": "clover-trio",
+    "title": "Three-Leaf Clover",
+    "category": "nature",
+    "difficulty": "easy",
+    "description": "Arrange three soft heart-shaped leaves spinning smoothly around one center dot.",
+    "startingShapes": ["Three hearts", "Curved stem", "Tiny dewdot"],
+    "startingTip": "Point the narrow tip of every heart straight toward the center stem knot.",
+    "steps": [
+      "Place one tiny center dot slightly tilted upward.",
+      "Draw three rounded heart leaflets radiating evenly outward from that dot.",
+      "Add a slender center fold crease inside each leaflet.",
+      "Trail a graceful curved stem smoothly downward off-center."
+    ],
+    "variation": "Add a fourth lucky heart tucked right into the open corner."
+  },
+  {
+    "id": "smooth-pebble-stack",
+    "title": "River Stone Stack",
+    "category": "nature",
+    "difficulty": "easy",
+    "description": "Balance three or four flattened oval river stones in descending size.",
+    "startingShapes": ["Four flat ovals", "Vertical center", "Soft dots"],
+    "startingTip": "Keep each stone centered right over one light vertical plumb line.",
+    "steps": [
+      "Draw one faint vertical centerline rising from a calm ground line.",
+      "Stack the widest flattened oval pebble solidly at the base.",
+      "Place two or three progressively smaller tilted pebbles snugly atop each other.",
+      "Add soft shadow crescents under each contact seam and tiny speckles."
+    ],
+    "variation": "Set a tiny curled moss tuft peaking off the widest stone."
+  },
+  {
+    "id": "ginkgo-leaf",
+    "title": "Ginkgo Leaf",
+    "category": "nature",
+    "difficulty": "easy",
+    "description": "Sketch the graceful fan silhouette and crisp center notch of a ginkgo leaf.",
+    "startingShapes": ["Wedge fan", "Center notch", "Radiating veins"],
+    "startingTip": "Let the top edge ruffle softly while keeping the bottom V crisp.",
+    "steps": [
+      "Draw a wide open hand-fan triangle with straight lower sides.",
+      "Round the broad outer edge with a delicate gentle notch down the middle.",
+      "Radiate fine thin fan veins softly outward from the narrow base.",
+      "Finish with a slim curved stem trailing elegantly downward."
+    ],
+    "variation": "Pair two overlapping ginkgo leaves facing slightly opposite directions."
+  },
+  {
+    "id": "berry-sprig",
+    "title": "Berry Sprig",
+    "category": "nature",
+    "difficulty": "easy",
+    "description": "Cluster tiny round berries along a slender curving twig with pointed leaves.",
+    "startingShapes": ["Curved twig", "Clustered circles", "Oval leaves"],
+    "startingTip": "Overlap a couple berries behind each other so the cluster feels lush.",
+    "steps": [
+      "Draw a gentle curved central twig with two short side shoots.",
+      "Group five or six small round berries near each fork tip.",
+      "Add a tiny cross-mark dot opposite each berry's stem.",
+      "Balance the branch with three pointed oval leaves angled cleanly outward."
+    ],
+    "variation": "Add two bright tiny shine dots on the sunny upper-left side of each berry."
+  },
+  {
+    "id": "birch-bark-log",
+    "title": "Birch Bark Log",
+    "category": "nature",
+    "difficulty": "medium",
+    "description": "Practice cylindrical foreshortening with crisp horizontal paper-birch markings.",
+    "startingShapes": ["Tilted cylinder", "Spiral end rings", "Short dashes"],
+    "startingTip": "Wrap every bark stripe slightly curved around the cylinder, never straight.",
+    "steps": [
+      "Draw a tilted rectangular log tube with a shallow oval opening on one end.",
+      "Add two thin concentric growth rings inside the cut wooden face.",
+      "Scatter short uneven horizontal dark dash marks hugging the curved side.",
+      "Tuck one small stubby branch knot and two tiny sprouting leaves."
+    ],
+    "variation": "Shade the lower underside lightly with diagonal hatching lines."
+  },
+  {
+    "id": "lotus-pod",
+    "title": "Dried Lotus Pod",
+    "category": "nature",
+    "difficulty": "medium",
+    "description": "Explore organic ellipse openings grouped inside a flat-topped cone.",
+    "startingShapes": ["Wide funnel", "Flat oval top", "Seed ellipses"],
+    "startingTip": "Keep the seed holes flattened into matching ovals following the lid angle.",
+    "steps": [
+      "Sketch a flared trumpet funnel rising off a curved stem.",
+      "Cap the rim with a flat wide oval face.",
+      "Scatter six to eight small oval seed sockets evenly across the top.",
+      "Nestle tiny dark round seeds inside each opening and rib the outer cone softly."
+    ],
+    "variation": "Draw one small bent dried leaf curling behind the funnel neck."
+  },
+  {
+    "id": "bamboo-cluster",
+    "title": "Bamboo Stalks",
+    "category": "nature",
+    "difficulty": "medium",
+    "description": "Contrast crisp segmented straight joints against delicate overlapping lance leaves.",
+    "startingShapes": ["Tall tubes", "Joint rings", "Sharp leaves"],
+    "startingTip": "Angle two neighboring stalks slightly apart for natural motion.",
+    "steps": [
+      "Draw two or three slender tall vertical stalks slightly spaced apart.",
+      "Divide each stalk evenly with crisp slightly bulging joint collar rings.",
+      "Shoot slim paired twigs diagonally upward from two upper joints.",
+      "Hang clusters of long tapered pointed bamboo leaves overlapping lightly."
+    ],
+    "variation": "Fade one rear stalk lighter to create simple forest depth."
+  },
+  {
+    "id": "volcanic-island-ridge",
+    "title": "Island Ridge",
+    "category": "nature",
+    "difficulty": "hard",
+    "description": "Layer shoreline curves, sloped cliffs, and distant atmospheric hill bands.",
+    "startingShapes": ["Nested hills", "Shore arc", "Water lines"],
+    "startingTip": "Keep closer ridges bolder and detail distant silhouettes very simply.",
+    "steps": [
+      "Sketch a calm horizon line splitting the lower sea from the upper sky.",
+      "Build a bold sloped foreground ridge sloping down toward a soft beach curve.",
+      "Layer a taller softer peak rising cleanly behind the closer slope.",
+      "Add crisp shoreline foam edges and widely spaced horizontal sea ripples."
+    ],
+    "variation": "Drift one long wispy ribbon cloud slicing calmly across the upper peak."
+  },
+  {
+    "id": "layered-canyon-wall",
+    "title": "Canyon Wall Study",
+    "category": "nature",
+    "difficulty": "hard",
+    "description": "Practice stepped rock depth and bold contour shading along layered cliffs.",
+    "startingShapes": ["Stepped ledges", "Wavy strata", "Shadow walls"],
+    "startingTip": "Group shadow shapes solidly on all faces pointing away from one light corner.",
+    "steps": [
+      "Draw two framing cliff walls stepping inward toward a winding canyon path.",
+      "Trace undulating horizontal rock strata matching elevation across ledges.",
+      "Hatch vertical crevices sharply down the shaded rock faces.",
+      "Keep sunlit upper horizontal rim shelves bright clean white paper."
+    ],
+    "variation": "Add a tiny meandering ribbon creek curving along the canyon floor."
+  }
+]

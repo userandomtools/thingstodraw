@@ -1,0 +1,482 @@
+[
+  {
+    "id": "watermelon-wedge",
+    "title": "Watermelon Wedge",
+    "category": "food",
+    "difficulty": "easy",
+    "description": "Draw a crisp juicy watermelon slice with curved rind stripes and teardrop seeds.",
+    "startingShapes": ["Wide crescent", "Curved triangle", "Seed drops"],
+    "startingTip": "Keep the bright rind arc evenly curved like a wide smile.",
+    "steps": [
+      "Draw a tilted curved triangle pointing slightly upward.",
+      "Double the bottom edge with two parallel arcs for the pale pith and green rind.",
+      "Scatter five to seven small teardrop seeds loosely inside the pink wedge.",
+      "Add short diagonal shine marks along the top juicy edge."
+    ],
+    "variation": "Take one scalloped bite out of the upper corner tip."
+  },
+  {
+    "id": "glazed-doughnut",
+    "title": "Glazed Doughnut",
+    "category": "food",
+    "difficulty": "easy",
+    "description": "Sketch a plump tilted ring doughnut dripping with wavy icing and sprinkles.",
+    "startingShapes": ["Two nested ovals", "Wavy drip line", "Tiny dashes"],
+    "startingTip": "Curve the inner hole slightly upward so the doughnut feels thick and puffy.",
+    "steps": [
+      "Draw a wide tilted oval with a smaller oval tucked slightly off-center inside.",
+      "Trace a thick lower cake rim curving underneath the ring.",
+      "Loop a playful wavy icing edge around the outer rim and center hole.",
+      "Sprinkle short angled candy dashes unevenly across the smooth glaze."
+    ],
+    "variation": "Draw a stacked pair of mini doughnuts leaning slightly together."
+  },
+  {
+    "id": "whole-pear",
+    "title": "Whole Pear",
+    "category": "food",
+    "difficulty": "easy",
+    "description": "Join one small circle over one wider base oval to build a ripe pear.",
+    "startingShapes": ["Small circle", "Wide circle", "Curved stem"],
+    "startingTip": "Erase the seam between the two circles cleanly so the outline flows smoothly.",
+    "steps": [
+      "Sketch a smaller circle sitting directly atop a larger rounded base circle.",
+      "Connect both edges smoothly with gentle pinched waist curves.",
+      "Erase the inner overlapping arcs leaving one plump pear silhouette.",
+      "Add a short tilted brown stem, one rounded leaf, and tiny freckle dots."
+    ],
+    "variation": "Draw a tiny sliced pear wedge resting in front of the whole fruit."
+  },
+  {
+    "id": "fried-egg",
+    "title": "Fried Egg",
+    "category": "food",
+    "difficulty": "easy",
+    "description": "Draw a sunny-side-up egg using one wobbly organic blob and a plump circle yolk.",
+    "startingShapes": ["Wavy blob", "Off-center circle", "Tiny pepper dots"],
+    "startingTip": "Make the egg white wavy and uneven instead of a stiff perfect oval.",
+    "steps": [
+      "Sketch a loose flat puddle-like contour with gentle soft lobes.",
+      "Place a smooth plump circle yolk slightly off-center.",
+      "Add one curved highlight bean near the upper left of the sunny yolk.",
+      "Sprinkle a few tiny uneven specks around the white for simple pepper."
+    ],
+    "variation": "Give the sunny yolk two tiny curved sleeping eyes and a grin."
+  },
+  {
+    "id": "striped-popsicle",
+    "title": "Striped Popsicle",
+    "category": "food",
+    "difficulty": "easy",
+    "description": "Sketch a cool rounded-top popsicle divided into bright horizontal bands.",
+    "startingShapes": ["Arch rectangle", "Rounded stick", "Stripe bands"],
+    "startingTip": "Tilt the popsicle slightly diagonally for a playful sketchbook feel.",
+    "steps": [
+      "Draw a tilted rounded-arch rectangle slightly narrower near the base.",
+      "Extend a smooth narrow tongue-shaped wooden stick from the bottom center.",
+      "Divide the ice bar cleanly with two gentle curved horizontal stripe seams.",
+      "Add two thin vertical groove indentations and a tiny drip dot."
+    ],
+    "variation": "Take one rounded bite corner off the upper right edge."
+  },
+  {
+    "id": "pizza-slice",
+    "title": "Pizza Slice",
+    "category": "food",
+    "difficulty": "easy",
+    "description": "Draw a warm triangle slice with puffy rolled crust and wavy melted cheese.",
+    "startingShapes": ["Long triangle", "Rolled sausage crust", "Small circles"],
+    "startingTip": "Let the cheese edge wobble gently beyond the triangle lines.",
+    "steps": [
+      "Sketch a long pointed wedge tilted diagonally across the page.",
+      "Roll a plump thick puffy crust cylinder along the wide top edge.",
+      "Draw a thin slightly wavy layer of melted cheese pulling down to the tip.",
+      "Add three or four round pepperoni slices and one tiny stretching cheese drip."
+    ],
+    "variation": "Swap pepperoni for curved mushroom caps or tiny basil leaves."
+  },
+  {
+    "id": "toast-with-jam",
+    "title": "Toast with Jam",
+    "category": "food",
+    "difficulty": "easy",
+    "description": "Sketch an arched slice of bread coated in wavy glossy jam.",
+    "startingShapes": ["Mushroom arch", "Inner wavy blob", "Double rim"],
+    "startingTip": "Give the bread slice a gentle side thickness edge so it feels fluffy.",
+    "steps": [
+      "Draw a soft slightly flared square capped by a wide puffy arched top.",
+      "Double one side and the bottom edge slightly to show bread thickness.",
+      "Sketch an uneven rounded puddle of glossy jam hugging the center.",
+      "Add two curved shine streaks and three tiny crumb dots beside the slice."
+    ],
+    "variation": "Replace the jam with a tilted melted butter square pat."
+  },
+  {
+    "id": "bubble-tea",
+    "title": "Bubble Tea",
+    "category": "food",
+    "difficulty": "easy",
+    "description": "Draw a clear boba cup stacked with chewy pearls and a wide tilted straw.",
+    "startingShapes": ["Tapered cup", "Dome lid", "Clustered dots"],
+    "startingTip": "Stack the round tapioca pearls snugly along the curved bottom rim.",
+    "steps": [
+      "Sketch a slightly tapered vertical cup with curved top and bottom ovals.",
+      "Cap the cup with a smooth rounded dome lid (or flat foil seal).",
+      "Poke a chunky wide diagonal straw poking down into the cup center.",
+      "Fill the bottom curve with overlapping round pearls and add a wavy milk line."
+    ],
+    "variation": "Add tiny floating ice cubes near the upper drink line."
+  },
+  {
+    "id": "croissant",
+    "title": "Croissant",
+    "category": "food",
+    "difficulty": "easy",
+    "description": "Layer overlapping pastry crescents shrinking smoothly toward curved tips.",
+    "startingShapes": ["Crescent arc", "Three overlapping bands", "Tip cones"],
+    "startingTip": "Start with the biggest plump center roll first and build outward.",
+    "steps": [
+      "Sketch a plump rounded diamond-oval resting at the top center arc.",
+      "Wrap two slightly smaller curved layered bands flanking both sides.",
+      "Taper two final tiny curved horn points curling gently inward.",
+      "Add soft contour lines hinting at crisp flaky pastry layers."
+    ],
+    "variation": "Dust the top roll loosely with tiny powdered-sugar dots."
+  },
+  {
+    "id": "sushi-roll",
+    "title": "Sushi Roll",
+    "category": "food",
+    "difficulty": "medium",
+    "description": "Practice tilted cylinder depth showing rice texture and colorful fillings.",
+    "startingShapes": ["Tilted oval", "Short cylinder", "Inner filling shapes"],
+    "startingTip": "Keep the bottom outer arc matching the curve of the front oval top.",
+    "steps": [
+      "Draw a tilted plump oval divided into outer seaweed rim and rice ring.",
+      "Drop two short straight vertical sides down to a matching curved bottom rim.",
+      "Tuck simple rounded square and wedge shapes inside for salmon, cucumber, and avocado.",
+      "Hint at sticky rice using tiny scattered soft pebble bumps rather than every grain."
+    ],
+    "variation": "Pair two angled maki pieces beside one small leaf of pickled ginger."
+  },
+  {
+    "id": "twin-cherries",
+    "title": "Twin Cherries",
+    "category": "food",
+    "difficulty": "medium",
+    "description": "Join two glossy round cherries with graceful curved stems and one leaf.",
+    "startingShapes": ["Two circles", "Two J-curves", "Oval leaf"],
+    "startingTip": "Overlap one cherry slightly behind the other for simple depth.",
+    "steps": [
+      "Draw two plump slightly dimpled round cherries nestled snugly together.",
+      "Arch two slender curved stems rising cleanly from each dimple to one knot.",
+      "Add one tilted glossy oval leaf fanning off the stem knot.",
+      "Leave crisp curved white highlight beans on both sunny upper sides."
+    ],
+    "variation": "Add a tiny curled bow tied right around the joined upper stems."
+  },
+  {
+    "id": "stack-of-pancakes",
+    "title": "Stack of Pancakes",
+    "category": "food",
+    "difficulty": "medium",
+    "description": "Stack three slightly offset thick ovals topped with melting butter and syrup drips.",
+    "startingShapes": ["Three flat ovals", "Plate oval", "Square butter"],
+    "startingTip": "Nudge each stacked pancake slightly off-center so the pile feels homemade.",
+    "steps": [
+      "Sketch a wide shallow plate ellipse to anchor the base.",
+      "Stack three thick pancake disks slightly shifted left and right.",
+      "Set a tilted rounded butter square resting softly atop the highest disk.",
+      "Pour curvy syrup ribbons dripping uneven lengths down the front stack edges."
+    ],
+    "variation": "Drop two tiny round blueberries onto the outer plate rim."
+  },
+  {
+    "id": "open-avocado",
+    "title": "Open Avocado",
+    "category": "food",
+    "difficulty": "medium",
+    "description": "Show soft cut thickness around a plump glossy round avocado pit.",
+    "startingShapes": ["Pear outline", "Double rim", "Round pit"],
+    "startingTip": "Show the dark outer skin peeking slightly along one side for 3D depth.",
+    "steps": [
+      "Draw a tilted soft pear silhouette with a slightly flattened inner face.",
+      "Double one lower outer edge to reveal the dark bumpy outer skin shell.",
+      "Place a plump glossy round pit nestled cleanly inside the wide base.",
+      "Add one curved highlight streak on the pit and light flesh contour marks."
+    ],
+    "variation": "Draw a tiny smiling face on the round center pit."
+  },
+  {
+    "id": "taco-with-lettuce",
+    "title": "Taco with Lettuce",
+    "category": "food",
+    "difficulty": "medium",
+    "description": "Tuck ruffled lettuce, diced tomatoes, and grated cheese inside a folded shell.",
+    "startingShapes": ["Half circle", "3D rear rim", "Wavy ribbon"],
+    "startingTip": "Draw the near folded semicircle completely before adding fillings behind it.",
+    "steps": [
+      "Draw a sturdy upright half-circle shell tilted slightly in three-quarter view.",
+      "Curve a narrow back-shell arc rising slightly behind the upper rim.",
+      "Pack uneven ruffled wavy lettuce ribbons bursting along the open seam.",
+      "Tuck small rounded squares for tomato, curved shreds for cheese, and shell dots."
+    ],
+    "variation": "Set a tiny curved lime wedge resting beside the folded front shell."
+  },
+  {
+    "id": "bowl-of-noodles",
+    "title": "Bowl of Noodles",
+    "category": "food",
+    "difficulty": "medium",
+    "description": "Draw a cozy ramen bowl with curvy noodle ribbons and leaning chopsticks.",
+    "startingShapes": ["Wide bowl", "Top oval", "Two straight sticks"],
+    "startingTip": "Draw the chopsticks crossing the bowl rim cleanly before sketching noodles underneath.",
+    "steps": [
+      "Sketch a rounded bowl base sitting on a shallow circular foot ring.",
+      "Draw a tilted top rim oval filled halfway with wavy looping noodle arcs.",
+      "Place a half-oval boiled egg, small round fish cake, and green onion rings.",
+      "Lay two slim tapering chopsticks resting diagonally across one bowl rim."
+    ],
+    "variation": "Curl two delicate steam ribbons twisting upward above the hot broth."
+  },
+  {
+    "id": "layered-sandwich",
+    "title": "Layered Sandwich",
+    "category": "food",
+    "difficulty": "medium",
+    "description": "Stack triangular cut bread planes framing crisp lettuce, tomato, and cheese.",
+    "startingShapes": ["Two triangles", "Wavy ribbon", "Flat slabs"],
+    "startingTip": "Keep every filling layer angled parallel to the bottom crust plane.",
+    "steps": [
+      "Draw a plump angled right triangle for the cut front face of the sandwich.",
+      "Extend parallel receding edges backward to form a solid 3D prism wedge.",
+      "Split the visible cut sides into two bread slices sandwiching cheese, tomato, and wavy lettuce.",
+      "Add subtle crumb texture speckles only along the toasted crust edges."
+    ],
+    "variation": "Skewer a tiny olive onto a toothpick rising straight out the top."
+  },
+  {
+    "id": "glass-of-lemonade",
+    "title": "Glass of Lemonade",
+    "category": "food",
+    "difficulty": "hard",
+    "description": "Practice clear glass transparency, submerged ice cube distortion, and citrus wheels.",
+    "startingShapes": ["Tapered cylinder", "Tilted cubes", "Lemon circle"],
+    "startingTip": "Keep the liquid surface ellipse curved slightly flatter than the top rim.",
+    "steps": [
+      "Sketch a tall slightly tapering clear glass with crisp rim and thick solid base.",
+      "Add an inner liquid ellipse partway down plus floating skewed rounded ice cubes.",
+      "Slice a plump circular lemon wheel tucked half-submerged along the back wall.",
+      "Poke a striped diagonal straw shifting slightly where it enters the liquid."
+    ],
+    "variation": "Sprinkle tiny condensation droplets clinging to the cool outer glass."
+  },
+  {
+    "id": "braided-loaf",
+    "title": "Braided Loaf",
+    "category": "food",
+    "difficulty": "hard",
+    "description": "Weave three rounded dough strands naturally across an angled golden loaf.",
+    "startingShapes": ["Tapered oval", "S-twist guides", "Overlapping lobes"],
+    "startingTip": "Sketch a soft diagonal figure-eight guide down the center before drawing puffs.",
+    "steps": [
+      "Block a gently tapering loaf silhouette angled in three-quarter view.",
+      "Divide the body into interlocking angled teardrop dough loops alternating left and right.",
+      "Round every overlapping fold deeply so each strand appears tucked underneath.",
+      "Add warm golden shading inside crevices and scatter tiny oval sesame seeds."
+    ],
+    "variation": "Add two light steam lines rising off a freshly baked golden crust."
+  },
+  {
+    "id": "fruit-market-basket",
+    "title": "Fruit Market Basket",
+    "category": "food",
+    "difficulty": "hard",
+    "description": "Master overlapping spherical fruit depth inside an angled woven wicker basket.",
+    "startingShapes": ["Woven bowl", "Arched handle", "Grouped circles"],
+    "startingTip": "Place the frontmost fruit first, then tuck rear fruits slightly higher behind them.",
+    "steps": [
+      "Draw a tapered three-quarter wicker basket topped with a braided rope rim.",
+      "Sweep a thick curved braided handle arcing cleanly above the opening.",
+      "Arrange an apple, pear, plump bunch of grapes, and orange peaking above the rim.",
+      "Suggest weave texture with clean staggered horizontal-vertical bands, not dense grids."
+    ],
+    "variation": "Drape a small corner of checkered cloth peeking out one basket side."
+  },
+  {
+    "id": "cupcake-swirl",
+    "title": "Frosted Cupcake",
+    "category": "food",
+    "difficulty": "easy",
+    "description": "Stack soft swooping frosting swirls atop a pleated paper wrapper.",
+    "startingShapes": ["Trapezoid cup", "Three stacked loops", "Top cherry"],
+    "startingTip": "Keep each frosting swirl loop noticeably smaller than the layer below it.",
+    "steps": [
+      "Draw a short wide trapezoid wrapper divided with soft vertical pleat lines.",
+      "Stack three puffy sweeping soft-serve frosting swirls rising to a playful curl.",
+      "Crown the very top tip with one plump round cherry and short curved stem.",
+      "Scatter three or four tiny sprinkles across the rounded frosting curves."
+    ],
+    "variation": "Swap the cherry for a tiny chocolate heart or wafer straw."
+  },
+  {
+    "id": "ice-cream-cone",
+    "title": "Ice Cream Cone",
+    "category": "food",
+    "difficulty": "easy",
+    "description": "Draw a crisp waffle cone holding one plump scalloped ice cream scoop.",
+    "startingShapes": ["Inverted triangle", "Round dome", "Criss-cross grid"],
+    "startingTip": "Make the scoop slightly wider than the cone rim so it overhangs generously.",
+    "steps": [
+      "Draw a slightly tilted tall triangle narrowing cleanly to a rounded tip.",
+      "Crown the open top with a big puffy circle scoop with a wavy ruffled bottom rim.",
+      "Add crisp light diagonal waffle lines crisscrossing across the cone.",
+      "Finish with one tiny curved drip rolling playfully down the cone lip."
+    ],
+    "variation": "Stack a smaller second flavor scoop tilted slightly to one side."
+  },
+  {
+    "id": "slice-of-cheese",
+    "title": "Swiss Cheese Wedge",
+    "category": "food",
+    "difficulty": "easy",
+    "description": "Turn a simple 3D triangular wedge into a classic Swiss cheese block.",
+    "startingShapes": ["Triangle prism", "Nested ovals", "Half-rim circles"],
+    "startingTip": "Slice a couple holes right into the outer edges for crisp character.",
+    "steps": [
+      "Sketch a chunky tilted right triangle with a receding flat side wall.",
+      "Place three or four varied oval holes scattered across both visible faces.",
+      "Add thin curved inner thickness rims inside the largest holes.",
+      "Break one straight outer edge with a tiny rounded semicircle bite hole."
+    ],
+    "variation": "Add three small crumbs resting near the sharp corner point."
+  },
+  {
+    "id": "steaming-coffee-cup",
+    "title": "Espresso Cup",
+    "category": "food",
+    "difficulty": "easy",
+    "description": "Draw a petite espresso cup and spoon with two loose curling steam swirls.",
+    "startingShapes": ["Short cylinder", "Small saucer", "Curved spoon"],
+    "startingTip": "Keep the saucer oval slightly tilted matching the rim oval curve.",
+    "steps": [
+      "Draw a stout rounded cup seated centrally on a wide shallow saucer oval.",
+      "Add a dainty looped handle curving crisply off the right side.",
+      "Rest a tiny slender oval teaspoon tucked along the front saucer curve.",
+      "Float two loose delicate S-curve steam wisps rising softly upward."
+    ],
+    "variation": "Draw a tiny foam heart right inside the dark top coffee oval."
+  },
+  {
+    "id": "round-apple",
+    "title": "Crisp Apple",
+    "category": "food",
+    "difficulty": "easy",
+    "description": "Draw a slightly asymmetric juicy apple with one curved leaf and shine mark.",
+    "startingShapes": ["Soft heart-circle", "Dimpled top", "Oval leaf"],
+    "startingTip": "Make the two shoulders slightly uneven so the fruit feels fresh and real.",
+    "steps": [
+      "Draw a plump rounded shape gently dimpled at both top and bottom centers.",
+      "Tuck a tiny curved frown arc at the top dip where the stem emerges.",
+      "Curve a short sturdy brown stem flanked by one pointed tilted leaf.",
+      "Leave a crisp vertical white bean shine along the sunny upper-left cheek."
+    ],
+    "variation": "Draw a tiny peeled ribbon strip curling right around its base."
+  },
+  {
+    "id": "pretzel-twist",
+    "title": "Soft Pretzel",
+    "category": "food",
+    "difficulty": "medium",
+    "description": "Master clean ribbon overlap with a chunky golden baked pretzel knot.",
+    "startingShapes": ["Heart loop", "Crossed arms", "Salt squares"],
+    "startingTip": "Trace the single continuous loop loosely with a light guide line first.",
+    "steps": [
+      "Sketch a wide rounded upside-down heart outline.",
+      "Loop the two lower curved arms crossing neatly over one another in the center.",
+      "Thicken the entire knotted tube evenly while erasing hidden back overlaps.",
+      "Dot tiny irregular white cube salt crystals sparingly across the brown top."
+    ],
+    "variation": "Set a small round dipping mustard bowl tucked nearby."
+  },
+  {
+    "id": "strawberry-shortcake",
+    "title": "Cake Slice",
+    "category": "food",
+    "difficulty": "medium",
+    "description": "Show layered cream sponge planes in a neat triangular slice of cake.",
+    "startingShapes": ["Tall triangle wedge", "Horizontal stripes", "Berry dome"],
+    "startingTip": "Keep all sponge and frosting stripe lines strictly parallel to the bottom plate.",
+    "steps": [
+      "Draw a solid angled triangle slice showing both flat cut sides and rounded back frosting.",
+      "Divide the side face cleanly into alternating fluffy sponge and cream filling bands.",
+      "Pipe one puffy rosette swirl atop the broad frosting roof.",
+      "Crown the rosette with half a strawberry showing tiny curved seeds."
+    ],
+    "variation": "Add a neat tiny dessert fork resting parallel beside the front plate rim."
+  },
+  {
+    "id": "bento-box",
+    "title": "Simple Bento Box",
+    "category": "food",
+    "difficulty": "medium",
+    "description": "Practice angled rectangular compartments packed with simple tidy shapes.",
+    "startingShapes": ["Angled shallow box", "Inner divider", "Onigiri triangle"],
+    "startingTip": "Sketch the outer divided lunch tray cleanly before tucking food inside.",
+    "steps": [
+      "Draw a rounded rectangular tray tilted slightly in three-quarter view.",
+      "Split the interior cleanly with one straight center divider and one small side cup.",
+      "Place two plump rounded rice triangles wrapped with tiny nori bands on one side.",
+      "Fill the opposite compartment with two broccoli puffs, rolled egg, and cherry tomato."
+    ],
+    "variation": "Add a tiny happy dot-eye face stamped onto one plump rice ball."
+  },
+  {
+    "id": "honey-jar-dipper",
+    "title": "Honey Jar & Dipper",
+    "category": "food",
+    "difficulty": "medium",
+    "description": "Combine curved jar glass, a cloth-tied lid, and a grooved wooden honey dipper.",
+    "startingShapes": ["Plump jar", "Fabric cap", "Ribbed oval"],
+    "startingTip": "Let one plump thick golden drip stretch slowly off the wooden grooves.",
+    "steps": [
+      "Draw a chunky rounded hexagonal or plump jar topped with a wavy cloth cap.",
+      "Tie a small looped twine bow snugly around the jar's narrow neck.",
+      "Angle a slender wooden stick ending in a plump horizontally grooved barrel head.",
+      "Drizzle one thick smooth golden drop stretching down cleanly from the tip."
+    ],
+    "variation": "Draw a tiny buzzing bee hovering cheerfully beside the wooden dipper."
+  },
+  {
+    "id": "teatime-tray",
+    "title": "Teatime Tray",
+    "category": "food",
+    "difficulty": "hard",
+    "description": "Arrange a tilted serving tray holding a teapot, cup, and small plate of biscuits.",
+    "startingShapes": ["Large tilted oval", "Teapot", "Two small disks"],
+    "startingTip": "Align every cup base oval to match the exact flattening angle of the tray.",
+    "steps": [
+      "Sketch a wide shallow rectangular or oval tray with raised side handles.",
+      "Place a plump ceramic teapot near the rear-left corner.",
+      "Tuck a small saucer cup slightly forward right and a cookie plate near front left.",
+      "Unify all three pieces with soft cast shadows stretching toward the same side."
+    ],
+    "variation": "Add one neatly folded linen napkin peeking underneath the biscuit plate."
+  },
+  {
+    "id": "farmers-bread-board",
+    "title": "Bread & Knife Board",
+    "category": "food",
+    "difficulty": "hard",
+    "description": "Practice angled wood plane foreshortening, sliced bread depth, and clean cast shadows.",
+    "startingShapes": ["Slanted board", "Sliced loaf", "Diagonal knife"],
+    "startingTip": "Align every cut bread slice leaning softly parallel along the same cutting edge.",
+    "steps": [
+      "Draw a thick angled wooden cutting board with a rounded handle cutout.",
+      "Set a crusty scored sourdough loaf cut halfway across into two leaning slices.",
+      "Angle a slender serrated bread knife resting cleanly across the front wood corner.",
+      "Add subtle crumb specks, soft wood grain lines, and grounded slice shadows."
+    ],
+    "variation": "Add a tiny curled smear bowl of butter tucked behind the loaf."
+  }
+]

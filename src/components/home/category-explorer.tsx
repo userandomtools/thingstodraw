@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, X } from "lucide-react";
 import { useDrawingDialog } from "@/components/drawings/drawing-dialog-provider";
+import { CategoryIdeasList } from "@/components/drawings/category-ideas-list";
 import { DrawingGrid } from "@/components/drawings/drawing-grid";
 import { SaveDrawingButton } from "@/components/drawings/save-drawing-button";
 import { Button } from "@/components/ui/button";
@@ -12,12 +13,15 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { trackEvent } from "@/lib/analytics";
 import { scrollElementToResults } from "@/lib/scroll";
 import { dedupeById, SUBJECT_PAGE_SIZE } from "@/lib/homepage-shelves";
+import type { SketchIdea } from "@/schemas/sketch-idea.schema";
 import type { Category, CategoryId, PublicDrawingCard } from "@/types/content";
 import { CategoryCard } from "./category-card";
 
 export interface CategoryExplorerProps {
   categories: readonly Category[];
   drawings: readonly PublicDrawingCard[];
+  /** Optional map of categoryId -> text-guided step-by-step sketch ideas. */
+  ideasByCategory?: Readonly<Record<string, readonly SketchIdea[]>>;
   /** Optional map of categoryId -> approved subject hub route when ready. */
   categoryRoutes?: Readonly<Record<string, string>>;
   /** Hide categories that currently have zero eligible drawings (partial releases). */
@@ -27,11 +31,13 @@ export interface CategoryExplorerProps {
 /**
  * Illustrated category explorer directly beneath the hero. Selecting a subject
  * expands up to 12 distinct matching drawings inline with Show more paging
- * in groups of 12, full-scope counts, and focus restoration on close.
+ * in groups of 12, full-scope counts, guided step-by-step ideas, and focus
+ * restoration on close.
  */
 export function CategoryExplorer({
   categories,
   drawings,
+  ideasByCategory = {},
   categoryRoutes = {},
   hideEmptyCategories = true,
 }: CategoryExplorerProps) {
@@ -93,6 +99,11 @@ export function CategoryExplorer({
   const selectedCategory = selectedCategoryId
     ? visibleCategories.find((c) => c.id === selectedCategoryId) ?? null
     : null;
+
+  const selectedIdeas = useMemo(
+    () => (selectedCategoryId ? ideasByCategory[selectedCategoryId] ?? [] : []),
+    [ideasByCategory, selectedCategoryId],
+  );
 
   const matchingDrawings = useMemo(
     () =>
@@ -177,7 +188,12 @@ export function CategoryExplorer({
                       firstByCategory.get(category.id) ??
                       null
                     }
-                    count={countsByCategory[category.id] ?? 0}
+                    count={
+                      (countsByCategory[category.id] ?? 0) +
+                      (ideasByCategory[category.id]?.length ?? 0)
+                    }
+                    illustratedCount={countsByCategory[category.id] ?? 0}
+                    guidedCount={ideasByCategory[category.id]?.length ?? 0}
                     selected={selectedCategoryId === category.id}
                     onSelect={handleToggleCategory}
                     buttonRef={(node) => {
@@ -211,10 +227,13 @@ export function CategoryExplorer({
                 </h3>
                 <p className="text-sm font-medium text-ink-secondary">
                   {matchingDrawings.length}{" "}
-                  {matchingDrawings.length === 1 ? "drawing" : "drawings"} to
-                  explore
+                  {matchingDrawings.length === 1
+                    ? "illustrated drawing"
+                    : "illustrated drawings"}
+                  {selectedIdeas.length > 0 &&
+                    ` · ${selectedIdeas.length} guided step-by-step ideas`}
                   {remainingCount > 0 &&
-                    ` · Showing ${displayedDrawings.length}`}
+                    ` · Showing ${displayedDrawings.length} drawn`}
                 </p>
               </div>
 
@@ -278,6 +297,14 @@ export function CategoryExplorer({
               <p className="text-sm text-ink-secondary">
                 No approved drawings are available in this category yet.
               </p>
+            )}
+
+            {selectedIdeas.length > 0 && (
+              <CategoryIdeasList
+                key={selectedCategory.id}
+                categoryName={selectedCategory.name}
+                ideas={selectedIdeas}
+              />
             )}
           </div>
         )}

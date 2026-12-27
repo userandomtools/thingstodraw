@@ -7,6 +7,8 @@ export interface CategoryCardProps {
   category: Category;
   thumbnail: PublicDrawingCard | null;
   count: number;
+  illustratedCount?: number;
+  guidedCount?: number;
   selected?: boolean;
   onSelect: (categoryId: Category["id"]) => void;
   buttonRef?: Ref<HTMLButtonElement>;
@@ -29,10 +31,18 @@ export function CategoryCard({
   category,
   thumbnail,
   count,
+  illustratedCount,
+  guidedCount,
   selected = false,
   onSelect,
   buttonRef,
 }: CategoryCardProps) {
+  const showBreakdown =
+    typeof illustratedCount === "number" &&
+    typeof guidedCount === "number" &&
+    illustratedCount > 0 &&
+    guidedCount > 0;
+
   return (
     <button
       ref={buttonRef}
@@ -69,9 +79,18 @@ export function CategoryCard({
         <span className="font-display text-sm leading-5 font-extrabold text-ink sm:text-[15px]">
           {category.name}
         </span>
-        <span className="text-xs leading-4 font-semibold text-ink-secondary">
+        <span className="text-xs leading-4 font-bold text-ink-secondary">
           {count} {count === 1 ? "idea" : "ideas"}
         </span>
+        {showBreakdown && (
+          <span className="flex flex-wrap items-center justify-center gap-x-1 text-[11px] leading-3.5 font-medium text-ink-secondary/90">
+            <span className="whitespace-nowrap">{illustratedCount} drawn</span>
+            <span aria-hidden="true" className="hidden min-[440px]:inline sm:inline">
+              ·
+            </span>
+            <span className="whitespace-nowrap">{guidedCount} guided</span>
+          </span>
+        )}
       </div>
     </button>
   );

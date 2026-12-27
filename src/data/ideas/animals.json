@@ -1,0 +1,482 @@
+[
+  {
+    "id": "loaf-rabbit",
+    "title": "Loaf Rabbit",
+    "category": "animals",
+    "difficulty": "easy",
+    "description": "Draw a cozy rabbit tucked into a round bread-loaf pose with folded ears.",
+    "startingShapes": ["Wide oval", "Small circle", "Two leaf shapes"],
+    "startingTip": "Start with one low wide oval so the bunny sits solidly on the page.",
+    "steps": [
+      "Sketch a horizontal egg shape slightly wider at the back.",
+      "Overlap a smaller rounded head on the front-left side.",
+      "Add two long teardrop ears drooping gently back along the head.",
+      "Finish with closed curved eyes, a tiny dot nose, and a fluffy circle tail."
+    ],
+    "variation": "Tuck two stubby paws under its chin and add soft blush circles."
+  },
+  {
+    "id": "sideways-crab",
+    "title": "Sideways Crab",
+    "category": "animals",
+    "difficulty": "easy",
+    "description": "Sketch a cheerful beach crab waving two plump pincers.",
+    "startingShapes": ["Flattened oval", "Two crescents", "Six short arcs"],
+    "startingTip": "Make the shell oval much wider than it is tall.",
+    "steps": [
+      "Draw a wide smooth oval for the shell body.",
+      "Add two short stalks on top with small round dot eyes.",
+      "Sketch two curved arms ending in thick C-shaped pincers.",
+      "Attach three curved legs along each lower edge of the shell."
+    ],
+    "variation": "Draw a tiny spiral shell or starfish resting beside one claw."
+  },
+  {
+    "id": "penguin-chick",
+    "title": "Penguin Chick",
+    "category": "animals",
+    "difficulty": "easy",
+    "description": "Build a plump baby penguin from two stacked rounded shapes.",
+    "startingShapes": ["Egg shape", "Heart belly", "Small triangle"],
+    "startingTip": "Keep the bottom wider than the top so the penguin feels balanced.",
+    "steps": [
+      "Draw a soft upright pear or egg silhouette for the body.",
+      "Sketch a scalloped heart-shaped belly curve inside the front.",
+      "Add a tiny triangle beak between two round dot eyes.",
+      "Finish with two short flippers at the sides and flat oval feet below."
+    ],
+    "variation": "Wrap a short striped scarf around the penguin's neck."
+  },
+  {
+    "id": "curled-fox",
+    "title": "Curled Fox",
+    "category": "animals",
+    "difficulty": "easy",
+    "description": "Draw a resting fox with its bushy white-tipped tail wrapped in front.",
+    "startingShapes": ["Wide oval", "Three triangles", "Teardrop tail"],
+    "startingTip": "Block the curled body and wrapping tail inside one big circle.",
+    "steps": [
+      "Sketch a rounded dome for the sleeping body.",
+      "Overlap a triangular face on the left edge with two tall pointed ears.",
+      "Curve a thick sweeping tail from the back right across the front paws.",
+      "Add a zigzag line near the tail tip and gentle curved sleeping eyes."
+    ],
+    "variation": "Place a tiny falling leaf resting on the fox's back."
+  },
+  {
+    "id": "honeybee-in-flight",
+    "title": "Honeybee in Flight",
+    "category": "animals",
+    "difficulty": "easy",
+    "description": "Sketch a chubby striped bee hovering along a dotted loop trail.",
+    "startingShapes": ["Plump oval", "Two teardrops", "Dotted curve"],
+    "startingTip": "Draw the body oval tilted slightly upward to suggest floating.",
+    "steps": [
+      "Draw a tilted plump oval for the bee's fuzzy body.",
+      "Sketch two overlapping rounded wings rising from the upper back.",
+      "Divide the body with two or three thick curved stripes.",
+      "Add a tiny stinger tip, dot eye, happy mouth, and a dashed flight loop."
+    ],
+    "variation": "Add a tiny daisy right below the bee's hovering path."
+  },
+  {
+    "id": "pond-turtle",
+    "title": "Pond Turtle",
+    "category": "animals",
+    "difficulty": "easy",
+    "description": "Build a friendly turtle from one straight line and an arched dome.",
+    "startingShapes": ["Semicircle", "Flat oval", "Small circles"],
+    "startingTip": "Draw the flat belly baseline first so the feet sit level.",
+    "steps": [
+      "Sketch a horizontal baseline and arch a rounded dome shell above it.",
+      "Add a thin rounded rim along the bottom edge of the shell.",
+      "Tuck a small oval head out one side and a tiny pointed tail out the other.",
+      "Draw two rounded legs beneath and simple patch lines across the shell."
+    ],
+    "variation": "Balance a tiny water droplet or clover leaf on top of the shell."
+  },
+  {
+    "id": "puffin-on-a-rock",
+    "title": "Puffin on a Rock",
+    "category": "animals",
+    "difficulty": "easy",
+    "description": "Draw a round sea puffin with a bright striped triangular beak.",
+    "startingShapes": ["Bean shape", "Triangle beak", "Flat stone"],
+    "startingTip": "Make the puffin's beak slightly chunky for instant character.",
+    "steps": [
+      "Sketch a rounded upright bean shape perched on a flat pebble.",
+      "Draw an angled white face oval with a dark outline for the eye patch.",
+      "Add a chunky rounded triangle beak divided into two stripe bands.",
+      "Finish with a folded wing arc and two short webbed feet."
+    ],
+    "variation": "Draw a tiny curved fish held sideways in its beak."
+  },
+  {
+    "id": "jumping-dolphin",
+    "title": "Jumping Dolphin",
+    "category": "animals",
+    "difficulty": "easy",
+    "description": "Capture a leaping dolphin using one smooth arched banana curve.",
+    "startingShapes": ["Arch curve", "Three fins", "Oval splash"],
+    "startingTip": "Sketch the spine curve in one single confident sweep.",
+    "steps": [
+      "Draw a wide rainbow arch tapering toward the tail end.",
+      "Mirror a gentler lower curve underneath to give the body thickness.",
+      "Add a narrow rounded snout, curved dorsal fin, and forked tail flukes.",
+      "Finish with one small side flipper, an eye dot, and two splash arcs."
+    ],
+    "variation": "Add a tiny curved water ring below where the dolphin leaped out."
+  },
+  {
+    "id": "floppy-eared-puppy",
+    "title": "Floppy-Eared Puppy",
+    "category": "animals",
+    "difficulty": "easy",
+    "description": "Sketch a seated puppy with long droopy ears and a wagging tail.",
+    "startingShapes": ["Rounded square", "Egg body", "Two teardrops"],
+    "startingTip": "Keep the head almost as large as the body for a playful look.",
+    "steps": [
+      "Draw a soft rounded head with two long hanging oval ears.",
+      "Add a compact seated body oval tucked underneath the chin.",
+      "Place two straight front paws in the center and curved hind legs at the sides.",
+      "Finish with a triangular nose, wide eyes, and a short curved tail."
+    ],
+    "variation": "Add a small round tag on a collar around the puppy's neck."
+  },
+  {
+    "id": "coiled-snail",
+    "title": "Coiled Snail",
+    "category": "animals",
+    "difficulty": "medium",
+    "description": "Draw a garden snail showing how a spiral shell rests over a soft body.",
+    "startingShapes": ["Spiral circle", "Long bean", "Two stalks"],
+    "startingTip": "Draw the spiral shell loosely from the center outward.",
+    "steps": [
+      "Sketch a rounded flat base tapering softly to a pointed tail.",
+      "Overlap a large circle on the middle of the back for the shell.",
+      "Wind a smooth spiral line starting near the circle's center.",
+      "Add two curved eye stalks at the front with dot eyes at each tip."
+    ],
+    "variation": "Decorate the shell spiral with tiny alternating dots or stripes."
+  },
+  {
+    "id": "perched-owl",
+    "title": "Perched Owl",
+    "category": "animals",
+    "difficulty": "medium",
+    "description": "Draw a compact owl sitting on a curved twig with layered belly feathers.",
+    "startingShapes": ["Rounded oval", "Two big circles", "Branch line"],
+    "startingTip": "Place the big round eyes high and close so the face reads immediately.",
+    "steps": [
+      "Draw a stout oval body overlapping a simple horizontal twig.",
+      "Add two large circular eye disks with a small diamond beak between them.",
+      "Sketch small ear tufts and curved folded wings hugging the sides.",
+      "Fill the chest with three rows of soft U-shaped feather scallops and tiny claws."
+    ],
+    "variation": "Draw a tiny crescent moon floating behind the owl's shoulder."
+  },
+  {
+    "id": "spotted-gecko",
+    "title": "Spotted Gecko",
+    "category": "animals",
+    "difficulty": "medium",
+    "description": "Use a playful S-curve to draw a climbing gecko with sticky toe pads.",
+    "startingShapes": ["S-curve guide", "Teardrop head", "Curled tail"],
+    "startingTip": "Trace the centerline S-wave first so the legs balance naturally.",
+    "steps": [
+      "Lightly draw an S-curved line for the head, torso, and curled tail.",
+      "Thicken the line into a slender neck, plump midsection, and tapering tail.",
+      "Add four bent legs ending in tiny rounded fan-shaped toes.",
+      "Finish with wide oval eyes and uneven dots scattered down the back."
+    ],
+    "variation": "Have the gecko peeking over the curved rim of a leaf."
+  },
+  {
+    "id": "grazing-deer",
+    "title": "Grazing Deer",
+    "category": "animals",
+    "difficulty": "medium",
+    "description": "Draw a young deer bowing its neck downward with overlapping legs.",
+    "startingShapes": ["Slanted oval", "Trapezoid neck", "Small hooves"],
+    "startingTip": "Keep the back higher at the shoulders and slope the neck down gently.",
+    "steps": [
+      "Sketch a rounded body oval with a slightly raised rump.",
+      "Extend a tapering neck diagonally down to a small oval muzzle.",
+      "Add large rounded ears tilted back and four slender slightly bent legs.",
+      "Scatter a few soft cream spots across the upper back and add a tiny tail."
+    ],
+    "variation": "Add three tufts of short grass beneath the deer's nose."
+  },
+  {
+    "id": "seated-panda",
+    "title": "Seated Panda",
+    "category": "animals",
+    "difficulty": "medium",
+    "description": "Sketch a round panda holding a single short bamboo shoot.",
+    "startingShapes": ["Large oval", "Smaller circle", "Two kidney patches"],
+    "startingTip": "Place the dark eye patches slightly tilted outward for a gentle expression.",
+    "steps": [
+      "Draw a plump seated circle for the belly and a slightly flattened head circle.",
+      "Add two round dark ears and tilted oval eye patches with tiny white eye highlights.",
+      "Curve dark arm bands wrapping inward to hold a straight bamboo stalk.",
+      "Finish with two big rounded feet facing forward showing small toe pads."
+    ],
+    "variation": "Tuck a second tiny sprouting leaf off the bamboo stalk."
+  },
+  {
+    "id": "hanging-bat",
+    "title": "Hanging Bat",
+    "category": "animals",
+    "difficulty": "medium",
+    "description": "Draw a friendly fruit bat hanging upside down with wings folded like a cloak.",
+    "startingShapes": ["Inverted teardrop", "Scalloped arcs", "Twig line"],
+    "startingTip": "Draw the branch near the top first so the bat hangs straight down.",
+    "steps": [
+      "Sketch a slim horizontal twig and two tiny curled claws gripping it.",
+      "Hang a plump upside-down oval below the feet for the folded wings.",
+      "Add a round fuzzy head pointing downward with two alert triangular ears.",
+      "Layer scalloped wing ribs folding across the chest and a tiny smiling face."
+    ],
+    "variation": "Peek two tiny fang triangles out of its cheerful upside-down smile."
+  },
+  {
+    "id": "hummingbird-at-a-flower",
+    "title": "Hummingbird at a Flower",
+    "category": "animals",
+    "difficulty": "medium",
+    "description": "Align a tiny hovering bird diagonally beside a drooping bell flower.",
+    "startingShapes": ["Diagonal oval", "Long needle beak", "Bell cup"],
+    "startingTip": "Angle the bird toward the open mouth of the flower before adding wings.",
+    "steps": [
+      "Sketch a tilted slim bird body beside a hanging trumpet-shaped flower.",
+      "Extend a thin straight beak right up to the flower opening.",
+      "Add two fanned overlapping wings angled behind the back.",
+      "Finish with a fanned notched tail and soft motion lines near the wingtips."
+    ],
+    "variation": "Draw a second smaller closed flower bud on the same curved stem."
+  },
+  {
+    "id": "loping-horse",
+    "title": "Loping Horse",
+    "category": "animals",
+    "difficulty": "hard",
+    "description": "Capture real four-legged stride motion with a tilted torso and bent joints.",
+    "startingShapes": ["Tilted bean", "Chest circle", "Hip circle"],
+    "startingTip": "Connect the chest and hip circles with a gentle curved spine line first.",
+    "steps": [
+      "Sketch a diagonal line of action linking chest, back, and angled neck.",
+      "Build simple wedge shapes for the reaching head, muscular shoulder, and rump.",
+      "Place front legs reaching ahead and coiled hind legs pushing off behind.",
+      "Refine hooves, flowing mane curves, streaming tail, and simple muscle shadows."
+    ],
+    "variation": "Try changing the stride into a playful short trot over level ground."
+  },
+  {
+    "id": "octopus-reaching-up",
+    "title": "Octopus Reaching Up",
+    "category": "animals",
+    "difficulty": "hard",
+    "description": "Practice foreshortening and overlap with curving twisting tentacles.",
+    "startingShapes": ["Bulbous head", "Curved ribbons", "Small ovals"],
+    "startingTip": "Plan the centerline wave of each arm before thickening the sides.",
+    "steps": [
+      "Draw a slightly tilted rounded mantle resting above a curving center point.",
+      "Sketch six to eight S-curved tentacles flowing both toward and away from you.",
+      "Thicken each arm tapering to a delicate curl and erase hidden overlaps.",
+      "Add small oval suction cups only along the visible underside edges."
+    ],
+    "variation": "Curl one arm tip playfully around a floating bubble."
+  },
+  {
+    "id": "heron-taking-off",
+    "title": "Heron Taking Off",
+    "category": "animals",
+    "difficulty": "hard",
+    "description": "Sketch a tall wading bird launching diagonally with layered flight feathers.",
+    "startingShapes": ["Tilted oval", "S-curve neck", "Two wide triangles"],
+    "startingTip": "Angle the wings sharply across the frame to show lift and weight.",
+    "steps": [
+      "Place a slim diagonal oval body trailing long straight legs downward.",
+      "Curve the slender neck into a tucked S-shape ending in a sharp dagger beak.",
+      "Fan two large triangular wings out from the upper shoulders.",
+      "Break each outer wing edge into stepped primary feather tips and soft layer lines."
+    ],
+    "variation": "Add two simple horizontal ripple arcs beneath the lifting toes."
+  },
+  {
+    "id": "tiny-hedgehog",
+    "title": "Tiny Hedgehog",
+    "category": "animals",
+    "difficulty": "easy",
+    "description": "Draw a round woodland hedgehog with spiky back lines and a soft nose.",
+    "startingShapes": ["Teardrop", "Zigzag arc", "Dot eye"],
+    "startingTip": "Keep the belly flat and round the upper back high.",
+    "steps": [
+      "Sketch a rounded teardrop with a small pointed snout on the left.",
+      "Separate the smooth cream face from the back with a gentle curved seam.",
+      "Fill the upper back with loose short zigzag spikes pointing backward.",
+      "Add a tiny dark nose, round ear, eye dot, and two stubby feet underneath."
+    ],
+    "variation": "Balance a tiny red berry or acorn right on top of its spikes."
+  },
+  {
+    "id": "sleeping-koala",
+    "title": "Sleeping Koala",
+    "category": "animals",
+    "difficulty": "easy",
+    "description": "Draw a fluffy koala hugging a vertical tree trunk with fuzzy round ears.",
+    "startingShapes": ["Vertical cylinder", "Circle head", "Bean body"],
+    "startingTip": "Draw the tree branch slightly tilted so the koala looks cradled.",
+    "steps": [
+      "Sketch a gently leaning tree branch running diagonally up the page.",
+      "Nestle a plump oval body behind the branch with two curved arms wrapping forward.",
+      "Add a wide round head with two big fluffy circular ears.",
+      "Finish with a large soft oval nose, closed curved eyes, and simple bark marks."
+    ],
+    "variation": "Add three small oval gum leaves sprouting above the koala's head."
+  },
+  {
+    "id": "floating-jellyfish",
+    "title": "Floating Jellyfish",
+    "category": "animals",
+    "difficulty": "easy",
+    "description": "Sketch a glowing bell jellyfish trailing wavy flowing ribbons.",
+    "startingShapes": ["Dome", "Wavy lines", "Scalloped rim"],
+    "startingTip": "Keep the dome symmetrical and let the tentacles drift loosely.",
+    "steps": [
+      "Draw a smooth rounded dome open slightly along the bottom.",
+      "Close the rim with a shallow wavy scallop band.",
+      "Trail four to six loose curved lines downward at varied lengths.",
+      "Add two tiny oval dots inside the dome and a few floating bubbles."
+    ],
+    "variation": "Draw a second tiny baby jellyfish drifting beside it."
+  },
+  {
+    "id": "curious-squirrel",
+    "title": "Curious Squirrel",
+    "category": "animals",
+    "difficulty": "easy",
+    "description": "Build a perched squirrel from one bean body and one huge question-mark tail.",
+    "startingShapes": ["Question-mark curve", "Bean body", "Small circle"],
+    "startingTip": "Let the bushy tail curve as tall as the squirrel's head.",
+    "steps": [
+      "Sketch a plump upright bean for the sitting torso.",
+      "Add a small round head with perky triangular ears and a tiny cheek bump.",
+      "Sweep a thick wavy S-curve tail rising up behind the back.",
+      "Draw tiny front paws holding a little oval acorn against the chest."
+    ],
+    "variation": "Add soft curved stripe accents inside the bushy tail."
+  },
+  {
+    "id": "happy-whale",
+    "title": "Happy Whale",
+    "category": "animals",
+    "difficulty": "easy",
+    "description": "Draw a friendly chubby whale sending up a tiny curved water spout.",
+    "startingShapes": ["Wide bean", "Two teardrops", "Arc spout"],
+    "startingTip": "Make the head big and blunt so the silhouette reads instantly.",
+    "steps": [
+      "Sketch a plump teardrop tapering smoothly upward to the tail.",
+      "Add a simple belly stripe with three or four soft horizontal groove lines.",
+      "Draw two fanned tail flukes and one small side flipper.",
+      "Place a tiny dot eye near the smile line and a fountain arc above the head."
+    ],
+    "variation": "Add a tiny paper boat floating safely on the whale's spout."
+  },
+  {
+    "id": "sitting-frog",
+    "title": "Sitting Frog",
+    "category": "animals",
+    "difficulty": "easy",
+    "description": "Sketch a round pond frog with big top-mounted eyes sitting on a lily pad.",
+    "startingShapes": ["Wide oval", "Two bumped circles", "Notched pad"],
+    "startingTip": "Place the frog slightly off-center on a wide tilted lily pad.",
+    "steps": [
+      "Draw a tilted circle with a small V-notch cut out for the lily pad.",
+      "Set a plump rounded frog body with two bumped eye circles on top.",
+      "Add folded oval hind legs hugging both sides of the body.",
+      "Finish with two short front legs, wide grin, and simple toe dots."
+    ],
+    "variation": "Add a small pink lotus blossom resting near the frog's back."
+  },
+  {
+    "id": "chameleon-on-a-twig",
+    "title": "Chameleon on a Twig",
+    "category": "animals",
+    "difficulty": "medium",
+    "description": "Combine a tight spiral tail, domed crest head, and curled gripping feet.",
+    "startingShapes": ["Half circle", "Spiral curl", "Triangle crest"],
+    "startingTip": "Draw the arched back line first to echo the curve of its tail.",
+    "steps": [
+      "Sketch a slim horizontal twig running beneath the chameleon's belly.",
+      "Draw an arched semicircle body tapering into a tight spiral tail.",
+      "Add a triangular helmeted head with one ringed turret eye.",
+      "Finish with clamped mitt-shaped feet gripping the twig and soft vertical stripes."
+    ],
+    "variation": "Draw a tiny curled beetle resting further down the branch."
+  },
+  {
+    "id": "red-panda-balancing",
+    "title": "Red Panda Balancing",
+    "category": "animals",
+    "difficulty": "medium",
+    "description": "Draw a playful striped-tail red panda walking along a slender branch.",
+    "startingShapes": ["Long oval", "Round head", "Ringed tail"],
+    "startingTip": "Use the thick ringed tail extended straight back as a counterweight.",
+    "steps": [
+      "Sketch a diagonal branch and balance a low stretched oval body above it.",
+      "Add a round face with pointed ear tips and dark cheek mask arcs.",
+      "Place four stubby legs stepping along the top edge of the branch.",
+      "Sweep a thick fluffy tail behind divided into five soft alternating rings."
+    ],
+    "variation": "Add a short fork with two leaves branching off the end."
+  },
+  {
+    "id": "sea-otter-floating",
+    "title": "Sea Otter Floating",
+    "category": "animals",
+    "difficulty": "medium",
+    "description": "Sketch an otter relaxing on its back holding a clam shell on its belly.",
+    "startingShapes": ["Horizontal oval", "Round head", "Ripple curves"],
+    "startingTip": "Draw a calm horizontal waterline passing slightly across the otter's sides.",
+    "steps": [
+      "Draw a relaxed horizontal oval half-submerged along gentle ripple curves.",
+      "Add a rounded head tilted slightly upward with tiny round ears and whiskers.",
+      "Curl two short front paws onto its belly holding a ribbed scallop shell.",
+      "Finish with wide flipper feet sticking out at the right and a short tail."
+    ],
+    "variation": "Draw a tiny floating ribbon of kelp wrapped gently around its waist."
+  },
+  {
+    "id": "barn-owl-in-flight",
+    "title": "Barn Owl in Flight",
+    "category": "animals",
+    "difficulty": "hard",
+    "description": "Practice wide symmetrical wing perspective and a heart-shaped facial disk.",
+    "startingShapes": ["Heart face", "Extended oval", "Swept wings"],
+    "startingTip": "Keep the body centered and tilt both wings symmetrically backward.",
+    "steps": [
+      "Sketch a slight diagonal line for the gliding body and fanned tail.",
+      "Build a wide heart-shaped facial disk around two small dark eyes and beak.",
+      "Sweep two long arched wings outward, checking matching wingtips.",
+      "Layer overlapping scalloped feathers along the trailing wing edges and subtle shadows."
+    ],
+    "variation": "Add a dark silhouette pine treetop far below in one corner."
+  },
+  {
+    "id": "roaring-tiger-cub",
+    "title": "Tiger Cub Pouncing",
+    "category": "animals",
+    "difficulty": "hard",
+    "description": "Combine compact big-cat paws, bold stripe rhythm, and a playful crouch.",
+    "startingShapes": ["Crouched bean", "Big head circle", "Padded paws"],
+    "startingTip": "Keep the rear hips raised slightly higher than the front shoulders.",
+    "steps": [
+      "Sketch a low crouching torso with lifted hips ready to spring.",
+      "Add a round wide head with flattened playful ears and big padded front paws.",
+      "Place tapering curved stripes flowing around the rounded body form, not flat.",
+      "Finish with a curved lifted tail and clean expression lines around the muzzle."
+    ],
+    "variation": "Draw a tiny tumbling butterfly fluttering just ahead of its nose."
+  }
+]

@@ -75,6 +75,7 @@ export function DrawingDetailDialog({
 }: DrawingDetailDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const diagramRef = useRef<HTMLElement>(null);
   const titleId = useId();
   const [enlarged, setEnlarged] = useState(false);
   const [viewMode, setViewMode] = useState<"final" | "outline">("final");
@@ -451,6 +452,7 @@ export function DrawingDetailDialog({
 
             {hasDiagram && (
               <section
+                ref={diagramRef}
                 aria-label="Step-by-step shape diagram"
                 className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4"
               >
@@ -464,7 +466,15 @@ export function DrawingDetailDialog({
                         key={num}
                         type="button"
                         aria-pressed={diagramStep === num}
-                        onClick={() => setDiagramStep(num)}
+                        onClick={() => {
+                          setDiagramStep(num);
+                          requestAnimationFrame(() =>
+                            diagramRef.current?.scrollIntoView({
+                              block: "nearest",
+                              behavior: "smooth",
+                            }),
+                          );
+                        }}
                         className={cn(
                           "inline-flex size-8 items-center justify-center rounded-pill border text-xs font-extrabold transition-colors",
                           diagramStep === num

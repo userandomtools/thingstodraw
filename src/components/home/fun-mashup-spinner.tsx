@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Plus, Shuffle } from "lucide-react";
 import { useDrawingDialog } from "@/components/drawings/drawing-dialog-provider";
 import { DrawingImage } from "@/components/drawings/drawing-image";
 import { Button } from "@/components/ui/button";
+import { scrollElementToResults } from "@/lib/scroll";
 import type { PublicDrawingCard } from "@/types/content";
 
 export interface MashupIdea {
@@ -58,6 +59,7 @@ export interface FunMashupSpinnerProps {
 export function FunMashupSpinner({ drawings }: FunMashupSpinnerProps) {
   const { openDrawing } = useDrawingDialog();
   const [index, setIndex] = useState(0);
+  const cardRef = useRef<HTMLDivElement>(null);
   const byId = new Map(drawings.map((d) => [d.id, d]));
   const availableMashups = MASHUPS.filter(
     (item) => byId.has(item.firstId) && byId.has(item.secondId),
@@ -72,7 +74,10 @@ export function FunMashupSpinner({ drawings }: FunMashupSpinnerProps) {
   if (!first || !second) return null;
 
   return (
-    <div className="flex flex-col gap-5 rounded-card-lg border border-ink/10 bg-yellow/35 p-5 shadow-card sm:p-6 md:flex-row md:items-center md:justify-between md:gap-8">
+    <div
+      ref={cardRef}
+      className="flex flex-col gap-5 rounded-card-lg border border-ink/10 bg-yellow/35 p-5 shadow-card sm:p-6 md:flex-row md:items-center md:justify-between md:gap-8"
+    >
       <div className="flex items-center justify-center gap-2 sm:gap-3">
         <button
           type="button"
@@ -120,9 +125,14 @@ export function FunMashupSpinner({ drawings }: FunMashupSpinnerProps) {
             variant="primary"
             size="md"
             leftIcon={<Shuffle className="size-4" />}
-            onClick={() =>
-              setIndex((prev) => (prev + 1) % availableMashups.length)
-            }
+            onClick={() => {
+              setIndex((prev) => (prev + 1) % availableMashups.length);
+              requestAnimationFrame(() =>
+                scrollElementToResults(cardRef.current, {
+                  onlyIfOutsideViewport: true,
+                }),
+              );
+            }}
           >
             Spin Another Combo
           </Button>

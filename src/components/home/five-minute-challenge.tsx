@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, RefreshCw, Sparkles } from "lucide-react";
 import { useDrawingDialog } from "@/components/drawings/drawing-dialog-provider";
@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { trackEvent } from "@/lib/analytics";
+import { scrollElementToResults } from "@/lib/scroll";
 import type { DrawingChallenge, PublicDrawingCard } from "@/types/content";
 
 export interface FiveMinuteChallengeItem {
@@ -33,6 +34,7 @@ export function FiveMinuteChallenge({
   const { openDrawing } = useDrawingDialog();
   const [index, setIndex] = useState(0);
   const [announcement, setAnnouncement] = useState("");
+  const cardRef = useRef<HTMLDivElement>(null);
 
   if (items.length === 0) return null;
 
@@ -46,11 +48,12 @@ export function FiveMinuteChallenge({
       drawingId: items[nextIndex].drawing.id,
     });
     setAnnouncement("");
-    requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
       setAnnouncement(
         `New challenge: ${items[nextIndex].challenge.prompt}`,
-      ),
-    );
+      );
+      scrollElementToResults(cardRef.current, { onlyIfOutsideViewport: true });
+    });
   };
 
   return (
@@ -83,7 +86,10 @@ export function FiveMinuteChallenge({
           title="Try a Five-Minute Drawing Challenge"
         />
 
-        <div className="grid grid-cols-1 items-center gap-6 rounded-card-lg border border-ink/10 bg-yellow/35 p-5 shadow-subtle sm:p-6 md:grid-cols-[minmax(0,220px)_minmax(0,1fr)] md:gap-8">
+        <div
+          ref={cardRef}
+          className="grid grid-cols-1 items-center gap-6 rounded-card-lg border border-ink/10 bg-yellow/35 p-5 shadow-subtle sm:p-6 md:grid-cols-[minmax(0,220px)_minmax(0,1fr)] md:gap-8"
+        >
           <div className="mx-auto w-full max-w-[220px] overflow-hidden rounded-card border border-ink/10 bg-surface shadow-card">
             <DrawingImage
               image={active.drawing.image}
