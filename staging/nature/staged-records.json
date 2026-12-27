@@ -130,7 +130,7 @@
     ],
     "startingShapes": [
       "u-cup",
-      "pointed oval",
+      "pointed-oval",
       "s-stem"
     ],
     "image": {
@@ -222,9 +222,9 @@
       "raindrop leaf"
     ],
     "startingShapes": [
-      "long curve",
-      "small circle",
-      "white shine dot"
+      "long-curve",
+      "small-circle",
+      "white-shine-dot"
     ],
     "image": {
       "src": "/images/drawings/nature/raindrop-on-grass.webp",

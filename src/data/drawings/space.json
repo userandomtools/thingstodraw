@@ -91,5 +91,98 @@
       "method": "ai-assisted",
       "styleVersion": "sketchbook-v1"
     }
+  },
+  {
+    "id": "five-point-star",
+    "slug": "five-point-star",
+    "title": "Five-Point Star",
+    "shortTitle": "Five-Point Star",
+    "description": "Space five sharp star arms cleanly around one faint helper circle.",
+    "category": "space",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "fun-things-to-draw"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "space",
+      "easy",
+      "five",
+      "point",
+      "star"
+    ],
+    "aliases": [
+      "five-point star"
+    ],
+    "startingShapes": [
+      "helper-circle",
+      "five-tick-marks",
+      "straight-points"
+    ],
+    "image": {
+      "src": "/images/drawings/space/five-point-star.webp",
+      "alt": "Hand-drawn chunky five-point star tilted slightly with warm yellow and soft orange colored-pencil shading, subtle cream highlights, and dark indigo ink outlines",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Mark top center first, then balance the left and right wings evenly.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Step 1",
+        "description": "Lightly draw one circle and place five evenly spaced dots around its rim.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Step 2",
+        "description": "Connect the dots in alternating skips like a crisp classic star outline.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Step 3",
+        "description": "Erase the inner pentagon crossing lines so only the sharp outer silhouette stays.",
+        "image": null
+      },
+      {
+        "step": 4,
+        "title": "Step 4",
+        "description": "Soften corners slightly if you want a plump cozy sketchbook star.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Add a tiny dotted trail and cheeky smiling eyes inside the center."
+    ],
+    "challenge": "Try sketching Five-Point Star once with loose light shapes before adding dark outlines.",
+    "relatedDrawingIds": [
+      "ringed-planet"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 20,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
   }
 ]

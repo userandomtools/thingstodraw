@@ -32,9 +32,9 @@
       "five-point star"
     ],
     "startingShapes": [
-      "helper circle",
-      "five tick marks",
-      "straight points"
+      "helper-circle",
+      "five-tick-marks",
+      "straight-points"
     ],
     "image": {
       "src": "/images/drawings/space/five-point-star.webp",

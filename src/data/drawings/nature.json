@@ -96,5 +96,288 @@
       "method": "ai-assisted",
       "styleVersion": "sketchbook-v1"
     }
+  },
+  {
+    "id": "maple-leaf",
+    "slug": "maple-leaf",
+    "title": "Maple Leaf",
+    "shortTitle": "Maple Leaf",
+    "description": "Sketch a bright autumn maple leaf tilted gently with five fanning lobes and simple central veins.",
+    "category": "nature",
+    "collections": [
+      "easy-things-to-draw",
+      "cool-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "line-art",
+      "colored-pencil"
+    ],
+    "moods": [
+      "calm",
+      "cozy"
+    ],
+    "tags": [
+      "leaf",
+      "maple",
+      "autumn",
+      "nature",
+      "plant"
+    ],
+    "aliases": [
+      "autumn leaf",
+      "fall leaf",
+      "red maple leaf"
+    ],
+    "startingShapes": [
+      "line",
+      "triangle",
+      "curve"
+    ],
+    "image": {
+      "src": "/images/drawings/nature/maple-leaf.webp",
+      "alt": "Tilted autumn maple leaf with five soft-pointed coral-red, orange, and warm yellow lobes, a short curved stem, and branching indigo veins",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Lightly draw five radiating spokes from one base point first so every lobe stays evenly balanced around the center.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the main stem and guide spokes",
+        "description": "Sketch a slightly curved diagonal stem, then fan five light guide lines upward and sideways from the stem top.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Shape the center and upper side lobes",
+        "description": "Wrap broad soft-pointed triangles around the middle spoke and two upper side spokes.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add the two lower lobes",
+        "description": "Draw two smaller rounded wing-like lobes curving outward near the stem base.",
+        "image": null
+      },
+      {
+        "step": 4,
+        "title": "Refine edges and add veins",
+        "description": "Connect the lobes with smooth U-shaped dips, add a few small notches on each lobe, and trace branching vein lines from the stem base.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Blend yellow near the center into coral-red at the lobe tips.",
+      "Sketch two smaller leaves curling gently behind the main one."
+    ],
+    "challenge": "Draw the same maple leaf folded slightly along the center vein without erasing your spoke lines.",
+    "relatedDrawingIds": [
+      "spotted-mushroom",
+      "short-yellow-pencil",
+      "daisy-teacup"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 12,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "single-tulip",
+    "slug": "single-tulip",
+    "title": "Single Tulip",
+    "shortTitle": "Single Tulip",
+    "description": "Draw a neat spring tulip using one U-cup, overlapping petals, and curved leaves.",
+    "category": "nature",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "nature",
+      "easy",
+      "single",
+      "tulip"
+    ],
+    "aliases": [
+      "single tulip"
+    ],
+    "startingShapes": [
+      "u-cup",
+      "pointed-oval",
+      "s-stem"
+    ],
+    "image": {
+      "src": "/images/drawings/nature/single-tulip.webp",
+      "alt": "Hand-drawn upright spring tulip tilting slightly right with three overlapping coral-red and warm-yellow petals, soft mint stem, and two broad curved leaves in dark indigo ink outlines",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Keep the tulip bud slightly plump near the bottom and pinched up top.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Step 1",
+        "description": "Draw a wide smooth U-shape for the base of the tulip flower.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Step 2",
+        "description": "Close the top with three gentle overlapping rounded petal points.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Step 3",
+        "description": "Drop a slightly curved slender stem downward.",
+        "image": null
+      },
+      {
+        "step": 4,
+        "title": "Step 4",
+        "description": "Wrap two long tapered blade leaves curving gracefully up from the base.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Sketch a second tilted tulip bud tucked beside the main stem."
+    ],
+    "challenge": "Try sketching Single Tulip once with loose light shapes before adding dark outlines.",
+    "relatedDrawingIds": [
+      "spotted-mushroom"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 21,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "raindrop-on-grass",
+    "slug": "raindrop-on-grass",
+    "title": "Raindrop on Grass",
+    "shortTitle": "Raindrop on Grass",
+    "description": "Balance one plump shiny dewdrop resting on an arching grass blade.",
+    "category": "nature",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "calm",
+      "cozy"
+    ],
+    "tags": [
+      "nature",
+      "easy",
+      "raindrop",
+      "grass"
+    ],
+    "aliases": [
+      "dewdrop on grass",
+      "raindrop leaf"
+    ],
+    "startingShapes": [
+      "long-curve",
+      "small-circle",
+      "white-shine-dot"
+    ],
+    "image": {
+      "src": "/images/drawings/nature/raindrop-on-grass.webp",
+      "alt": "Hand-drawn plump periwinkle blue teardrop raindrop with a soft white oval highlight resting on an arching soft mint grass blade in dark indigo ink outlines",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Flatten the bottom edge of the droplet slightly where it hugs the blade.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Step 1",
+        "description": "Draw a sweeping tapered grass blade arching gently sideways.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Step 2",
+        "description": "Set a small plump oval droplet resting on the curve's outer crest.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Step 3",
+        "description": "Add a tiny dark shadow crescent directly underneath the drop.",
+        "image": null
+      },
+      {
+        "step": 4,
+        "title": "Step 4",
+        "description": "Leave one bright curved highlight streak near the upper-left glass rim.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Add a second tiny micro-droplet rolling just behind the first."
+    ],
+    "challenge": "Sketch Raindrop on Grass once with loose light shapes before adding dark outlines.",
+    "relatedDrawingIds": [
+      "spotted-mushroom"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 22,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
   }
 ]

@@ -293,5 +293,103 @@
       "method": "ai-assisted",
       "styleVersion": "sketchbook-v1"
     }
+  },
+  {
+    "id": "open-envelope",
+    "slug": "open-envelope",
+    "title": "Open Envelope",
+    "shortTitle": "Open Envelope",
+    "description": "Sketch a slightly tilted paper envelope with its top flap open and a folded note peeking out.",
+    "category": "objects",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 4,
+    "styles": [
+      "doodle",
+      "line-art"
+    ],
+    "moods": [
+      "calm",
+      "cozy"
+    ],
+    "tags": [
+      "envelope",
+      "letter",
+      "mail",
+      "object",
+      "note"
+    ],
+    "aliases": [
+      "love letter",
+      "paper envelope",
+      "opened mail"
+    ],
+    "startingShapes": [
+      "rectangle",
+      "triangle",
+      "line"
+    ],
+    "image": {
+      "src": "/images/drawings/objects/open-envelope.webp",
+      "alt": "Tilted warm cream envelope with an open triangular top flap marked with a tiny coral heart and a mint note card with wavy lines peeking inside",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Start with a slightly tilted rectangle for the pocket, then stack a soft triangle above the top edge for the open flap.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the envelope pocket",
+        "description": "Sketch a slightly tilted wide rectangle with gently rounded corners.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Raise the open top flap",
+        "description": "Draw a rounded triangle rising from the upper edge of the rectangle and add a small coral heart centered inside the flap.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Tuck in the note card",
+        "description": "Draw a shorter mint rectangle peeking out behind the lower folds, tilted slightly opposite the envelope.",
+        "image": null
+      },
+      {
+        "step": 4,
+        "title": "Finish folds and squiggles",
+        "description": "Add the overlapping left, right, and rounded bottom flap lines over the note, then sketch two short wavy lines across the card.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Replace the heart with a round yellow wax seal dot.",
+      "Let two tiny folded tabs or a pressed flower peek beside the note."
+    ],
+    "challenge": "Draw the same envelope seen slightly from the side so the open flap looks lifted forward.",
+    "relatedDrawingIds": [
+      "short-yellow-pencil",
+      "paper-airplane",
+      "daisy-teacup"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 11,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
   }
 ]

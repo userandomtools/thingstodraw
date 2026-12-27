@@ -2,62 +2,6 @@
   "schemaVersion": 1,
   "pendingBriefs": [
     {
-      "briefId": "loaf-rabbit",
-      "proposedTitle": "Loaf Rabbit",
-      "category": "animals",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cute-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Compact loaf pose facing three-quarter front-right, long rounded coral-peach ears folded gently back, fluffy cotton tail behind, closed curved eyes, pink nose, soft blush cheeks.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated and staged privately at staging/animals/loaf-rabbit.webp (1200x1200, 39936 bytes) and staging/animals/staged-records.json. All four review flags remain false pending human review before copying to public/images/drawings/animals/."
-    },
-    {
-      "briefId": "sideways-crab",
-      "proposedTitle": "Sideways Crab",
-      "category": "animals",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cute-things-to-draw",
-        "fun-things-to-draw"
-      ],
-      "poseBrief": "Cheerful crab scuttling sideways with wide oval shell, two raised rounded pincer claws, short eyestalks, and stubby curved legs.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated and staged privately at staging/animals/sideways-crab.webp (1200x1200, 77982 bytes) and staging/animals/staged-records.json. All four review flags remain false pending human review before copying to public/images/drawings/animals/."
-    },
-    {
-      "briefId": "penguin-chick",
-      "proposedTitle": "Penguin Chick",
-      "category": "animals",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cute-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Round fluffy baby penguin chick standing upright facing front-left with tilted flippers, small triangular orange beak, and webbed feet.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated and staged privately at staging/animals/penguin-chick.webp (1200x1200, 51718 bytes) and staging/animals/staged-records.json. All four review flags remain false pending human review before copying to public/images/drawings/animals/."
-    },
-    {
-      "briefId": "curled-fox",
-      "proposedTitle": "Curled Fox",
-      "category": "animals",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cute-things-to-draw",
-        "cool-things-to-draw"
-      ],
-      "poseBrief": "Reddish-orange fox curled facing right with tall pointed ears, solid orange-coral coat, and large fluffy cream-tipped tail wrapped around front.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated and staged privately at staging/animals/curled-fox.webp (1200x1200, 72846 bytes) and staging/animals/staged-records.json. All four review flags remain false pending human review before copying to public/images/drawings/animals/."
-    },
-    {
       "briefId": "honeybee-in-flight",
       "proposedTitle": "Honeybee in Flight",
       "category": "animals",
@@ -153,20 +97,6 @@
       "poseBrief": "Plump owl perched facing forward on one short curved twig branch with overlapping scalloped wing feathers, ear tufts, and big ringed eyes.",
       "stage": "briefed",
       "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
-    },
-    {
-      "briefId": "open-envelope",
-      "proposedTitle": "Open Envelope",
-      "category": "objects",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cute-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Slightly tilted cream envelope with open triangular top flap bearing a tiny coral heart and a mint note card peeking inside with wavy lines.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated and staged privately at staging/objects/open-envelope.webp (1200x1200, 36156 bytes) and staging/objects/staged-records.json. All four review flags remain false pending human review."
     },
     {
       "briefId": "brass-key",
@@ -277,48 +207,6 @@
       "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
     },
     {
-      "briefId": "maple-leaf",
-      "proposedTitle": "Maple Leaf",
-      "category": "nature",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cool-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Single diagonally tilted autumn maple leaf with five soft-pointed lobes, short curved stem, branching veins, and coral-red/orange/yellow pencil grain.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated on first pass and staged privately at staging/nature/maple-leaf.webp (1200x1200, 63610 bytes) and staging/nature/staged-records.json. Optional second polish pass hit HTTP 503 on gemini-nano-banana-3; all four review flags remain false pending human review."
-    },
-    {
-      "briefId": "single-tulip",
-      "proposedTitle": "Single Tulip",
-      "category": "nature",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cute-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Upright cupped coral-pink tulip bloom with three overlapping rounded petals, curved mint stem, and two broad wrapping leaves.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated and staged privately at staging/nature/single-tulip.webp (1200x1200, 62680 bytes) and staging/nature/staged-records.json. All four review flags remain false pending human review before copying to public/images/drawings/nature/."
-    },
-    {
-      "briefId": "raindrop-on-grass",
-      "proposedTitle": "Raindrop on Grass",
-      "category": "nature",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cute-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Curved mint grass blade bending slightly under one plump glossy periwinkle-tinted water droplet with a tiny cream highlight oval.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated and staged privately at staging/nature/raindrop-on-grass.webp (1200x1200, 47432 bytes) and staging/nature/staged-records.json. Note: optional refinement to close bottom-left grass tip contour pending after quota reset. All four review flags remain false pending human review."
-    },
-    {
       "briefId": "branch-with-acorns",
       "proposedTitle": "Branch with Acorns",
       "category": "nature",
@@ -427,89 +315,6 @@
       "notes": "Held back after HTTP 503 capacity error on gemini-nano-banana-3."
     },
     {
-      "briefId": "watermelon-wedge",
-      "proposedTitle": "Watermelon Wedge",
-      "category": "food",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "fun-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Triangular coral-red watermelon wedge with thin side depth edge, cream inner rind strip, soft mint outer rind, and dark teardrop seeds.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated and staged privately at staging/food/watermelon-wedge.webp (1200x1200, 63204 bytes) and staging/food/staged-records.json. All four review flags remain false pending human review."
-    },
-    {
-      "briefId": "glazed-doughnut",
-      "proposedTitle": "Glazed Doughnut",
-      "category": "food",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cute-things-to-draw",
-        "fun-things-to-draw"
-      ],
-      "poseBrief": "Tilted top-view ring doughnut with wavy coral-pink icing, pastel mint/yellow/periwinkle sprinkles, and hatched tan dough base.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated and staged privately at staging/food/glazed-doughnut.webp (1200x1200, 82428 bytes) and staging/food/staged-records.json. All four review flags remain false pending human review."
-    },
-    {
-      "briefId": "whole-pear",
-      "proposedTitle": "Whole Pear",
-      "category": "food",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Upright warm yellow pear with soft mint shading, coral blush patch, tiny speckles, curved brown stem, and one soft mint leaf.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated and staged privately at staging/food/whole-pear.webp (1200x1200, 46698 bytes) and staging/food/staged-records.json. All four review flags remain false pending human review."
-    },
-    {
-      "briefId": "fried-egg",
-      "proposedTitle": "Fried Egg",
-      "category": "food",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "fun-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Sunny-side-up fried egg from above with wavy cream white bordered by light toasted-brown rim and a glossy yellow-orange yolk.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated and staged privately at staging/food/fried-egg.webp (1200x1200, 47692 bytes) and staging/food/staged-records.json. All four review flags remain false pending human review."
-    },
-    {
-      "briefId": "striped-popsicle",
-      "proposedTitle": "Striped Popsicle",
-      "category": "food",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cute-things-to-draw",
-        "fun-things-to-draw"
-      ],
-      "poseBrief": "Rounded-top striped ice popsicle tilted diagonally with coral-red, warm yellow, and soft mint horizontal bands, subtle vertical grooves, and cream wooden stick.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated and staged privately at staging/food/striped-popsicle.webp (1200x1200, 54916 bytes) and staging/food/staged-records.json. All four review flags remain false pending human review before copying to public/images/drawings/food/."
-    },
-    {
-      "briefId": "pizza-slice",
-      "proposedTitle": "Pizza Slice",
-      "category": "food",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "fun-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Tilted pepperoni pizza slice with puffy golden crust, melted warm yellow cheese drip, three coral pepperoni slices, and two mint basil leaves.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated and staged privately at staging/food/pizza-slice.webp (1200x1200, 64058 bytes) and staging/food/staged-records.json. All four review flags remain false pending human review."
-    },
-    {
       "briefId": "toast-with-jam",
       "proposedTitle": "Toast with Jam",
       "category": "food",
@@ -524,61 +329,6 @@
       "notes": "First attempt hit HTTP 503 on gemini-nano-banana-3; held back after HTTP 429 RESOURCE_EXHAUSTED on striped-popsicle retry. Retry when quota resets. Queued in Batch 46-A (resume after 2026-12-26T14:55:04Z / 20:25:04 IST)."
     },
     {
-      "briefId": "bubble-tea",
-      "proposedTitle": "Bubble Tea",
-      "category": "food",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cute-things-to-draw",
-        "fun-things-to-draw"
-      ],
-      "poseBrief": "Tall clear milk tea cup with rounded dome lid, wide coral-and-cream diagonal striped straw, and shiny dark tapioca pearls clustered at base.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated and staged privately at staging/food/bubble-tea.webp (1200x1200, 62450 bytes) and staging/food/staged-records.json. All four review flags remain false pending human review."
-    },
-    {
-      "briefId": "croissant",
-      "proposedTitle": "Croissant",
-      "category": "food",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Flaky golden-orange crescent croissant with seven overlapping dough segments tapering down to two curled tips and warm yellow ridge highlights.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated and staged privately at staging/food/croissant.webp (1200x1200, 59114 bytes) and staging/food/staged-records.json. All four review flags remain false pending human review."
-    },
-    {
-      "briefId": "sushi-roll",
-      "proposedTitle": "Sushi Roll",
-      "category": "food",
-      "targetDifficulty": "medium",
-      "targetCollections": [
-        "cool-things-to-draw",
-        "fun-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Angled sushi maki roll wrapped in dark teal-indigo nori with bumpy cream rice ring surrounding coral salmon, soft mint avocado, and warm yellow egg.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated and staged privately at staging/food/sushi-roll.webp (1200x1200, 95168 bytes) and staging/food/staged-records.json. All four review flags remain false pending human review."
-    },
-    {
-      "briefId": "twin-cherries",
-      "proposedTitle": "Twin Cherries",
-      "category": "food",
-      "targetDifficulty": "medium",
-      "targetCollections": [
-        "cute-things-to-draw",
-        "cool-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Pair of glossy coral cherries with front-left overlap, arched mint-green stems meeting at a brown twig stub, and one notched mint leaf.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated and staged privately at staging/food/twin-cherries.webp (1200x1200, 55334 bytes) and staging/food/staged-records.json. All four review flags remain false pending human review."
-    },
-    {
       "briefId": "crescent-moon",
       "proposedTitle": "Crescent Moon",
       "category": "space",
@@ -591,20 +341,6 @@
       "poseBrief": "Plump tilted warm yellow crescent moon with soft cream rim highlight, two tiny gentle crater ovals, and periwinkle outer shadow tick.",
       "stage": "briefed",
       "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
-    },
-    {
-      "briefId": "five-point-star",
-      "proposedTitle": "Five-Point Star",
-      "category": "space",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cute-things-to-draw",
-        "fun-things-to-draw"
-      ],
-      "poseBrief": "Rounded five-point warm yellow star tilted slightly with soft orange inner bevel lines and one tiny cream specular gleam.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated and staged privately at staging/space/five-point-star.webp (1200x1200, 66678 bytes) and staging/space/staged-records.json. All four review flags remain false pending human review before copying to public/images/drawings/space/."
     },
     {
       "briefId": "launching-rocket",
@@ -728,20 +464,6 @@
       "poseBrief": "Faceted rocky cratered meteor chunk tumbling diagonally down-right trailing overlapping coral, warm orange, and pale yellow flame ribbons and pebbles.",
       "stage": "briefed",
       "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
-    },
-    {
-      "briefId": "star-tipped-wand",
-      "proposedTitle": "Star-Tipped Wand",
-      "category": "fantasy",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cute-things-to-draw",
-        "fun-things-to-draw"
-      ],
-      "poseBrief": "Diagonal slender wooden wand topped with a plump rounded warm yellow five-point star, short coral ribbon tie, and three tiny drifting sparkles.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated and staged privately at staging/fantasy/star-tipped-wand.webp (1200x1200, 38132 bytes) and staging/fantasy/staged-records.json. All four review flags remain false pending human review before copying to public/images/drawings/fantasy/."
     },
     {
       "briefId": "corked-potion-bottle",
@@ -1842,6 +1564,566 @@
       "passed": true,
       "recordedAt": "2026-12-27T15:02:49.677Z",
       "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "loaf-rabbit",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "loaf-rabbit",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "loaf-rabbit",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "loaf-rabbit",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "penguin-chick",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "penguin-chick",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "penguin-chick",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "penguin-chick",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "curled-fox",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "curled-fox",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "curled-fox",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "curled-fox",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "sideways-crab",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "sideways-crab",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "sideways-crab",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "sideways-crab",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "star-tipped-wand",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "star-tipped-wand",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "star-tipped-wand",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "star-tipped-wand",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "watermelon-wedge",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "watermelon-wedge",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "watermelon-wedge",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "watermelon-wedge",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "glazed-doughnut",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "glazed-doughnut",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "glazed-doughnut",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "glazed-doughnut",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "whole-pear",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "whole-pear",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "whole-pear",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "whole-pear",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "fried-egg",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "fried-egg",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "fried-egg",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "fried-egg",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "pizza-slice",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "pizza-slice",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "pizza-slice",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "pizza-slice",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "bubble-tea",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "bubble-tea",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "bubble-tea",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "bubble-tea",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "croissant",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "croissant",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "croissant",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "croissant",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "sushi-roll",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "sushi-roll",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "sushi-roll",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "sushi-roll",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "twin-cherries",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "twin-cherries",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "twin-cherries",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "twin-cherries",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "striped-popsicle",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "striped-popsicle",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "striped-popsicle",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "striped-popsicle",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "maple-leaf",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "maple-leaf",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "maple-leaf",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "maple-leaf",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "single-tulip",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "single-tulip",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "single-tulip",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "single-tulip",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "raindrop-on-grass",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "raindrop-on-grass",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "raindrop-on-grass",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "raindrop-on-grass",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "open-envelope",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "open-envelope",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "open-envelope",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "open-envelope",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "five-point-star",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "five-point-star",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "five-point-star",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "five-point-star",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:10:54.534Z",
+      "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
     }
   ]
 }

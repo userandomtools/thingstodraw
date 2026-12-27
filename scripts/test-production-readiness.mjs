@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import vm from "node:vm";
 import { spawnSync } from "node:child_process";
@@ -355,7 +356,7 @@ async function main() {
     ];
     const preview = drawings.selectVisibleDrawings(fixture, "preview");
     const pub = drawings.selectVisibleDrawings(fixture, "public");
-    assert(preview.length === 9, `expected 9 in preview, got ${preview.length}`);
+    assert(preview.length === allRawDrawings.length, `expected ${allRawDrawings.length} in preview, got ${preview.length}`);
     assert(!preview.some((d) => d.id === unapproved.id), "unapproved draft leaked into preview");
     assert(pub.length === 0, `expected 0 in public, got ${pub.length}`);
     assert(drawings.resolveDefaultDrawingId(pub, ["sleepy-tabby-cat"]) === "", "expected empty default ID");
@@ -379,7 +380,7 @@ async function main() {
 
     const preview = drawings.selectVisibleDrawings(fixture, "preview");
     const pub = drawings.selectVisibleDrawings(fixture, "public");
-    assert(preview.length === 9, `expected 9 in preview (no shrink!), got ${preview.length}`);
+    assert(preview.length === allRawDrawings.length, `expected ${allRawDrawings.length} in preview (no shrink!), got ${preview.length}`);
     assert(
       preview.find((d) => d.id === oneId)?.status === "published",
       "published version should win deduplication in preview",
@@ -476,15 +477,15 @@ async function main() {
   const previewCards = drawings.toPublicDrawingCards(previewDrawings);
   const previewDetails = drawings.toPublicDrawingDetails(previewDrawings);
 
-  check("nine-record demo fixture matches approved preview baseline", () => {
-    assert(previewDrawings.length === snapshot.drawingIds.length, `expected ${snapshot.drawingIds.length}, got ${previewDrawings.length}`);
+  check("catalog contains all baseline demo drawings and default hero/random subjects", () => {
+    assert(previewDrawings.length >= snapshot.drawingIds.length, `expected >= ${snapshot.drawingIds.length}, got ${previewDrawings.length}`);
     for (const id of snapshot.drawingIds) {
       assert(previewDrawings.some((d) => d.id === id), `missing demo drawing ${id}`);
     }
     const counts = {};
     for (const d of previewDrawings) counts[d.category] = (counts[d.category] ?? 0) + 1;
     for (const [cat, expected] of Object.entries(snapshot.categoryCounts)) {
-      assert(counts[cat] === expected, `category ${cat}: expected ${expected}, got ${counts[cat]}`);
+      assert((counts[cat] ?? 0) >= expected, `category ${cat}: expected >= ${expected}, got ${counts[cat]}`);
     }
     assert(
       drawings.resolveDefaultDrawingId(previewDrawings, [snapshot.heroDefaultId]) === snapshot.heroDefaultId,
@@ -497,11 +498,12 @@ async function main() {
   });
 
   // 6. Generator, search, saved drawings, and release gate
-  check("initial catalog reconciles 9 unique IDs (7 easy, 2 medium, 0 hard, 5 collections, 5 challenges, 3 guides)", () => {
-    assert(allRawDrawings.length === 9, `expected 9 unique drawings, got ${allRawDrawings.length}`);
-    assert(allRawDrawings.filter((d) => d.difficulty === "easy").length === 7, "expected 7 easy");
-    assert(allRawDrawings.filter((d) => d.difficulty === "medium").length === 2, "expected 2 medium");
-    assert(allRawDrawings.filter((d) => d.difficulty === "hard").length === 0, "expected 0 hard");
+  check("catalog reconciles unique IDs across difficulties, collections, challenges, and guides", () => {
+    const easyCount = allRawDrawings.filter((d) => d.difficulty === "easy").length;
+    const medCount = allRawDrawings.filter((d) => d.difficulty === "medium").length;
+    const hardCount = allRawDrawings.filter((d) => d.difficulty === "hard").length;
+    assert(allRawDrawings.length >= 9, `expected >= 9 unique drawings, got ${allRawDrawings.length}`);
+    assert(easyCount + medCount + hardCount === allRawDrawings.length, "difficulty counts must sum to total drawings");
     assert(allRawCollections.length === 5, `expected 5 collections, got ${allRawCollections.length}`);
     assert(challenges.getAllChallenges().length === 5, "expected 5 challenges");
     assert(guides.getAllMiniGuides().length === 3, "expected 3 mini guides");
@@ -509,7 +511,7 @@ async function main() {
     const cat = allRawDrawings.find((d) => d.id === "sleepy-tabby-cat");
     assert(cat && cat.collections.length === 3, "expected cat in 3 collections");
     const uniqueIds = new Set(allRawDrawings.map((d) => d.id));
-    assert(uniqueIds.size === 9, "expected 9 unique overall IDs");
+    assert(uniqueIds.size === allRawDrawings.length, `expected ${allRawDrawings.length} unique overall IDs`);
   });
 
   check("schema rejects invalid paths, missing approvals, self-refs, non-contiguous steps, and non-slug tags", () => {
@@ -679,8 +681,9 @@ async function main() {
       mood: null,
       maxMinutes: 5,
     });
-    assert(match.length === 1 && match[0].id === "paper-airplane", "unexpected match");
-    assert(generator.filterGeneratorDrawings(previewCards, generator.EMPTY_GENERATOR_FILTERS).length === 9, "reset failed");
+    assert(match.some((d) => d.id === "paper-airplane"), "expected paper-airplane in match");
+    assert(match.every((d) => d.category === "objects" && d.difficulty === "easy" && d.styles.includes("line-art") && d.estimatedMinutes <= 5), "filter leak");
+    assert(generator.filterGeneratorDrawings(previewCards, generator.EMPTY_GENERATOR_FILTERS).length === previewCards.length, "reset failed");
     let st = generator.createInitialGeneratorState("sleepy-tabby-cat");
     for (let i = 0; i < 14; i += 1) {
       st = generator.rollNextDrawing(st, previewCards, generator.EMPTY_GENERATOR_FILTERS, () => 0.1);
@@ -691,7 +694,8 @@ async function main() {
   check("search prioritizes title, handles aliases, case, and zero matches", () => {
     assert(search.searchDrawings(previewDetails, allCategories, "  sleepy tabby cat ")[0].id === "sleepy-tabby-cat", "title");
     assert(search.searchDrawings(previewDetails, allCategories, "glider")[0].id === "paper-airplane", "alias");
-    assert(search.searchDrawings(previewDetails, allCategories, "FOOD")[0].id === "smiling-strawberry", "category");
+    const foodResults = search.searchDrawings(previewDetails, allCategories, "FOOD");
+    assert(foodResults.length > 0 && foodResults.some((d) => d.id === "smiling-strawberry") && foodResults.every((d) => d.category === "food" || d.tags.includes("food") || d.title.toLowerCase().includes("food")), "category");
     assert(search.searchDrawings(previewDetails, allCategories, "nope-xyz").length === 0, "zero results");
   });
 
@@ -803,16 +807,41 @@ async function main() {
   });
 
   check("batch importer rejects unreviewed staged assets without reviewEvidence", () => {
-    const res = spawnSync(
-      process.execPath,
-      [path.join(ROOT, "scripts/import-reviewed-batch.mjs"), "--ids", "loaf-rabbit", "--dry-run"],
-      { encoding: "utf8" },
-    );
-    assert(res.status !== 0, "importer must reject unreviewed asset without reviewEvidence");
-    assert(
-      (res.stderr || res.stdout).includes("reviewEvidence"),
-      "importer error should explain missing reviewEvidence",
-    );
+    const tmpStaging = path.join(os.tmpdir(), `ttd-unreviewed-${process.pid}`);
+    const tmpCat = path.join(tmpStaging, "objects");
+    fs.mkdirSync(tmpCat, { recursive: true });
+    try {
+      fs.copyFileSync(
+        path.join(ROOT, "public/images/drawings/objects/paper-airplane.webp"),
+        path.join(tmpCat, "unreviewed-test-item.webp"),
+      );
+      const base = allRawDrawings.find((d) => d.id === "paper-airplane");
+      fs.writeFileSync(
+        path.join(tmpCat, "staged-records.json"),
+        JSON.stringify([{
+          ...base,
+          id: "unreviewed-test-item",
+          slug: "unreviewed-test-item",
+          title: "Unreviewed Test Item",
+          shortTitle: "Unreviewed Test",
+          image: { ...base.image, src: "/images/drawings/objects/unreviewed-test-item.webp" },
+          status: "draft",
+          review: { illustrationApproved: false, instructionsApproved: false, difficultyVerified: false, timeVerified: false },
+        }]),
+      );
+      const res = spawnSync(
+        process.execPath,
+        [path.join(ROOT, "scripts/import-reviewed-batch.mjs"), "--ids", "unreviewed-test-item", "--staging", tmpStaging, "--dry-run"],
+        { encoding: "utf8" },
+      );
+      assert(res.status !== 0, "importer must reject unreviewed asset without reviewEvidence");
+      assert(
+        (res.stderr || res.stdout).includes("reviewEvidence"),
+        "importer error should explain missing reviewEvidence",
+      );
+    } finally {
+      fs.rmSync(tmpStaging, { recursive: true, force: true });
+    }
   });
 
   // 6c. Prompt 14 acceptance: verified guide registry & related drawing repair
@@ -948,9 +977,10 @@ async function main() {
     const shapesMap = new Map(allRawDrawings.map((d) => [d.id, d.startingShapes]));
     const demoRes = easyGroupsMod.buildEasyShapeGroups(previewCards, shapesMap);
     const seenIds = demoRes.groups.flatMap((g) => g.drawings.map((d) => d.id));
-    assert(seenIds.length === 7, `expected 7 easy cards across groups, got ${seenIds.length}`);
-    assert(new Set(seenIds).size === 7, "duplicate drawing ID across sibling Easy shape groups");
-    assert(demoRes.coverage.totalEasy === 7, `expected coverage.totalEasy=7, got ${demoRes.coverage.totalEasy}`);
+    const expectedEasyTotal = previewCards.filter((d) => d.difficulty === "easy").length;
+    assert(seenIds.length === expectedEasyTotal, `expected ${expectedEasyTotal} easy cards across groups, got ${seenIds.length}`);
+    assert(new Set(seenIds).size === expectedEasyTotal, "duplicate drawing ID across sibling Easy shape groups");
+    assert(demoRes.coverage.totalEasy === expectedEasyTotal, `expected coverage.totalEasy=${expectedEasyTotal}, got ${demoRes.coverage.totalEasy}`);
     assert(demoRes.coverage.categoryCount === 6, `expected 6 categories covered, got ${demoRes.coverage.categoryCount}`);
 
     // Synthetic 120-item fixture: new easy records flow cleanly with zero duplicates

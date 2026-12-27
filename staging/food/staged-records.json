@@ -910,9 +910,9 @@
       "striped popsicle"
     ],
     "startingShapes": [
-      "arch rectangle",
-      "rounded stick",
-      "stripe bands"
+      "arch-rectangle",
+      "rounded-stick",
+      "stripe-bands"
     ],
     "image": {
       "src": "/images/drawings/food/striped-popsicle.webp",

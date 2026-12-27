@@ -130,9 +130,9 @@
       "penguin chick"
     ],
     "startingShapes": [
-      "egg shape",
-      "heart belly",
-      "small triangle"
+      "egg-shape",
+      "heart-belly",
+      "small-triangle"
     ],
     "image": {
       "src": "/images/drawings/animals/penguin-chick.webp",
@@ -222,9 +222,9 @@
       "curled fox"
     ],
     "startingShapes": [
-      "wide oval",
-      "three triangles",
-      "teardrop tail"
+      "wide-oval",
+      "three-triangles",
+      "teardrop-tail"
     ],
     "image": {
       "src": "/images/drawings/animals/curled-fox.webp",
@@ -314,9 +314,9 @@
       "sideways crab"
     ],
     "startingShapes": [
-      "flattened oval",
-      "two crescents",
-      "six short arcs"
+      "flattened-oval",
+      "two-crescents",
+      "six-short-arcs"
     ],
     "image": {
       "src": "/images/drawings/animals/sideways-crab.webp",

@@ -192,5 +192,98 @@
       "method": "ai-assisted",
       "styleVersion": "sketchbook-v1"
     }
+  },
+  {
+    "id": "star-tipped-wand",
+    "slug": "star-tipped-wand",
+    "title": "Star-Tipped Wand",
+    "shortTitle": "Star-Tipped Wand",
+    "description": "Sketch a playful wooden wand crowned with a crisp star and floating sparkles.",
+    "category": "fantasy",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "fun-things-to-draw"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "fantasy",
+      "easy",
+      "star",
+      "tipped",
+      "wand"
+    ],
+    "aliases": [
+      "star-tipped wand"
+    ],
+    "startingShapes": [
+      "long-thin-stick",
+      "five-point-star",
+      "ribbon-curl"
+    ],
+    "image": {
+      "src": "/images/drawings/fantasy/star-tipped-wand.webp",
+      "alt": "Hand-drawn diagonal wooden magic wand with soft orange-tan tapered handle, wrapped periwinkle blue ribbon collar, chunky warm yellow five-point star tip, and two small diamond sparkles in dark indigo ink outlines",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Angle the wand diagonally across the square so it feels dynamic.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Step 1",
+        "description": "Draw one slim gently tapering diagonal rod.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Step 2",
+        "description": "Crown the upper tip cleanly with a plump five-point star.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Step 3",
+        "description": "Tie one tiny wavy looping ribbon right below the star base.",
+        "image": null
+      },
+      {
+        "step": 4,
+        "title": "Step 4",
+        "description": "Scatter three or four delicate four-point sparkle dots floating upward.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Carve a gentle spiral twist curving down the slender wooden handle."
+    ],
+    "challenge": "Try sketching Star-Tipped Wand once with loose light shapes before adding dark outlines.",
+    "relatedDrawingIds": [
+      "pocket-dragon"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 20,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
   }
 ]
