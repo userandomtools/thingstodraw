@@ -15,25 +15,40 @@
     "report:coverage": "node scripts/report-catalog-coverage.mjs",
     "test:readiness": "node scripts/test-production-readiness.mjs",
     "test:seo": "node scripts/test-seo.mjs",
-    "test:release": "TEST_CONTENT_MODE=public TEST_REQUIRE_PUBLIC_CONTENT=1 node scripts/test-production-readiness.mjs"
+    "test:release": "TEST_CONTENT_MODE=public TEST_REQUIRE_PUBLIC_CONTENT=1 node scripts/test-production-readiness.mjs",
+    "dev:vinext": "vite dev --port 3001",
+    "build:vinext": "vite build",
+    "build:vinext:preview": "TTD_CONTENT_MODE=preview vite build",
+    "start:vinext": "vite preview",
+    "deploy:vinext": "vinext-cloudflare deploy"
   },
   "dependencies": {
+    "@vinext/cloudflare": "^1.5.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.96.0",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-server-dom-webpack": "^19.3.1",
     "tailwind-merge": "^3.7.3",
+    "vinext": "^1.4.9",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitejs/plugin-rsc": "^0.5.41",
+    "cf": "^1.4.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
-  }
+    "typescript": "^5",
+    "vite": "^8.4.6"
+  },
+  "type": "module"
 }
