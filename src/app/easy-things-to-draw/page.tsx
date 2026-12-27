@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
+import { buildRouteSchemaGraph } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, Eraser, Lightbulb } from "lucide-react";
 import { InteractiveDrawingGrid } from "@/components/drawings/interactive-drawing-grid";
@@ -19,12 +22,7 @@ import { getVisibleCollections } from "@/lib/collections";
 import { resolveContentMode } from "@/lib/content-mode";
 import { buildEasyShapeGroups } from "@/lib/easy-groups";
 import {
-  buildRouteMetadata,
-  getCanonicalUrl,
-  getRouteDefinition,
   isHrefEnabled,
-  SITE_NAME,
-  SITE_ORIGIN,
 } from "@/lib/route-registry";
 import {
   getVisibleDrawings,
@@ -33,39 +31,7 @@ import {
 } from "@/lib/drawings";
 
 const ACTIVE_MODE = resolveContentMode();
-const PAGE_URL = getCanonicalUrl(getRouteDefinition("easy-things-to-draw"));
-const PAGE_TITLE = "Easy Things to Draw – Simple Drawing Ideas for Beginners";
-const PAGE_DESCRIPTION =
-  "Choose a drawing by its first shape. Start with a single line, join two circles or try an easy overlap.";
-
-export const metadata: Metadata = {
-  title: { absolute: PAGE_TITLE },
-  description: PAGE_DESCRIPTION,
-  ...buildRouteMetadata("easy-things-to-draw", ACTIVE_MODE),
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: PAGE_URL,
-    siteName: SITE_NAME,
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: [{ url: "/images/branding/og-image.png", width: 1200, height: 630 }],
-  },
-};
-
-const BREADCRUMB_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Easy Things to Draw",
-      item: PAGE_URL,
-    },
-  ],
-};
+export const metadata: Metadata = buildPageMetadata("easy-things-to-draw", ACTIVE_MODE);
 
 const BEGINNER_TIPS = [
   {
@@ -137,6 +103,30 @@ const RELATED_LINKS: readonly RelatedCollectionLink[] = [
     href: "/hard-things-to-draw",
     tone: "coral",
   },
+  {
+    title: "How to Draw a Star",
+    description: "Space five even star points and a sparkle using a light guide.",
+    href: "/guides/how-to-draw-a-star",
+    tone: "yellow",
+  },
+  {
+    title: "Food Drawing Ideas",
+    description: "Fruit, snacks, drinks, and bakery treats built from simple shapes.",
+    href: "/food-drawing-ideas",
+    tone: "coral",
+  },
+  {
+    title: "Pencil Drawing Ideas",
+    description: "Practice value scales, soft shading, and simple surface textures.",
+    href: "/pencil-drawing-ideas",
+    tone: "lavender",
+  },
+  {
+    title: "Animals to Draw",
+    description: "Easy pets, birds, and wildlife built from ovals and domes.",
+    href: "/animals-to-draw",
+    tone: "mint",
+  },
 ];
 
 function formatShapeBadge(shape: string): string {
@@ -176,12 +166,7 @@ export default function EasyThingsToDrawPage() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(BREADCRUMB_JSON_LD).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={buildRouteSchemaGraph("easy-things-to-draw")} />
       <a
         href="#main-content"
         className="sr-only fixed top-3 left-3 z-50 rounded-button bg-ink px-4 py-2.5 text-sm font-bold text-paper focus:not-sr-only"

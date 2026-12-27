@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
+import { buildRouteSchemaGraph } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { InteractiveDrawingGrid } from "@/components/drawings/interactive-drawing-grid";
@@ -19,13 +22,8 @@ import { getVisibleCollections } from "@/lib/collections";
 import { resolveContentMode } from "@/lib/content-mode";
 import { buildCuteGroups } from "@/lib/cute-groups";
 import {
-  buildRouteMetadata,
-  getCanonicalUrl,
-  getRouteDefinition,
   isHrefEnabled,
   isRouteIdLinkEnabled,
-  SITE_NAME,
-  SITE_ORIGIN,
 } from "@/lib/route-registry";
 import {
   getVisibleDrawings,
@@ -34,39 +32,7 @@ import {
 } from "@/lib/drawings";
 
 const ACTIVE_MODE = resolveContentMode();
-const PAGE_URL = getCanonicalUrl(getRouteDefinition("cute-things-to-draw"));
-const PAGE_TITLE = "Cute Things to Draw – Animals, Food & Tiny Doodles";
-const PAGE_DESCRIPTION =
-  "Pick a small animal, smiling snack or friendly object. Try changing the eyes to give it a new expression.";
-
-export const metadata: Metadata = {
-  title: { absolute: PAGE_TITLE },
-  description: PAGE_DESCRIPTION,
-  ...buildRouteMetadata("cute-things-to-draw", ACTIVE_MODE),
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: PAGE_URL,
-    siteName: SITE_NAME,
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: [{ url: "/images/branding/og-image.png", width: 1200, height: 630 }],
-  },
-};
-
-const BREADCRUMB_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Cute Things to Draw",
-      item: PAGE_URL,
-    },
-  ],
-};
+export const metadata: Metadata = buildPageMetadata("cute-things-to-draw", ACTIVE_MODE);
 
 const CUTE_FAQS = [
   {
@@ -142,12 +108,7 @@ export default function CuteThingsToDrawPage() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(BREADCRUMB_JSON_LD).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={buildRouteSchemaGraph("cute-things-to-draw")} />
       <a
         href="#main-content"
         className="sr-only fixed top-3 left-3 z-50 rounded-button bg-ink px-4 py-2.5 text-sm font-bold text-paper focus:not-sr-only"

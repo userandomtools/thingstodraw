@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
+import { buildRouteSchemaGraph } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, Eye, Sparkles } from "lucide-react";
 import { BoredQuickPicker } from "@/components/home/bored-quick-picker";
@@ -17,14 +20,7 @@ import { getEnabledCategories } from "@/lib/categories";
 import { filterVisibleChallenges, getAllChallenges } from "@/lib/challenges";
 import { getVisibleCollections } from "@/lib/collections";
 import { resolveContentMode } from "@/lib/content-mode";
-import {
-  buildRouteMetadata,
-  getCanonicalUrl,
-  getRouteDefinition,
-  isHrefEnabled,
-  SITE_NAME,
-  SITE_ORIGIN,
-} from "@/lib/route-registry";
+import { isHrefEnabled } from "@/lib/route-registry";
 import {
   getVisibleDrawings,
   resolveDefaultDrawingId,
@@ -33,41 +29,7 @@ import {
 } from "@/lib/drawings";
 
 const ACTIVE_MODE = resolveContentMode();
-const PAGE_URL = getCanonicalUrl(
-  getRouteDefinition("things-to-draw-when-bored"),
-);
-const PAGE_TITLE = "Things to Draw When Bored – Quick Sketch Challenges";
-const PAGE_DESCRIPTION =
-  "Pick a short sketch for the time you have. Give a ghost three moods or turn a cup into a tiny house.";
-
-export const metadata: Metadata = {
-  title: { absolute: PAGE_TITLE },
-  description: PAGE_DESCRIPTION,
-  ...buildRouteMetadata("things-to-draw-when-bored", ACTIVE_MODE),
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: PAGE_URL,
-    siteName: SITE_NAME,
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: [{ url: "/images/branding/og-image.png", width: 1200, height: 630 }],
-  },
-};
-
-const BREADCRUMB_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Things to Draw When Bored",
-      item: PAGE_URL,
-    },
-  ],
-};
+export const metadata: Metadata = buildPageMetadata("things-to-draw-when-bored", ACTIVE_MODE);
 
 const AROUND_YOU = [
   "A mug or water bottle resting near your hand",
@@ -112,6 +74,24 @@ const RELATED_LINKS: readonly RelatedCollectionLink[] = [
     description: "Shading tricks, motion loops, and 3D-looking shapes.",
     href: "/cool-things-to-draw",
     tone: "lavender",
+  },
+  {
+    title: "Drawing Prompt Generator",
+    description: "Combine a subject, setting, and twist into a full scene.",
+    href: "/drawing-prompt-generator",
+    tone: "coral",
+  },
+  {
+    title: "Fantasy Drawing Ideas",
+    description: "Break dragons, potion bottles, and cottages into quick shapes.",
+    href: "/fantasy-drawing-ideas",
+    tone: "yellow",
+  },
+  {
+    title: "Objects to Draw",
+    description: "Turn everyday desk and kitchen items into fast angle sketches.",
+    href: "/objects-to-draw",
+    tone: "mint",
   },
 ];
 
@@ -160,12 +140,7 @@ export default function ThingsToDrawWhenBoredPage() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(BREADCRUMB_JSON_LD).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={buildRouteSchemaGraph("things-to-draw-when-bored")} />
       <a
         href="#main-content"
         className="sr-only fixed top-3 left-3 z-50 rounded-button bg-ink px-4 py-2.5 text-sm font-bold text-paper focus:not-sr-only"
@@ -362,6 +337,18 @@ export default function ThingsToDrawWhenBoredPage() {
                   title="Related Collections"
                 />
                 <CollectionLinksRow links={enabledRelatedLinks} />
+                {isHrefEnabled("/easy-things-to-draw", mode) && (
+                  <p className="text-sm font-medium text-ink-secondary">
+                    Want simple low-effort shapes to warm up first?{" "}
+                    <Link
+                      href="/easy-things-to-draw"
+                      className="font-extrabold text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-ink"
+                    >
+                      Browse Easy Things to Draw
+                    </Link>
+                    .
+                  </p>
+                )}
               </Container>
             </section>
           )}

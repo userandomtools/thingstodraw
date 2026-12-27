@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
+import { buildRouteSchemaGraph } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
 import { FilteredDrawingGallery } from "@/components/drawings/filtered-drawing-gallery";
@@ -16,12 +19,8 @@ import { filterVisibleChallenges, getAllChallenges } from "@/lib/challenges";
 import { getVisibleCollections } from "@/lib/collections";
 import { resolveContentMode } from "@/lib/content-mode";
 import {
-  buildRouteMetadata,
-  getCanonicalUrl,
   getRouteDefinition,
   isRouteIdLinkEnabled,
-  SITE_NAME,
-  SITE_ORIGIN,
 } from "@/lib/route-registry";
 import {
   getVisibleDrawings,
@@ -33,60 +32,7 @@ import {
 import type { DrawingImage, PublicDrawingCard } from "@/types/content";
 
 const ACTIVE_MODE = resolveContentMode();
-const PAGE_ROUTE = getRouteDefinition("random-things-to-draw");
-const PAGE_URL = getCanonicalUrl(PAGE_ROUTE);
-const PAGE_TITLE = "Random Things to Draw – What Should I Draw Today?";
-const PAGE_DESCRIPTION =
-  "Roll an illustrated prompt from our random drawing generator, choose a subject or difficulty, and start sketching right away with clear starting tips.";
-
-export const metadata: Metadata = {
-  title: {
-    absolute: PAGE_TITLE,
-  },
-  description: PAGE_DESCRIPTION,
-  ...buildRouteMetadata("random-things-to-draw", ACTIVE_MODE),
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: PAGE_URL,
-    siteName: SITE_NAME,
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: [
-      {
-        url: "/images/branding/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Random Things to Draw illustrated prompt generator",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: ["/images/branding/og-image.png"],
-  },
-};
-
-const BREADCRUMB_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: SITE_ORIGIN,
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Random Things to Draw",
-      item: PAGE_URL,
-    },
-  ],
-};
+export const metadata: Metadata = buildPageMetadata("random-things-to-draw", ACTIVE_MODE);
 
 const GENERATOR_FAQS = [
   {
@@ -184,6 +130,8 @@ export default function RandomThingsToDrawPage() {
 
   const showEasyLink = isRouteIdLinkEnabled("easy-things-to-draw", mode);
   const showCuteLink = isRouteIdLinkEnabled("cute-things-to-draw", mode);
+  const showObjectsLink = isRouteIdLinkEnabled("objects-to-draw", mode);
+  const showBoredLink = isRouteIdLinkEnabled("things-to-draw-when-bored", mode);
   const promptGeneratorHref = isRouteIdLinkEnabled(
     "drawing-prompt-generator",
     mode,
@@ -193,12 +141,7 @@ export default function RandomThingsToDrawPage() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(BREADCRUMB_JSON_LD).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={buildRouteSchemaGraph("random-things-to-draw")} />
 
       <a
         href="#main-content"
@@ -429,7 +372,7 @@ export default function RandomThingsToDrawPage() {
           </section>
 
           {/* 8. Related drawing collections */}
-          {(showEasyLink || showCuteLink) && (
+          {(showEasyLink || showCuteLink || showObjectsLink || showBoredLink) && (
             <section
               aria-labelledby="related-collections-heading"
               className="border-t border-border py-[var(--section-space)]"
@@ -473,6 +416,46 @@ export default function RandomThingsToDrawPage() {
                         </h3>
                         <p className="text-sm text-ink-secondary">
                           Rounded silhouettes, smiling food, and cozy doodles.
+                        </p>
+                      </div>
+                      <ArrowRight
+                        className="size-5 shrink-0 text-teal"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  )}
+
+                  {showObjectsLink && (
+                    <Link
+                      href="/objects-to-draw"
+                      className="flex items-center justify-between gap-3 rounded-card-lg border border-border bg-yellow/40 p-5 shadow-subtle transition-[border-color,box-shadow] [@media(hover:hover)]:hover:border-border-strong [@media(hover:hover)]:hover:shadow-card"
+                    >
+                      <div>
+                        <h3 className="font-display text-lg font-extrabold text-ink">
+                          Objects to Draw
+                        </h3>
+                        <p className="text-sm text-ink-secondary">
+                          Everyday items, cup angles, and silhouette studies.
+                        </p>
+                      </div>
+                      <ArrowRight
+                        className="size-5 shrink-0 text-teal"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  )}
+
+                  {showBoredLink && (
+                    <Link
+                      href="/things-to-draw-when-bored"
+                      className="flex items-center justify-between gap-3 rounded-card-lg border border-border bg-lavender/60 p-5 shadow-subtle transition-[border-color,box-shadow] [@media(hover:hover)]:hover:border-border-strong [@media(hover:hover)]:hover:shadow-card"
+                    >
+                      <div>
+                        <h3 className="font-display text-lg font-extrabold text-ink">
+                          Things to Draw When Bored
+                        </h3>
+                        <p className="text-sm text-ink-secondary">
+                          Quick sketches and creative challenges for free moments.
                         </p>
                       </div>
                       <ArrowRight

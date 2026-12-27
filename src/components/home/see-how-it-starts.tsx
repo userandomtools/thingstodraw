@@ -60,7 +60,7 @@ export function SeeHowItStarts({ drawing }: SeeHowItStartsProps) {
             level={2}
             id="how-it-starts-heading"
             title="See How It Starts"
-            description="Follow how temporary guide shapes become Ringed Planet."
+            description="Follow how starting shapes, sketch outlines, and details become a finished Ringed Planet."
           />
 
           <div className="flex flex-wrap items-center gap-2">

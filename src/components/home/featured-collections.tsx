@@ -177,7 +177,7 @@ export function FeaturedCollections({
                         href={collectionRoutes[collection.id]}
                         className="inline-flex min-h-10 items-center gap-1.5 rounded-button-sm border-[1.5px] border-teal bg-surface px-4 text-sm font-bold text-teal shadow-subtle transition-colors [@media(hover:hover)]:hover:bg-mint [@media(hover:hover)]:hover:text-ink"
                       >
-                        <span>Explore collection</span>
+                        <span>Explore {collection.title}</span>
                         <ArrowRight className="size-4" aria-hidden="true" />
                       </Link>
                     )}

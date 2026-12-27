@@ -2,8 +2,22 @@ import Link from "next/link";
 import { ArrowLeft, Dices } from "lucide-react";
 import { BrandMark } from "@/components/layout/brand-mark";
 import { Container } from "@/components/ui/container";
+import { resolveContentMode } from "@/lib/content-mode";
+import { isHrefEnabled } from "@/lib/route-registry";
+
+const COLLECTION_SUGGESTIONS = [
+  { label: "Easy Things to Draw", href: "/easy-things-to-draw" },
+  { label: "Cute Things to Draw", href: "/cute-things-to-draw" },
+  { label: "Animals to Draw", href: "/animals-to-draw" },
+  { label: "Objects to Draw", href: "/objects-to-draw" },
+] as const;
 
 export default function NotFound() {
+  const mode = resolveContentMode();
+  const suggestions = COLLECTION_SUGGESTIONS.filter((item) =>
+    isHrefEnabled(item.href, mode),
+  );
+
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center bg-paper px-4 py-16 text-ink">
       <Container size="narrow" className="flex flex-col items-center gap-6 text-center">
@@ -45,6 +59,23 @@ export default function NotFound() {
               <span>Roll a Drawing</span>
             </Link>
           </div>
+
+          {suggestions.length > 0 && (
+            <nav
+              aria-label="Available drawing collections"
+              className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-border pt-4 text-sm font-bold text-teal"
+            >
+              {suggestions.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="underline-offset-4 [@media(hover:hover)]:hover:text-ink [@media(hover:hover)]:hover:underline"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          )}
         </div>
       </Container>
     </div>

@@ -26,8 +26,8 @@
         "fun-things-to-draw"
       ],
       "poseBrief": "Cheerful crab scuttling sideways with wide oval shell, two raised rounded pincer claws, short eyestalks, and stubby curved legs.",
-      "stage": "briefed",
-      "notes": "Generation blocked by image-generator HTTP 503 (No capacity available for model gemini-nano-banana-3). Retry when capacity recovers."
+      "stage": "ready-for-catalog",
+      "notes": "Generated and staged privately at staging/animals/sideways-crab.webp (1200x1200, 77982 bytes) and staging/animals/staged-records.json. All four review flags remain false pending human review before copying to public/images/drawings/animals/."
     },
     {
       "briefId": "penguin-chick",
@@ -40,8 +40,8 @@
         "things-to-draw-when-bored"
       ],
       "poseBrief": "Round fluffy baby penguin chick standing upright facing front-left with tilted flippers, small triangular orange beak, and webbed feet.",
-      "stage": "briefed",
-      "notes": "Generation blocked by image-generator HTTP 503 (No capacity available for model gemini-nano-banana-3). Retry when capacity recovers."
+      "stage": "ready-for-catalog",
+      "notes": "Generated and staged privately at staging/animals/penguin-chick.webp (1200x1200, 51718 bytes) and staging/animals/staged-records.json. All four review flags remain false pending human review before copying to public/images/drawings/animals/."
     },
     {
       "briefId": "curled-fox",
@@ -54,8 +54,8 @@
         "cool-things-to-draw"
       ],
       "poseBrief": "Reddish-orange fox curled facing right with tall pointed ears, solid orange-coral coat, and large fluffy cream-tipped tail wrapped around front.",
-      "stage": "briefed",
-      "notes": "Generation blocked by image-generator HTTP 503 (No capacity available for model gemini-nano-banana-3). Retry when capacity recovers."
+      "stage": "ready-for-catalog",
+      "notes": "Generated and staged privately at staging/animals/curled-fox.webp (1200x1200, 72846 bytes) and staging/animals/staged-records.json. All four review flags remain false pending human review before copying to public/images/drawings/animals/."
     },
     {
       "briefId": "honeybee-in-flight",
@@ -301,8 +301,8 @@
         "things-to-draw-when-bored"
       ],
       "poseBrief": "Upright cupped coral-pink tulip bloom with three overlapping rounded petals, curved mint stem, and two broad wrapping leaves.",
-      "stage": "briefed",
-      "notes": "Held back after HTTP 503 capacity error on gemini-nano-banana-3."
+      "stage": "ready-for-catalog",
+      "notes": "Generated and staged privately at staging/nature/single-tulip.webp (1200x1200, 62680 bytes) and staging/nature/staged-records.json. All four review flags remain false pending human review before copying to public/images/drawings/nature/."
     },
     {
       "briefId": "raindrop-on-grass",
@@ -315,8 +315,8 @@
         "things-to-draw-when-bored"
       ],
       "poseBrief": "Curved mint grass blade bending slightly under one plump glossy periwinkle-tinted water droplet with a tiny cream highlight oval.",
-      "stage": "briefed",
-      "notes": "Held back after HTTP 503 capacity error on gemini-nano-banana-3."
+      "stage": "ready-for-catalog",
+      "notes": "Generated and staged privately at staging/nature/raindrop-on-grass.webp (1200x1200, 47432 bytes) and staging/nature/staged-records.json. Note: optional refinement to close bottom-left grass tip contour pending after quota reset. All four review flags remain false pending human review."
     },
     {
       "briefId": "branch-with-acorns",
@@ -492,8 +492,8 @@
         "fun-things-to-draw"
       ],
       "poseBrief": "Rounded-top striped ice popsicle tilted diagonally with coral-red, warm yellow, and soft mint horizontal bands, subtle vertical grooves, and cream wooden stick.",
-      "stage": "briefed",
-      "notes": "Batch 46-A probe #1 at 2026-12-26T14:10:48Z (19:40:48 IST): HTTP 429 RESOURCE_EXHAUSTED, quota resets after 44m16s (~2026-12-26T14:55:04Z / 20:25:04 IST). Resume here first."
+      "stage": "ready-for-catalog",
+      "notes": "Generated and staged privately at staging/food/striped-popsicle.webp (1200x1200, 54916 bytes) and staging/food/staged-records.json. All four review flags remain false pending human review before copying to public/images/drawings/food/."
     },
     {
       "briefId": "pizza-slice",
@@ -603,8 +603,8 @@
         "fun-things-to-draw"
       ],
       "poseBrief": "Rounded five-point warm yellow star tilted slightly with soft orange inner bevel lines and one tiny cream specular gleam.",
-      "stage": "briefed",
-      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+      "stage": "ready-for-catalog",
+      "notes": "Generated and staged privately at staging/space/five-point-star.webp (1200x1200, 66678 bytes) and staging/space/staged-records.json. All four review flags remain false pending human review before copying to public/images/drawings/space/."
     },
     {
       "briefId": "launching-rocket",
@@ -740,8 +740,8 @@
         "fun-things-to-draw"
       ],
       "poseBrief": "Diagonal slender wooden wand topped with a plump rounded warm yellow five-point star, short coral ribbon tie, and three tiny drifting sparkles.",
-      "stage": "briefed",
-      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+      "stage": "ready-for-catalog",
+      "notes": "Generated and staged privately at staging/fantasy/star-tipped-wand.webp (1200x1200, 38132 bytes) and staging/fantasy/staged-records.json. All four review flags remain false pending human review before copying to public/images/drawings/fantasy/."
     },
     {
       "briefId": "corked-potion-bottle",

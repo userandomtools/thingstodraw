@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
+import { buildPageMetadata } from "@/lib/seo";
+import { buildRouteSchemaGraph } from "@/lib/schema";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronDown, Pencil } from "lucide-react";
 import { DrawingImage } from "@/components/drawings/drawing-image";
@@ -22,13 +25,8 @@ import { getEnabledCategories } from "@/lib/categories";
 import { getVisibleCollections } from "@/lib/collections";
 import { resolveContentMode } from "@/lib/content-mode";
 import {
-  buildRouteMetadata,
-  getCanonicalUrl,
-  getRouteDefinition,
   isHrefEnabled,
   isRouteIdLinkEnabled,
-  SITE_NAME,
-  SITE_ORIGIN,
 } from "@/lib/route-registry";
 import {
   getVisibleDrawings,
@@ -37,48 +35,7 @@ import {
 } from "@/lib/drawings";
 
 const ACTIVE_MODE = resolveContentMode();
-const PAGE_URL = getCanonicalUrl(getRouteDefinition("how-to-draw-cute-things"));
-const PAGE_TITLE = "How to Draw Cute Things – A Strawberry in Four Steps";
-const PAGE_DESCRIPTION =
-  "Sketch a smiling strawberry in four steps, compare two faces and use the same trick on a cup.";
-
-export const metadata: Metadata = {
-  title: { absolute: PAGE_TITLE },
-  description: PAGE_DESCRIPTION,
-  ...buildRouteMetadata("how-to-draw-cute-things", ACTIVE_MODE),
-  openGraph: {
-    type: "article",
-    locale: "en_US",
-    url: PAGE_URL,
-    siteName: SITE_NAME,
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: [{ url: "/images/branding/og-image.png", width: 1200, height: 630 }],
-  },
-};
-
-const STRUCTURED_DATA = [
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
-      { "@type": "ListItem", position: 2, name: "How to Draw Cute Things", item: PAGE_URL },
-    ],
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    mainEntityOfPage: PAGE_URL,
-    publisher: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_ORIGIN,
-    },
-  },
-];
+export const metadata: Metadata = buildPageMetadata("how-to-draw-cute-things", ACTIVE_MODE);
 
 const STEPS: readonly {
   step: StrawberryStep;
@@ -177,6 +134,24 @@ const RELATED_LINKS: readonly RelatedCollectionLink[] = [
     href: "/random-things-to-draw",
     tone: "yellow",
   },
+  {
+    title: "Food Drawing Ideas",
+    description: "Apply rounded shapes and tiny faces to fruit, snacks, and drinks.",
+    href: "/food-drawing-ideas",
+    tone: "coral",
+  },
+  {
+    title: "Drawing With Basic Shapes",
+    description: "Build a cat, paper plane, and mushroom from circles and ovals.",
+    href: "/guides/drawing-with-shapes",
+    tone: "mint",
+  },
+  {
+    title: "Animals to Draw",
+    description: "Try expressive eyes on rounded pets, birds, and woodland creatures.",
+    href: "/animals-to-draw",
+    tone: "lavender",
+  },
 ];
 
 export default function HowToDrawCuteThingsPage() {
@@ -202,15 +177,19 @@ export default function HowToDrawCuteThingsPage() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
-      {STRUCTURED_DATA.map((schema, i) => (
-        <script
-          key={i}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
-          }}
-        />
-      ))}
+      <JsonLd
+        data={buildRouteSchemaGraph("how-to-draw-cute-things", {
+          primaryImage: strawberry
+            ? {
+                imageSrc: strawberry.image.src,
+                name: strawberry.title,
+                caption: strawberry.image.alt,
+                width: strawberry.image.width,
+                height: strawberry.image.height,
+              }
+            : undefined,
+        })}
+      />
       <a
         href="#main-content"
         className="sr-only fixed top-3 left-3 z-50 rounded-button bg-ink px-4 py-2.5 text-sm font-bold text-paper focus:not-sr-only"

@@ -114,7 +114,7 @@ export function DrawingGuidesSection({ items }: DrawingGuidesSectionProps) {
                         }
                         className="inline-flex min-h-9 items-center gap-1 text-xs font-extrabold text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-ink"
                       >
-                        <span>Read full guide</span>
+                        <span>Read {guide.title}</span>
                         <ArrowRight className="size-3.5" aria-hidden="true" />
                       </Link>
                     )}

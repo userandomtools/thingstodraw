@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
+import { buildRouteSchemaGraph } from "@/lib/schema";
 import { AppShell } from "@/components/layout/app-shell";
 import { CategoryExplorer } from "@/components/home/category-explorer";
 import {
@@ -34,8 +36,6 @@ import {
   getEnabledSubjectHubRouteMap,
   getRouteDefinition,
   isRouteIdLinkEnabled,
-  SITE_NAME,
-  SITE_ORIGIN,
 } from "@/lib/route-registry";
 import {
   getVisibleDrawings,
@@ -47,52 +47,11 @@ import {
 import { filterVisibleMiniGuides, getAllMiniGuides } from "@/lib/guides";
 import { getGuideEntry } from "@/lib/guide-registry";
 import { getAllSketchIdeasByCategory } from "@/lib/sketch-ideas";
+import { buildPageMetadata } from "@/lib/seo";
 import { getHomepageContent } from "@/lib/validate-database";
 import type { DrawingImage, PublicDrawingCard } from "@/types/content";
 
-const HOME_TITLE = "Things to Draw Today – Drawing Ideas & a Random Generator";
-const HOME_DESCRIPTION =
-  "Explore easy, cute and cool things to draw. Pick a subject or roll a random drawing idea, see the starting shapes and try a sketch of your own.";
-
-export const metadata: Metadata = {
-  title: {
-    absolute: HOME_TITLE,
-  },
-  description: HOME_DESCRIPTION,
-  alternates: {
-    canonical: SITE_ORIGIN,
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: SITE_ORIGIN,
-    siteName: SITE_NAME,
-    title: HOME_TITLE,
-    description: HOME_DESCRIPTION,
-    images: [
-      {
-        url: "/images/branding/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Things to Draw Today sketchbook cards showing a sleepy tabby cat, smiling strawberry, and ringed planet",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: HOME_TITLE,
-    description: HOME_DESCRIPTION,
-    images: ["/images/branding/og-image.png"],
-  },
-};
-
-const WEBSITE_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: SITE_NAME,
-  url: SITE_ORIGIN,
-  description: HOME_DESCRIPTION,
-};
+export const metadata: Metadata = buildPageMetadata("home", resolveContentMode());
 
 export default function HomePage() {
   const mode = resolveContentMode();
@@ -234,11 +193,18 @@ export default function HomePage() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(WEBSITE_JSON_LD).replace(/</g, "\\u003c"),
-        }}
+      <JsonLd
+        data={buildRouteSchemaGraph("home", {
+          primaryImage: initialDrawing
+            ? {
+                imageSrc: initialDrawing.image.src,
+                name: initialDrawing.title,
+                caption: initialDrawing.image.alt,
+                width: initialDrawing.image.width,
+                height: initialDrawing.image.height,
+              }
+            : undefined,
+        })}
       />
       <a
         href="#main-content"

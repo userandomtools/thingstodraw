@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
+import { buildRouteSchemaGraph } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PromptSceneComposer } from "@/components/generator/prompt-scene-composer";
@@ -21,12 +24,7 @@ import {
   toPublicDrawingCards,
 } from "@/lib/drawings";
 import {
-  buildRouteMetadata,
-  getCanonicalUrl,
-  getRouteDefinition,
   isHrefEnabled,
-  SITE_NAME,
-  SITE_ORIGIN,
 } from "@/lib/route-registry";
 import {
   promptVocabularySchema,
@@ -34,55 +32,9 @@ import {
 } from "@/schemas/prompt-composer.schema";
 
 const ACTIVE_MODE = resolveContentMode();
-const PAGE_ROUTE = getRouteDefinition("drawing-prompt-generator");
-const PAGE_URL = getCanonicalUrl(PAGE_ROUTE);
-const PAGE_TITLE = "Drawing Prompt Generator – Make a Scene to Sketch";
-const PAGE_DESCRIPTION =
-  "Combine a subject, a setting and a creative constraint. Lock a favorite part and change the rest.";
-
 const VOCABULARY = promptVocabularySchema.parse(promptVocabRaw);
 
-export const metadata: Metadata = {
-  title: { absolute: PAGE_TITLE },
-  description: PAGE_DESCRIPTION,
-  ...buildRouteMetadata("drawing-prompt-generator", ACTIVE_MODE),
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: PAGE_URL,
-    siteName: SITE_NAME,
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: [
-      {
-        url: "/images/branding/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Drawing Prompt Generator scene composer on Things to Draw Today",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: ["/images/branding/og-image.png"],
-  },
-};
-
-const BREADCRUMB_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Drawing Prompt Generator",
-      item: PAGE_URL,
-    },
-  ],
-};
+export const metadata: Metadata = buildPageMetadata("drawing-prompt-generator", ACTIVE_MODE);
 
 const GROUP_META: Record<
   StaticPromptGroup,
@@ -143,12 +95,7 @@ export default function DrawingPromptGeneratorPage() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(BREADCRUMB_JSON_LD).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={buildRouteSchemaGraph("drawing-prompt-generator")} />
       <a
         href="#main-content"
         className="sr-only fixed top-3 left-3 z-50 rounded-button bg-ink px-4 py-2.5 text-sm font-bold text-paper shadow-card focus:not-sr-only focus:outline-2 focus:outline-offset-2 focus:outline-yellow"

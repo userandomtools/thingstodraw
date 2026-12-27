@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
+import { buildRouteSchemaGraph } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { InteractiveDrawingGrid } from "@/components/drawings/interactive-drawing-grid";
@@ -25,55 +28,11 @@ import {
   toPublicDrawingCards,
 } from "@/lib/drawings";
 import {
-  buildRouteMetadata,
-  getCanonicalUrl,
-  getRouteDefinition,
   isHrefEnabled,
-  SITE_NAME,
-  SITE_ORIGIN,
 } from "@/lib/route-registry";
 
 const ACTIVE_MODE = resolveContentMode();
-const PAGE_ROUTE = getRouteDefinition("hard-things-to-draw");
-const PAGE_URL = getCanonicalUrl(PAGE_ROUTE);
-const PAGE_TITLE = "Hard Things to Draw – Perspective, Motion and Texture";
-const PAGE_DESCRIPTION =
-  "Choose one skill to stretch, then compare a simple starting shape with a challenging finish.";
-
-export const metadata: Metadata = {
-  title: { absolute: PAGE_TITLE },
-  description: PAGE_DESCRIPTION,
-  ...buildRouteMetadata("hard-things-to-draw", ACTIVE_MODE),
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: PAGE_URL,
-    siteName: SITE_NAME,
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: [{ url: "/images/branding/og-image.png", width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: ["/images/branding/og-image.png"],
-  },
-};
-
-const BREADCRUMB_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Hard Things to Draw",
-      item: PAGE_URL,
-    },
-  ],
-};
+export const metadata: Metadata = buildPageMetadata("hard-things-to-draw", ACTIVE_MODE);
 
 const RELATED_LINKS: readonly RelatedCollectionLink[] = [
   {
@@ -93,6 +52,24 @@ const RELATED_LINKS: readonly RelatedCollectionLink[] = [
     description: "Step back to simple outlines and two-shape overlaps anytime.",
     href: "/easy-things-to-draw",
     tone: "lavender",
+  },
+  {
+    title: "Pencil Drawing Ideas",
+    description: "Build shading confidence with a value strip and soft shadows.",
+    href: "/pencil-drawing-ideas",
+    tone: "yellow",
+  },
+  {
+    title: "Cool Things to Draw",
+    description: "Practice wrap-around depth, tilt, and simple motion tricks.",
+    href: "/cool-things-to-draw",
+    tone: "mint",
+  },
+  {
+    title: "Fantasy Drawing Ideas",
+    description: "Tackle wings, scales, armor, and layered enchanted architecture.",
+    href: "/fantasy-drawing-ideas",
+    tone: "coral",
   },
 ];
 
@@ -115,12 +92,7 @@ export default function HardThingsToDrawPage() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(BREADCRUMB_JSON_LD).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={buildRouteSchemaGraph("hard-things-to-draw")} />
       <a
         href="#main-content"
         className="sr-only fixed top-3 left-3 z-50 rounded-button bg-ink px-4 py-2.5 text-sm font-bold text-paper shadow-card focus:not-sr-only focus:outline-2 focus:outline-offset-2 focus:outline-yellow"

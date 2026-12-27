@@ -84,6 +84,7 @@ export function FiveMinuteChallenge({
             </Badge>
           }
           title="Try a Five-Minute Drawing Challenge"
+          description="Quick things to sketch when you want a creative twist."
         />
 
         <div

@@ -13,11 +13,31 @@
     ],
     "difficulty": "easy",
     "estimatedMinutes": 5,
-    "styles": ["doodle", "colored-pencil"],
-    "moods": ["playful", "calm"],
-    "tags": ["watermelon", "fruit", "summer", "food", "slice"],
-    "aliases": ["watermelon slice", "summer fruit", "melon wedge"],
-    "startingShapes": ["triangle", "arc", "teardrop"],
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "calm"
+    ],
+    "tags": [
+      "watermelon",
+      "fruit",
+      "summer",
+      "food",
+      "slice"
+    ],
+    "aliases": [
+      "watermelon slice",
+      "summer fruit",
+      "melon wedge"
+    ],
+    "startingShapes": [
+      "triangle",
+      "arc",
+      "teardrop"
+    ],
     "image": {
       "src": "/images/drawings/food/watermelon-wedge.webp",
       "alt": "Triangular coral-red watermelon wedge with a thin side thickness, cream inner rind, soft mint outer rind, and dark teardrop seeds",
@@ -57,7 +77,11 @@
       "Stack two wedges leaning against each other at opposite angles."
     ],
     "challenge": "Shade the coral flesh using diagonal pencil lines all going in one direction while leaving a small bright highlight near the top tip.",
-    "relatedDrawingIds": ["smiling-strawberry", "daisy-teacup", "spotted-mushroom"],
+    "relatedDrawingIds": [
+      "smiling-strawberry",
+      "daisy-teacup",
+      "spotted-mushroom"
+    ],
     "guideSlug": null,
     "featured": false,
     "editorialOrder": 13,
@@ -87,11 +111,31 @@
     ],
     "difficulty": "easy",
     "estimatedMinutes": 6,
-    "styles": ["doodle", "colored-pencil"],
-    "moods": ["playful", "cozy"],
-    "tags": ["doughnut", "donut", "dessert", "food", "sprinkles"],
-    "aliases": ["pink donut", "frosted donut", "sprinkle doughnut"],
-    "startingShapes": ["oval", "circle", "curve"],
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "doughnut",
+      "donut",
+      "dessert",
+      "food",
+      "sprinkles"
+    ],
+    "aliases": [
+      "pink donut",
+      "frosted donut",
+      "sprinkle doughnut"
+    ],
+    "startingShapes": [
+      "oval",
+      "circle",
+      "curve"
+    ],
     "image": {
       "src": "/images/drawings/food/glazed-doughnut.webp",
       "alt": "Ring doughnut seen in a tilted top view with wavy coral-pink icing, mint, yellow, and periwinkle sprinkles, and a tan dough base",
@@ -131,7 +175,11 @@
       "Draw two stacked doughnuts tilted slightly in opposite directions."
     ],
     "challenge": "Keep every sprinkle a tiny tilted pill shape following the curve around the hole without crowding them together.",
-    "relatedDrawingIds": ["smiling-strawberry", "daisy-teacup", "short-yellow-pencil"],
+    "relatedDrawingIds": [
+      "smiling-strawberry",
+      "daisy-teacup",
+      "short-yellow-pencil"
+    ],
     "guideSlug": null,
     "featured": false,
     "editorialOrder": 14,
@@ -160,11 +208,30 @@
     ],
     "difficulty": "easy",
     "estimatedMinutes": 5,
-    "styles": ["sketch", "colored-pencil"],
-    "moods": ["calm", "cozy"],
-    "tags": ["pear", "fruit", "food", "still-life"],
-    "aliases": ["yellow pear", "fruit study", "simple pear"],
-    "startingShapes": ["circle", "oval", "curve"],
+    "styles": [
+      "sketch",
+      "colored-pencil"
+    ],
+    "moods": [
+      "calm",
+      "cozy"
+    ],
+    "tags": [
+      "pear",
+      "fruit",
+      "food",
+      "still-life"
+    ],
+    "aliases": [
+      "yellow pear",
+      "fruit study",
+      "simple pear"
+    ],
+    "startingShapes": [
+      "circle",
+      "oval",
+      "curve"
+    ],
     "image": {
       "src": "/images/drawings/food/whole-pear.webp",
       "alt": "Upright warm yellow pear with soft mint shading on the right, a coral blush patch on the left, tiny speckles, curved brown stem, and one mint leaf",
@@ -204,7 +271,11 @@
       "Add a second smaller pear leaning gently behind the first one."
     ],
     "challenge": "Draw the pear using one continuous outer contour line before picking up your pencil.",
-    "relatedDrawingIds": ["smiling-strawberry", "spotted-mushroom", "daisy-teacup"],
+    "relatedDrawingIds": [
+      "smiling-strawberry",
+      "spotted-mushroom",
+      "daisy-teacup"
+    ],
     "guideSlug": null,
     "featured": false,
     "editorialOrder": 15,
@@ -234,11 +305,30 @@
     ],
     "difficulty": "easy",
     "estimatedMinutes": 4,
-    "styles": ["doodle", "colored-pencil"],
-    "moods": ["playful", "cozy"],
-    "tags": ["egg", "breakfast", "food", "yolk"],
-    "aliases": ["sunny side up egg", "breakfast egg", "egg doodle"],
-    "startingShapes": ["circle", "oval", "curve"],
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "egg",
+      "breakfast",
+      "food",
+      "yolk"
+    ],
+    "aliases": [
+      "sunny side up egg",
+      "breakfast egg",
+      "egg doodle"
+    ],
+    "startingShapes": [
+      "circle",
+      "oval",
+      "curve"
+    ],
     "image": {
       "src": "/images/drawings/food/fried-egg.webp",
       "alt": "Sunny-side-up fried egg viewed from above with a wavy cream white bordered by light golden-brown edges and a glossy yellow-orange yolk",
@@ -278,7 +368,11 @@
       "Tuck the egg neatly on top of a square slice of toasted bread."
     ],
     "challenge": "Draw three different wavy egg-white outlines in sixty seconds without making any two look the same.",
-    "relatedDrawingIds": ["smiling-strawberry", "daisy-teacup", "happy-ghost"],
+    "relatedDrawingIds": [
+      "smiling-strawberry",
+      "daisy-teacup",
+      "happy-ghost"
+    ],
     "guideSlug": null,
     "featured": false,
     "editorialOrder": 16,
@@ -308,11 +402,31 @@
     ],
     "difficulty": "easy",
     "estimatedMinutes": 5,
-    "styles": ["doodle", "colored-pencil"],
-    "moods": ["playful", "cozy"],
-    "tags": ["pizza", "cheese", "pepperoni", "food", "slice"],
-    "aliases": ["pepperoni pizza", "pizza wedge", "cheesy pizza"],
-    "startingShapes": ["triangle", "cylinder", "circle"],
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "pizza",
+      "cheese",
+      "pepperoni",
+      "food",
+      "slice"
+    ],
+    "aliases": [
+      "pepperoni pizza",
+      "pizza wedge",
+      "cheesy pizza"
+    ],
+    "startingShapes": [
+      "triangle",
+      "cylinder",
+      "circle"
+    ],
     "image": {
       "src": "/images/drawings/food/pizza-slice.webp",
       "alt": "Tilted pepperoni pizza slice with a puffy golden-tan crust, melted warm yellow cheese with a single drip, three coral pepperoni slices, and two mint basil leaves",
@@ -352,7 +466,11 @@
       "Add three gentle wavy steam lines drifting upward from the warm cheese."
     ],
     "challenge": "Draw the slice angled steeply upward so the bottom edge overlaps slightly toward you in perspective.",
-    "relatedDrawingIds": ["smiling-strawberry", "daisy-teacup", "short-yellow-pencil"],
+    "relatedDrawingIds": [
+      "smiling-strawberry",
+      "daisy-teacup",
+      "short-yellow-pencil"
+    ],
     "guideSlug": null,
     "featured": false,
     "editorialOrder": 17,
@@ -382,11 +500,32 @@
     ],
     "difficulty": "easy",
     "estimatedMinutes": 6,
-    "styles": ["doodle", "colored-pencil"],
-    "moods": ["playful", "cozy"],
-    "tags": ["bubble-tea", "boba", "drink", "tea", "food"],
-    "aliases": ["boba tea", "milk tea", "boba drink"],
-    "startingShapes": ["trapezoid", "dome", "cylinder", "circle"],
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "bubble-tea",
+      "boba",
+      "drink",
+      "tea",
+      "food"
+    ],
+    "aliases": [
+      "boba tea",
+      "milk tea",
+      "boba drink"
+    ],
+    "startingShapes": [
+      "trapezoid",
+      "dome",
+      "cylinder",
+      "circle"
+    ],
     "image": {
       "src": "/images/drawings/food/bubble-tea.webp",
       "alt": "Tall clear cup of creamy milk tea with a rounded dome lid, wide diagonal coral-and-cream striped straw, and shiny dark tapioca pearls along the base",
@@ -426,7 +565,11 @@
       "Float three tilted ice cubes near the top liquid line."
     ],
     "challenge": "Keep the straw lines crisp and parallel where it enters the dome, then let them fade slightly behind the liquid line.",
-    "relatedDrawingIds": ["daisy-teacup", "smiling-strawberry", "short-yellow-pencil"],
+    "relatedDrawingIds": [
+      "daisy-teacup",
+      "smiling-strawberry",
+      "short-yellow-pencil"
+    ],
     "guideSlug": null,
     "featured": false,
     "editorialOrder": 18,
@@ -455,11 +598,31 @@
     ],
     "difficulty": "easy",
     "estimatedMinutes": 5,
-    "styles": ["sketch", "colored-pencil"],
-    "moods": ["calm", "cozy"],
-    "tags": ["croissant", "bakery", "pastry", "food", "bread"],
-    "aliases": ["french croissant", "flaky pastry", "crescent roll"],
-    "startingShapes": ["crescent", "oval", "curve"],
+    "styles": [
+      "sketch",
+      "colored-pencil"
+    ],
+    "moods": [
+      "calm",
+      "cozy"
+    ],
+    "tags": [
+      "croissant",
+      "bakery",
+      "pastry",
+      "food",
+      "bread"
+    ],
+    "aliases": [
+      "french croissant",
+      "flaky pastry",
+      "crescent roll"
+    ],
+    "startingShapes": [
+      "crescent",
+      "oval",
+      "curve"
+    ],
     "image": {
       "src": "/images/drawings/food/croissant.webp",
       "alt": "Flaky golden-orange croissant curving gently into a crescent with seven overlapping dough segments and warm yellow highlights",
@@ -499,7 +662,11 @@
       "Scatter a few sesame seeds or light sugar flecks along the center hump."
     ],
     "challenge": "Draw the croissant tilted three-quarters toward you so one curled tip looks noticeably closer and larger than the other.",
-    "relatedDrawingIds": ["daisy-teacup", "smiling-strawberry", "spotted-mushroom"],
+    "relatedDrawingIds": [
+      "daisy-teacup",
+      "smiling-strawberry",
+      "spotted-mushroom"
+    ],
     "guideSlug": null,
     "featured": false,
     "editorialOrder": 19,
@@ -529,11 +696,31 @@
     ],
     "difficulty": "medium",
     "estimatedMinutes": 8,
-    "styles": ["sketch", "colored-pencil"],
-    "moods": ["curious", "calm"],
-    "tags": ["sushi", "maki", "food", "japanese-food", "salmon"],
-    "aliases": ["maki roll", "sushi piece", "salmon sushi"],
-    "startingShapes": ["cylinder", "oval", "rectangle"],
+    "styles": [
+      "sketch",
+      "colored-pencil"
+    ],
+    "moods": [
+      "curious",
+      "calm"
+    ],
+    "tags": [
+      "sushi",
+      "maki",
+      "food",
+      "japanese-food",
+      "salmon"
+    ],
+    "aliases": [
+      "maki roll",
+      "sushi piece",
+      "salmon sushi"
+    ],
+    "startingShapes": [
+      "cylinder",
+      "oval",
+      "rectangle"
+    ],
     "image": {
       "src": "/images/drawings/food/sushi-roll.webp",
       "alt": "Angled sushi maki roll wrapped in dark teal-indigo nori seaweed with bumpy cream rice surrounding coral salmon, soft mint avocado, and warm yellow egg",
@@ -573,7 +760,11 @@
       "Replace the salmon and egg with cucumber strips and orange carrot sticks."
     ],
     "challenge": "Keep the top oval wide enough to fit all three overlapping fillings clearly without flattening the side wall.",
-    "relatedDrawingIds": ["daisy-teacup", "smiling-strawberry", "ringed-planet"],
+    "relatedDrawingIds": [
+      "daisy-teacup",
+      "smiling-strawberry",
+      "ringed-planet"
+    ],
     "guideSlug": null,
     "featured": false,
     "editorialOrder": 20,
@@ -603,11 +794,31 @@
     ],
     "difficulty": "medium",
     "estimatedMinutes": 7,
-    "styles": ["sketch", "colored-pencil"],
-    "moods": ["calm", "cozy"],
-    "tags": ["cherries", "fruit", "food", "berry", "summer"],
-    "aliases": ["pair of cherries", "cherry doodle", "two cherries"],
-    "startingShapes": ["circle", "curve", "oval"],
+    "styles": [
+      "sketch",
+      "colored-pencil"
+    ],
+    "moods": [
+      "calm",
+      "cozy"
+    ],
+    "tags": [
+      "cherries",
+      "fruit",
+      "food",
+      "berry",
+      "summer"
+    ],
+    "aliases": [
+      "pair of cherries",
+      "cherry doodle",
+      "two cherries"
+    ],
+    "startingShapes": [
+      "circle",
+      "curve",
+      "oval"
+    ],
     "image": {
       "src": "/images/drawings/food/twin-cherries.webp",
       "alt": "Pair of glossy coral cherries joined by arched mint-green stems meeting at a short brown twig with one slightly serrated mint leaf pointing left",
@@ -647,10 +858,106 @@
       "Tie a tiny curved bow around the middle where the stems meet."
     ],
     "challenge": "Shade the back cherry slightly darker along the overlap seam so the front cherry pops forward cleanly.",
-    "relatedDrawingIds": ["smiling-strawberry", "spotted-mushroom", "daisy-teacup"],
+    "relatedDrawingIds": [
+      "smiling-strawberry",
+      "spotted-mushroom",
+      "daisy-teacup"
+    ],
     "guideSlug": null,
     "featured": false,
     "editorialOrder": 21,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "striped-popsicle",
+    "slug": "striped-popsicle",
+    "title": "Striped Popsicle",
+    "shortTitle": "Striped Popsicle",
+    "description": "Sketch a cool rounded-top popsicle divided into bright horizontal bands.",
+    "category": "food",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "fun-things-to-draw"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "food",
+      "easy",
+      "striped",
+      "popsicle"
+    ],
+    "aliases": [
+      "striped popsicle"
+    ],
+    "startingShapes": [
+      "arch rectangle",
+      "rounded stick",
+      "stripe bands"
+    ],
+    "image": {
+      "src": "/images/drawings/food/striped-popsicle.webp",
+      "alt": "Hand-drawn striped popsicle slightly tilted right with coral red, warm yellow, and soft mint colored-pencil bands on a short rounded wooden stick with dark indigo ink outlines",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Tilt the popsicle slightly diagonally for a playful sketchbook feel.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Step 1",
+        "description": "Draw a tilted rounded-arch rectangle slightly narrower near the base.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Step 2",
+        "description": "Extend a smooth narrow tongue-shaped wooden stick from the bottom center.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Step 3",
+        "description": "Divide the ice bar cleanly with two gentle curved horizontal stripe seams.",
+        "image": null
+      },
+      {
+        "step": 4,
+        "title": "Step 4",
+        "description": "Add two thin vertical groove indentations and a tiny drip dot.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Take one rounded bite corner off the upper right edge."
+    ],
+    "challenge": "Try sketching Striped Popsicle once with loose light shapes before adding dark outlines.",
+    "relatedDrawingIds": [
+      "smiling-strawberry"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 29,
     "status": "draft",
     "review": {
       "illustrationApproved": false,

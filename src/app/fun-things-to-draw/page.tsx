@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
+import { buildRouteSchemaGraph } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Sparkles, User, Users } from "lucide-react";
 import {
@@ -26,12 +29,7 @@ import {
   ONE_LINE_FUN_CHALLENGES,
 } from "@/lib/fun-games";
 import {
-  buildRouteMetadata,
-  getCanonicalUrl,
-  getRouteDefinition,
   isHrefEnabled,
-  SITE_NAME,
-  SITE_ORIGIN,
 } from "@/lib/route-registry";
 import {
   getVisibleDrawings,
@@ -41,39 +39,7 @@ import {
 import type { PublicDrawingCard } from "@/types/content";
 
 const ACTIVE_MODE = resolveContentMode();
-const PAGE_URL = getCanonicalUrl(getRouteDefinition("fun-things-to-draw"));
-const PAGE_TITLE = "Fun Things to Draw – Sketch Games and Funny Combinations";
-const PAGE_DESCRIPTION =
-  "Invent a cloud pet, trade a drawing with a friend or turn an ordinary object into a character.";
-
-export const metadata: Metadata = {
-  title: { absolute: PAGE_TITLE },
-  description: PAGE_DESCRIPTION,
-  ...buildRouteMetadata("fun-things-to-draw", ACTIVE_MODE),
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: PAGE_URL,
-    siteName: SITE_NAME,
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: [{ url: "/images/branding/og-image.png", width: 1200, height: 630 }],
-  },
-};
-
-const BREADCRUMB_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Fun Things to Draw",
-      item: PAGE_URL,
-    },
-  ],
-};
+export const metadata: Metadata = buildPageMetadata("fun-things-to-draw", ACTIVE_MODE);
 
 const RELATED_LINKS: readonly RelatedCollectionLink[] = [
   {
@@ -142,12 +108,7 @@ export default function FunThingsToDrawPage() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(BREADCRUMB_JSON_LD).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={buildRouteSchemaGraph("fun-things-to-draw")} />
       <a
         href="#main-content"
         className="sr-only fixed top-3 left-3 z-50 rounded-button bg-ink px-4 py-2.5 text-sm font-bold text-paper focus:not-sr-only"

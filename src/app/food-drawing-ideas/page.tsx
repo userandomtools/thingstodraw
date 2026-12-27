@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
+import { buildRouteSchemaGraph } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { CategoryIdeasList } from "@/components/drawings/category-ideas-list";
@@ -31,62 +34,11 @@ import { buildFoodGroups } from "@/lib/food-groups";
 import { HUB_PAGE_SIZE, resolvePaginatedSlice } from "@/lib/pagination";
 import { getSketchIdeasByCategory } from "@/lib/sketch-ideas";
 import {
-  buildRouteMetadata,
-  getCanonicalUrl,
-  getRouteDefinition,
   isHrefEnabled,
-  SITE_NAME,
-  SITE_ORIGIN,
 } from "@/lib/route-registry";
 
 const ACTIVE_MODE = resolveContentMode();
-const PAGE_ROUTE = getRouteDefinition("food-drawing-ideas");
-const PAGE_URL = getCanonicalUrl(PAGE_ROUTE);
-const PAGE_TITLE = "Food Drawing Ideas – Fruit, Snacks and Drinks";
-const PAGE_DESCRIPTION =
-  "Show a wedge as a triangle, a doughnut as nested ovals and an expressive berry. Browse illustrated references and try a variation.";
-
-export const metadata: Metadata = {
-  title: { absolute: PAGE_TITLE },
-  description: PAGE_DESCRIPTION,
-  ...buildRouteMetadata("food-drawing-ideas", ACTIVE_MODE),
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: PAGE_URL,
-    siteName: SITE_NAME,
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: [
-      {
-        url: "/images/branding/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Food drawing ideas with watermelon wedge, doughnut ovals, and smiling berry diagrams",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: ["/images/branding/og-image.png"],
-  },
-};
-
-const BREADCRUMB_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Food Drawing Ideas",
-      item: PAGE_URL,
-    },
-  ],
-};
+export const metadata: Metadata = buildPageMetadata("food-drawing-ideas", ACTIVE_MODE);
 
 const GROUP_TINTS = {
   mint: "bg-mint/25",
@@ -145,12 +97,7 @@ export default function FoodDrawingIdeasPage() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(BREADCRUMB_JSON_LD).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={buildRouteSchemaGraph("food-drawing-ideas")} />
       <a
         href="#main-content"
         className="sr-only fixed top-3 left-3 z-50 rounded-button bg-ink px-4 py-2.5 text-sm font-bold text-paper shadow-card focus:not-sr-only focus:outline-2 focus:outline-offset-2 focus:outline-yellow"

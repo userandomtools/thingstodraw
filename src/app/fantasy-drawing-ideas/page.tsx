@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
+import { buildRouteSchemaGraph } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { CategoryIdeasList } from "@/components/drawings/category-ideas-list";
@@ -31,62 +34,11 @@ import { buildFantasyGroups } from "@/lib/fantasy-groups";
 import { HUB_PAGE_SIZE, resolvePaginatedSlice } from "@/lib/pagination";
 import { getSketchIdeasByCategory } from "@/lib/sketch-ideas";
 import {
-  buildRouteMetadata,
-  getCanonicalUrl,
-  getRouteDefinition,
   isHrefEnabled,
-  SITE_NAME,
-  SITE_ORIGIN,
 } from "@/lib/route-registry";
 
 const ACTIVE_MODE = resolveContentMode();
-const PAGE_ROUTE = getRouteDefinition("fantasy-drawing-ideas");
-const PAGE_URL = getCanonicalUrl(PAGE_ROUTE);
-const PAGE_TITLE = "Fantasy Drawing Ideas – Creatures and Magical Places";
-const PAGE_DESCRIPTION =
-  "Break a dragon into head, belly and tail. Browse illustrated references and try a variation.";
-
-export const metadata: Metadata = {
-  title: { absolute: PAGE_TITLE },
-  description: PAGE_DESCRIPTION,
-  ...buildRouteMetadata("fantasy-drawing-ideas", ACTIVE_MODE),
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: PAGE_URL,
-    siteName: SITE_NAME,
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: [
-      {
-        url: "/images/branding/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Fantasy drawing ideas with dragon breakdown and mushroom cottage transformation",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: ["/images/branding/og-image.png"],
-  },
-};
-
-const BREADCRUMB_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Fantasy Drawing Ideas",
-      item: PAGE_URL,
-    },
-  ],
-};
+export const metadata: Metadata = buildPageMetadata("fantasy-drawing-ideas", ACTIVE_MODE);
 
 const GROUP_TINTS = {
   mint: "bg-mint/25",
@@ -145,12 +97,7 @@ export default function FantasyDrawingIdeasPage() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(BREADCRUMB_JSON_LD).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={buildRouteSchemaGraph("fantasy-drawing-ideas")} />
       <a
         href="#main-content"
         className="sr-only fixed top-3 left-3 z-50 rounded-button bg-ink px-4 py-2.5 text-sm font-bold text-paper shadow-card focus:not-sr-only focus:outline-2 focus:outline-offset-2 focus:outline-yellow"

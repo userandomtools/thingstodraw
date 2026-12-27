@@ -1,65 +1,56 @@
-# Task 46 — Resumable Illustration Production Batch (46-A, 10 Items)
+# Task 46 — Resumable Illustration Production Log
 
 Internal production record only. Do not expose on public pages or import into runtime code.
 
 ## Provider Status & Exact Error
 
-- **Status:** Blocked by external image-generation quota (`0` of `10` generated in Batch 46-A; skipped duplicate probe at `19:41 IST` because cooldown had ~`43m` remaining).
-- **Measured at:** `2026-12-26T14:10:48Z` (`19:40:48 IST`)
-- **Reported reset duration:** `44m16s`
-- **Earliest next retry:** **`2026-12-26T14:55:04Z` (`20:25:04 IST`)**
+- **Latest run:** `2026-12-27T06:18Z–06:21Z` (`11:48–11:51 IST`)
+- **Generated in this session:** **`8` new `1200 × 1200` `sketchbook-v1` WebPs** (`striped-popsicle`, `penguin-chick`, `curled-fox`, `sideways-crab`, `single-tulip`, `five-point-star`, `star-tipped-wand`, `raindrop-on-grass`).
+- **Quota status:** Exhausted during retry pass.
+- **Measured at:** `2026-12-27T06:21:24Z` (`11:51:24 IST`)
+- **Reported reset duration:** `4h45m31s`
+- **Earliest next retry:** **`2026-12-27T11:06:55Z` (`16:36:55 IST`)**
 - **Exact provider error:**
-  > `image generation quota exceeded, try again later: transport error (ResourceExhausted, HTTP 429): You have exhausted your capacity on this model. Your quota will reset after 44m16s.: RESOURCE_EXHAUSTED (code 429): You have exhausted your capacity on this model. Your quota will reset after 44m16s.`
+  > `image generation quota exceeded, try again later: transport error (ResourceExhausted, HTTP 429): You have exhausted your capacity on this model. Your quota will reset after 4h45m50s.: RESOURCE_EXHAUSTED (code 429): You have exhausted your capacity on this model. Your quota will reset after 4h45m50s.`
+- **Concurrency note:** Launching 9 `image-generator` calls simultaneously caused transient `HTTP 503` / `2s` burst `429` errors. On resume, run **2–3 illustrators at a time** for reliable throughput.
 
-No placeholder files, fake assets, recolors, or duplicate records were created. Zero already-completed illustrations were regenerated.
+## Verified `sketchbook-v1` Inventory (`29` Real WebPs Total)
 
-## Batch 46-A Resume Queue (10 Incomplete Wave-1 Briefs)
+| Category | Active (`public/`) | Staged (`staging/`) | Total Drawn | Total Ideas on Site | Remaining to Draw (All Ideas) |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| **Food** | 1 | 10 | **11** | 31 | 20 |
+| **Animals** | 1 | 4 | **5** | 31 | 26 |
+| **Objects** | 3 | 1 | **4** | 33 | 29 |
+| **Nature** | 1 | 2 | **3** | 31 | 28 |
+| **Fantasy** | 2 | 1 | **3** | 32 | 29 |
+| **Space** | 1 | 1 | **2** | 31 | 29 |
+| **Total** | **9** | **20** | **29** | **189** | **160** |
 
-Resume directly from **`#1 striped-popsicle`** after `2026-12-26T14:55:04Z` (`20:25:04 IST`). Completing these 10 moves **both Food (`12/12`) AND Objects (`12/12`)** to full wave-1 coverage!
+*All `20` staged records keep `status: "draft"` and all four review flags `false` pending human review. Zero duplicate SHA-256 hashes across all `29` WebP files.*
 
-| # | `briefId` | Category | Diff | Style Reference(s) | Output Staging Path | Status |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | `striped-popsicle` | `food` | `easy` | `public/images/drawings/food/smiling-strawberry.webp` | `staging/food/striped-popsicle.webp` | Quota 429 (resume first) |
-| 2 | `toast-with-jam` | `food` | `easy` | `public/images/drawings/food/smiling-strawberry.webp` | `staging/food/toast-with-jam.webp` | Queued |
-| 3 | `brass-key` | `objects` | `easy` | `public/images/drawings/objects/daisy-teacup.webp`, `short-yellow-pencil.webp` | `staging/objects/brass-key.webp` | Queued |
-| 4 | `desk-lamp` | `objects` | `easy` | `public/images/drawings/objects/daisy-teacup.webp`, `short-yellow-pencil.webp` | `staging/objects/desk-lamp.webp` | Queued |
-| 5 | `alarm-clock` | `objects` | `easy` | `public/images/drawings/objects/daisy-teacup.webp`, `short-yellow-pencil.webp` | `staging/objects/alarm-clock.webp` | Queued |
-| 6 | `folded-umbrella` | `objects` | `easy` | `public/images/drawings/objects/daisy-teacup.webp`, `short-yellow-pencil.webp` | `staging/objects/folded-umbrella.webp` | Queued |
-| 7 | `laced-sneaker` | `objects` | `easy` | `public/images/drawings/objects/daisy-teacup.webp`, `short-yellow-pencil.webp` | `staging/objects/laced-sneaker.webp` | Queued |
-| 8 | `wooden-chair` | `objects` | `easy` | `public/images/drawings/objects/daisy-teacup.webp`, `short-yellow-pencil.webp` | `staging/objects/wooden-chair.webp` | Queued |
-| 9 | `instant-camera` | `objects` | `medium` | `public/images/drawings/objects/daisy-teacup.webp`, `short-yellow-pencil.webp` | `staging/objects/instant-camera.webp` | Queued |
-| 10 | `watering-can` | `objects` | `medium` | `public/images/drawings/objects/daisy-teacup.webp`, `short-yellow-pencil.webp` | `staging/objects/watering-can.webp` | Queued |
+### Completed in This Session (`8` New Staged Assets)
+- `staging/food/striped-popsicle.webp` (`1200×1200`, `54,916 B`)
+- `staging/animals/penguin-chick.webp` (`1200×1200`, `51,718 B`)
+- `staging/animals/curled-fox.webp` (`1200×1200`, `72,846 B`)
+- `staging/animals/sideways-crab.webp` (`1200×1200`, `77,982 B`)
+- `staging/nature/single-tulip.webp` (`1200×1200`, `62,680 B`)
+- `staging/space/five-point-star.webp` (`1200×1200`, `66,678 B`)
+- `staging/fantasy/star-tipped-wand.webp` (`1200×1200`, `38,132 B`)
+- `staging/nature/raindrop-on-grass.webp` (`1200×1200`, `47,432 B` — note: optional tip-contour polish queued after reset)
 
-## Subsequent Wave-1 Batches (to Reach `12 × 6 = 72`)
+### Next Resume Queue (Start After `16:37 IST` — Run 2–3 at a Time)
+1. `crescent-moon` (`space`)
+2. `launching-rocket` (`space`)
+3. `shooting-star` (`space`)
+4. `brass-key` (`objects`)
+5. `desk-lamp` (`objects`)
+6. `alarm-clock` (`objects`)
+7. `branch-with-acorns` (`nature`)
+8. `potted-cactus` (`nature`)
+9. `corked-potion-bottle` (`fantasy`)
+10. `tiny-slime-creature` (`fantasy`)
 
-- **Batch 46-B (Animals all 10 remaining wave-1):** finishes **Animals `12/12`**
-- **Batch 46-C (Nature all 10 remaining wave-1):** finishes **Nature `12/12`**
-- **Batch 46-D (Space first 10 of 11 remaining wave-1)**
-- **Batch 46-E (Space final 1 + Fantasy first 9)** → finishes **Space `12/12`**
-- **Batch 46-F (Fantasy final 1 + first 9 wave-2 items)** → finishes **Fantasy `12/12`** (**`72/72` wave-1 complete**)
-
-Then complete the remaining `39` wave-2 items in `4` batches of up to `10` to reach **`120`** distinct illustrated references (`20` per category).
-
-## Post-Generation Requirements Per Asset
-
-1. Preserve original generated master file separately outside `public/`.
-2. Export optimized `1200 × 1200` VP8 WebP derivative to `staging/{category}/{briefId}.webp`.
-3. Verify exact dimensions, file integrity, white background, ~10% breathing room, dark-indigo outlines, zero text/watermarks, and non-duplicate SHA-256 hash.
-4. Append complete draft JSON record to `staging/{category}/staged-records.json` with `status: "draft"` and **all four review flags `false`** pending human review.
-5. Update `stage` in `src/data/editorial-manifest.json` from `"briefed"` to `"ready-for-catalog"`.
-
-## Current Coverage Snapshot
-
-| Category | Active | Staged (WebP) | Total Illustrated | Missing Wave-1 (to 12) | Missing Wave-2 (to 20) | Extra Briefs (>20) | Total Missing |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| **Food** | 1 | 9 | 10 | 2 | 8 | 0 | 10 |
-| **Objects** | 3 | 1 | 4 | 8 | 8 | 8 | 24 |
-| **Animals** | 1 | 1 | 2 | 10 | 8 | 0 | 18 |
-| **Nature** | 1 | 1 | 2 | 10 | 8 | 0 | 18 |
-| **Fantasy** | 2 | 0 | 2 | 10 | 8 | 0 | 18 |
-| **Space** | 1 | 0 | 1 | 11 | 8 | 0 | 19 |
-| **Total** | **9** | **12** | **21** | **51** | **48** | **8** | **107** |
-
-- **Already available & awaiting human editorial approval:** `9` active drafts + `12` staged WebPs = **`21`**.
-- **Published drawings:** **`0`**.
-- **Review evidence entries:** **`0`**.
+### Remaining Totals
+- `editorial-manifest.json`: **`20` `ready-for-catalog`**, **`99` `briefed`**, **`0` `reviewEvidence`**.
+- Additional fresh ideas beyond the original `119` briefs (from `src/data/ideas/*.json`): **`61`** (to reach `189` total drawn).
+- No placeholder files, fake assets, recolors, or fabricated review flags were created.

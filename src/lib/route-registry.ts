@@ -67,6 +67,7 @@ export type RouteId =
   | "editorial-approach"
   | "contact"
   | "privacy"
+  | "cookie-policy"
   | "terms";
 
 export interface RouteDefinition {
@@ -307,6 +308,15 @@ export const ROUTE_REGISTRY: readonly RouteDefinition[] = [
     id: "privacy",
     path: "/privacy",
     label: "Privacy",
+    kind: "info",
+    releaseReady: false,
+    changeFrequency: "yearly",
+    priority: 0.2,
+  },
+  {
+    id: "cookie-policy",
+    path: "/cookie-policy",
+    label: "Cookie Policy",
     kind: "info",
     releaseReady: false,
     changeFrequency: "yearly",

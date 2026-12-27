@@ -13,11 +13,32 @@
     ],
     "difficulty": "easy",
     "estimatedMinutes": 5,
-    "styles": ["doodle", "colored-pencil"],
-    "moods": ["calm", "cozy"],
-    "tags": ["rabbit", "bunny", "pet", "animal", "cute", "loaf"],
-    "aliases": ["bunny loaf", "sitting bunny", "round rabbit"],
-    "startingShapes": ["oval", "circle", "teardrop"],
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "calm",
+      "cozy"
+    ],
+    "tags": [
+      "rabbit",
+      "bunny",
+      "pet",
+      "animal",
+      "cute",
+      "loaf"
+    ],
+    "aliases": [
+      "bunny loaf",
+      "sitting bunny",
+      "round rabbit"
+    ],
+    "startingShapes": [
+      "oval",
+      "circle",
+      "teardrop"
+    ],
     "image": {
       "src": "/images/drawings/animals/loaf-rabbit.webp",
       "alt": "Warm cream rabbit tucked in a compact loaf pose facing right with long rounded peach-lined ears folded back, closed smiling eyes, pink nose, coral blush cheeks, and a small fluffy tail",
@@ -57,10 +78,290 @@
       "Add soft light-gray or coral-spotted patches across the back."
     ],
     "challenge": "Sketch the same loaf rabbit facing left using only three main shapes before adding the face.",
-    "relatedDrawingIds": ["sleepy-tabby-cat", "happy-ghost", "pocket-dragon"],
+    "relatedDrawingIds": [
+      "sleepy-tabby-cat",
+      "happy-ghost",
+      "pocket-dragon"
+    ],
     "guideSlug": null,
     "featured": false,
     "editorialOrder": 10,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "penguin-chick",
+    "slug": "penguin-chick",
+    "title": "Penguin Chick",
+    "shortTitle": "Penguin Chick",
+    "description": "Build a plump baby penguin from two stacked rounded shapes.",
+    "category": "animals",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "animals",
+      "easy",
+      "penguin",
+      "chick"
+    ],
+    "aliases": [
+      "penguin chick"
+    ],
+    "startingShapes": [
+      "egg shape",
+      "heart belly",
+      "small triangle"
+    ],
+    "image": {
+      "src": "/images/drawings/animals/penguin-chick.webp",
+      "alt": "Hand-drawn plump baby penguin chick facing slightly right with soft periwinkle-indigo back and flippers, warm cream belly, orange beak and feet, rosy cheeks, and dot eyes in dark indigo ink outlines",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Keep the bottom wider than the top so the penguin feels balanced.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Step 1",
+        "description": "Draw a soft upright pear or egg silhouette for the body.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Step 2",
+        "description": "Sketch a scalloped heart-shaped belly curve inside the front.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Step 3",
+        "description": "Add a tiny triangle beak between two round dot eyes.",
+        "image": null
+      },
+      {
+        "step": 4,
+        "title": "Step 4",
+        "description": "Finish with two short flippers at the sides and flat oval feet below.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Wrap a short striped scarf around the penguin's neck."
+    ],
+    "challenge": "Try sketching Penguin Chick once with loose light shapes before adding dark outlines.",
+    "relatedDrawingIds": [
+      "sleepy-tabby-cat"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 21,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "curled-fox",
+    "slug": "curled-fox",
+    "title": "Curled Fox",
+    "shortTitle": "Curled Fox",
+    "description": "Draw a resting fox with its bushy white-tipped tail wrapped in front.",
+    "category": "animals",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "cool-things-to-draw"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "animals",
+      "easy",
+      "curled",
+      "fox"
+    ],
+    "aliases": [
+      "curled fox"
+    ],
+    "startingShapes": [
+      "wide oval",
+      "three triangles",
+      "teardrop tail"
+    ],
+    "image": {
+      "src": "/images/drawings/animals/curled-fox.webp",
+      "alt": "Hand-drawn cozy sleeping fox curled into a compact oval facing left with soft orange-coral fur, warm cream cheeks and fluffy tail tip tucked over paws, and closed smiling eyes in dark indigo ink outlines",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Block the curled body and wrapping tail inside one big circle.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Step 1",
+        "description": "Sketch a rounded dome for the sleeping body.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Step 2",
+        "description": "Overlap a triangular face on the left edge with two tall pointed ears.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Step 3",
+        "description": "Curve a thick sweeping tail from the back right across the front paws.",
+        "image": null
+      },
+      {
+        "step": 4,
+        "title": "Step 4",
+        "description": "Add a zigzag line near the tail tip and gentle curved sleeping eyes.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Place a tiny falling leaf resting on the fox's back."
+    ],
+    "challenge": "Try sketching Curled Fox once with loose light shapes before adding dark outlines.",
+    "relatedDrawingIds": [
+      "sleepy-tabby-cat"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 22,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "sideways-crab",
+    "slug": "sideways-crab",
+    "title": "Sideways Crab",
+    "shortTitle": "Sideways Crab",
+    "description": "Sketch a cheerful beach crab waving two plump pincers.",
+    "category": "animals",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "fun-things-to-draw"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "animals",
+      "easy",
+      "sideways",
+      "crab"
+    ],
+    "aliases": [
+      "sideways crab"
+    ],
+    "startingShapes": [
+      "flattened oval",
+      "two crescents",
+      "six short arcs"
+    ],
+    "image": {
+      "src": "/images/drawings/animals/sideways-crab.webp",
+      "alt": "Hand-drawn cheerful front-facing coral red crab with cream belly highlight, two raised pincer claws, three curved legs per side, two short eye stalks, and a friendly smile in dark indigo ink outlines",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Make the shell oval much wider than it is tall.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Step 1",
+        "description": "Draw a wide smooth oval for the shell body.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Step 2",
+        "description": "Add two short stalks on top with small round dot eyes.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Step 3",
+        "description": "Sketch two curved arms ending in thick C-shaped pincers.",
+        "image": null
+      },
+      {
+        "step": 4,
+        "title": "Step 4",
+        "description": "Attach three curved legs along each lower edge of the shell.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Draw a tiny spiral shell or starfish resting beside one claw."
+    ],
+    "challenge": "Try sketching Sideways Crab once with loose light shapes before adding dark outlines.",
+    "relatedDrawingIds": [
+      "sleepy-tabby-cat"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 23,
     "status": "draft",
     "review": {
       "illustrationApproved": false,

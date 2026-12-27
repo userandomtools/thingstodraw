@@ -59,6 +59,7 @@ const INFO_LINKS = [
   { label: "Editorial Approach", href: "/editorial-approach" },
   { label: "Contact", href: "/contact" },
   { label: "Privacy", href: "/privacy" },
+  { label: "Cookie Policy", href: "/cookie-policy" },
   { label: "Terms", href: "/terms" },
 ] as const;
 

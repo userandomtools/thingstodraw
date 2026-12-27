@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
+import { buildRouteSchemaGraph } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { InteractiveDrawingGrid } from "@/components/drawings/interactive-drawing-grid";
@@ -18,12 +21,7 @@ import { getVisibleCollections } from "@/lib/collections";
 import { resolveContentMode } from "@/lib/content-mode";
 import { buildCoolGroups } from "@/lib/cool-groups";
 import {
-  buildRouteMetadata,
-  getCanonicalUrl,
-  getRouteDefinition,
   isHrefEnabled,
-  SITE_NAME,
-  SITE_ORIGIN,
 } from "@/lib/route-registry";
 import {
   getVisibleDrawings,
@@ -32,39 +30,7 @@ import {
 } from "@/lib/drawings";
 
 const ACTIVE_MODE = resolveContentMode();
-const PAGE_URL = getCanonicalUrl(getRouteDefinition("cool-things-to-draw"));
-const PAGE_TITLE = "Cool Things to Draw – Simple Tricks for Depth and Motion";
-const PAGE_DESCRIPTION =
-  "Try a floating paper plane, a planet with rings or a glowing crystal. See how one change adds depth.";
-
-export const metadata: Metadata = {
-  title: { absolute: PAGE_TITLE },
-  description: PAGE_DESCRIPTION,
-  ...buildRouteMetadata("cool-things-to-draw", ACTIVE_MODE),
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: PAGE_URL,
-    siteName: SITE_NAME,
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: [{ url: "/images/branding/og-image.png", width: 1200, height: 630 }],
-  },
-};
-
-const BREADCRUMB_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Cool Things to Draw",
-      item: PAGE_URL,
-    },
-  ],
-};
+export const metadata: Metadata = buildPageMetadata("cool-things-to-draw", ACTIVE_MODE);
 
 const RELATED_LINKS: readonly RelatedCollectionLink[] = [
   {
@@ -91,6 +57,18 @@ const RELATED_LINKS: readonly RelatedCollectionLink[] = [
     href: "/random-things-to-draw",
     tone: "coral",
   },
+  {
+    title: "Fantasy Drawing Ideas",
+    description: "Dragons, enchanted objects, and glowing crystal breakdowns.",
+    href: "/fantasy-drawing-ideas",
+    tone: "lavender",
+  },
+  {
+    title: "How to Draw a Star",
+    description: "Clean five-point crossing guides and crisp four-point sparkles.",
+    href: "/guides/how-to-draw-a-star",
+    tone: "yellow",
+  },
 ];
 
 export default function CoolThingsToDrawPage() {
@@ -115,12 +93,7 @@ export default function CoolThingsToDrawPage() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(BREADCRUMB_JSON_LD).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={buildRouteSchemaGraph("cool-things-to-draw")} />
       <a
         href="#main-content"
         className="sr-only fixed top-3 left-3 z-50 rounded-button bg-ink px-4 py-2.5 text-sm font-bold text-paper focus:not-sr-only"
@@ -241,6 +214,18 @@ export default function CoolThingsToDrawPage() {
                   title="Related Collections"
                 />
                 <CollectionLinksRow links={enabledRelatedLinks} />
+                {isHrefEnabled("/pencil-drawing-ideas", mode) && (
+                  <p className="text-sm font-medium text-ink-secondary">
+                    Want to add soft shadows and clean shading to your cool sketches?{" "}
+                    <Link
+                      href="/pencil-drawing-ideas"
+                      className="font-extrabold text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-ink"
+                    >
+                      Explore Pencil Drawing Ideas
+                    </Link>
+                    .
+                  </p>
+                )}
               </Container>
             </section>
           )}

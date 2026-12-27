@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Nunito_Sans } from "next/font/google";
 import { resolveContentMode } from "@/lib/content-mode";
 import {
@@ -7,6 +7,7 @@ import {
   SITE_NAME,
   SITE_ORIGIN,
 } from "@/lib/route-registry";
+import { DEFAULT_SEO } from "@/lib/seo";
 import "./globals.css";
 
 const nunitoSans = Nunito_Sans({
@@ -17,43 +18,47 @@ const nunitoSans = Nunito_Sans({
 
 const ACTIVE_MODE = resolveContentMode();
 const HOME_ROUTE = getRouteDefinition("home");
-const DEFAULT_TITLE =
-  "Things to Draw Today – Easy Ideas & Random Drawing Prompts";
-const DEFAULT_DESCRIPTION =
-  "Browse illustrated drawing ideas, roll a surprise prompt or pick an easy sketch. See the first shapes and try a playful variation.";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#f9f7ef",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: DEFAULT_TITLE,
+    default: DEFAULT_SEO.title,
     template: `%s | ${SITE_NAME}`,
   },
-  description: DEFAULT_DESCRIPTION,
+  description: DEFAULT_SEO.description,
   applicationName: SITE_NAME,
-  alternates: {
-    canonical: SITE_ORIGIN,
-  },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: SITE_ORIGIN,
     siteName: SITE_NAME,
-    title: DEFAULT_TITLE,
-    description: DEFAULT_DESCRIPTION,
+    title: DEFAULT_SEO.title,
+    description: DEFAULT_SEO.description,
     images: [
       {
-        url: "/images/branding/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Things to Draw Today sketchbook cards showing a sleepy tabby cat, smiling strawberry, and ringed planet",
+        url: DEFAULT_SEO.ogImage.url,
+        width: DEFAULT_SEO.ogImage.width,
+        height: DEFAULT_SEO.ogImage.height,
+        alt: DEFAULT_SEO.ogImage.alt,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: DEFAULT_TITLE,
-    description: DEFAULT_DESCRIPTION,
-    images: ["/images/branding/og-image.png"],
+    title: DEFAULT_SEO.title,
+    description: DEFAULT_SEO.description,
+    images: [
+      {
+        url: DEFAULT_SEO.ogImage.url,
+        alt: DEFAULT_SEO.ogImage.alt,
+      },
+    ],
   },
   robots: buildRouteRobots(HOME_ROUTE, ACTIVE_MODE),
   verification: process.env.GOOGLE_SITE_VERIFICATION

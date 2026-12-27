@@ -1659,7 +1659,7 @@ async function main() {
     assert(contactFormMod.isContactChannelConfigured() === false, "contact must stay unconfigured without CONTACT_ENDPOINT_URL");
 
     // Trust routes stay releaseReady: false until owner inputs & legal review finish
-    for (const id of ["about", "editorial-approach", "contact", "privacy", "terms"]) {
+    for (const id of ["about", "editorial-approach", "contact", "privacy", "cookie-policy", "terms"]) {
       assert(routeRegistry.getRouteDefinition(id).releaseReady === false, `${id} must stay releaseReady: false until owner sign-off`);
       const src = fs.readFileSync(path.join(ROOT, "src/app", id, "page.tsx"), "utf8");
       for (const banned of ["Setup Required Before Launch", "you@example.com", "Pending Owner Details", "Legal Review Required", "Draft ·"]) {
