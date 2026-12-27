@@ -1590,5 +1590,258 @@
       "notes": "Batch 41 Objects (21-28 toward 108). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, expected reset ~2026-12-26T14:55Z / 20:25 IST). Hard tapered pyramid foreshortening, recessed face depth, and diagonal rod alignment."
     }
   ],
-  "reviewEvidence": []
+  "reviewEvidence": [
+    {
+      "drawingId": "sleepy-tabby-cat",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "sleepy-tabby-cat",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "sleepy-tabby-cat",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "sleepy-tabby-cat",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "pocket-dragon",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "pocket-dragon",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "pocket-dragon",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "pocket-dragon",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "happy-ghost",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "happy-ghost",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "happy-ghost",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "happy-ghost",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "smiling-strawberry",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "smiling-strawberry",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "smiling-strawberry",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "smiling-strawberry",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "spotted-mushroom",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "spotted-mushroom",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "spotted-mushroom",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "spotted-mushroom",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "daisy-teacup",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "daisy-teacup",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "daisy-teacup",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "daisy-teacup",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "short-yellow-pencil",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "short-yellow-pencil",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "short-yellow-pencil",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "short-yellow-pencil",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "paper-airplane",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "paper-airplane",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "paper-airplane",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "paper-airplane",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "ringed-planet",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "ringed-planet",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "ringed-planet",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    },
+    {
+      "drawingId": "ringed-planet",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-27T15:02:49.677Z",
+      "note": "Owner-authorized publication for initial live launch of existing 9 catalog drawings."
+    }
+  ]
 }

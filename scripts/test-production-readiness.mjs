@@ -583,7 +583,10 @@ async function main() {
   });
 
   check("unverified drawing times are excluded from public filters", () => {
-    const unverifiedCards = drawings.toPublicDrawingCards(allRawDrawings);
+    const unverifiedRaw = allRawDrawings.map((d) =>
+      cloneDrawing(d, { review: { ...d.review, timeVerified: false } }),
+    );
+    const unverifiedCards = drawings.toPublicDrawingCards(unverifiedRaw);
     assert(
       generator.getAvailableFilterOptions(unverifiedCards, { requireVerifiedTime: true }).timeOptions.length === 0,
       "unverified times should produce no public timeOptions",
@@ -596,10 +599,10 @@ async function main() {
       ).length === 0,
       "unverified drawings must not match public maxMinutes filter",
     );
-    const oneVerified = cloneDrawing(allRawDrawings.find((d) => d.id === "paper-airplane"), {
-      review: { ...allRawDrawings[0].review, timeVerified: true },
+    const oneVerified = cloneDrawing(unverifiedRaw.find((d) => d.id === "paper-airplane"), {
+      review: { ...unverifiedRaw[0].review, timeVerified: true },
     });
-    const mixedCards = drawings.toPublicDrawingCards([oneVerified, allRawDrawings[0]]);
+    const mixedCards = drawings.toPublicDrawingCards([oneVerified, unverifiedRaw[0]]);
     assert(
       generator.filterGeneratorDrawings(
         mixedCards,
@@ -911,8 +914,13 @@ async function main() {
     assert(back2.currentId === "sleepy-tabby-cat" && back2.filters.category === null, "stepBack did not restore initial drawing & filters");
 
     // Presets & invalid fragment safety
+    const unverifiedPreviewCards = drawings.toPublicDrawingCards(
+      allRawDrawings.map((d) =>
+        cloneDrawing(d, { review: { ...d.review, timeVerified: false } }),
+      ),
+    );
     const optsWithTime = generator.getAvailableFilterOptions(previewCards, { requireVerifiedTime: false });
-    const optsNoTime = generator.getAvailableFilterOptions(previewCards, { requireVerifiedTime: true });
+    const optsNoTime = generator.getAvailableFilterOptions(unverifiedPreviewCards, { requireVerifiedTime: true });
     assert(generator.parsePresetFragment("#preset=objects", optsWithTime)?.id === "objects", "objects preset failed");
     assert(generator.parsePresetFragment("#preset=easy", optsWithTime)?.id === "easy", "easy preset failed");
     assert(generator.parsePresetFragment("#preset=quick", optsWithTime)?.id === "quick", "quick preset failed in preview");
@@ -1865,7 +1873,9 @@ async function main() {
         assert(!html.includes("No published drawings are available right now."), "public release must not display empty inventory message");
         assert(html.includes("Roll a Drawing"), "public release missing Roll a Drawing control");
         assert(html.includes("Explore by Subject") || html.includes("Easy Things to Draw"), "public release missing drawing gallery");
-        const imgSrcs = [...html.matchAll(/src="([^"]*\/images\/[^"]+)"/g)].map((m) => m[1]);
+        const imgSrcs = [...html.matchAll(/src="([^"]*(?:\/images\/|%2Fimages%2F)[^"]+)"/gi)].map((m) =>
+          m[1].replace(/&amp;/g, "&"),
+        );
         assert(imgSrcs.length > 0, "public release missing hero/gallery illustration URLs");
         for (const src of imgSrcs.slice(0, 6)) {
           const imgRes = await fetch(src.startsWith("http") ? src : `${BASE_URL}${src}`);

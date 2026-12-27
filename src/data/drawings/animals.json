@@ -13,11 +13,33 @@
     ],
     "difficulty": "easy",
     "estimatedMinutes": 5,
-    "styles": ["doodle", "colored-pencil"],
-    "moods": ["calm", "cozy", "playful"],
-    "tags": ["cat", "kitten", "pet", "sleeping", "animal", "cute"],
-    "aliases": ["sleeping kitten", "curled cat", "cute orange cat"],
-    "startingShapes": ["oval", "circle", "triangle"],
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "calm",
+      "cozy",
+      "playful"
+    ],
+    "tags": [
+      "cat",
+      "kitten",
+      "pet",
+      "sleeping",
+      "animal",
+      "cute"
+    ],
+    "aliases": [
+      "sleeping kitten",
+      "curled cat",
+      "cute orange cat"
+    ],
+    "startingShapes": [
+      "oval",
+      "circle",
+      "triangle"
+    ],
     "image": {
       "src": "/images/drawings/animals/sleepy-tabby-cat.webp",
       "alt": "Orange tabby cat sleeping with its striped tail curled around its front paws",
@@ -58,16 +80,20 @@
       "Replace its stripes with spots."
     ],
     "challenge": "Draw the same sleeping cat using only five main shapes.",
-    "relatedDrawingIds": ["pocket-dragon", "happy-ghost", "daisy-teacup"],
+    "relatedDrawingIds": [
+      "pocket-dragon",
+      "happy-ghost",
+      "daisy-teacup"
+    ],
     "guideSlug": null,
     "featured": true,
     "editorialOrder": 1,
-    "status": "draft",
+    "status": "published",
     "review": {
       "illustrationApproved": true,
-      "instructionsApproved": false,
-      "difficultyVerified": false,
-      "timeVerified": false
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
     },
     "assetSource": {
       "method": "ai-assisted",

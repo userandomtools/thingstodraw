@@ -14,11 +14,31 @@
     ],
     "difficulty": "medium",
     "estimatedMinutes": 10,
-    "styles": ["sketch", "colored-pencil"],
-    "moods": ["adventurous", "playful"],
-    "tags": ["dragon", "fantasy", "creature", "tiny", "cute"],
-    "aliases": ["mini dragon", "baby dragon", "small dragon"],
-    "startingShapes": ["oval", "circle", "triangle"],
+    "styles": [
+      "sketch",
+      "colored-pencil"
+    ],
+    "moods": [
+      "adventurous",
+      "playful"
+    ],
+    "tags": [
+      "dragon",
+      "fantasy",
+      "creature",
+      "tiny",
+      "cute"
+    ],
+    "aliases": [
+      "mini dragon",
+      "baby dragon",
+      "small dragon"
+    ],
+    "startingShapes": [
+      "oval",
+      "circle",
+      "triangle"
+    ],
     "image": {
       "src": "/images/drawings/fantasy/pocket-dragon.webp",
       "alt": "Soft mint dragon sitting sideways facing left with stubby yellow horns, blush cheek, cream belly, one visible folded wing, yellow back ridges, and a spade-tipped tail",
@@ -59,16 +79,20 @@
       "Swap the smooth back for small rounded ridge spikes."
     ],
     "challenge": "Redraw the dragon in a curious standing pose looking at a pebble.",
-    "relatedDrawingIds": ["happy-ghost", "sleepy-tabby-cat", "paper-airplane"],
+    "relatedDrawingIds": [
+      "happy-ghost",
+      "sleepy-tabby-cat",
+      "paper-airplane"
+    ],
     "guideSlug": null,
     "featured": true,
     "editorialOrder": 4,
-    "status": "draft",
+    "status": "published",
     "review": {
       "illustrationApproved": true,
-      "instructionsApproved": false,
-      "difficultyVerified": false,
-      "timeVerified": false
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
     },
     "assetSource": {
       "method": "ai-assisted",
@@ -90,11 +114,31 @@
     ],
     "difficulty": "easy",
     "estimatedMinutes": 3,
-    "styles": ["doodle", "line-art"],
-    "moods": ["playful", "cozy"],
-    "tags": ["ghost", "fantasy", "spooky", "cute", "floating"],
-    "aliases": ["cute ghost", "friendly ghost", "sheet ghost"],
-    "startingShapes": ["semicircle", "curve", "circle"],
+    "styles": [
+      "doodle",
+      "line-art"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "ghost",
+      "fantasy",
+      "spooky",
+      "cute",
+      "floating"
+    ],
+    "aliases": [
+      "cute ghost",
+      "friendly ghost",
+      "sheet ghost"
+    ],
+    "startingShapes": [
+      "semicircle",
+      "curve",
+      "circle"
+    ],
     "image": {
       "src": "/images/drawings/fantasy/happy-ghost.webp",
       "alt": "Friendly floating ghost with dark oval eyes, soft coral blush cheeks, a small smile, raised arms, and a wavy sheet hem",
@@ -129,16 +173,20 @@
       "Add three small sparkles drifting around it."
     ],
     "challenge": "Draw three ghosts showing happy, sleepy, and surprised expressions.",
-    "relatedDrawingIds": ["pocket-dragon", "sleepy-tabby-cat", "smiling-strawberry"],
+    "relatedDrawingIds": [
+      "pocket-dragon",
+      "sleepy-tabby-cat",
+      "smiling-strawberry"
+    ],
     "guideSlug": null,
     "featured": false,
     "editorialOrder": 8,
-    "status": "draft",
+    "status": "published",
     "review": {
       "illustrationApproved": true,
-      "instructionsApproved": false,
-      "difficultyVerified": false,
-      "timeVerified": false
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
     },
     "assetSource": {
       "method": "ai-assisted",

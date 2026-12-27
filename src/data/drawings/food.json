@@ -13,11 +13,31 @@
     ],
     "difficulty": "easy",
     "estimatedMinutes": 4,
-    "styles": ["doodle", "colored-pencil"],
-    "moods": ["playful", "cozy"],
-    "tags": ["strawberry", "fruit", "food", "cute", "berry"],
-    "aliases": ["cute strawberry", "berry doodle", "smiling fruit"],
-    "startingShapes": ["heart", "triangle", "oval"],
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "strawberry",
+      "fruit",
+      "food",
+      "cute",
+      "berry"
+    ],
+    "aliases": [
+      "cute strawberry",
+      "berry doodle",
+      "smiling fruit"
+    ],
+    "startingShapes": [
+      "heart",
+      "triangle",
+      "oval"
+    ],
     "image": {
       "src": "/images/drawings/food/smiling-strawberry.webp",
       "alt": "Red strawberry with green leafy crown, tiny teardrop seeds, curved happy eyes, soft blush cheeks, and a small smile",
@@ -52,16 +72,20 @@
       "Hang two berries from one forked stem."
     ],
     "challenge": "Sketch three strawberries tilted at different angles without erasing.",
-    "relatedDrawingIds": ["daisy-teacup", "spotted-mushroom", "happy-ghost"],
+    "relatedDrawingIds": [
+      "daisy-teacup",
+      "spotted-mushroom",
+      "happy-ghost"
+    ],
     "guideSlug": "how-to-draw-cute-things",
     "featured": true,
     "editorialOrder": 2,
-    "status": "draft",
+    "status": "published",
     "review": {
       "illustrationApproved": true,
-      "instructionsApproved": false,
-      "difficultyVerified": false,
-      "timeVerified": false
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
     },
     "assetSource": {
       "method": "ai-assisted",

@@ -13,11 +13,31 @@
     ],
     "difficulty": "easy",
     "estimatedMinutes": 5,
-    "styles": ["doodle", "shaded"],
-    "moods": ["curious", "calm"],
-    "tags": ["planet", "saturn", "space", "rings", "stars"],
-    "aliases": ["saturn doodle", "planet with rings", "space planet"],
-    "startingShapes": ["circle", "oval", "line"],
+    "styles": [
+      "doodle",
+      "shaded"
+    ],
+    "moods": [
+      "curious",
+      "calm"
+    ],
+    "tags": [
+      "planet",
+      "saturn",
+      "space",
+      "rings",
+      "stars"
+    ],
+    "aliases": [
+      "saturn doodle",
+      "planet with rings",
+      "space planet"
+    ],
+    "startingShapes": [
+      "circle",
+      "oval",
+      "line"
+    ],
     "image": {
       "src": "/images/drawings/space/ringed-planet.webp",
       "alt": "Tilted planet with periwinkle-blue, orange, and cream stripes, a warm yellow elliptical ring, and three four-point stars",
@@ -52,16 +72,20 @@
       "Lightly shade the lower-left curve of the sphere."
     ],
     "challenge": "Draw three planets with their rings tilted at noticeably different angles.",
-    "relatedDrawingIds": ["paper-airplane", "short-yellow-pencil", "pocket-dragon"],
+    "relatedDrawingIds": [
+      "paper-airplane",
+      "short-yellow-pencil",
+      "pocket-dragon"
+    ],
     "guideSlug": null,
     "featured": true,
     "editorialOrder": 3,
-    "status": "draft",
+    "status": "published",
     "review": {
       "illustrationApproved": true,
-      "instructionsApproved": false,
-      "difficultyVerified": false,
-      "timeVerified": false
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
     },
     "assetSource": {
       "method": "ai-assisted",

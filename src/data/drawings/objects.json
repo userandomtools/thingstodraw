@@ -6,14 +6,36 @@
     "shortTitle": "Daisy Teacup",
     "description": "Draw a periwinkle-blue ceramic teacup and saucer with a daisy, warm tea, and two steam curls.",
     "category": "objects",
-    "collections": ["cute-things-to-draw"],
+    "collections": [
+      "cute-things-to-draw"
+    ],
     "difficulty": "medium",
     "estimatedMinutes": 6,
-    "styles": ["line-art", "colored-pencil"],
-    "moods": ["calm", "cozy"],
-    "tags": ["teacup", "tea", "daisy", "flower", "object"],
-    "aliases": ["flower mug", "tea cup", "ceramic mug"],
-    "startingShapes": ["oval", "semicircle", "circle"],
+    "styles": [
+      "line-art",
+      "colored-pencil"
+    ],
+    "moods": [
+      "calm",
+      "cozy"
+    ],
+    "tags": [
+      "teacup",
+      "tea",
+      "daisy",
+      "flower",
+      "object"
+    ],
+    "aliases": [
+      "flower mug",
+      "tea cup",
+      "ceramic mug"
+    ],
+    "startingShapes": [
+      "oval",
+      "semicircle",
+      "circle"
+    ],
     "image": {
       "src": "/images/drawings/objects/daisy-teacup.webp",
       "alt": "Periwinkle-blue ceramic teacup on a matching saucer with a cream-and-yellow daisy, warm tea inside, and two steam curls",
@@ -60,16 +82,20 @@
       "Repeat smaller daisies around the rim band."
     ],
     "challenge": "Draw the teacup tilted slightly downward so you can see the tea inside.",
-    "relatedDrawingIds": ["sleepy-tabby-cat", "smiling-strawberry", "short-yellow-pencil"],
+    "relatedDrawingIds": [
+      "sleepy-tabby-cat",
+      "smiling-strawberry",
+      "short-yellow-pencil"
+    ],
     "guideSlug": null,
     "featured": false,
     "editorialOrder": 6,
-    "status": "draft",
+    "status": "published",
     "review": {
       "illustrationApproved": true,
-      "instructionsApproved": false,
-      "difficultyVerified": false,
-      "timeVerified": false
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
     },
     "assetSource": {
       "method": "ai-assisted",
@@ -83,14 +109,37 @@
     "shortTitle": "Yellow Pencil",
     "description": "Sketch a well-used wooden pencil tilted diagonally with a metal collar and stubby eraser.",
     "category": "objects",
-    "collections": ["easy-things-to-draw", "things-to-draw-when-bored"],
+    "collections": [
+      "easy-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
     "difficulty": "easy",
     "estimatedMinutes": 4,
-    "styles": ["sketch", "shaded"],
-    "moods": ["calm", "curious"],
-    "tags": ["pencil", "stationery", "school", "sketchbook", "object"],
-    "aliases": ["mini pencil", "wooden pencil", "drawing pencil"],
-    "startingShapes": ["rectangle", "triangle", "line"],
+    "styles": [
+      "sketch",
+      "shaded"
+    ],
+    "moods": [
+      "calm",
+      "curious"
+    ],
+    "tags": [
+      "pencil",
+      "stationery",
+      "school",
+      "sketchbook",
+      "object"
+    ],
+    "aliases": [
+      "mini pencil",
+      "wooden pencil",
+      "drawing pencil"
+    ],
+    "startingShapes": [
+      "rectangle",
+      "triangle",
+      "line"
+    ],
     "image": {
       "src": "/images/drawings/objects/short-yellow-pencil.webp",
       "alt": "Short sharpened yellow pencil drawn diagonally with a ridged metal ferrule and rounded pink eraser",
@@ -125,16 +174,20 @@
       "Add tiny wear marks on the eraser edge."
     ],
     "challenge": "Use three pencil values: light on the top face, medium in the middle, and dark on the bottom.",
-    "relatedDrawingIds": ["paper-airplane", "daisy-teacup", "ringed-planet"],
+    "relatedDrawingIds": [
+      "paper-airplane",
+      "daisy-teacup",
+      "ringed-planet"
+    ],
     "guideSlug": null,
     "featured": false,
     "editorialOrder": 7,
-    "status": "draft",
+    "status": "published",
     "review": {
       "illustrationApproved": true,
-      "instructionsApproved": false,
-      "difficultyVerified": false,
-      "timeVerified": false
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
     },
     "assetSource": {
       "method": "ai-assisted",
@@ -156,11 +209,31 @@
     ],
     "difficulty": "easy",
     "estimatedMinutes": 3,
-    "styles": ["line-art", "sketch"],
-    "moods": ["playful", "adventurous"],
-    "tags": ["airplane", "paper", "origami", "flight", "object"],
-    "aliases": ["folded plane", "glider", "paper plane"],
-    "startingShapes": ["triangle", "line", "curve"],
+    "styles": [
+      "line-art",
+      "sketch"
+    ],
+    "moods": [
+      "playful",
+      "adventurous"
+    ],
+    "tags": [
+      "airplane",
+      "paper",
+      "origami",
+      "flight",
+      "object"
+    ],
+    "aliases": [
+      "folded plane",
+      "glider",
+      "paper plane"
+    ],
+    "startingShapes": [
+      "triangle",
+      "line",
+      "curve"
+    ],
     "image": {
       "src": "/images/drawings/objects/paper-airplane.webp",
       "alt": "Folded warm cream paper airplane angled upward with a periwinkle-blue inner crease, mint underside accent, and looping dashed trail",
@@ -201,16 +274,20 @@
       "Write a tiny pattern line along the outer wing edge."
     ],
     "challenge": "Sketch the same plane turning left, diving down, and seen from straight above.",
-    "relatedDrawingIds": ["ringed-planet", "short-yellow-pencil", "pocket-dragon"],
+    "relatedDrawingIds": [
+      "ringed-planet",
+      "short-yellow-pencil",
+      "pocket-dragon"
+    ],
     "guideSlug": null,
     "featured": false,
     "editorialOrder": 9,
-    "status": "draft",
+    "status": "published",
     "review": {
       "illustrationApproved": true,
-      "instructionsApproved": false,
-      "difficultyVerified": false,
-      "timeVerified": false
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
     },
     "assetSource": {
       "method": "ai-assisted",

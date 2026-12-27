@@ -24,7 +24,7 @@ export default defineConfig({
     env: {
       ...cache.env,
       ASSETS: bindings.assets(),
-      TTD_CONTENT_MODE: bindings.text("preview"),
+      TTD_CONTENT_MODE: bindings.text("public"),
     },
   }),
 });
