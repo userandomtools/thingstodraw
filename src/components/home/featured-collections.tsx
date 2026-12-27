@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useDrawingDialog } from "@/components/drawings/drawing-dialog-provider";
@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { cn } from "@/lib/cn";
+import { scrollElementToResults } from "@/lib/scroll";
 import { dedupeById, SUBJECT_PAGE_SIZE } from "@/lib/homepage-shelves";
 import type { Collection, PublicDrawingCard } from "@/types/content";
 
@@ -57,6 +58,14 @@ export function FeaturedCollections({
   );
   const [visibleCount, setVisibleCount] = useState(SUBJECT_PAGE_SIZE);
   const triggerRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const previewRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!activeCollectionId) return;
+    requestAnimationFrame(() => {
+      scrollElementToResults(previewRef.current, { onlyIfOutsideViewport: true });
+    });
+  }, [activeCollectionId]);
 
   const activeItem = useMemo(
     () =>
@@ -197,7 +206,10 @@ export function FeaturedCollections({
         </div>
 
         {activeItem && (
-          <div className="flex flex-col gap-4 rounded-card-lg border border-border bg-surface p-4 shadow-subtle motion-safe:animate-[fade-in_180ms_var(--ease-out)] sm:p-6">
+          <div
+            ref={previewRef}
+            className="flex flex-col gap-4 rounded-card-lg border border-border bg-surface p-4 shadow-subtle motion-safe:animate-[fade-in_180ms_var(--ease-out)] sm:p-6"
+          >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
               <div className="min-w-0">
                 <h3 className="font-display text-xl font-extrabold text-ink">

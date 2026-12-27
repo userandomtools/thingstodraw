@@ -42,11 +42,11 @@ export function DrawingGuidesSection({ items }: DrawingGuidesSectionProps) {
           description="Practical tips for simple things to sketch."
         />
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+        <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-3 md:gap-6">
           {items.map(({ guide, illustration, fullGuideHref }) => (
             <article
               key={guide.id}
-              className="flex h-full min-w-0 flex-col gap-4 rounded-card-lg border border-border bg-surface p-4 shadow-subtle sm:p-5"
+              className="flex min-w-0 flex-col gap-4 rounded-card-lg border border-border bg-surface p-4 shadow-subtle sm:p-5"
             >
               <div className="mx-auto w-full max-w-[160px] overflow-hidden rounded-card border border-border/70 bg-surface">
                 <DrawingImage
@@ -56,7 +56,7 @@ export function DrawingGuidesSection({ items }: DrawingGuidesSectionProps) {
                 />
               </div>
 
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5 md:min-h-[6.5rem]">
                 <h3 className="font-display text-lg leading-6 font-extrabold text-ink">
                   {guide.title}
                 </h3>
@@ -65,7 +65,7 @@ export function DrawingGuidesSection({ items }: DrawingGuidesSectionProps) {
                 </p>
               </div>
 
-              <details className="group mt-auto rounded-card border border-border bg-paper/70">
+              <details className="group rounded-card border border-border bg-paper/70">
                 <summary
                   onClick={() =>
                     trackEvent("guide_open", {

@@ -41,6 +41,12 @@ export const PRIMARY_NAV_ITEMS: readonly NavLinkItem[] = [
     href: getRouteDefinition("how-to-draw-cute-things").path,
     routeId: "how-to-draw-cute-things",
   },
+  {
+    id: "tools",
+    label: "Tools",
+    href: getRouteDefinition("drawing-prompt-generator").path,
+    routeId: "drawing-prompt-generator",
+  },
 ];
 
 export const HEADER_CTA = {

@@ -21,6 +21,7 @@ import { DrawingImage } from "@/components/drawings/drawing-image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
+import { scrollElementToResults } from "@/lib/scroll";
 import {
   composePromptText,
   createInitialComposerState,
@@ -61,6 +62,7 @@ export function PromptSceneComposer({
   const [announcement, setAnnouncement] = useState("");
   const rollButtonRef = useRef<HTMLButtonElement>(null);
   const fallbackTextareaRef = useRef<HTMLTextAreaElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
 
   const drawingsById = useMemo(
     () => new Map(referenceDrawings.map((d) => [d.id, d])),
@@ -147,6 +149,7 @@ export function PromptSceneComposer({
     setState(result.state);
     announce(`New scene prompt: ${result.promptText}`);
     rollButtonRef.current?.focus();
+    scrollElementToResults(resultRef.current, { onlyIfOutsideViewport: true });
   };
 
   const handleReset = () => {
@@ -206,7 +209,10 @@ export function PromptSceneComposer({
       </div>
 
       {/* Assembled prompt output + honest subject reference thumbnail */}
-      <div className="grid grid-cols-1 items-center gap-5 md:grid-cols-[minmax(0,1fr)_184px] md:gap-6">
+      <div
+        ref={resultRef}
+        className="grid grid-cols-1 items-center gap-5 md:grid-cols-[minmax(0,1fr)_184px] md:gap-6"
+      >
         <div className="flex min-w-0 flex-col gap-2.5">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant={currentlyCompatible ? "mint" : "coral"}>

@@ -8,6 +8,7 @@ import { GeneratorFiltersControl } from "@/components/generator/generator-filter
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { trackEvent } from "@/lib/analytics";
+import { scrollElementToResults } from "@/lib/scroll";
 import {
   fetchDrawingDetail,
   getCachedDrawingDetail,
@@ -79,6 +80,7 @@ export function HomeHero({
   const [announcement, setAnnouncement] = useState("");
   const [diceSpinKey, setDiceSpinKey] = useState(0);
   const rollButtonRef = useRef<HTMLButtonElement>(null);
+  const resultCardRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const reqSeqRef = useRef(0);
   const rollSeqRef = useRef(0);
@@ -224,6 +226,9 @@ export function HomeHero({
       announce("No drawings match those choices yet.");
     }
     rollButtonRef.current?.focus();
+    scrollElementToResults(resultCardRef.current, {
+      onlyIfOutsideViewport: true,
+    });
   };
 
   const handleSurprise = () => {
@@ -252,6 +257,9 @@ export function HomeHero({
       );
     }
     rollButtonRef.current?.focus();
+    scrollElementToResults(resultCardRef.current, {
+      onlyIfOutsideViewport: true,
+    });
   };
 
   const handlePrevious = () => {
@@ -393,7 +401,10 @@ export function HomeHero({
             />
           </div>
 
-          <div className="order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div
+            ref={resultCardRef}
+            className="order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          >
             <DrawingResultCard
               drawing={visibleDrawing}
               categoryName={

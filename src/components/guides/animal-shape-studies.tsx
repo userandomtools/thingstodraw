@@ -110,8 +110,8 @@ export function AnimalShapeTrio({ className }: { className?: string }) {
             A dashed plumb line drops straight from the center of the body oval
             down to the standing foot so the wading bird stays balanced.
           </desc>
-          {/* Dashed center-of-gravity plumb line */}
-          <line x1="130" y1="74" x2="130" y2="202" stroke="#14645D" strokeWidth="2" strokeDasharray="5 5" opacity="0.7" />
+          {/* Dashed center-of-gravity plumb line starting cleanly inside body oval */}
+          <line x1="130" y1="96" x2="130" y2="202" stroke="#14645D" strokeWidth="2" strokeDasharray="5 5" opacity="0.7" />
           {/* Tucked bent leg */}
           <path d="M142 132 L162 152 L144 166" stroke="#222849" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
           {/* Straight standing leg on plumb line */}

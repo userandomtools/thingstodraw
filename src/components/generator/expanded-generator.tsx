@@ -8,6 +8,7 @@ import { DrawingResultCard } from "@/components/home/drawing-result-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
+import { scrollElementToResults } from "@/lib/scroll";
 import {
   fetchDrawingDetail,
   getCachedDrawingDetail,
@@ -81,6 +82,7 @@ export function ExpandedGenerator({
   const [announcement, setAnnouncement] = useState("");
   const [diceSpinKey, setDiceSpinKey] = useState(0);
   const rollButtonRef = useRef<HTMLButtonElement>(null);
+  const resultCardRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const reqSeqRef = useRef(0);
   const rollSeqRef = useRef(0);
@@ -262,6 +264,9 @@ export function ExpandedGenerator({
       announce("No drawings match those choices yet.");
     }
     rollButtonRef.current?.focus();
+    scrollElementToResults(resultCardRef.current, {
+      onlyIfOutsideViewport: true,
+    });
   };
 
   const handleSurprise = () => {
@@ -290,6 +295,9 @@ export function ExpandedGenerator({
       );
     }
     rollButtonRef.current?.focus();
+    scrollElementToResults(resultCardRef.current, {
+      onlyIfOutsideViewport: true,
+    });
   };
 
   const handlePrevious = () => {
@@ -508,7 +516,7 @@ export function ExpandedGenerator({
           )}
         </div>
 
-        <div className="flex min-w-0 flex-col gap-4">
+        <div ref={resultCardRef} className="flex min-w-0 flex-col gap-4">
           <DrawingResultCard
             drawing={visibleDrawing}
             categoryName={

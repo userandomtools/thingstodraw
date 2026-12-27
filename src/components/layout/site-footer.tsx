@@ -17,6 +17,19 @@ const FOOTER_GROUPS: readonly FooterLinkGroup[] = [
       { label: "Cute Things to Draw", href: "/cute-things-to-draw" },
       { label: "Cool Things to Draw", href: "/cool-things-to-draw" },
       { label: "Fun Things to Draw", href: "/fun-things-to-draw" },
+      { label: "Pencil Drawing Ideas", href: "/pencil-drawing-ideas" },
+      { label: "Hard Things to Draw", href: "/hard-things-to-draw" },
+    ],
+  },
+  {
+    heading: "Subjects",
+    links: [
+      { label: "Animals to Draw", href: "/animals-to-draw" },
+      { label: "Objects to Draw", href: "/objects-to-draw" },
+      { label: "Nature Drawing Ideas", href: "/nature-drawing-ideas" },
+      { label: "Space Drawing Ideas", href: "/space-drawing-ideas" },
+      { label: "Food Drawing Ideas", href: "/food-drawing-ideas" },
+      { label: "Fantasy Drawing Ideas", href: "/fantasy-drawing-ideas" },
     ],
   },
   {
@@ -32,6 +45,9 @@ const FOOTER_GROUPS: readonly FooterLinkGroup[] = [
     heading: "Guides & Help",
     links: [
       { label: "How to Draw Cute Things", href: "/how-to-draw-cute-things" },
+      { label: "Drawing With Basic Shapes", href: "/guides/drawing-with-shapes" },
+      { label: "How to Draw a Moon", href: "/guides/how-to-draw-a-moon" },
+      { label: "How to Draw a Star", href: "/guides/how-to-draw-a-star" },
       { label: "See How It Starts", href: "/#how-it-starts" },
       { label: "FAQs", href: "/#faq" },
     ],
@@ -65,7 +81,13 @@ export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-border bg-paper-muted/75 py-10 sm:py-12">
       <Container className="flex flex-col gap-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
+        <div
+          className={
+            visibleGroups.length >= 4
+              ? "grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.25fr)_repeat(4,minmax(0,1fr))]"
+              : "grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]"
+          }
+        >
           <div className="flex flex-col gap-3">
             <Link
               href="/"

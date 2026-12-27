@@ -5,6 +5,7 @@ import { DrawingDialogProvider, useDrawingDialog } from "@/components/drawings/d
 import { SavedDrawingsDialog } from "@/components/drawings/saved-drawings-dialog";
 import { SavedDrawingsProvider, useSavedDrawings } from "@/components/drawings/saved-drawings-provider";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ScrollToTopOnRoute } from "@/components/layout/scroll-to-top-on-route";
 import { SearchDialog } from "@/components/search/search-dialog";
 import type { ContentMode } from "@/lib/content-mode";
 import { getActiveNavItems, type NavLinkItem } from "@/lib/navigation";
@@ -52,6 +53,7 @@ function AppShellInner({
 
   return (
     <>
+      <ScrollToTopOnRoute />
       <SiteHeader
         navItems={navItems}
         savedCount={isHydrated ? savedIds.length : 0}
