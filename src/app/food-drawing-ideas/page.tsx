@@ -178,8 +178,9 @@ export default function FoodDrawingIdeasPage() {
                     No published food references are available yet.
                   </p>
                   <p className="mt-1 text-sm text-ink-secondary">
-                    New fruit, snack, dessert, and drink illustrations are
-                    awaiting review before publication.
+                    More fruit, snack, dessert, and drink drawings will appear
+                    here as they are published. Try the guided ideas below for
+                    now.
                   </p>
                 </div>
               )}

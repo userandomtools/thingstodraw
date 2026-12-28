@@ -43,34 +43,37 @@ const CRESCENT_STEPS: readonly {
   {
     step: 1,
     title: "Draw the outer circle",
-    action: "Sketch one light circle around a vertical guideline.",
+    action: "Sketch one pale circle over a light vertical centerline.",
     explanation:
-      "Using a light pencil pressure here keeps erasing simple once the crescent cutout is placed.",
+      "The dashed centerline splits the circle in half so you can see where to nudge the cutout circle next.",
     tip: "Trace around a coin or bottle cap if freehand circles feel tricky.",
   },
   {
     step: 2,
     title: "Overlap an offset circle",
-    action: "Add a slightly smaller circle shifted up and to the right.",
+    action:
+      "Add a slightly smaller dashed circle shifted up and right so it crosses the outer rim near the top-right and lower-right.",
     explanation:
-      "The wider the shift between the two centers, the plumper your crescent moon becomes.",
-    tip: "Slide the second circle farther out for a thin sliver, or closer in for a fuller moon.",
+      "Where those two arcs meet marks both moon tips. Moving the dashed circle farther right makes a plumper crescent; sliding it left makes a thinner sliver.",
+    tip: "Keep the second circle light because you will erase most of it in the next step.",
   },
   {
     step: 3,
-    title: "Erase the inner overlap",
-    action: "Darken only the curved outer slice and remove the extra arcs.",
+    title: "Keep the crescent outline",
+    action:
+      "Trace the darker crescent shape between the two crossing points and lighten the unused right arc.",
     explanation:
-      "Tracing the keeper silhouette first prevents accidentally rubbing away your final tips.",
-    tip: "Leave a whisper of the old edge if you plan to add a soft shading rim.",
+      "In this frame the faint dashed arc on the right shows the part of your first circle to erase once the outline feels even.",
+    tip: "Pause here before coloring and check that both tips curve smoothly to a point.",
   },
   {
     step: 4,
-    title: "Taper both tips",
-    action: "Pinch the top and bottom horns smoothly to clean points.",
+    title: "Add the inner belly shading",
+    action:
+      "Fill the crescent warm yellow and tuck one soft orange curve just inside the rounded left edge.",
     explanation:
-      "A gentle inner orange or periwinkle rim stroke separates the bright side from the hollow curve.",
-    tip: "Keep your wrist relaxed so both points sweep out of the same circle arc.",
+      "That curved orange stroke gives the moon a gentle glow. To match the finished card above, add the tilted oval crater, smaller round crater, periwinkle four-point sparkle, and tiny dot.",
+    tip: "Stop before over-shading so the yellow body stays bright and open.",
   },
 ];
 
@@ -187,7 +190,8 @@ export default function HowToDrawAMoonPage() {
                       Crescent Moon
                     </span>
                     <span className="text-xs font-semibold text-ink-secondary">
-                      Registered step reference (final WebP artwork pending)
+                      Two overlapping circles, warm left-edge stroke, two
+                      craters, a sparkle, and one dot
                     </span>
                   </figcaption>
                 </figure>
@@ -199,7 +203,8 @@ export default function HowToDrawAMoonPage() {
                       Cratered Full Moon
                     </span>
                     <span className="text-xs font-semibold text-ink-secondary">
-                      Registered step reference (final WebP artwork pending)
+                      One circle with five varied crater ovals and a curved edge
+                      shadow
                     </span>
                   </figcaption>
                 </figure>
@@ -278,9 +283,10 @@ export default function HowToDrawAMoonPage() {
                       Vary Crater Sizes (1 Big · 2 Medium · 2 Tiny)
                     </span>
                     <span className="text-sm leading-5 text-ink-secondary">
-                      Cluster craters slightly off-center and shade just the
-                      upper-left inner rim of each oval so they look sunken
-                      instead of stamped on top.
+                      The large tilted crater at upper left gets a short curved
+                      line along its inner top rim. Add two medium craters, one
+                      small outlined crater, one tiny dot, and a soft lower-right
+                      shadow band.
                     </span>
                   </figcaption>
                 </figure>

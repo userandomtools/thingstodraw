@@ -43,9 +43,9 @@ const STAR_STEPS: readonly {
   {
     step: 1,
     title: "Mark five dots in order",
-    action: "Sketch a light circle and number five evenly spaced points.",
+    action: "Sketch a light circle and place five evenly spaced dots around it.",
     explanation:
-      "Plan your stroke sequence (top → lower-left → upper-right → upper-left → lower-right) before pulling long straight lines.",
+      "Think of a clock face: put 1 at 12 o'clock, 3 near 2 o'clock, 5 near 5 o'clock, 2 near 7 o'clock, and 4 near 10 o'clock so your drawing order (1 → 2 → 3 → 4 → 5 → 1) stays balanced.",
     tip: "Rotate the paper slightly if straight diagonal strokes feel easier toward you.",
   },
   {
@@ -59,9 +59,9 @@ const STAR_STEPS: readonly {
   {
     step: 3,
     title: "Clean up the center pentagon",
-    action: "Trace only the outer ten edges darker, then erase the center.",
+    action: "Trace only the outer ten edges darker so the center stands apart.",
     explanation:
-      "Pressing harder along the silhouette makes the inside guide vanish quickly with a soft eraser.",
+      "In this frame the outer circle is already gone and the dashed inner pentagon marks the last lines to erase with a soft eraser.",
     tip: "Soften each point slightly to match a friendly hand-drawn sketchbook look.",
   },
 ];
@@ -180,7 +180,8 @@ export default function HowToDrawAStarPage() {
                       Five-Point Star
                     </span>
                     <span className="text-xs font-semibold text-ink-secondary">
-                      Registered step reference (final WebP artwork pending)
+                      Warm yellow fill, dark indigo outline, five orange center
+                      lines, and a small cream highlight
                     </span>
                   </figcaption>
                 </figure>

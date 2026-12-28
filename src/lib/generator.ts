@@ -237,20 +237,30 @@ export function getAvailableFilterOptions(
     "adventurous",
   ];
 
-  const timeOptions = TIME_BUCKETS.filter((limit) =>
-    pool.some((drawing) =>
-      requireVerifiedTime
-        ? drawing.verifiedMinutes !== null && drawing.verifiedMinutes <= limit
-        : drawing.estimatedMinutes <= limit,
-    ),
-  );
+  const timeOptions: number[] = [];
+  let prevBucketSignature = "";
+  for (const limit of TIME_BUCKETS) {
+    const matchingIds = pool
+      .filter((drawing) =>
+        requireVerifiedTime
+          ? drawing.verifiedMinutes !== null && drawing.verifiedMinutes <= limit
+          : drawing.estimatedMinutes <= limit,
+      )
+      .map((drawing) => drawing.id)
+      .sort();
+    if (matchingIds.length === 0) continue;
+    const signature = matchingIds.join("\0");
+    if (signature === prevBucketSignature) continue;
+    prevBucketSignature = signature;
+    timeOptions.push(limit);
+  }
 
   return {
     categories: Array.from(categorySet),
     difficulties: difficultyOrder.filter((d) => difficultySet.has(d)),
     styles: styleOrder.filter((s) => styleSet.has(s)),
     moods: moodOrder.filter((m) => moodSet.has(m)),
-    timeOptions: [...timeOptions],
+    timeOptions,
   };
 }
 

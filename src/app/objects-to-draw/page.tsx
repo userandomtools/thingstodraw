@@ -210,8 +210,8 @@ export default function ObjectsToDrawPage() {
                     No published object references are available yet.
                   </p>
                   <p className="mt-1 text-sm text-ink-secondary">
-                    New everyday object illustrations are awaiting review before
-                    publication.
+                    More everyday object drawings will appear here as they are
+                    published. Try the guided ideas below for now.
                   </p>
                 </div>
               )}

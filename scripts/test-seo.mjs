@@ -124,6 +124,7 @@ async function main() {
   const seenTitles = new Map();
   const seenDescs = new Map();
   const seenCanonicals = new Map();
+  const seenOgImages = new Map();
   const uniqueImgSrcs = new Set();
 
   for (const route of ROUTES) {
@@ -142,10 +143,18 @@ async function main() {
     const ogTitle = getAllMeta(html, "property", "og:title")[0] || "";
     const ogDesc = getAllMeta(html, "property", "og:description")[0] || "";
     const ogUrl = getAllMeta(html, "property", "og:url")[0] || "";
-    const ogImage = getAllMeta(html, "property", "og:image")[0] || "";
+    const ogSiteName = getAllMeta(html, "property", "og:site_name")[0] || "";
+    const ogType = getAllMeta(html, "property", "og:type")[0] || "";
+    const ogImages = getAllMeta(html, "property", "og:image");
+    const ogImage = ogImages[0] || "";
+    const ogImageWidth = getAllMeta(html, "property", "og:image:width")[0] || "";
+    const ogImageHeight = getAllMeta(html, "property", "og:image:height")[0] || "";
+    const ogImageAlt = getAllMeta(html, "property", "og:image:alt")[0] || "";
     const twCard = getAllMeta(html, "name", "twitter:card")[0] || "";
     const twTitle = getAllMeta(html, "name", "twitter:title")[0] || "";
     const twDesc = getAllMeta(html, "name", "twitter:description")[0] || "";
+    const twImage = getAllMeta(html, "name", "twitter:image")[0] || "";
+    const twImageAlt = getAllMeta(html, "name", "twitter:image:alt")[0] || "";
     const h1s = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)];
     const xRobots = res.headers.get("x-robots-tag") || "";
 
@@ -155,8 +164,16 @@ async function main() {
     pass(canonicals.length === 1 && canonicals[0] === expectedCanon, `${route.path}: bad canonical ${canonicals}`);
     pass(h1s.length === 1, `${route.path}: expected exactly 1 <h1>, got ${h1s.length}`);
     pass(ogTitle === title && ogDesc === descs[0] && ogUrl === expectedCanon, `${route.path}: OG tag mismatch`);
-    pass(ogImage.startsWith(`${ORIGIN}/`), `${route.path}: bad og:image origin "${ogImage}"`);
+    pass(Boolean(ogSiteName) && (ogType === "website" || ogType === "article"), `${route.path}: missing og:site_name or og:type`);
+    pass(ogImages.length === 1, `${route.path}: expected exactly 1 og:image, got ${ogImages.length}`);
+    pass(ogImage.startsWith(`${ORIGIN}/images/og/`) && ogImage.endsWith(".png"), `${route.path}: expected page-specific og:image PNG URL, got "${ogImage}"`);
+    pass(ogImageWidth === "1200" && ogImageHeight === "630", `${route.path}: bad og:image dimensions ${ogImageWidth}x${ogImageHeight}`);
+    pass(Boolean(ogImageAlt), `${route.path}: missing og:image:alt`);
     pass(twCard === "summary_large_image" && twTitle === title && twDesc === descs[0], `${route.path}: Twitter mismatch`);
+    pass(twImage === ogImage, `${route.path}: twitter:image "${twImage}" !== og:image "${ogImage}"`);
+    pass(Boolean(twImageAlt), `${route.path}: missing twitter:image:alt`);
+    seenOgImages.set(ogImage, [...(seenOgImages.get(ogImage) || []), route.path]);
+    uniqueImgSrcs.add(new URL(ogImage).pathname);
 
     if (MODE === "preview") {
       pass(robots[0] === "noindex, nofollow", `${route.path}: preview robots must be noindex, nofollow`);
@@ -217,12 +234,22 @@ async function main() {
   for (const [t, list] of seenTitles) pass(list.length === 1, `Duplicate title "${t}": ${list.join(", ")}`);
   for (const [, list] of seenDescs) pass(list.length === 1, `Duplicate description: ${list.join(", ")}`);
   for (const [c, list] of seenCanonicals) pass(list.length === 1, `Duplicate canonical "${c}": ${list.join(", ")}`);
+  for (const [img, list] of seenOgImages) pass(list.length === 1, `Duplicate og:image "${img}": ${list.join(", ")}`);
 
-  // Verify OG image asset & any unproxied image assets return 200
+  // Verify OG image assets & any unproxied image assets return 200 (plus PNG 1200x630 header check on /images/og/*)
   uniqueImgSrcs.add("/images/branding/og-image.png");
   for (const src of uniqueImgSrcs) {
     const r = await fetch(`${BASE}${src}`);
     pass(r.status === 200, `Asset ${src} returned HTTP ${r.status}`);
+    if (src.startsWith("/images/og/") && src.endsWith(".png")) {
+      const ctype = (r.headers.get("content-type") || "").toLowerCase();
+      pass(ctype.includes("image/png"), `OG asset ${src} expected image/png, got "${ctype}"`);
+      const buf = Buffer.from(await r.arrayBuffer());
+      const isPng = buf.length >= 24 && buf.readUInt32BE(0) === 0x89504e47;
+      const w = isPng ? buf.readUInt32BE(16) : 0;
+      const h = isPng ? buf.readUInt32BE(20) : 0;
+      pass(isPng && w === 1200 && h === 630, `OG asset ${src} invalid PNG dimensions ${w}x${h}`);
+    }
   }
 
   if (failures.length > 0) {

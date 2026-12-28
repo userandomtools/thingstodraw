@@ -809,6 +809,143 @@ async function main() {
     assert(missingResolved[0].coverDrawings.length === 0, "missing covers should resolve cleanly to empty array");
   });
 
+  check("category-balanced selector handles 5, 29, 100, 500 drawings, uneven/missing/new/dominated catalogs deterministically", () => {
+    // 1. Live 29-drawing catalog (25 easy) -> 2-2-2-2-2-2 with 0 consecutive repeats
+    const liveEasy = drawings.toPublicDrawingCards(drawings.getPublishedDrawings()).filter((d) => d.difficulty === "easy");
+    const categoryOrder = allCategories.map((c) => c.id);
+    const thumbIds = allCategories.map((c) => c.thumbnailDrawingId);
+    const liveShelf = shelves.selectCuratedEasyShelf({
+      easyDrawings: liveEasy,
+      heroDrawingId: "sleepy-tabby-cat",
+      categoryThumbnailIds: thumbIds,
+      categoryOrder,
+      limit: 12,
+    });
+    assert(liveShelf.length === 12, `expected 12 easy cards, got ${liveShelf.length}`);
+    assert(new Set(liveShelf.map((d) => d.id)).size === 12, "duplicate IDs in live easy shelf");
+    assert(shelves.countConsecutiveCategoryRepeats(liveShelf) === 0, "consecutive category repeat in live easy shelf");
+    const liveDist = {};
+    for (const d of liveShelf) liveDist[d.category] = (liveDist[d.category] ?? 0) + 1;
+    assert(Object.keys(liveDist).length === 6, `expected 6 categories represented, got ${Object.keys(liveDist).length}`);
+    assert(Object.values(liveDist).every((n) => n === 2), `expected balanced 2 per category, got ${JSON.stringify(liveDist)}`);
+
+    // Determinism check (same inputs -> identical order)
+    const liveShelf2 = shelves.selectCuratedEasyShelf({
+      easyDrawings: liveEasy,
+      heroDrawingId: "sleepy-tabby-cat",
+      categoryThumbnailIds: thumbIds,
+      categoryOrder,
+      limit: 12,
+    });
+    assert(
+      liveShelf.every((d, i) => d.id === liveShelf2[i].id),
+      "shelf selection must be deterministic without Math.random()",
+    );
+
+    // Seeded rotation check (same seed -> identical; different seed -> rotated)
+    const seedA1 = shelves.selectCategoryBalancedDrawings({ items: liveEasy, limit: 12, categoryOrder, seed: "week-a" });
+    const seedA2 = shelves.selectCategoryBalancedDrawings({ items: liveEasy, limit: 12, categoryOrder, seed: "week-a" });
+    const seedB = shelves.selectCategoryBalancedDrawings({ items: liveEasy, limit: 12, categoryOrder, seed: "week-b" });
+    assert(seedA1.every((d, i) => d.id === seedA2[i].id), "seeded selection must be deterministic");
+    assert(shelves.countConsecutiveCategoryRepeats(seedA1) === 0 && shelves.countConsecutiveCategoryRepeats(seedB) === 0, "seeded shelf had consecutive repeat");
+
+    // Live featured collections: 4 x 3 unique covers, 3/3 distinct categories each
+    const liveCards = drawings.toPublicDrawingCards(drawings.getPublishedDrawings());
+    const liveFeatured = allRawCollections.filter((c) => c.id !== "easy-things-to-draw");
+    const liveCols = shelves.assignDistinctCollectionCovers(liveFeatured, liveCards, 3, {
+      categoryOrder,
+      deprioritizedIds: ["sleepy-tabby-cat", ...thumbIds, ...liveShelf.map((d) => d.id)],
+    });
+    const liveCovers = liveCols.flatMap((ci) => ci.coverDrawings.map((c) => c.id));
+    assert(new Set(liveCovers).size === liveCovers.length, "duplicate cover across live featured collections");
+    for (const ci of liveCols) {
+      assert(new Set(ci.coverDrawings.map((c) => c.category)).size === ci.coverDrawings.length, `repeated category in ${ci.collection.id} covers`);
+    }
+
+    // 2. Simulated catalogs of 5, 29, 100, and 500 drawings
+    for (const size of [5, 29, 100, 500]) {
+      const synth = generateSyntheticCatalog(size).map((d) => ({ ...d, difficulty: "easy", status: "published" }));
+      const picked = shelves.selectCategoryBalancedDrawings({ items: synth, limit: 12, categoryOrder });
+      const expectedLen = Math.min(12, size);
+      assert(picked.length === expectedLen, `size ${size}: expected ${expectedLen}, got ${picked.length}`);
+      assert(new Set(picked.map((d) => d.id)).size === expectedLen, `size ${size}: duplicate IDs`);
+      if (new Set(synth.map((d) => d.category)).size >= 2) {
+        assert(shelves.countConsecutiveCategoryRepeats(picked) === 0, `size ${size}: unexpected consecutive repeat`);
+      }
+    }
+
+    // 3. Uneven distribution & single-subject-dominated catalog (20 food, 2 animals, 2 objects)
+    const dominated = [
+      ...Array.from({ length: 20 }, (_, i) => ({ id: `food-${i}`, category: "food", difficulty: "easy" })),
+      { id: "ani-1", category: "animals", difficulty: "easy" },
+      { id: "ani-2", category: "animals", difficulty: "easy" },
+      { id: "obj-1", category: "objects", difficulty: "easy" },
+      { id: "obj-2", category: "objects", difficulty: "easy" },
+    ];
+    const domPicked = shelves.selectCategoryBalancedDrawings({ items: dominated, limit: 12 });
+    assert(domPicked.length === 12 && new Set(domPicked.map((d) => d.id)).size === 12, "dominated catalog length/dupes");
+    assert(domPicked.filter((d) => d.category === "animals").length === 2, "dominated catalog dropped animals");
+    assert(domPicked.filter((d) => d.category === "objects").length === 2, "dominated catalog dropped objects");
+    assert(domPicked.filter((d) => d.category === "food").length === 8, "dominated catalog wrong food fill count");
+
+    // 4. Empty, single-category, and brand-new dynamic categories ("vehicles", "architecture")
+    assert(shelves.selectCategoryBalancedDrawings({ items: [], limit: 12 }).length === 0, "empty must return []");
+    const onlyOneCat = [{ id: "a", category: "space" }, { id: "b", category: "space" }];
+    assert(shelves.selectCategoryBalancedDrawings({ items: onlyOneCat, limit: 12 }).length === 2, "single category must still fill");
+    const withNewCats = [
+      { id: "v1", category: "vehicles" },
+      { id: "a1", category: "architecture" },
+      { id: "f1", category: "food" },
+      { id: "v2", category: "vehicles" },
+      { id: "a2", category: "architecture" },
+      { id: "f2", category: "food" },
+    ];
+    const newPicked = shelves.selectCategoryBalancedDrawings({ items: withNewCats, limit: 6, categoryOrder });
+    assert(new Set(newPicked.map((d) => d.category)).size === 3, "new dynamic categories not discovered");
+    assert(shelves.countConsecutiveCategoryRepeats(newPicked) === 0, "new dynamic categories had consecutive repeats");
+
+    // 5. Draft/unpublished records never leak into public selection
+    const mixedStatus = [
+      ...liveEasy,
+      { id: "unpub-secret", category: "space", difficulty: "easy", status: "draft", review: { illustrationApproved: false } },
+    ];
+    const pubOnly = drawings.selectVisibleDrawings(mixedStatus, "public");
+    const pubShelf = shelves.selectCuratedEasyShelf({ easyDrawings: pubOnly, limit: 12 });
+    assert(!pubShelf.some((d) => d.id === "unpub-secret"), "unpublished draft leaked into public balanced shelf");
+  });
+
+  check("generator collapses identical time buckets by matching drawing IDs", () => {
+    const sample = [
+      { id: "a", category: "animals", difficulty: "easy", styles: ["doodle"], moods: ["cozy"], estimatedMinutes: 5, verifiedMinutes: 4 },
+      { id: "b", category: "objects", difficulty: "easy", styles: ["doodle"], moods: ["calm"], estimatedMinutes: 8, verifiedMinutes: 8 },
+    ];
+    // <= 10 and <= 20 return identical IDs ["a","b"], so 20 must collapse away
+    const collapsed = generator.getAvailableFilterOptions(sample, { requireVerifiedTime: true });
+    assert(
+      JSON.stringify(collapsed.timeOptions) === JSON.stringify([5, 10]),
+      `expected [5, 10], got ${JSON.stringify(collapsed.timeOptions)}`,
+    );
+
+    const allQuick = [
+      { id: "a", category: "animals", difficulty: "easy", styles: ["doodle"], moods: ["cozy"], estimatedMinutes: 3, verifiedMinutes: 3 },
+      { id: "b", category: "objects", difficulty: "easy", styles: ["doodle"], moods: ["calm"], estimatedMinutes: 5, verifiedMinutes: 5 },
+    ];
+    const collapsedOne = generator.getAvailableFilterOptions(allQuick, { requireVerifiedTime: true });
+    assert(
+      JSON.stringify(collapsedOne.timeOptions) === JSON.stringify([5]),
+      `expected [5], got ${JSON.stringify(collapsedOne.timeOptions)}`,
+    );
+
+    const unverified = [
+      { id: "a", category: "animals", difficulty: "easy", styles: ["doodle"], moods: ["cozy"], estimatedMinutes: 5, verifiedMinutes: null },
+    ];
+    const collapsedNone = generator.getAvailableFilterOptions(unverified, { requireVerifiedTime: true });
+    assert(
+      collapsedNone.timeOptions.length === 0,
+      `expected [], got ${JSON.stringify(collapsedNone.timeOptions)}`,
+    );
+  });
+
   check("batch importer rejects unreviewed staged assets without reviewEvidence", () => {
     const tmpStaging = path.join(os.tmpdir(), `ttd-unreviewed-${process.pid}`);
     const tmpCat = path.join(tmpStaging, "objects");
@@ -1864,6 +2001,120 @@ async function main() {
         assert(!/\/(search|saved|filter|dialog|result)\b/.test(loc), `forbidden state in sitemap: ${loc}`);
       }
     });
+
+    if (!isPreviewRun) {
+      await checkAsync("public sitemap HTML, metadata, labels, and JSON-LD contain zero production notes", async () => {
+        const prohibitedPatterns = [
+          { name: "artwork pending", re: /artwork\s+pending/i },
+          { name: "final webp/image pending", re: /final\s+(?:webp|image|artwork)\s+pending/i },
+          { name: "registered step reference", re: /registered\s+step\s+reference/i },
+          { name: "coming soon", re: /coming\s+soon/i },
+          { name: "TODO/FIXME marker", re: /\b(?:TODO|FIXME)\b/ },
+          { name: "awaiting review", re: /awaiting\s+(?:editorial\s+)?review/i },
+          { name: "pending editorial review", re: /pending\s+(?:editorial\s+)?review/i },
+          { name: "image generation pending", re: /image\s+generation\s+pending/i },
+          { name: "pending owner", re: /pending\s+owner/i },
+          { name: "draft mini lesson", re: /draft\s+mini\s+lesson/i },
+          { name: "not yet published", re: /not\s+yet\s+published/i },
+          { name: "lorem ipsum", re: /lorem\s+ipsum/i },
+          { name: "placeholder email", re: /you@example\.com/i },
+          { name: "unresolved template", re: /\{\{[^}]+\}\}/ },
+          { name: "object coercion bug", re: /\[object\s+[A-Z]/ },
+        ];
+        const filenameInCopyRe = /\.(?:webp|png|jpe?g|avif|svg)\b/i;
+
+        const decodeEntities = (input) =>
+          input
+            .replace(/&nbsp;/gi, " ")
+            .replace(/&amp;/gi, "&")
+            .replace(/&lt;/gi, "<")
+            .replace(/&gt;/gi, ">")
+            .replace(/&quot;/gi, '"')
+            .replace(/&#39;|&apos;/gi, "'");
+
+        const collectJsonStrings = (val, out, keyName = "") => {
+          if (typeof val === "string") {
+            out.push({ key: keyName, text: val });
+          } else if (Array.isArray(val)) {
+            for (const item of val) collectJsonStrings(item, out, keyName);
+          } else if (val && typeof val === "object") {
+            for (const [k, v] of Object.entries(val)) collectJsonStrings(v, out, k);
+          }
+        };
+
+        const sitemapRes = await fetch(`${BASE_URL}/sitemap.xml`);
+        assert(sitemapRes.status === 200, `expected 200 for /sitemap.xml, got ${sitemapRes.status}`);
+        const xml = await sitemapRes.text();
+        const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+        assert(locs.length > 0, "sitemap must contain at least 1 URL");
+
+        const findings = [];
+        for (const loc of locs) {
+          const urlPath = new URL(loc).pathname;
+          const res = await fetch(`${BASE_URL}${urlPath}`);
+          assert(res.status === 200, `sitemap URL ${urlPath} returned HTTP ${res.status}`);
+          const html = await res.text();
+
+          const surfaces = [];
+          const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
+          if (titleMatch) surfaces.push({ surface: "title", text: decodeEntities(titleMatch[1]) });
+
+          for (const m of html.matchAll(/<meta\b[^>]*\b(?:name|property)="(?:description|og:[^"]+|twitter:[^"]+)"[^>]*\bcontent="([^"]*)"/gi)) {
+            surfaces.push({ surface: "meta", text: decodeEntities(m[1]) });
+          }
+          for (const m of html.matchAll(/\b(?:alt|aria-label|title)="([^"]*)"/gi)) {
+            const val = decodeEntities(m[1]);
+            surfaces.push({ surface: "attr", text: val });
+            if (filenameInCopyRe.test(val)) {
+              findings.push(`${urlPath} [attr filename]: "${val.slice(0, 90)}"`);
+            }
+          }
+          for (const m of html.matchAll(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/gi)) {
+            const text = decodeEntities(m[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+            surfaces.push({ surface: "figcaption", text });
+            if (filenameInCopyRe.test(text)) {
+              findings.push(`${urlPath} [figcaption filename]: "${text.slice(0, 90)}"`);
+            }
+          }
+          for (const m of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
+            try {
+              const parsed = JSON.parse(m[1]);
+              const jsonStrings = [];
+              collectJsonStrings(parsed, jsonStrings);
+              for (const item of jsonStrings) {
+                surfaces.push({ surface: `json-ld:${item.key}`, text: item.text });
+              }
+            } catch (err) {
+              findings.push(`${urlPath} [json-ld parse error]: ${err.message}`);
+            }
+          }
+
+          const visibleBody = decodeEntities(
+            html
+              .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+              .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+              .replace(/<!--[\s\S]*?-->/g, " ")
+              .replace(/<[^>]+>/g, " ")
+              .replace(/\s+/g, " ")
+              .trim(),
+          );
+          surfaces.push({ surface: "body", text: visibleBody });
+
+          for (const { surface, text } of surfaces) {
+            for (const pat of prohibitedPatterns) {
+              const match = text.match(pat.re);
+              if (match) {
+                const start = Math.max(0, (match.index || 0) - 25);
+                const snippet = text.slice(start, (match.index || 0) + match[0].length + 25).trim();
+                findings.push(`${urlPath} [${surface} / ${pat.name}]: "...${snippet}..."`);
+              }
+            }
+          }
+        }
+
+        assert(findings.length === 0, `found ${findings.length} production-note leak(s):\n    ${findings.join("\n    ")}`);
+      });
+    }
 
     if (isPreviewRun) {
       await checkAsync("preview homepage restores complete 9-drawing demo experience with noindex", async () => {

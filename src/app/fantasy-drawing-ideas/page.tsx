@@ -180,8 +180,9 @@ export default function FantasyDrawingIdeasPage() {
                     No published fantasy references are available yet.
                   </p>
                   <p className="mt-1 text-sm text-ink-secondary">
-                    New creature, wand, cottage, and story-scene illustrations
-                    are awaiting review before publication.
+                    More creature, wand, cottage, and story-scene drawings will
+                    appear here as they are published. Try the guided ideas
+                    below for now.
                   </p>
                 </div>
               )}

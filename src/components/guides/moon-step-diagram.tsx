@@ -12,16 +12,16 @@ const STEP_META: Record<CrescentStep, { label: string; desc: string }> = {
     desc: "Overlap a slightly smaller dashed circle shifted upward and right to carve out the crescent.",
   },
   3: {
-    label: "Step 3 — Erase the overlap",
-    desc: "Darken only the outer crescent curve and erase the dashed inner arcs.",
+    label: "Step 3 — Keep the crescent outline",
+    desc: "Trace the darker crescent shape between the two crossing points; the faint dashed arc on the right marks what to erase.",
   },
   4: {
-    label: "Step 4 — Taper the tips",
-    desc: "Smooth both meeting points into delicate curving horns and add a light inner edge shadow.",
+    label: "Step 4 — Inner belly shading",
+    desc: "Fill the crescent warm yellow and tuck a soft orange curve just inside the rounded left edge.",
   },
   final: {
     label: "Finished Crescent Moon",
-    desc: "Plump warm yellow crescent moon with clean tapered tips, two gentle craters, and soft shading.",
+    desc: "Warm yellow crescent moon with a soft left-edge stroke, one tilted oval crater, one small round crater, a periwinkle four-point sparkle, and one tiny dot.",
   },
 };
 
@@ -54,6 +54,14 @@ export function CrescentMoonStepDiagram({
 
       {step === 1 && (
         <>
+          <circle
+            cx="124"
+            cy="110"
+            r="72"
+            fill="#FFF3DB"
+            stroke="#222849"
+            strokeWidth="4"
+          />
           <line
             x1="124"
             y1="26"
@@ -62,15 +70,7 @@ export function CrescentMoonStepDiagram({
             stroke="#14645D"
             strokeWidth="1.75"
             strokeDasharray="5 6"
-            opacity="0.55"
-          />
-          <circle
-            cx="124"
-            cy="110"
-            r="72"
-            fill="#FFF3DB"
-            stroke="#222849"
-            strokeWidth="4"
+            opacity="0.7"
           />
         </>
       )}

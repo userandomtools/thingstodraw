@@ -232,10 +232,12 @@ export function DrawingResultCard({
           </div>
         )}
 
-        {isSingleMatch && drawing.variations.length > 0 && (
+        {isSingleMatch && (
           <p className="rounded-button border border-border bg-paper px-3 py-2 text-xs leading-5 text-ink-secondary">
             <span className="font-bold text-ink">Only matching drawing:</span>{" "}
-            try this twist — {drawing.variations[0]}
+            {drawing.variations.length > 0
+              ? `try this twist — ${drawing.variations[0]}`
+              : "clear or loosen a filter to roll more ideas."}
           </p>
         )}
 

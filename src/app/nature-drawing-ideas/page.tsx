@@ -183,8 +183,8 @@ export default function NatureDrawingIdeasPage() {
                     No published nature references are available yet.
                   </p>
                   <p className="mt-1 text-sm text-ink-secondary">
-                    New leaf, flower, and landscape illustrations are awaiting
-                    review before publication.
+                    More leaf, flower, and landscape drawings will appear here
+                    as they are published. Try the guided ideas below for now.
                   </p>
                 </div>
               )}

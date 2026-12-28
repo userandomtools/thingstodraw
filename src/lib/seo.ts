@@ -21,7 +21,7 @@ export interface RouteSeoConfig {
   title: string;
   description: string;
   ogType: "website" | "article";
-  ogImage: SocialImageConfig;
+  ogImage?: SocialImageConfig;
   /** Internal editorial metadata only — never output as `<meta name="keywords">`. */
   primaryKeyword?: string;
   secondaryKeywords?: string[];
@@ -29,12 +29,24 @@ export interface RouteSeoConfig {
 
 const SEO_CONFIG = seoDataRaw as Record<RouteId, RouteSeoConfig>;
 
+export const OG_IMAGE_WIDTH = 1200;
+export const OG_IMAGE_HEIGHT = 630;
+
 export const DEFAULT_OG_IMAGE: SocialImageConfig = {
-  url: "/images/branding/og-image.png",
-  width: 1200,
-  height: 630,
-  alt: "Things to Draw Today sketchbook cards showing a sleepy tabby cat, smiling strawberry, and ringed planet",
+  url: "/images/og/home.png",
+  width: OG_IMAGE_WIDTH,
+  height: OG_IMAGE_HEIGHT,
+  alt: "Things to Draw Today preview card with a sleepy tabby cat, smiling strawberry, and ringed planet",
 };
+
+/**
+ * Deterministic page-specific Open Graph image path tied to `RouteId`.
+ * Adding a route to `ROUTE_REGISTRY` and running `npm run generate:og`
+ * automatically produces `/images/og/<id>.png`.
+ */
+export function getRouteOgImagePath(id: RouteId): string {
+  return `/images/og/${id}.png`;
+}
 
 export const DEFAULT_SEO = {
   title: SEO_CONFIG.home.title,
@@ -65,7 +77,15 @@ export function buildPageMetadata(
   const route = getRouteDefinition(id);
   const seo = getRouteSeoConfig(id);
   const canonical = getCanonicalUrl(route);
-  const image = seo.ogImage ?? DEFAULT_OG_IMAGE;
+  const image: SocialImageConfig = seo.ogImage ?? {
+    url: getRouteOgImagePath(id),
+    width: OG_IMAGE_WIDTH,
+    height: OG_IMAGE_HEIGHT,
+    alt: `${route.label} on ${SITE_NAME}`,
+  };
+  const absoluteImageUrl = image.url.startsWith("http")
+    ? image.url
+    : `${SITE_ORIGIN}${image.url.startsWith("/") ? image.url : `/${image.url}`}`;
 
   return {
     title: {
@@ -85,10 +105,11 @@ export function buildPageMetadata(
       description: seo.description,
       images: [
         {
-          url: image.url,
+          url: absoluteImageUrl,
           width: image.width,
           height: image.height,
           alt: image.alt,
+          type: "image/png",
         },
       ],
     },
@@ -98,8 +119,10 @@ export function buildPageMetadata(
       description: seo.description,
       images: [
         {
-          url: image.url,
+          url: absoluteImageUrl,
           alt: image.alt,
+          width: image.width,
+          height: image.height,
         },
       ],
     },

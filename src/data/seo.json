@@ -4,10 +4,10 @@
     "description": "Explore easy, cute and cool things to draw. Pick a subject or roll a random drawing idea, see the starting shapes and try a sketch of your own.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/home.png",
       "width": 1200,
       "height": 630,
-      "alt": "Things to Draw Today sketchbook cards showing a sleepy tabby cat, smiling strawberry, and ringed planet"
+      "alt": "Things to Draw Today preview card with a sleepy tabby cat, smiling strawberry, and ringed planet"
     },
     "primaryKeyword": "things to draw",
     "secondaryKeywords": [
@@ -23,10 +23,10 @@
     "description": "Use the random drawing generator to discover an illustrated drawing idea. Choose a subject, difficulty or mood and roll another idea whenever you like.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/random-things-to-draw.png",
       "width": 1200,
       "height": 630,
-      "alt": "Random drawing generator featuring illustrated sketchbook cards on Things to Draw Today"
+      "alt": "Random Drawing Generator card preview featuring a pocket dragon, Roll Again button, penguin chick, and paper airplane"
     },
     "primaryKeyword": "random things to draw",
     "secondaryKeywords": [
@@ -41,10 +41,10 @@
     "description": "Generate creative drawing prompts by combining subjects, settings and imaginative challenges. Keep your favorite elements and discover new scenes.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/drawing-prompt-generator.png",
       "width": 1200,
       "height": 630,
-      "alt": "Creative drawing prompt generator combining subjects, settings, and twists on Things to Draw Today"
+      "alt": "Drawing Prompt Generator preview showing Subject, Setting, and Twist cards beside a curled fox illustration"
     },
     "primaryKeyword": "drawing prompt generator",
     "secondaryKeywords": [
@@ -58,10 +58,10 @@
     "description": "Find easy things to draw with simple shapes, original illustrations and beginner-friendly tips. Try animals, food, objects and quick doodles.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/easy-things-to-draw.png",
       "width": 1200,
       "height": 630,
-      "alt": "Easy beginner drawing ideas built from simple shapes on Things to Draw Today"
+      "alt": "Easy Things to Draw preview card with a sleepy tabby cat, smiling strawberry, and paper airplane"
     },
     "primaryKeyword": "easy things to draw",
     "secondaryKeywords": [
@@ -75,10 +75,10 @@
     "description": "Explore cute drawing ideas, from tiny animals and smiling food to playful doodles. See simple shapes and try your own creative variations.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/cute-things-to-draw.png",
       "width": 1200,
       "height": 630,
-      "alt": "Cute hand-drawn doodles, animals, and smiling snacks on Things to Draw Today"
+      "alt": "Cute Things to Draw preview card featuring a smiling strawberry, loaf rabbit, and happy ghost"
     },
     "primaryKeyword": "cute things to draw",
     "secondaryKeywords": [
@@ -92,10 +92,10 @@
     "description": "Discover cool things to draw with original sketch references, space drawings, fantasy creatures and simple tricks for adding depth and movement.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/cool-things-to-draw.png",
       "width": 1200,
       "height": 630,
-      "alt": "Cool drawing ideas showing simple depth, shadows, and motion on Things to Draw Today"
+      "alt": "Cool Things to Draw preview card featuring a ringed planet, pocket dragon, and paper airplane"
     },
     "primaryKeyword": "cool things to draw",
     "secondaryKeywords": [
@@ -108,10 +108,10 @@
     "description": "Try funny drawing ideas, creative combinations, one-line sketches and drawing games you can enjoy alone or with friends.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/fun-things-to-draw.png",
       "width": 1200,
       "height": 630,
-      "alt": "Fun drawing games, mashups, and creative sketch challenges on Things to Draw Today"
+      "alt": "Fun Things to Draw preview card featuring a sideways crab, fried egg, and star-tipped wand"
     },
     "primaryKeyword": "fun things to draw",
     "secondaryKeywords": [
@@ -124,10 +124,10 @@
     "description": "Bored and wondering what to draw? Explore quick doodles, imaginative drawing challenges and simple sketch ideas you can start right away.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/things-to-draw-when-bored.png",
       "width": 1200,
       "height": 630,
-      "alt": "Quick drawing ideas and creative challenges for when you are bored on Things to Draw Today"
+      "alt": "Things to Draw When Bored preview card featuring a short yellow pencil, spotted mushroom, and penguin chick"
     },
     "primaryKeyword": "things to draw when bored",
     "secondaryKeywords": [
@@ -140,10 +140,10 @@
     "description": "Explore animal drawing ideas with illustrated references, step-by-step shape guides and creative variations for pets, birds and wildlife.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/animals-to-draw.png",
       "width": 1200,
       "height": 630,
-      "alt": "Animal drawing ideas with cat, rabbit, turtle, and heron shape studies on Things to Draw Today"
+      "alt": "Animals to Draw preview card featuring a sleepy tabby cat, curled fox, and penguin chick"
     },
     "primaryKeyword": "animals to draw",
     "secondaryKeywords": [
@@ -156,10 +156,10 @@
     "description": "Find everyday objects to draw around your home, desk or kitchen. Practice simple shapes, different viewpoints and observational sketching.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/objects-to-draw.png",
       "width": 1200,
       "height": 630,
-      "alt": "Everyday objects to draw with cup angle and silhouette studies on Things to Draw Today"
+      "alt": "Objects to Draw preview card featuring a daisy teacup, short yellow pencil, and paper airplane"
     },
     "primaryKeyword": "objects to draw",
     "secondaryKeywords": [
@@ -172,10 +172,10 @@
     "description": "Discover nature-inspired drawing ideas, including leaves, flowers, trees and landscapes, with step-by-step guides and helpful starting tips.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/nature-drawing-ideas.png",
       "width": 1200,
       "height": 630,
-      "alt": "Nature drawing ideas with leaf vein, flower symmetry, and landscape diagrams on Things to Draw Today"
+      "alt": "Nature Drawing Ideas preview card featuring a spotted mushroom, single tulip, and maple leaf"
     },
     "primaryKeyword": "nature drawing ideas",
     "secondaryKeywords": [
@@ -188,10 +188,10 @@
     "description": "Explore easy food drawings, from fruit and desserts to snacks and drinks. Try step-by-step examples and add your own playful details.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/food-drawing-ideas.png",
       "width": 1200,
       "height": 630,
-      "alt": "Food drawing ideas featuring a smiling strawberry, fruit, snacks, and bakery studies on Things to Draw Today"
+      "alt": "Food Drawing Ideas preview card featuring a smiling strawberry, glazed doughnut, and croissant"
     },
     "primaryKeyword": "food drawing ideas",
     "secondaryKeywords": [
@@ -204,10 +204,10 @@
     "description": "Discover space-themed drawing ideas with planets, stars, moons and spacecraft. Practice circles, orbits and imaginative cosmic scenes.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/space-drawing-ideas.png",
       "width": 1200,
       "height": 630,
-      "alt": "Space drawing ideas featuring a ringed planet, crescent moon, and star spacing guides on Things to Draw Today"
+      "alt": "Space Drawing Ideas preview card featuring a ringed planet and five-point star"
     },
     "primaryKeyword": "space drawing ideas",
     "secondaryKeywords": [
@@ -220,10 +220,10 @@
     "description": "Explore magical drawing ideas featuring imaginary creatures, enchanted objects and fantasy worlds. Pick a guide and create your own adventure.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/fantasy-drawing-ideas.png",
       "width": 1200,
       "height": 630,
-      "alt": "Fantasy drawing ideas with pocket dragon, mushroom cottage, and magic creature guides on Things to Draw Today"
+      "alt": "Fantasy Drawing Ideas preview card featuring a pocket dragon, happy ghost, and star-tipped wand"
     },
     "primaryKeyword": "fantasy drawing ideas",
     "secondaryKeywords": [
@@ -236,10 +236,10 @@
     "description": "Find pencil drawing ideas to practice outlines, shading, texture and light. Explore visual step exercises for developing your sketching skills.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/pencil-drawing-ideas.png",
       "width": 1200,
       "height": 630,
-      "alt": "Pencil drawing exercises showing a value scale, shaded teacup, and texture swatches on Things to Draw Today"
+      "alt": "Pencil Drawing Ideas preview card showing a yellow pencil and five-step grayscale value scale"
     },
     "primaryKeyword": "pencil drawing ideas",
     "secondaryKeywords": [
@@ -252,10 +252,10 @@
     "description": "Challenge your drawing skills with complex shapes, perspective, realistic textures and moving subjects. Explore exercises with starting guidance.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/hard-things-to-draw.png",
       "width": 1200,
       "height": 630,
-      "alt": "Challenging drawing exercises covering perspective, motion, and texture on Things to Draw Today"
+      "alt": "Hard Things to Draw preview card showing a two-point perspective cube diagram"
     },
     "primaryKeyword": "hard things to draw",
     "secondaryKeywords": [
@@ -268,10 +268,10 @@
     "description": "Learn how to draw a cute strawberry using simple shapes, expressive eyes and small details. Follow the four visual steps and try another variation.",
     "ogType": "article",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/how-to-draw-cute-things.png",
       "width": 1200,
       "height": 630,
-      "alt": "Four-step tutorial showing how to draw a cute smiling strawberry on Things to Draw Today"
+      "alt": "How to Draw Cute Things guide preview featuring a smiling strawberry and three simple step sketches"
     },
     "primaryKeyword": "how to draw cute things",
     "secondaryKeywords": [
@@ -284,10 +284,10 @@
     "description": "Learn how to draw a crescent moon and full moon with simple circles, gentle curves and clear step diagrams for adding crater details.",
     "ogType": "article",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/how-to-draw-a-moon.png",
       "width": 1200,
       "height": 630,
-      "alt": "Step-by-step moon drawing guide showing crescent and full moon construction on Things to Draw Today"
+      "alt": "How to Draw a Moon guide preview featuring a crescent moon and three circle-cutout step diagrams"
     },
     "primaryKeyword": "how to draw a moon",
     "secondaryKeywords": [
@@ -300,10 +300,10 @@
     "description": "Learn how to draw a five-point star and a simple sparkle with clear step diagrams, construction lines and helpful tips for even points.",
     "ogType": "article",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/how-to-draw-a-star.png",
       "width": 1200,
       "height": 630,
-      "alt": "Step-by-step star drawing guide for a five-point star and simple sparkle on Things to Draw Today"
+      "alt": "How to Draw a Star guide preview featuring a five-point star and three step construction diagrams"
     },
     "primaryKeyword": "how to draw a star",
     "secondaryKeywords": [
@@ -316,10 +316,10 @@
     "description": "Learn how to turn circles, ovals, triangles and rectangles into recognizable drawings through simple visual exercises and construction guides.",
     "ogType": "article",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/drawing-with-shapes.png",
       "width": 1200,
       "height": 630,
-      "alt": "Beginner drawing exercises building a cat, paper plane, and mushroom from basic shapes"
+      "alt": "Drawing With Basic Shapes guide preview featuring a sleepy tabby cat beside circle, oval, and triangle icons"
     },
     "primaryKeyword": "drawing with basic shapes",
     "secondaryKeywords": [
@@ -332,10 +332,10 @@
     "description": "Find out how Things to Draw Today helps you pick a subject, see the first shapes and turn a drawing reference into a sketch of your own.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/about.png",
       "width": 1200,
       "height": 630,
-      "alt": "About Things to Draw Today sketchbook inspiration platform"
+      "alt": "About Things to Draw Today preview card featuring a sleepy tabby cat, daisy teacup, and pocket dragon"
     }
   },
   "editorial-approach": {
@@ -343,10 +343,10 @@
     "description": "Learn how we choose drawing subjects, use AI-assisted illustrations, explain the first shapes and handle corrections to drawing guides.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/editorial-approach.png",
       "width": 1200,
       "height": 630,
-      "alt": "Editorial approach and illustration review workflow on Things to Draw Today"
+      "alt": "Editorial Approach preview card showing a branded review checklist for Things to Draw Today"
     }
   },
   "contact": {
@@ -354,10 +354,10 @@
     "description": "Suggest a drawing, report a confusing step or broken image, or reach us about privacy, classroom use and illustration permissions.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/contact.png",
       "width": 1200,
       "height": 630,
-      "alt": "Contact page for Things to Draw Today"
+      "alt": "Contact Us preview card featuring an open envelope drawing on Things to Draw Today"
     }
   },
   "privacy": {
@@ -365,10 +365,10 @@
     "description": "Learn what happens to saved drawings, browsing requests and messages, how to clear favorites and how to contact us about your privacy.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/privacy.png",
       "width": 1200,
       "height": 630,
-      "alt": "Privacy policy for Things to Draw Today"
+      "alt": "Privacy Policy preview card showing a protective shield icon on Things to Draw Today"
     }
   },
   "cookie-policy": {
@@ -376,10 +376,10 @@
     "description": "See how browser storage remembers your favorite drawings, what happens when you clear them and how to manage site data on a shared device.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/cookie-policy.png",
       "width": 1200,
       "height": 630,
-      "alt": "Cookie and local storage policy for Things to Draw Today"
+      "alt": "Cookie Policy preview card showing a sketched cookie icon on Things to Draw Today"
     }
   },
   "terms": {
@@ -387,10 +387,10 @@
     "description": "Read the rules for using our drawing references, sharing your own sketches, classroom practice and requesting permission to reuse website materials.",
     "ogType": "website",
     "ogImage": {
-      "url": "/images/branding/og-image.png",
+      "url": "/images/og/terms.png",
       "width": 1200,
       "height": 630,
-      "alt": "Terms of use for Things to Draw Today"
+      "alt": "Terms of Use preview card showing a verified document icon on Things to Draw Today"
     }
   }
 }

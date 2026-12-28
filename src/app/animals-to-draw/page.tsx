@@ -177,8 +177,8 @@ export default function AnimalsToDrawPage() {
                     No published animal references are available yet.
                   </p>
                   <p className="mt-1 text-sm text-ink-secondary">
-                    New pet and wildlife illustrations are awaiting review
-                    before publication.
+                    More pet and wildlife drawings will appear here as they are
+                    published. Try the guided ideas below for now.
                   </p>
                 </div>
               )}

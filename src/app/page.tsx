@@ -142,12 +142,14 @@ export default function HomePage() {
   const easyDrawingsAll = drawingCards.filter(
     (drawing) => drawing.difficulty === "easy",
   );
+  const categoryOrder = categories.map((cat) => cat.id);
   const categoryThumbnailIds = categories.map((cat) => cat.thumbnailDrawingId);
   const initialEasyDrawings = selectCuratedEasyShelf({
     easyDrawings: easyDrawingsAll,
     starterDrawingIds: homepage.starterDrawingIds,
     heroDrawingId: defaultDrawingId,
     categoryThumbnailIds,
+    categoryOrder,
     limit: EASY_SHELF_LIMIT,
   });
 
@@ -159,8 +161,17 @@ export default function HomePage() {
     .map((id) => collectionById.get(id))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
+  const homepageAlreadyShownIds = new Set<string>([
+    ...(defaultDrawingId ? [defaultDrawingId] : []),
+    ...categoryThumbnailIds,
+    ...initialEasyDrawings.map((d) => d.id),
+  ]);
+
   const featuredCollectionItems: FeaturedCollectionItem[] =
-    assignDistinctCollectionCovers(selectedFeaturedCollections, drawingCards, 3)
+    assignDistinctCollectionCovers(selectedFeaturedCollections, drawingCards, 3, {
+      categoryOrder,
+      deprioritizedIds: homepageAlreadyShownIds,
+    })
       .map(({ collection, coverDrawings, memberDrawings }) => ({
         collection,
         coverDrawings,
@@ -230,6 +241,7 @@ export default function HomePage() {
             categories={categories}
             defaultDrawingId={defaultDrawingId}
             requireVerifiedTime={mode === "public"}
+            promptGeneratorHref={promptGeneratorHref}
           />
 
           <CategoryExplorer

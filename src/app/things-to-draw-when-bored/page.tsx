@@ -3,7 +3,8 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { buildRouteSchemaGraph } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, Eye, Sparkles } from "lucide-react";
+import { ArrowRight, ChevronDown, Eye, Pencil, Sparkles } from "lucide-react";
+import { DrawingImage } from "@/components/drawings/drawing-image";
 import { BoredQuickPicker } from "@/components/home/bored-quick-picker";
 import {
   CollectionLinksRow,
@@ -15,7 +16,10 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { buildBoredExercises } from "@/lib/bored-activities";
+import {
+  buildBoredExercises,
+  type BoredSpaceBand,
+} from "@/lib/bored-activities";
 import { getEnabledCategories } from "@/lib/categories";
 import { filterVisibleChallenges, getAllChallenges } from "@/lib/challenges";
 import { getVisibleCollections } from "@/lib/collections";
@@ -25,8 +29,10 @@ import {
   getVisibleDrawings,
   resolveDefaultDrawingId,
   toCatalogIndexEntries,
+  toPublicDrawingCards,
   toPublicDrawingDetail,
 } from "@/lib/drawings";
+import type { PublicDrawingCard } from "@/types/content";
 
 const ACTIVE_MODE = resolveContentMode();
 export const metadata: Metadata = buildPageMetadata("things-to-draw-when-bored", ACTIVE_MODE);
@@ -37,6 +43,51 @@ const AROUND_YOU = [
   "Keys, headphones, or a crumpled sticky note",
   "The view directly past the edge of your window",
 ] as const;
+
+const CLASS_BREAK_DRILLS = [
+  {
+    title: "Diagonal shading box",
+    step: "Draw a small square and fill it with parallel slanted lines from light to dark without lifting far from the page.",
+  },
+  {
+    title: "One-line corner border",
+    step: "Start at the bottom corner of a notebook margin and chain small loops, leaves, or stairs along the edge.",
+  },
+  {
+    title: "Three quiet windows",
+    step: "Sketch three little rectangles in a row; add a moon in one, a curtain line in the next, and leave the third open.",
+  },
+  {
+    title: "Simple leaf stem",
+    step: "Pull one gentle curve and add five alternating teardrop leaves along both sides, getting smaller toward the tip.",
+  },
+] as const;
+
+const SPACE_SECTIONS: readonly {
+  band: BoredSpaceBand;
+  heading: string;
+  description: string;
+  badgeVariant: "mint" | "yellow" | "lavender";
+}[] = [
+  {
+    band: "margin",
+    heading: "Notebook Margin",
+    description: "Small single-subject sketches that fit in a couple of inches beside your notes.",
+    badgeVariant: "mint",
+  },
+  {
+    band: "corner",
+    heading: "Half-Page Corner",
+    description: "Quick clusters or observed desk objects with room for two or three shapes.",
+    badgeVariant: "yellow",
+  },
+  {
+    band: "full-page",
+    heading: "Full Page",
+    description: "Imaginative mini-scenes and scale swaps when you want to spread out.",
+    badgeVariant: "lavender",
+  },
+];
 
 const BORED_FAQS = [
   {
@@ -108,6 +159,10 @@ export default function ThingsToDrawWhenBoredPage() {
     visibleDrawingIds,
   );
   const catalogIndex = toCatalogIndexEntries(rawDrawings, visibleCollectionIds);
+  const drawingCards = toPublicDrawingCards(rawDrawings, visibleCollectionIds);
+  const cardById = new Map<string, PublicDrawingCard>(
+    drawingCards.map((card) => [card.id, card]),
+  );
   const categoryNames = Object.fromEntries(
     categories.map((c) => [c.id, c.name]),
   ) as Record<string, string>;
@@ -177,9 +232,21 @@ export default function ThingsToDrawWhenBoredPage() {
                   Things to Draw When Bored
                 </h1>
                 <p className="max-w-[56ch] text-base leading-6 font-medium text-ink-secondary sm:text-lg sm:leading-7">
-                  Pick a short sketch for the time you have. Give a ghost three
-                  moods, sketch the nearest mug, or turn a cup into a tiny
+                  Pick a short sketch for the page space you have. Give a ghost
+                  three moods, sketch the nearest mug, or turn a cup into a tiny
                   house.
+                </p>
+                <p className="flex max-w-[60ch] items-start gap-2 rounded-card border border-teal/20 bg-surface/80 px-3.5 py-2.5 text-sm leading-5 font-medium text-ink shadow-subtle">
+                  <Pencil
+                    className="mt-0.5 size-4 shrink-0 text-teal"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    <strong className="font-extrabold">Pencil-only starter:</strong>{" "}
+                    Draw two parallel slanted lines, close the top with a short
+                    eraser band and the bottom with a triangle tip, add three
+                    light grain ticks, and stop.
+                  </span>
                 </p>
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-sm font-extrabold">
                   <Link
@@ -214,53 +281,126 @@ export default function ThingsToDrawWhenBoredPage() {
             aria-labelledby="quick-exercises-heading"
             className="py-[var(--section-space)]"
           >
-            <Container className="flex flex-col gap-6">
+            <Container className="flex flex-col gap-8">
               <SectionHeading
                 level={2}
                 id="quick-exercises-heading"
-                title="Quick Sketch Challenges"
-                description="Every exercise lists your exact first mark and when to stop so a sketch feels finished fast."
+                title="Quick Sketch Challenges by Page Space"
+                description="Grouped from small notebook margins up to a full sheet. Cards with a picture show the matching reference; the rest are labeled text-only ideas."
               />
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {exercises.map((item) => (
-                  <article
-                    key={item.id}
-                    className="flex flex-col gap-2.5 rounded-card-lg border border-border bg-surface p-5 shadow-subtle"
+
+              {SPACE_SECTIONS.map((space) => {
+                const groupItems = exercises.filter(
+                  (item) => item.spaceBand === space.band,
+                );
+                if (groupItems.length === 0) return null;
+                return (
+                  <div
+                    key={space.band}
+                    className="flex flex-col gap-4"
                   >
-                    <Badge
-                      variant={
-                        item.group === "warm-up"
-                          ? "mint"
-                          : item.group === "observed-objects"
-                            ? "yellow"
-                            : "lavender"
-                      }
-                      size="sm"
-                      className="w-fit"
-                    >
-                      {item.groupLabel}
-                    </Badge>
-                    <h3 className="font-display text-lg leading-6 font-extrabold text-ink">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm leading-5 text-ink">
-                      <span className="font-bold">First mark:</span>{" "}
-                      {item.firstMark}
+                    <div className="flex flex-col gap-1">
+                      <h3 className="font-display text-xl font-extrabold text-ink">
+                        {space.heading}
+                      </h3>
+                      <p className="text-sm text-ink-secondary">
+                        {space.description}
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                      {groupItems.map((item) => {
+                        const refCard = item.drawingId
+                          ? cardById.get(item.drawingId) ?? null
+                          : null;
+                        return (
+                          <article
+                            key={item.id}
+                            className="flex flex-col gap-3 rounded-card-lg border border-border bg-surface p-5 shadow-subtle sm:flex-row sm:items-start sm:gap-4"
+                          >
+                            {refCard ? (
+                              <div className="w-20 shrink-0 overflow-hidden rounded-card border border-ink/10 bg-paper p-1.5">
+                                <DrawingImage
+                                  image={refCard.image}
+                                  variant="category-preview"
+                                  className="rounded-none p-0.5"
+                                />
+                              </div>
+                            ) : null}
+                            <div className="flex min-w-0 flex-1 flex-col gap-2">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <Badge variant={space.badgeVariant} size="sm">
+                                  {space.heading}
+                                </Badge>
+                                <Badge variant="neutral" size="sm">
+                                  {refCard
+                                    ? `Reference: ${refCard.shortTitle}`
+                                    : "Text-only idea"}
+                                </Badge>
+                              </div>
+                              <h4 className="font-display text-lg leading-6 font-extrabold text-ink">
+                                {item.title}
+                              </h4>
+                              <p className="text-sm leading-5 text-ink">
+                                <span className="font-bold">First mark:</span>{" "}
+                                {item.firstMark}
+                              </p>
+                              <p className="text-sm leading-5 text-ink-secondary">
+                                <span className="font-bold text-ink">
+                                  Done when:
+                                </span>{" "}
+                                {item.finishCondition}
+                              </p>
+                            </div>
+                          </article>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </Container>
+          </section>
+
+          <section
+            id="class-breaks"
+            aria-labelledby="class-breaks-heading"
+            className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]"
+          >
+            <Container size="narrow" className="flex flex-col gap-5">
+              <SectionHeading
+                level={2}
+                id="class-breaks-heading"
+                eyebrow={
+                  <Badge variant="mint" size="sm">
+                    Text-Only · Quiet Practice
+                  </Badge>
+                }
+                title="Quiet Sketches for Class Breaks"
+                description="Silent pencil-only drills designed for a small margin during a break — no extra tools or reference photos needed."
+              />
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {CLASS_BREAK_DRILLS.map((drill) => (
+                  <li
+                    key={drill.title}
+                    className="flex flex-col gap-1 rounded-card border border-border bg-surface p-4 shadow-subtle"
+                  >
+                    <p className="font-display text-base font-extrabold text-ink">
+                      {drill.title}
                     </p>
                     <p className="text-sm leading-5 text-ink-secondary">
-                      <span className="font-bold text-ink">Done when:</span>{" "}
-                      {item.finishCondition}
+                      {drill.step}
                     </p>
-                  </article>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </Container>
           </section>
 
           <section
             id="around-you"
             aria-labelledby="around-you-heading"
-            className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]"
+            className="border-t border-border py-[var(--section-space)]"
           >
             <Container size="narrow" className="flex flex-col gap-5">
               <SectionHeading
@@ -297,7 +437,7 @@ export default function ThingsToDrawWhenBoredPage() {
           <section
             id="bored-faqs"
             aria-labelledby="bored-faqs-heading"
-            className="border-t border-border py-[var(--section-space)]"
+            className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]"
           >
             <Container size="narrow" className="flex flex-col gap-5">
               <SectionHeading
@@ -328,7 +468,7 @@ export default function ThingsToDrawWhenBoredPage() {
             <section
               id="related-collections"
               aria-labelledby="related-collections-heading"
-              className="border-t border-border bg-paper-muted/45 py-[var(--section-space)]"
+              className="border-t border-border py-[var(--section-space)]"
             >
               <Container className="flex flex-col gap-5">
                 <SectionHeading

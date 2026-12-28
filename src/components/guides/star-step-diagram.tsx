@@ -49,11 +49,11 @@ const STEP_META: Record<StarStep, { label: string; desc: string }> = {
   },
   3: {
     label: "Step 3 — Clean up center",
-    desc: "Darken only the outer ten edges and erase the dashed inner pentagon lines.",
+    desc: "With the outer circle removed, darken the outer ten edges; the dashed inner pentagon marks the last lines to erase.",
   },
   final: {
     label: "Finished Five-Point Star",
-    desc: "Warm yellow five-point star with slightly rounded points, clean bevel ticks, and a cream highlight.",
+    desc: "Warm yellow five-point star with a dark indigo outline, five thin orange center lines, and one small cream highlight dot.",
   },
 };
 

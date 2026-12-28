@@ -174,8 +174,9 @@ export default function SpaceDrawingIdeasPage() {
                     No published space references are available yet.
                   </p>
                   <p className="mt-1 text-sm text-ink-secondary">
-                    New planet, moon, star, and rocket illustrations are
-                    awaiting review before publication.
+                    More planet, moon, star, and rocket drawings will appear
+                    here as they are published. Try the guided ideas below for
+                    now.
                   </p>
                 </div>
               )}

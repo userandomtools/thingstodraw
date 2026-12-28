@@ -120,6 +120,7 @@ function FilterGroupsContent({
                     <DrawingImage
                       image={thumb}
                       variant="category-preview"
+                      eager
                       className="size-6 rounded-none p-0 sm:p-0"
                     />
                   </span>

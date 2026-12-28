@@ -42,10 +42,11 @@ export const metadata: Metadata = {
     description: DEFAULT_SEO.description,
     images: [
       {
-        url: DEFAULT_SEO.ogImage.url,
+        url: `${SITE_ORIGIN}${DEFAULT_SEO.ogImage.url}`,
         width: DEFAULT_SEO.ogImage.width,
         height: DEFAULT_SEO.ogImage.height,
         alt: DEFAULT_SEO.ogImage.alt,
+        type: "image/png",
       },
     ],
   },
@@ -55,8 +56,10 @@ export const metadata: Metadata = {
     description: DEFAULT_SEO.description,
     images: [
       {
-        url: DEFAULT_SEO.ogImage.url,
+        url: `${SITE_ORIGIN}${DEFAULT_SEO.ogImage.url}`,
         alt: DEFAULT_SEO.ogImage.alt,
+        width: DEFAULT_SEO.ogImage.width,
+        height: DEFAULT_SEO.ogImage.height,
       },
     ],
   },

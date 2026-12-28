@@ -136,8 +136,7 @@ export function BoredQuickPicker({
           No published drawings are available right now.
         </p>
         <p className="mx-auto mt-1 max-w-[40ch] text-sm text-ink-secondary">
-          Quick drawing prompts are currently in editorial review. Try one of
-          the screen-free sketching activities below in the meantime.
+          Try one of the screen-free sketching activities below.
         </p>
       </div>
     );

@@ -5,10 +5,14 @@ export type BoredExerciseGroup =
   | "observed-objects"
   | "imaginary-and-scale";
 
+export type BoredSpaceBand = "margin" | "corner" | "full-page";
+
 export interface BoredExercise {
   id: string;
   group: BoredExerciseGroup;
   groupLabel: string;
+  spaceBand: BoredSpaceBand;
+  spaceLabel: string;
   title: string;
   firstMark: string;
   finishCondition: string;
@@ -21,6 +25,8 @@ const BASE_EXERCISES: readonly BoredExercise[] = [
     id: "ghost-three-moods",
     group: "warm-up",
     groupLabel: "Warm-up",
+    spaceBand: "corner",
+    spaceLabel: "Half-page corner",
     title: "Give a ghost three moods",
     firstMark: "Draw three matching upside-down U arches side by side.",
     finishCondition: "Stop once each arch has a wavy hem and a different eye/mouth pair (happy, sleepy, surprised).",
@@ -30,6 +36,8 @@ const BASE_EXERCISES: readonly BoredExercise[] = [
     id: "single-line-ghost",
     group: "warm-up",
     groupLabel: "Warm-up",
+    spaceBand: "margin",
+    spaceLabel: "Notebook margin",
     title: "Single-line ghost contour",
     firstMark: "Place your pencil at the bottom-left edge and keep it touching the paper.",
     finishCondition: "Stop when you close one continuous loop around the dome, arms, and wavy bottom without lifting.",
@@ -39,6 +47,8 @@ const BASE_EXERCISES: readonly BoredExercise[] = [
     id: "looping-paper-airplane",
     group: "warm-up",
     groupLabel: "Warm-up",
+    spaceBand: "margin",
+    spaceLabel: "Notebook margin",
     title: "Paper airplane flight trail",
     firstMark: "Sketch one slanted narrow triangle pointing up-right.",
     finishCondition: "Stop after adding two wing folds and one curving dashed loop behind the tail.",
@@ -48,6 +58,8 @@ const BASE_EXERCISES: readonly BoredExercise[] = [
     id: "tilted-berry-trio",
     group: "warm-up",
     groupLabel: "Warm-up",
+    spaceBand: "corner",
+    spaceLabel: "Half-page corner",
     title: "Three tilted strawberries",
     firstMark: "Draw three small heart shapes leaned left, straight, and right.",
     finishCondition: "Stop once each has a leafy crown and five scattered teardrop seeds.",
@@ -57,6 +69,8 @@ const BASE_EXERCISES: readonly BoredExercise[] = [
     id: "nearest-mug-contour",
     group: "observed-objects",
     groupLabel: "Nearby object",
+    spaceBand: "corner",
+    spaceLabel: "Half-page corner",
     title: "Sketch the closest mug or bottle",
     firstMark: "Draw the top opening oval before dropping either side line.",
     finishCondition: "Stop after placing the handle or cap and one short line for the shadow underneath.",
@@ -65,6 +79,8 @@ const BASE_EXERCISES: readonly BoredExercise[] = [
     id: "desk-tool-diagonal",
     group: "observed-objects",
     groupLabel: "Nearby object",
+    spaceBand: "margin",
+    spaceLabel: "Notebook margin",
     title: "Your favorite pen or pencil",
     firstMark: "Lay down two parallel slanted lines at roughly 45 degrees.",
     finishCondition: "Stop once you add the sharpened tip or clip and three light grain ticks.",
@@ -74,6 +90,8 @@ const BASE_EXERCISES: readonly BoredExercise[] = [
     id: "pocket-item-outline",
     group: "observed-objects",
     groupLabel: "Nearby object",
+    spaceBand: "margin",
+    spaceLabel: "Notebook margin",
     title: "Keys, headphones, or a sticky note",
     firstMark: "Mark the single widest outer rectangle or circle first.",
     finishCondition: "Stop when one clear hole, fold, or cable curve makes the object recognizable.",
@@ -82,6 +100,8 @@ const BASE_EXERCISES: readonly BoredExercise[] = [
     id: "window-edge-frame",
     group: "observed-objects",
     groupLabel: "Nearby object",
+    spaceBand: "corner",
+    spaceLabel: "Half-page corner",
     title: "Crop the edge of your window",
     firstMark: "Draw a palm-sized upright rectangle to frame the view.",
     finishCondition: "Stop after blocking in just three shapes visible outside (roofline, cloud, or branch).",
@@ -90,6 +110,8 @@ const BASE_EXERCISES: readonly BoredExercise[] = [
     id: "three-shape-pet",
     group: "imaginary-and-scale",
     groupLabel: "Imaginary & scale",
+    spaceBand: "full-page",
+    spaceLabel: "Full page",
     title: "Invent a pet from three shapes",
     firstMark: "Overlap one circle, one oval, and one triangle lightly on the page.",
     finishCondition: "Stop once you erase the inside seam and add two dot eyes and a tail curve.",
@@ -98,6 +120,8 @@ const BASE_EXERCISES: readonly BoredExercise[] = [
     id: "teacup-tiny-house",
     group: "imaginary-and-scale",
     groupLabel: "Imaginary & scale",
+    spaceBand: "full-page",
+    spaceLabel: "Full page",
     title: "Turn a teacup into a tiny house",
     firstMark: "Draw the round cup body and saucer base.",
     finishCondition: "Stop after adding an arched wooden door, two tiny windows, and a curl of chimney steam.",
@@ -107,6 +131,8 @@ const BASE_EXERCISES: readonly BoredExercise[] = [
     id: "dragon-giant-button",
     group: "imaginary-and-scale",
     groupLabel: "Imaginary & scale",
+    spaceBand: "full-page",
+    spaceLabel: "Full page",
     title: "Change the scale beside a giant button",
     firstMark: "Sketch a large upright circle with four small stitch holes.",
     finishCondition: "Stop once a tiny curved creature or dragon wraps right beside it to sell the size contrast.",
@@ -116,6 +142,8 @@ const BASE_EXERCISES: readonly BoredExercise[] = [
     id: "mushroom-woodland-cafe",
     group: "imaginary-and-scale",
     groupLabel: "Imaginary & scale",
+    spaceBand: "full-page",
+    spaceLabel: "Full page",
     title: "Mushroom woodland cafe",
     firstMark: "Draw a wide red dome cap above a short curving stem.",
     finishCondition: "Stop after carving one tiny counter window and hanging a small sign beneath the cap rim.",

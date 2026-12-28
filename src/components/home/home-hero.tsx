@@ -47,6 +47,7 @@ export interface HomeHeroProps {
   categories: readonly Category[];
   defaultDrawingId: string;
   requireVerifiedTime?: boolean;
+  promptGeneratorHref?: string | null;
 }
 
 /**
@@ -64,6 +65,7 @@ export function HomeHero({
   categories,
   defaultDrawingId,
   requireVerifiedTime = false,
+  promptGeneratorHref = null,
 }: HomeHeroProps) {
   if (initialDrawing) seedDrawingCache([initialDrawing]);
 
@@ -513,22 +515,40 @@ export function HomeHero({
               </>
             )}
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <div className="flex flex-col gap-2">
               <a
                 href="#explore"
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-button-sm text-sm font-extrabold text-teal underline underline-offset-4 transition-colors [@media(hover:hover)]:hover:text-teal-hover"
+                className="inline-flex min-h-10 w-fit items-center gap-1.5 rounded-button-sm text-sm font-extrabold text-teal underline underline-offset-4 transition-colors [@media(hover:hover)]:hover:text-teal-hover"
               >
                 <span>Browse Ideas</span>
                 <ArrowDown className="size-4" aria-hidden="true" />
               </a>
 
-              <Link
-                href="/random-things-to-draw"
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-button-sm text-sm font-extrabold text-ink-secondary underline underline-offset-4 transition-colors [@media(hover:hover)]:hover:text-ink"
-              >
-                <span>Random drawing generator</span>
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
+              <div className="flex flex-col gap-1 text-sm text-ink-secondary sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-1.5">
+                <p className="inline-flex flex-wrap items-center gap-x-1.5">
+                  <span>Want shapes to follow?</span>
+                  <Link
+                    href="/random-things-to-draw"
+                    className="inline-flex min-h-10 items-center gap-1 rounded-button-sm font-extrabold text-teal underline underline-offset-4 transition-colors [@media(hover:hover)]:hover:text-teal-hover"
+                  >
+                    <span>Random drawing generator</span>
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </p>
+
+                {promptGeneratorHref && (
+                  <p className="inline-flex flex-wrap items-center gap-x-1.5">
+                    <span>Want to invent a scene?</span>
+                    <Link
+                      href={promptGeneratorHref}
+                      className="inline-flex min-h-10 items-center gap-1 rounded-button-sm font-extrabold text-ink-secondary underline underline-offset-4 transition-colors [@media(hover:hover)]:hover:text-ink"
+                    >
+                      <span>Drawing prompt generator</span>
+                      <ArrowRight className="size-3.5" aria-hidden="true" />
+                    </Link>
+                  </p>
+                )}
+              </div>
             </div>
           </div>
         </div>

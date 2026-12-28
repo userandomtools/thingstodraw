@@ -13,6 +13,7 @@
     "validate:release": "node scripts/validate-data.mjs --strict-assets --release",
     "import:batch": "node scripts/import-reviewed-batch.mjs",
     "report:coverage": "node scripts/report-catalog-coverage.mjs",
+    "generate:og": "node scripts/generate-og-images.mjs",
     "test:readiness": "node scripts/test-production-readiness.mjs",
     "test:seo": "node scripts/test-seo.mjs",
     "test:release": "TEST_CONTENT_MODE=public TEST_REQUIRE_PUBLIC_CONTENT=1 node scripts/test-production-readiness.mjs",
