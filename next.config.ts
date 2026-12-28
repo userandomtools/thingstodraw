@@ -18,8 +18,6 @@ function isPreviewBuild(): boolean {
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     root: PROJECT_ROOT,
     rules: {
