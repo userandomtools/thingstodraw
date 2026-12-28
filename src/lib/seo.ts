@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import seoDataRaw from "@/data/seo.json";
 import { resolveContentMode, type ContentMode } from "./content-mode";
+import { buildHomepageSeoCopy } from "./seo-milestones";
 import {
   buildRouteRobots,
   getCanonicalUrl,
@@ -56,10 +57,21 @@ export const DEFAULT_SEO = {
   ogImage: DEFAULT_OG_IMAGE,
 } as const;
 
-export function getRouteSeoConfig(id: RouteId): RouteSeoConfig {
+export function getRouteSeoConfig(
+  id: RouteId,
+  mode: ContentMode = resolveContentMode(),
+): RouteSeoConfig {
   const entry = SEO_CONFIG[id];
   if (!entry) {
     throw new Error(`Missing SEO metadata config for route "${id}" in src/data/seo.json`);
+  }
+  if (id === "home") {
+    const dynamic = buildHomepageSeoCopy(mode);
+    return {
+      ...entry,
+      title: dynamic.title,
+      description: dynamic.description,
+    };
   }
   return entry;
 }
@@ -75,7 +87,7 @@ export function buildPageMetadata(
   mode: ContentMode = resolveContentMode(),
 ): Metadata {
   const route = getRouteDefinition(id);
-  const seo = getRouteSeoConfig(id);
+  const seo = getRouteSeoConfig(id, mode);
   const canonical = getCanonicalUrl(route);
   const image: SocialImageConfig = seo.ogImage ?? {
     url: getRouteOgImagePath(id),
