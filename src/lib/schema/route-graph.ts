@@ -42,6 +42,8 @@ const GUIDE_ROUTES = new Set<RouteId>([
 ]);
 
 const COLLECTION_ROUTES = new Set<RouteId>([
+  "explore",
+  "guides",
   "easy-things-to-draw",
   "cute-things-to-draw",
   "things-to-draw-when-bored",

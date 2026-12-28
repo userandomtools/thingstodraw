@@ -8,6 +8,8 @@ const REQUIRE_PUBLIC_CONTENT = process.env.TEST_REQUIRE_PUBLIC_CONTENT === "1";
 const ORIGIN = "https://thingstodrawtoday.com";
 const ROUTES = [
   { path: "/", releaseReady: true },
+  { path: "/explore", releaseReady: true },
+  { path: "/guides", releaseReady: true },
   { path: "/random-things-to-draw", releaseReady: true },
   { path: "/drawing-prompt-generator", releaseReady: true },
   { path: "/what-to-draw-wheel", releaseReady: true },

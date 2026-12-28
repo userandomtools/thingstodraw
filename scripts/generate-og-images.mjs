@@ -506,6 +506,22 @@ const PAGE_CONFIG = {
     pill: "Roll a Drawing",
     preferredIds: ["sleepy-tabby-cat", "smiling-strawberry", "ringed-planet"],
   },
+  explore: {
+    template: "collection",
+    tint: "teal",
+    badge: "Complete Directory",
+    headline: "Explore All Drawing Ideas",
+    subtitle: "Six subjects, five collections, guides, and interactive tools.",
+    preferredIds: ["loaf-rabbit", "daisy-teacup", "ringed-planet"],
+  },
+  guides: {
+    template: "collection",
+    tint: "yellow",
+    badge: "Drawing Guides",
+    headline: "Drawing Guides & Step-by-Step Tips",
+    subtitle: "Simple shapes, cute proportions, moons, cards, and whiteboards.",
+    preferredIds: ["smiling-strawberry", "short-yellow-pencil", "single-tulip"],
+  },
   "random-things-to-draw": {
     template: "tool",
     toolMode: "random",

@@ -22,7 +22,12 @@ export const FEATURE_FLAGS = {
 } as const;
 
 export const PRIMARY_NAV_ITEMS: readonly NavLinkItem[] = [
-  { id: "explore", label: "Explore", href: "/#explore" },
+  {
+    id: "explore",
+    label: "Explore",
+    href: getRouteDefinition("explore").path,
+    routeId: "explore",
+  },
   {
     id: "easy",
     label: "Easy",
@@ -38,8 +43,8 @@ export const PRIMARY_NAV_ITEMS: readonly NavLinkItem[] = [
   {
     id: "guides",
     label: "Guides",
-    href: getRouteDefinition("how-to-draw-cute-things").path,
-    routeId: "how-to-draw-cute-things",
+    href: getRouteDefinition("guides").path,
+    routeId: "guides",
   },
   {
     id: "tools",

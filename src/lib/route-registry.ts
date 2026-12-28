@@ -51,6 +51,8 @@ export type RouteKind = "core" | "tool" | "collection" | "guide" | "info";
 
 export type RouteId =
   | "home"
+  | "explore"
+  | "guides"
   | "random-things-to-draw"
   | "drawing-prompt-generator"
   | "what-to-draw-wheel"
@@ -113,6 +115,24 @@ export const ROUTE_REGISTRY: readonly RouteDefinition[] = [
     releaseReady: true,
     changeFrequency: "weekly",
     priority: 1,
+  },
+  {
+    id: "explore",
+    path: "/explore",
+    label: "Explore",
+    kind: "collection",
+    releaseReady: true,
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
+  {
+    id: "guides",
+    path: "/guides",
+    label: "Drawing Guides",
+    kind: "collection",
+    releaseReady: true,
+    changeFrequency: "weekly",
+    priority: 0.85,
   },
   {
     id: "random-things-to-draw",

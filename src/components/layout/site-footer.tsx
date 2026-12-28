@@ -13,6 +13,7 @@ const FOOTER_GROUPS: readonly FooterLinkGroup[] = [
   {
     heading: "Explore Ideas",
     links: [
+      { label: "Explore All Ideas", href: "/explore" },
       { label: "Easy Things to Draw", href: "/easy-things-to-draw" },
       { label: "Cute Things to Draw", href: "/cute-things-to-draw" },
       { label: "Cool Things to Draw", href: "/cool-things-to-draw" },
@@ -45,16 +46,11 @@ const FOOTER_GROUPS: readonly FooterLinkGroup[] = [
   {
     heading: "Guides & Help",
     links: [
+      { label: "All Drawing Guides", href: "/guides" },
       { label: "How to Draw Cute Things", href: "/how-to-draw-cute-things" },
       { label: "Drawing With Basic Shapes", href: "/guides/drawing-with-shapes" },
-      { label: "What to Draw in a Sketchbook", href: "/guides/what-to-draw-in-a-sketchbook" },
-      { label: "Birthday Card Drawing Ideas", href: "/guides/birthday-card-drawing-ideas" },
-      { label: "Valentine's Day Drawing Ideas", href: "/guides/valentines-day-drawing-ideas" },
-      { label: "Mother's Day Drawing Ideas", href: "/guides/mothers-day-drawing-ideas" },
-      { label: "Whiteboard Drawing Ideas", href: "/guides/whiteboard-drawing-ideas" },
       { label: "How to Draw a Moon", href: "/guides/how-to-draw-a-moon" },
       { label: "How to Draw a Star", href: "/guides/how-to-draw-a-star" },
-      { label: "See How It Starts", href: "/#how-it-starts" },
       { label: "FAQs", href: "/#faq" },
     ],
   },

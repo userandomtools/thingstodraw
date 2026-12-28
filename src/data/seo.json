@@ -18,6 +18,40 @@
       "things to sketch"
     ]
   },
+  "explore": {
+    "title": "Explore All Drawing Ideas – Subjects, Collections & Tools",
+    "description": "Browse every subject gallery, mood collection, step-by-step guide, drawing generator, and published illustration on Things to Draw Today.",
+    "ogType": "website",
+    "ogImage": {
+      "url": "/images/og/explore.png",
+      "width": 1200,
+      "height": 630,
+      "alt": "Explore All Drawing Ideas preview card featuring a loaf rabbit, daisy teacup, and ringed planet"
+    },
+    "primaryKeyword": "explore drawing ideas",
+    "secondaryKeywords": [
+      "drawing categories",
+      "all things to draw",
+      "drawing directory"
+    ]
+  },
+  "guides": {
+    "title": "Drawing Guides – Step-by-Step Shapes, Cute Art & Cards",
+    "description": "Browse step-by-step drawing guides covering basic shapes, cute proportions, moons, stars, sketchbook warm-ups, whiteboards, and handmade cards.",
+    "ogType": "website",
+    "ogImage": {
+      "url": "/images/og/guides.png",
+      "width": 1200,
+      "height": 630,
+      "alt": "Drawing Guides preview card featuring a smiling strawberry, short yellow pencil, and single tulip"
+    },
+    "primaryKeyword": "drawing guides",
+    "secondaryKeywords": [
+      "step by step drawing guides",
+      "beginner drawing tutorials",
+      "how to draw guides"
+    ]
+  },
   "random-things-to-draw": {
     "title": "Random Things to Draw – What Should I Draw Today?",
     "description": "Use the random drawing generator to discover an illustrated drawing idea. Choose a subject, difficulty or mood and roll another idea whenever you like.",
