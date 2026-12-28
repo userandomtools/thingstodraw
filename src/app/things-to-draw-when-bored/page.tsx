@@ -144,6 +144,12 @@ const RELATED_LINKS: readonly RelatedCollectionLink[] = [
     href: "/objects-to-draw",
     tone: "mint",
   },
+  {
+    title: "What to Draw in a Sketchbook",
+    description: "One open key spread from three observed angles to three invented keys.",
+    href: "/guides/what-to-draw-in-a-sketchbook",
+    tone: "yellow",
+  },
 ];
 
 export default function ThingsToDrawWhenBoredPage() {

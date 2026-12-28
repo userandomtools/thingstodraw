@@ -37,6 +37,7 @@ const FOOTER_GROUPS: readonly FooterLinkGroup[] = [
     links: [
       { label: "Random Drawing Generator", href: "/random-things-to-draw" },
       { label: "Drawing Prompt Generator", href: "/drawing-prompt-generator" },
+      { label: "What to Draw Wheel", href: "/what-to-draw-wheel" },
       { label: "Things to Draw When Bored", href: "/things-to-draw-when-bored" },
       { label: "Five-Minute Challenge", href: "/#challenge" },
     ],
@@ -46,6 +47,11 @@ const FOOTER_GROUPS: readonly FooterLinkGroup[] = [
     links: [
       { label: "How to Draw Cute Things", href: "/how-to-draw-cute-things" },
       { label: "Drawing With Basic Shapes", href: "/guides/drawing-with-shapes" },
+      { label: "What to Draw in a Sketchbook", href: "/guides/what-to-draw-in-a-sketchbook" },
+      { label: "Birthday Card Drawing Ideas", href: "/guides/birthday-card-drawing-ideas" },
+      { label: "Valentine's Day Drawing Ideas", href: "/guides/valentines-day-drawing-ideas" },
+      { label: "Mother's Day Drawing Ideas", href: "/guides/mothers-day-drawing-ideas" },
+      { label: "Whiteboard Drawing Ideas", href: "/guides/whiteboard-drawing-ideas" },
       { label: "How to Draw a Moon", href: "/guides/how-to-draw-a-moon" },
       { label: "How to Draw a Star", href: "/guides/how-to-draw-a-star" },
       { label: "See How It Starts", href: "/#how-it-starts" },

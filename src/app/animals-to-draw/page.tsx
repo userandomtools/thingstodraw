@@ -69,6 +69,33 @@ const RELATED_LINKS: readonly RelatedCollectionLink[] = [
   },
 ];
 
+const COMPARISON_SPECS = [
+  {
+    id: "loaf-rabbit",
+    badge: "Simplest start",
+    badgeVariant: "mint" as const,
+    limbs: "0 visible legs or paws (2 folded ears, 1 puff tail)",
+    overlaps: "1 main join (head tucked onto body oval, far ear behind near ear)",
+    note: "One flat bottom edge keeps the silhouette grounded without balancing feet.",
+  },
+  {
+    id: "penguin-chick",
+    badge: "Next step",
+    badgeVariant: "yellow" as const,
+    limbs: "4 limbs (2 short side flippers, 2 flat webbed feet)",
+    overlaps: "2 flipper joins, 2 feet tucked under the body, plus 1 cream face-and-belly shape",
+    note: "Compact upright egg body; space both feet evenly so it stands steady.",
+  },
+  {
+    id: "sideways-crab",
+    badge: "Most limbs",
+    badgeVariant: "coral" as const,
+    limbs: "8 jointed limbs (2 raised pincer arms, 6 walking legs) plus 2 eye stalks",
+    overlaps: "10 separate attachments spaced around the oval shell edge",
+    note: "Every joint stays visible outside the shell; mirror left and right arms around a center line.",
+  },
+] as const;
+
 export default function AnimalsToDrawPage() {
   const mode = resolveContentMode();
   const categories = getEnabledCategories();
@@ -83,14 +110,22 @@ export default function AnimalsToDrawPage() {
   ) as Record<string, string>;
 
   const animalCards = allCards.filter((card) => card.category === "animals");
+  const cardById = new Map(animalCards.map((card) => [card.id, card]));
   const guidedIdeas = getSketchIdeasByCategory("animals");
   const paged = resolvePaginatedSlice(animalCards, 1, {
     basePath: "/animals-to-draw",
     pageSize: HUB_PAGE_SIZE,
   });
   const firstSlice = paged.status === "ok" ? paged.items : [];
-  const featuredAnimal = firstSlice[0] ?? null;
-  const remainingAnimals = firstSlice.slice(1);
+  const featuredAnimal =
+    firstSlice.find((card) => card.id === "loaf-rabbit") ?? firstSlice[0] ?? null;
+  const remainingAnimals = featuredAnimal
+    ? firstSlice.filter((card) => card.id !== featuredAnimal.id)
+    : [];
+  const comparisonEntries = COMPARISON_SPECS.map((spec) => ({
+    ...spec,
+    card: cardById.get(spec.id) ?? null,
+  })).filter((entry) => entry.card !== null);
   const grouped = buildAnimalGroups(remainingAnimals);
   const allGroupCount = buildAnimalGroups(firstSlice).coverage.groupCount;
 
@@ -145,6 +180,13 @@ export default function AnimalsToDrawPage() {
                 >
                   Animals to Draw
                 </h1>
+                {featuredAnimal?.id === "loaf-rabbit" && (
+                  <p className="max-w-[60ch] text-base leading-6 font-medium text-ink-secondary">
+                    If you want an easy animal to draw first, start with the
+                    Loaf Rabbit: one wide rounded oval, a tucked head circle,
+                    and zero visible legs to balance.
+                  </p>
+                )}
               </div>
 
               {featuredAnimal ? (
@@ -161,7 +203,9 @@ export default function AnimalsToDrawPage() {
                   </div>
                   <div className="flex min-w-0 flex-col gap-2.5">
                     <Badge variant="yellow" className="self-start">
-                      Featured animal
+                      {featuredAnimal.id === "loaf-rabbit"
+                        ? "Simplest illustrated animal"
+                        : "Featured animal"}
                     </Badge>
                     <h2 className="font-display text-2xl leading-7 font-extrabold text-ink sm:text-3xl sm:leading-9">
                       {featuredAnimal.title}
@@ -169,6 +213,14 @@ export default function AnimalsToDrawPage() {
                     <p className="max-w-[54ch] text-base leading-6 text-ink-secondary">
                       {featuredAnimal.startingTip}
                     </p>
+                    {featuredAnimal.id === "loaf-rabbit" && (
+                      <p className="max-w-[56ch] text-sm leading-6 text-ink-secondary">
+                        The entire silhouette rests on one soft flat base with
+                        two folded ears back and a small puff tail at the rear.
+                        Compare it below with animals that add more limbs and
+                        overlapping seams.
+                      </p>
+                    )}
                   </div>
                 </div>
               ) : (
@@ -184,6 +236,60 @@ export default function AnimalsToDrawPage() {
               )}
             </Container>
           </section>
+
+          {/* 1b. Compare easiest animal vs. two alternatives by limb count & overlap */}
+          {comparisonEntries.length === 3 && (
+            <section
+              id="limb-comparison"
+              aria-labelledby="limb-comparison-heading"
+              className="border-b border-border bg-paper py-[var(--section-space)]"
+            >
+              <Container className="flex flex-col gap-5">
+                <SectionHeading
+                  level={2}
+                  id="limb-comparison-heading"
+                  title="Compare Three Animals by Limb Count and Overlap"
+                  description="Fewer sticking-out limbs and seams make the silhouette easier to hold together. Start with the tucked loaf oval, then try more visible joints once your outline feels steady."
+                />
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                  {comparisonEntries.map((entry) => (
+                    <article
+                      key={entry.id}
+                      className="flex flex-col gap-3 rounded-card-lg border border-border bg-surface p-5 shadow-subtle"
+                    >
+                      <div className="mx-auto w-full max-w-[168px] overflow-hidden rounded-card border border-ink/8 bg-paper/60">
+                        <DrawingImage
+                          image={entry.card!.image}
+                          variant="category-preview"
+                          eager
+                          className="rounded-none p-2"
+                        />
+                      </div>
+                      <Badge variant={entry.badgeVariant} size="sm" className="self-start">
+                        {entry.badge}
+                      </Badge>
+                      <h3 className="font-display text-xl font-extrabold text-ink">
+                        {entry.card!.title}
+                      </h3>
+                      <dl className="flex flex-col gap-2 text-sm leading-5 text-ink-secondary">
+                        <div>
+                          <dt className="font-extrabold text-ink">Limbs</dt>
+                          <dd>{entry.limbs}</dd>
+                        </div>
+                        <div>
+                          <dt className="font-extrabold text-ink">Overlaps</dt>
+                          <dd>{entry.overlaps}</dd>
+                        </div>
+                      </dl>
+                      <p className="mt-auto border-t border-border/70 pt-3 text-sm leading-5 text-ink-secondary">
+                        {entry.note}
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              </Container>
+            </section>
+          )}
 
           {/* 2. Dynamic non-empty subject groups (never renders blank H2s) */}
           {grouped.groups.map((group) => (

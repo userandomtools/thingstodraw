@@ -53,6 +53,7 @@ export type RouteId =
   | "home"
   | "random-things-to-draw"
   | "drawing-prompt-generator"
+  | "what-to-draw-wheel"
   | "easy-things-to-draw"
   | "cute-things-to-draw"
   | "things-to-draw-when-bored"
@@ -62,6 +63,11 @@ export type RouteId =
   | "how-to-draw-a-moon"
   | "how-to-draw-a-star"
   | "drawing-with-shapes"
+  | "what-to-draw-in-a-sketchbook"
+  | "birthday-card-drawing-ideas"
+  | "valentines-day-drawing-ideas"
+  | "mothers-day-drawing-ideas"
+  | "whiteboard-drawing-ideas"
   | "pencil-drawing-ideas"
   | "hard-things-to-draw"
   | "objects-to-draw"
@@ -121,6 +127,15 @@ export const ROUTE_REGISTRY: readonly RouteDefinition[] = [
     id: "drawing-prompt-generator",
     path: "/drawing-prompt-generator",
     label: "Drawing Prompt Generator",
+    kind: "tool",
+    releaseReady: true,
+    changeFrequency: "weekly",
+    priority: 0.85,
+  },
+  {
+    id: "what-to-draw-wheel",
+    path: "/what-to-draw-wheel",
+    label: "What to Draw Wheel",
     kind: "tool",
     releaseReady: true,
     changeFrequency: "weekly",
@@ -211,6 +226,51 @@ export const ROUTE_REGISTRY: readonly RouteDefinition[] = [
     releaseReady: true,
     changeFrequency: "monthly",
     priority: 0.75,
+  },
+  {
+    id: "what-to-draw-in-a-sketchbook",
+    path: "/guides/what-to-draw-in-a-sketchbook",
+    label: "What to Draw in a Sketchbook",
+    kind: "guide",
+    releaseReady: true,
+    changeFrequency: "monthly",
+    priority: 0.75,
+  },
+  {
+    id: "birthday-card-drawing-ideas",
+    path: "/guides/birthday-card-drawing-ideas",
+    label: "Birthday Card Drawing Ideas",
+    kind: "guide",
+    releaseReady: true,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  },
+  {
+    id: "valentines-day-drawing-ideas",
+    path: "/guides/valentines-day-drawing-ideas",
+    label: "Valentine's Day Drawing Ideas",
+    kind: "guide",
+    releaseReady: true,
+    changeFrequency: "monthly",
+    priority: 0.65,
+  },
+  {
+    id: "mothers-day-drawing-ideas",
+    path: "/guides/mothers-day-drawing-ideas",
+    label: "Mother's Day Drawing Ideas",
+    kind: "guide",
+    releaseReady: true,
+    changeFrequency: "monthly",
+    priority: 0.65,
+  },
+  {
+    id: "whiteboard-drawing-ideas",
+    path: "/guides/whiteboard-drawing-ideas",
+    label: "Whiteboard Drawing Ideas",
+    kind: "guide",
+    releaseReady: true,
+    changeFrequency: "monthly",
+    priority: 0.65,
   },
   {
     id: "pencil-drawing-ideas",

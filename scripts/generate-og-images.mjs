@@ -409,6 +409,91 @@ const GUIDE_ART = {
       },
     ],
   },
+  "what-to-draw-in-a-sketchbook": {
+    heroDrawingId: "short-yellow-pencil",
+    stages: [
+      {
+        label: "1. Front",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none"><path d="M52 44 H104 V56 H92 V64 H84 V56 H76 V63 H68 V56 H52 A16 16 0 1 1 52 44 Z" fill="#FFF3DB" stroke="#222849" stroke-width="3.2" stroke-linejoin="round"/><circle cx="32" cy="50" r="6" fill="#FFFFFF" stroke="#222849" stroke-width="2.6"/></svg>`,
+      },
+      {
+        label: "2. Tilt",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none"><g transform="translate(60 50) rotate(-18)"><path d="M-8 -5 H42 V7 H30 V14 H22 V7 H14 V13 H6 V7 H-8 Z" fill="#FFCB59" stroke="#222849" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="-24" cy="1" rx="12" ry="16" fill="#FFF3DB" stroke="#222849" stroke-width="3"/><ellipse cx="-26" cy="1" rx="4" ry="6" fill="#FFFFFF" stroke="#222849" stroke-width="2.2"/></g></svg>`,
+      },
+      {
+        label: "3. Invent",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none"><path d="M26 45 H102 V55 H88 V64 H80 V55 H72 V62 H64 V55 H26 Z" fill="#E6E6FE" stroke="#222849" stroke-width="3" stroke-linejoin="round"/><path d="M46 26 C26 26 16 40 16 50 C16 60 26 74 46 74 C36 68 32 59 32 50 C32 41 36 32 46 26 Z" fill="#FFCB59" stroke="#222849" stroke-width="3" stroke-linejoin="round"/></svg>`,
+      },
+    ],
+  },
+  "birthday-card-drawing-ideas": {
+    heroDrawingId: "open-envelope",
+    stages: [
+      {
+        label: "1. Border",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none"><rect x="26" y="12" width="68" height="76" rx="8" fill="#FFFEFA" stroke="#222849" stroke-width="3"/><rect x="38" y="28" width="44" height="44" rx="4" fill="#FFFDF5" stroke="#14645D" stroke-width="1.8" stroke-dasharray="4 3"/><rect x="44" y="16" width="8" height="10" rx="2" fill="#FFAD95" stroke="#222849" stroke-width="1.8"/><rect x="56" y="16" width="8" height="10" rx="2" fill="#A8E6CF" stroke="#222849" stroke-width="1.8"/><rect x="68" y="16" width="8" height="10" rx="2" fill="#899DEC" stroke="#222849" stroke-width="1.8"/><rect x="44" y="74" width="8" height="10" rx="2" fill="#899DEC" stroke="#222849" stroke-width="1.8"/><rect x="56" y="74" width="8" height="10" rx="2" fill="#FFCB59" stroke="#222849" stroke-width="1.8"/><rect x="68" y="74" width="8" height="10" rx="2" fill="#FFAD95" stroke="#222849" stroke-width="1.8"/></svg>`,
+      },
+      {
+        label: "2. Inside",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none"><rect x="14" y="20" width="92" height="60" rx="8" fill="#FFFEFA" stroke="#222849" stroke-width="3"/><line x1="60" y1="22" x2="60" y2="78" stroke="#222849" stroke-width="1.8" stroke-dasharray="3 3" opacity="0.4"/><line x1="68" y1="36" x2="96" y2="36" stroke="#14645D" stroke-width="1.6" stroke-dasharray="3 3"/><line x1="68" y1="48" x2="96" y2="48" stroke="#14645D" stroke-width="1.6" stroke-dasharray="3 3"/><rect x="28" y="56" width="8" height="14" rx="2" fill="#A8E6CF" stroke="#222849" stroke-width="1.8"/><rect x="76" y="60" width="6" height="12" rx="2" fill="#FFAD95" stroke="#222849" stroke-width="1.6"/><rect x="85" y="60" width="6" height="12" rx="2" fill="#FFCB59" stroke="#222849" stroke-width="1.6"/></svg>`,
+      },
+      {
+        label: "3. Friend",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none"><polygon points="60,20 69,40 91,42 74,56 79,78 60,66 41,78 46,56 29,42 51,40" fill="#FFCB59" stroke="#222849" stroke-width="3" stroke-linejoin="round"/></svg>`,
+      },
+    ],
+  },
+  "valentines-day-drawing-ideas": {
+    heroDrawingId: "twin-cherries",
+    stages: [
+      {
+        label: "1. Guide",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none"><line x1="60" y1="14" x2="60" y2="88" stroke="#14645D" stroke-width="2" stroke-dasharray="5 5"/><circle cx="60" cy="34" r="4" fill="#14645D"/><circle cx="60" cy="78" r="3.5" fill="#14645D"/></svg>`,
+      },
+      {
+        label: "2. Stems",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none"><path d="M60 34 C54 16 24 18 24 44 C24 64 42 74 60 82" stroke="#77B997" stroke-width="5" stroke-linecap="round"/><path d="M60 34 C66 16 96 18 96 44 C96 64 78 74 60 82" stroke="#77B997" stroke-width="5" stroke-linecap="round"/><path d="M60 34 C54 16 24 18 24 44 C24 64 42 74 60 82" stroke="#222849" stroke-width="2.2" stroke-linecap="round"/><path d="M60 34 C66 16 96 18 96 44 C96 64 78 74 60 82" stroke="#222849" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+      },
+      {
+        label: "3. Buds",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none"><path d="M44 82 Q60 54 76 28" stroke="#77B997" stroke-width="4.5" stroke-linecap="round"/><path d="M76 82 Q60 54 44 28" stroke="#77B997" stroke-width="4.5" stroke-linecap="round"/><circle cx="44" cy="28" r="10" fill="#FFCB59" stroke="#222849" stroke-width="2.4"/><circle cx="76" cy="28" r="10" fill="#899DEC" stroke="#222849" stroke-width="2.4"/></svg>`,
+      },
+    ],
+  },
+  "mothers-day-drawing-ideas": {
+    heroDrawingId: "daisy-teacup",
+    stages: [
+      {
+        label: "1. Mug",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none"><path d="M74 44 C90 40 90 68 74 68" stroke="#222849" stroke-width="5" stroke-linecap="round"/><rect x="34" y="34" width="42" height="44" rx="10" fill="#899DEC" stroke="#222849" stroke-width="3"/><ellipse cx="55" cy="34" rx="21" ry="6" fill="#FFF3DB" stroke="#222849" stroke-width="2.6"/></svg>`,
+      },
+      {
+        label: "2. Tulip",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none"><path d="M60 80 V48" stroke="#77B997" stroke-width="4.5" stroke-linecap="round"/><path d="M44 46 C44 28 52 22 56 32 L60 22 L64 32 C68 22 76 28 76 46 C76 56 68 62 60 62 C52 62 44 56 44 46 Z" fill="#FF786A" stroke="#222849" stroke-width="2.6" stroke-linejoin="round"/></svg>`,
+      },
+      {
+        label: "3. Border",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none"><rect x="20" y="14" width="80" height="72" rx="8" fill="#FFFEFA" stroke="#222849" stroke-width="2.8"/><rect x="34" y="28" width="52" height="44" rx="6" fill="none" stroke="#14645D" stroke-width="1.8" stroke-dasharray="4 3"/><circle cx="30" cy="24" r="3.5" fill="#FFCB59"/><circle cx="90" cy="24" r="3.5" fill="#A8E6CF"/><circle cx="30" cy="76" r="3.5" fill="#899DEC"/><circle cx="90" cy="76" r="3.5" fill="#FFAD95"/></svg>`,
+      },
+    ],
+  },
+  "whiteboard-drawing-ideas": {
+    heroDrawingId: "short-yellow-pencil",
+    stages: [
+      {
+        label: "1. Robot",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none"><rect x="44" y="22" width="32" height="20" fill="#FFF3DB" stroke="#222849" stroke-width="3"/><rect x="38" y="46" width="44" height="30" fill="#D9F2E8" stroke="#222849" stroke-width="3"/><line x1="38" y1="52" x2="22" y2="66" stroke="#222849" stroke-width="3" stroke-linecap="round"/><line x1="82" y1="52" x2="98" y2="66" stroke="#222849" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="76" x2="50" y2="90" stroke="#222849" stroke-width="3" stroke-linecap="round"/><line x1="70" y1="76" x2="70" y2="90" stroke="#222849" stroke-width="3" stroke-linecap="round"/></svg>`,
+      },
+      {
+        label: "2. Erase",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none"><rect x="44" y="22" width="32" height="20" fill="#FFF3DB" stroke="#222849" stroke-width="3"/><rect x="38" y="46" width="44" height="30" fill="#D9F2E8" stroke="#222849" stroke-width="3"/><line x1="38" y1="52" x2="22" y2="66" stroke="#222849" stroke-width="3" stroke-linecap="round"/><line x1="82" y1="52" x2="98" y2="66" stroke="#6E788E" stroke-width="2.4" stroke-dasharray="4 4" stroke-linecap="round"/><line x1="50" y1="76" x2="50" y2="90" stroke="#222849" stroke-width="3" stroke-linecap="round"/><line x1="70" y1="76" x2="70" y2="90" stroke="#222849" stroke-width="3" stroke-linecap="round"/></svg>`,
+      },
+      {
+        label: "3. Wave",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none"><rect x="44" y="22" width="32" height="20" fill="#FFF3DB" stroke="#222849" stroke-width="3"/><rect x="38" y="46" width="44" height="30" fill="#D9F2E8" stroke="#222849" stroke-width="3"/><line x1="38" y1="52" x2="22" y2="66" stroke="#222849" stroke-width="3" stroke-linecap="round"/><line x1="82" y1="52" x2="100" y2="30" stroke="#14645D" stroke-width="3.6" stroke-linecap="round"/><line x1="50" y1="76" x2="50" y2="90" stroke="#222849" stroke-width="3" stroke-linecap="round"/><line x1="70" y1="76" x2="70" y2="90" stroke="#222849" stroke-width="3" stroke-linecap="round"/></svg>`,
+      },
+    ],
+  },
 };
 
 // Declarative page-specific visual configs (new routes automatically fall back by `route.kind`)
@@ -591,6 +676,41 @@ const PAGE_CONFIG = {
     badge: "Beginner Guide",
     headline: "Drawing With Basic Shapes",
     subtitle: "Turn circles, ovals, and triangles into clear sketches.",
+  },
+  "what-to-draw-in-a-sketchbook": {
+    template: "guide",
+    tint: "yellow",
+    badge: "Sketchbook Spread",
+    headline: "What to Draw in a Sketchbook",
+    subtitle: "Three key angles on the left, three imaginary keys on the right.",
+  },
+  "birthday-card-drawing-ideas": {
+    template: "guide",
+    tint: "coral",
+    badge: "Card Layout Guide",
+    headline: "Birthday Card Drawing Ideas",
+    subtitle: "Candle border front, open inside spread, and a friend swap.",
+  },
+  "valentines-day-drawing-ideas": {
+    template: "guide",
+    tint: "coral",
+    badge: "Seasonal Guide",
+    headline: "Valentine's Day Drawing Ideas",
+    subtitle: "Curved heart stems, twin cherries, and a friendship flower swap.",
+  },
+  "mothers-day-drawing-ideas": {
+    template: "guide",
+    tint: "mint",
+    badge: "Seasonal Guide",
+    headline: "Mother's Day Drawing Ideas",
+    subtitle: "Favorite mug, tucked flower, memory border, and caregiver swap.",
+  },
+  "whiteboard-drawing-ideas": {
+    template: "guide",
+    tint: "lavender",
+    badge: "Dry-Erase Guide",
+    headline: "Whiteboard Drawing Ideas",
+    subtitle: "Single-line robot pose swap and pass-the-marker group relay.",
   },
   about: {
     template: "info",

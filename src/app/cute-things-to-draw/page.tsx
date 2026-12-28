@@ -83,6 +83,12 @@ const RELATED_LINKS: readonly RelatedCollectionLink[] = [
     href: "/fun-things-to-draw",
     tone: "lavender",
   },
+  {
+    title: "Birthday Card Drawing Ideas",
+    description: "Candle-border front cover, open inside spread, and friend swap.",
+    href: "/guides/birthday-card-drawing-ideas",
+    tone: "yellow",
+  },
 ];
 
 export default function CuteThingsToDrawPage() {

@@ -91,5 +91,187 @@
       "method": "ai-assisted",
       "styleVersion": "sketchbook-v1"
     }
+  },
+  {
+    "id": "corked-potion-bottle",
+    "slug": "corked-potion-bottle",
+    "title": "Corked Potion Bottle",
+    "shortTitle": "Potion Bottle",
+    "description": "Sketch a plump round glass flask with a snug tan cork, soft mint liquid, two bubbles, and a curved shine.",
+    "category": "fantasy",
+    "collections": [
+      "easy-things-to-draw",
+      "cool-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "curious",
+      "calm"
+    ],
+    "tags": [
+      "fantasy",
+      "potion",
+      "bottle",
+      "glass",
+      "magic"
+    ],
+    "aliases": [
+      "potion flask",
+      "magic bottle",
+      "simple potion drawing"
+    ],
+    "startingShapes": [
+      "circle",
+      "short-cylinder-neck",
+      "trapezoid-cork"
+    ],
+    "image": {
+      "src": "/images/drawings/fantasy/corked-potion-bottle.webp",
+      "alt": "Plump round glass potion flask with a flared short neck, snug warm tan cork stopper, glowing soft mint-green liquid filling the lower half, two tiny round bubbles, and a curved white glass highlight",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Keep the liquid surface line a gentle wide oval rather than a flat straight ruler line so the bottle looks round.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block the round belly and neck",
+        "description": "Draw one even circle for the glass flask, add two short curved neck lines at the top, and cap the lip with a narrow rounded oval.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Seat the cork stopper",
+        "description": "Sketch a tapered tan cork peeking out of the neck rim and erase the back glass edge hidden behind it; keep the sides straight so the cork does not look tilted.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add liquid, bubbles, and shine",
+        "description": "Curve a wide shallow oval halfway up the belly for the mint liquid surface, add two tiny round bubbles on the lower right, and leave one curved cream highlight on the upper-left glass wall.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Wrap a tiny twine loop around the glass neck.",
+      "Swap the mint liquid for soft coral or periwinkle ink with extra rising bubbles."
+    ],
+    "challenge": "Draw two potion bottles side by side—one tall cylinder and one round flask—filled to different tilt angles.",
+    "relatedDrawingIds": [
+      "pocket-dragon",
+      "happy-ghost"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 33,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "cloud-whale",
+    "slug": "cloud-whale",
+    "title": "Cloud Whale",
+    "shortTitle": "Cloud Whale",
+    "description": "Draw a gentle periwinkle sky whale resting on a fluffy cream cloud with a tiny smile and swirling tail puff.",
+    "category": "fantasy",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "cool-things-to-draw"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "cozy",
+      "calm"
+    ],
+    "tags": [
+      "fantasy",
+      "whale",
+      "cloud",
+      "sky",
+      "cute"
+    ],
+    "aliases": [
+      "flying whale",
+      "sky whale",
+      "cute cloud whale"
+    ],
+    "startingShapes": [
+      "curved-teardrop",
+      "scalloped-cloud",
+      "forked-tail"
+    ],
+    "image": {
+      "src": "/images/drawings/fantasy/cloud-whale.webp",
+      "alt": "Plump periwinkle-blue smiling whale with a warm cream pleated throat, small dark eye with coral blush cheek, two flippers, a fluffy cream cloud beneath its belly, and a swirling cream cloud curl behind its forked tail",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Sketch the whale body curve and the puffy cloud base together lightly so the belly tucks naturally behind the cloud scallops.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Sketch the plump curving body",
+        "description": "Draw a rounded front head that tapers gently right and upward into a slim curved tail stem topped by two wide leaf-like flukes.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Add face, belly pleats, and flippers",
+        "description": "Sweep a smiling mouth curve back from the nose, add subtle curved lines along the warm cream throat, place a small eye and coral blush low on the cheek, and attach two rounded flippers.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Tuck behind fluffy clouds",
+        "description": "Layer a scalloped cream cloud across the lower belly (erasing the lower whale outline behind it) and float one small swirling cream cloud puff just above the tail tip.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Scatter three tiny four-point stars around the swirling tail cloud.",
+      "Replace the cloud base with soft horizontal wind lines for a faster glide."
+    ],
+    "challenge": "Draw the whale curving in the opposite direction while keeping the eye low and close to the mouth corner.",
+    "relatedDrawingIds": [
+      "pocket-dragon",
+      "happy-ghost"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 34,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
   }
 ]

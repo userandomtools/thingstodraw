@@ -7,6 +7,8 @@ import { ArrowRight, Check, ChevronDown, Pencil } from "lucide-react";
 import { DrawingImage } from "@/components/drawings/drawing-image";
 import { InteractiveDrawingGrid } from "@/components/drawings/interactive-drawing-grid";
 import {
+  EyePlacementComparison,
+  RoundedCornersAndDetail,
   StrawberryStepDiagram,
   type StrawberryExpression,
   type StrawberryStep,
@@ -54,7 +56,7 @@ const STEPS: readonly {
   {
     step: 2,
     title: "Step 2: Add the leafy crown",
-    action: "Layer five rounded leaf points across the top edge and add a short curved stem.",
+    action: "Layer a crown of rounded leaves across the top edge and add a short curved stem.",
     explanation: "Let the center leaf dip slightly lower so the crown hugs the round upper curve naturally.",
     tip: "Tilt the stem slightly sideways to add personality without changing the berry body.",
   },
@@ -109,9 +111,9 @@ const GUIDE_FAQS = [
       "Yes. Round the main silhouette, drop the eyes below the middle line, space them slightly wide, and keep extra texture away from the face.",
   },
   {
-    question: "Why do all four steps share the same SVG outline?",
+    question: "What if the strawberry looks stretched or lopsided?",
     answer:
-      "Reusing one consistent geometry prevents shifting proportions between stages so beginners can trace each step straight from the previous one.",
+      "Check the light center guide line before darkening the outline, and keep the upper shoulders wider than the soft rounded bottom tip.",
   },
 ] as const;
 
@@ -249,6 +251,53 @@ export default function HowToDrawCuteThingsPage() {
                   </div>
                 )}
               </div>
+            </Container>
+          </section>
+
+          {/* 1b. Same face twice with different eye placement */}
+          <section
+            id="eye-placement"
+            aria-labelledby="eye-placement-heading"
+            className="border-b border-border bg-paper py-[var(--section-space)]"
+          >
+            <Container className="flex flex-col gap-5">
+              <SectionHeading
+                level={2}
+                id="eye-placement-heading"
+                title="Same Face, Two Eye Placements"
+                description="Both berries keep the exact same outline and smile. Only the height and spacing of the eyes move relative to the dashed midline."
+              />
+              <EyePlacementComparison />
+            </Container>
+          </section>
+
+          {/* 1c. Rounded corners and one expressive detail */}
+          <section
+            id="rounded-corners-detail"
+            aria-labelledby="rounded-corners-detail-heading"
+            className="border-b border-border bg-paper-muted/45 py-[var(--section-space)]"
+          >
+            <Container className="flex flex-col gap-5">
+              <SectionHeading
+                level={2}
+                id="rounded-corners-detail-heading"
+                title="Rounded Corners and One Expressive Detail"
+                description="Soften polygon edges into curves, then add just one finishing touch (like two blush ovals) so the face stays uncluttered."
+              />
+              <RoundedCornersAndDetail />
+              {showCuteLink && (
+                <p className="text-sm font-medium text-ink-secondary">
+                  Ready to try these proportions on animals, snacks, and tiny objects?{" "}
+                  <Link
+                    href="/cute-things-to-draw"
+                    className="inline-flex items-center gap-1 font-extrabold text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-ink"
+                  >
+                    <span>Browse the Cute Things to Draw gallery</span>
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                  .
+                </p>
+              )}
             </Container>
           </section>
 
@@ -412,6 +461,7 @@ export default function HowToDrawCuteThingsPage() {
                     <DrawingImage
                       image={teacup.image}
                       variant="gallery-thumbnail"
+                      eager
                       className="rounded-none p-2"
                     />
                   </div>

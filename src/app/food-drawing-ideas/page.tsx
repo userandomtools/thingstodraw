@@ -67,6 +67,12 @@ const RELATED_LINKS: readonly RelatedCollectionLink[] = [
     href: "/how-to-draw-cute-things",
     tone: "yellow",
   },
+  {
+    title: "Valentine's Day Drawing Ideas",
+    description: "Pair twin cherries inside curved heart stems for a simple card.",
+    href: "/guides/valentines-day-drawing-ideas",
+    tone: "coral",
+  },
 ];
 
 export default function FoodDrawingIdeasPage() {

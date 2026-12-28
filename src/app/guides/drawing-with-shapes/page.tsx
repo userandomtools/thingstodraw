@@ -7,9 +7,11 @@ import { ArrowRight } from "lucide-react";
 import { DrawingImage } from "@/components/drawings/drawing-image";
 import {
   CatShapesDiagram,
+  CupShapesDiagram,
   MushroomShapesDiagram,
   PlaneShapesDiagram,
   RabbitPracticeDiagram,
+  TiltedVsAlignedCup,
   type ShapeStage,
 } from "@/components/guides/basic-shapes-step-diagrams";
 import {
@@ -37,31 +39,35 @@ export const metadata: Metadata = buildPageMetadata("drawing-with-shapes", ACTIV
 
 const STAGE_CAPTIONS: Record<
   ShapeStage,
-  { tag: string; cat: string; plane: string; mushroom: string }
+  { tag: string; cat: string; plane: string; mushroom: string; cup: string }
 > = {
   1: {
     tag: "Light lines",
     cat: "Sketch a horizontal oval body and overlapping head circle.",
     plane: "Draw a diagonal flight line and light top wedge triangle.",
     mushroom: "Sketch a stem trapezoid resting on a flat ground line.",
+    cup: "Draw one straight vertical centerline and two level width ticks for the rim and base.",
   },
   2: {
     tag: "Overlaps",
     cat: "Add two rounded ear triangles and a sweeping tail curve.",
     plane: "Tuck a narrow V-shaped center crease underneath the nose.",
     mushroom: "Overlap a wide semicircle dome cap across the stem top.",
+    cup: "Center a wide rim oval on the top tick and a narrower base oval on the bottom tick, then join both outer walls.",
   },
   3: {
     tag: "Join & erase",
     cat: "Trace the outer contour darker and rub away dashed overlaps.",
     plane: "Join the far wing behind the fold and lighten helper guides.",
     mushroom: "Close the underside gill oval and erase the hidden stem top.",
+    cup: "Darken the front rim, handle, and saucer oval; erase the dashed centerline and hidden back arc of the base.",
   },
   4: {
     tag: "Finished",
     cat: "Add closed eyes, tiny nose, gentle stripes, and wrapped tail.",
     plane: "Shade the tucked fold and trail a looping dashed flight path.",
     mushroom: "Dot uneven spots, draw short gill lines, and add grass tufts.",
+    cup: "Fill with warm tea, place a simple daisy on the front curve, and finish with two steam curls.",
   },
 };
 
@@ -136,6 +142,7 @@ export default function DrawingWithShapesPage() {
       card: cardById.get(entry.id) ?? null,
     }))
     .filter((entry) => entry.card !== null);
+  const teacupCard = cardById.get("daisy-teacup") ?? null;
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
@@ -193,7 +200,7 @@ export default function DrawingWithShapesPage() {
 
               <div className="flex flex-col gap-2">
                 <Badge variant="mint" className="self-start">
-                  Three beginner exercises
+                  Four beginner exercises
                 </Badge>
                 <h1
                   id="shapes-guide-heading"
@@ -202,8 +209,8 @@ export default function DrawingWithShapesPage() {
                   Drawing With Basic Shapes
                 </h1>
                 <p className="max-w-[56ch] text-base leading-6 font-medium text-ink-secondary sm:text-lg sm:leading-7">
-                  Build a cat, a paper airplane, and a mushroom from familiar
-                  shapes, then erase the hidden guide lines.
+                  Build a cat, a paper airplane, a mushroom, and a teacup from
+                  familiar shapes, then erase the hidden guide lines.
                 </p>
               </div>
 
@@ -218,6 +225,7 @@ export default function DrawingWithShapesPage() {
                         <DrawingImage
                           image={card!.image}
                           variant="category-preview"
+                          eager
                           className="rounded-none p-2"
                         />
                       </div>
@@ -333,7 +341,71 @@ export default function DrawingWithShapesPage() {
             </Container>
           </section>
 
-          {/* 5. Practice task — Two-Oval Rabbit */}
+          {/* 5. Exercise 4 — Construction Line to Finished Cup */}
+          <section
+            id="cup-shapes"
+            aria-labelledby="cup-shapes-heading"
+            className="border-b border-border bg-paper-muted/45 py-[var(--section-space)]"
+          >
+            <Container className="flex flex-col gap-6">
+              <SectionHeading
+                level={2}
+                id="cup-shapes-heading"
+                title="Exercise 4: Construction Line to Finished Cup"
+                description="Square both horizontal ovals to one straight centerline so the rim and base stay level and symmetrical."
+              />
+
+              <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {stages.map((s) => (
+                  <li
+                    key={s}
+                    className="flex flex-col gap-2.5 rounded-card-lg border border-border bg-surface p-4 shadow-subtle"
+                  >
+                    <div className="rounded-card border border-ink/8 bg-paper/70 p-2">
+                      <CupShapesDiagram stage={s} />
+                    </div>
+                    <span className="font-display text-xs font-extrabold tracking-[0.04em] text-teal uppercase">
+                      {s}. {STAGE_CAPTIONS[s].tag}
+                    </span>
+                    <p className="text-sm leading-5 text-ink-secondary">
+                      {STAGE_CAPTIONS[s].cup}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+
+              <TiltedVsAlignedCup />
+
+              {teacupCard && (
+                <div className="grid grid-cols-1 items-center gap-5 rounded-card-lg border border-ink/10 bg-surface p-5 shadow-subtle sm:grid-cols-[minmax(0,180px)_minmax(0,1fr)]">
+                  <div className="mx-auto w-full max-w-[180px] overflow-hidden rounded-card border border-ink/8 bg-paper p-2">
+                    <DrawingImage
+                      image={teacupCard.image}
+                      variant="category-preview"
+                      eager
+                      className="rounded-none p-1"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <Badge variant="lavender" size="sm" className="w-fit">
+                      Finished Reference
+                    </Badge>
+                    <h3 className="font-display text-xl font-extrabold text-ink">
+                      {teacupCard.title}
+                    </h3>
+                    <p className="text-sm leading-6 text-ink-secondary">
+                      Compare your finished sketch to the reference: the wide
+                      rim oval shows the cream inner wall and warm tea, the
+                      handle joins just below the lip, and the saucer mirrors
+                      the curve of the cup&apos;s base.
+                    </p>
+                  </div>
+                </div>
+              )}
+            </Container>
+          </section>
+
+          {/* 6. Practice task — Two-Oval Rabbit */}
           <section
             id="rabbit-practice"
             aria-labelledby="rabbit-practice-heading"
@@ -374,7 +446,7 @@ export default function DrawingWithShapesPage() {
             </Container>
           </section>
 
-          {/* 6. Return links to Easy & subject hubs */}
+          {/* 7. Return links to Easy & subject hubs */}
           <section
             aria-labelledby="shapes-related-heading"
             className="py-[var(--section-space)]"

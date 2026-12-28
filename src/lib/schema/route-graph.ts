@@ -26,6 +26,7 @@ export interface RouteSchemaGraphOptions {
 const TOOL_ROUTES = new Set<RouteId>([
   "random-things-to-draw",
   "drawing-prompt-generator",
+  "what-to-draw-wheel",
 ]);
 
 const GUIDE_ROUTES = new Set<RouteId>([
@@ -33,6 +34,11 @@ const GUIDE_ROUTES = new Set<RouteId>([
   "how-to-draw-a-moon",
   "how-to-draw-a-star",
   "drawing-with-shapes",
+  "what-to-draw-in-a-sketchbook",
+  "birthday-card-drawing-ideas",
+  "valentines-day-drawing-ideas",
+  "mothers-day-drawing-ideas",
+  "whiteboard-drawing-ideas",
 ]);
 
 const COLLECTION_ROUTES = new Set<RouteId>([

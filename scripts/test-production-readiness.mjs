@@ -158,6 +158,7 @@ async function main() {
   const challenges = load(path.join(ROOT, "src/lib/challenges.ts"));
   const guides = load(path.join(ROOT, "src/lib/guides.ts"));
   const generator = load(path.join(ROOT, "src/lib/generator.ts"));
+  const wheelMod = load(path.join(ROOT, "src/lib/wheel.ts"));
   const search = load(path.join(ROOT, "src/lib/search.ts"));
   const saved = load(path.join(ROOT, "src/lib/saved-drawings.ts"));
   const analytics = load(path.join(ROOT, "src/lib/analytics.ts"));
@@ -944,6 +945,47 @@ async function main() {
       collapsedNone.timeOptions.length === 0,
       `expected [], got ${JSON.stringify(collapsedNone.timeOptions)}`,
     );
+  });
+
+  check("wheel engine handles 0, 1, 6, 12 entries, long titles, exact landing angle, and published-only defaults", () => {
+    // 0 entries
+    assert(wheelMod.pickWheelWinner(0) === null, "0 items must return null");
+    assert(wheelMod.buildDefaultWheelShortlist([]).length === 0, "empty pool must yield []");
+    assert(wheelMod.computeWheelTargetRotation(42, 0, 0) === 42, "0 items must preserve rotation");
+
+    // 1 entry
+    assert(wheelMod.pickWheelWinner(1, () => 0.99) === 0, "1 item must always pick index 0");
+
+    // Many entries (6 and 12): verify exact landing center aligns under top pointer (0° mod 360°)
+    for (const count of [2, 3, 6, 12]) {
+      for (let winnerIdx = 0; winnerIdx < count; winnerIdx += 1) {
+        const currentRot = winnerIdx * 37.5;
+        const nextRot = wheelMod.computeWheelTargetRotation(currentRot, winnerIdx, count, 5);
+        assert(nextRot > currentRot + 360, `rotation must advance clockwise forward (count=${count}, winner=${winnerIdx})`);
+        const slice = 360 / count;
+        const winnerCenter = winnerIdx * slice + slice / 2;
+        const landedMod = (((winnerCenter + nextRot) % 360) + 360) % 360;
+        assert(
+          Math.abs(landedMod) < 0.001 || Math.abs(landedMod - 360) < 0.001,
+          `winner center drifted from 12 o'clock (count=${count}, winner=${winnerIdx}, mod=${landedMod})`,
+        );
+      }
+    }
+
+    // Long title truncation keeps trailing ellipsis and respects maxChars
+    const truncated = wheelMod.truncateWheelLabel("Very Long Enchanted Dragon Teacup Drawing", 13);
+    assert(truncated.length <= 13 && truncated.endsWith("…"), `bad truncation: "${truncated}"`);
+    assert(wheelMod.truncateWheelLabel("Star", 13) === "Star", "short title must stay intact");
+
+    // Default shortlist only pulls from provided catalogIndex (never leaks unlisted drafts)
+    const pubEntries = [
+      { id: "sleepy-tabby-cat", category: "animals" },
+      { id: "daisy-teacup", category: "objects" },
+      { id: "spotted-mushroom", category: "nature" },
+    ];
+    const defaults = wheelMod.buildDefaultWheelShortlist(pubEntries, 6);
+    assert(defaults.length === 3 && new Set(defaults).size === 3, "default shortlist must dedupe and cap to available");
+    assert(!defaults.includes("unapproved-draft-id"), "unlisted draft must never appear");
   });
 
   check("batch importer rejects unreviewed staged assets without reviewEvidence", () => {

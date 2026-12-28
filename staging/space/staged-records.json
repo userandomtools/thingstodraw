@@ -91,5 +91,279 @@
       "method": "ai-assisted",
       "styleVersion": "sketchbook-v1"
     }
+  },
+  {
+    "id": "crescent-moon",
+    "slug": "crescent-moon",
+    "title": "Crescent Moon",
+    "shortTitle": "Crescent Moon",
+    "description": "Carve a plump tilted crescent moon using two overlapping circles, gentle craters, and three tiny sparkle stars.",
+    "category": "space",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "calm",
+      "cozy"
+    ],
+    "tags": [
+      "space",
+      "moon",
+      "crescent-moon",
+      "stars",
+      "easy"
+    ],
+    "aliases": [
+      "moon doodle",
+      "simple crescent moon",
+      "yellow crescent moon"
+    ],
+    "startingShapes": [
+      "outer-circle",
+      "offset-circle",
+      "four-point-stars"
+    ],
+    "image": {
+      "src": "/images/drawings/space/crescent-moon.webp",
+      "alt": "Warm yellow tilted crescent moon facing right with cream rim highlights, subtle periwinkle shadow hatching along the lower curve, two larger indented crater ovals, two tiny dot craters, and three small yellow four-point stars",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Sketch both overlapping circles lightly before darkening only the outer crescent curve.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the outer circle",
+        "description": "Sketch a light round circle in the center to set the moon outer curve.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Carve the inner arc",
+        "description": "Overlap a slightly smaller circle shifted up and right, then erase the inner crossing line to leave a plump crescent.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add craters and stars",
+        "description": "Draw two small indented crater ovals with two tiny companion craters along the left curve, add soft periwinkle hatching along the bottom rim, and scatter three small four-point stars.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Hang a tiny sleeping star from the upper crescent tip.",
+      "Flip the curve so the crescent opens toward the left."
+    ],
+    "challenge": "Draw two crescent moons side by side—one thin sliver and one plump C-curve—using the same outer circle.",
+    "relatedDrawingIds": [
+      "ringed-planet",
+      "five-point-star"
+    ],
+    "guideSlug": "how-to-draw-a-moon",
+    "featured": false,
+    "editorialOrder": 30,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "cratered-full-moon",
+    "slug": "cratered-full-moon",
+    "title": "Cratered Full Moon",
+    "shortTitle": "Full Moon",
+    "description": "Turn a plain circle into a round full moon using seven foreshortened periwinkle-shaded craters.",
+    "category": "space",
+    "collections": [
+      "easy-things-to-draw",
+      "cool-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil",
+      "shaded"
+    ],
+    "moods": [
+      "calm",
+      "curious"
+    ],
+    "tags": [
+      "space",
+      "moon",
+      "full-moon",
+      "craters",
+      "easy"
+    ],
+    "aliases": [
+      "full moon with craters",
+      "moon circle drawing",
+      "shaded moon"
+    ],
+    "startingShapes": [
+      "circle",
+      "foreshortened-ovals",
+      "crescent-shadow"
+    ],
+    "image": {
+      "src": "/images/drawings/space/cratered-full-moon.webp",
+      "alt": "Warm cream and pale yellow full moon with seven periwinkle-shaded crater ovals—flattened near the outer rim—and gentle periwinkle shadow hatching along the lower-right edge",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Flatten the craters near the outer edge into narrower ovals so the moon reads as round.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the moon circle",
+        "description": "Sketch one even circle centered in your drawing area, saving the dark indigo contour for the end.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Place seven craters",
+        "description": "Group one small round crater near the middle and six varied craters around it, flattening the top and side rim craters into narrower ovals.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Shade rims and shadow side",
+        "description": "Fill each crater pocket in soft periwinkle, darken one consistent inner edge, and add gentle hatching along the lower-right rim.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Draw a wispy cloud band drifting across the lower third.",
+      "Keep only three large craters for a quicker sketchbook doodle."
+    ],
+    "challenge": "Sketch the same moon circle twice and test placing the shadow hatching on the opposite side.",
+    "relatedDrawingIds": [
+      "ringed-planet",
+      "five-point-star"
+    ],
+    "guideSlug": "how-to-draw-a-moon",
+    "featured": false,
+    "editorialOrder": 31,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "launching-rocket",
+    "slug": "launching-rocket",
+    "title": "Launching Rocket",
+    "shortTitle": "Rocket",
+    "description": "Build a chunky retro rocket tilted up-right with a coral nose cone, porthole, three fins, flame, and smoke puff.",
+    "category": "space",
+    "collections": [
+      "easy-things-to-draw",
+      "cool-things-to-draw",
+      "fun-things-to-draw"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "adventurous",
+      "playful"
+    ],
+    "tags": [
+      "space",
+      "rocket",
+      "spaceship",
+      "launch",
+      "easy"
+    ],
+    "aliases": [
+      "retro rocket",
+      "toy rocket drawing",
+      "rocket ship"
+    ],
+    "startingShapes": [
+      "bullet-oval",
+      "three-fin-triangles",
+      "cloud-puff"
+    ],
+    "image": {
+      "src": "/images/drawings/space/launching-rocket.webp",
+      "alt": "Chunky retro rocket tilted diagonally up-right with a coral-red nose cone, warm cream hull, double-ring periwinkle porthole, two flared coral side fins, one short centered front fin, yellow-orange flame, and puffy cream smoke cloud",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Tilt the central bullet oval diagonally up-right before attaching the fins so the lift-off angle feels balanced.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Tilt the rocket hull",
+        "description": "Sketch a plump bullet oval leaning diagonally up-right and curve a band across the top for the coral nose cone.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Add porthole and fins",
+        "description": "Draw a double-ring circular porthole on the upper hull, flare two curved fins off the lower sides, and place one short teardrop fin centered near the bottom edge.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Trail flame and smoke",
+        "description": "Add a narrow exhaust nozzle beneath the hull, drop a layered yellow-and-orange flame from it, and anchor the base with a puffy cream smoke cloud.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Add a faint dotted launch arc curving behind the smoke cloud.",
+      "Swap the single porthole for two stacked smaller windows."
+    ],
+    "challenge": "Draw a second tiny rocket tilted up-left beside this one to compare opposite launch angles.",
+    "relatedDrawingIds": [
+      "ringed-planet",
+      "five-point-star"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 32,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
   }
 ]

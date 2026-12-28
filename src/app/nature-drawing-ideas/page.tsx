@@ -56,6 +56,12 @@ const RELATED_LINKS: readonly RelatedCollectionLink[] = [
     tone: "mint",
   },
   {
+    title: "Mother's Day Drawing Ideas",
+    description: "Pair a favorite mug and tulip with a shared-memory border.",
+    href: "/guides/mothers-day-drawing-ideas",
+    tone: "coral",
+  },
+  {
     title: "Pencil Drawing Ideas",
     description: "Value strips, hatching swatches, and leaf/feather texture studies.",
     href: "/pencil-drawing-ideas",

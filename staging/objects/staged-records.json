@@ -13,11 +13,31 @@
     ],
     "difficulty": "easy",
     "estimatedMinutes": 4,
-    "styles": ["doodle", "line-art"],
-    "moods": ["calm", "cozy"],
-    "tags": ["envelope", "letter", "mail", "object", "note"],
-    "aliases": ["love letter", "paper envelope", "opened mail"],
-    "startingShapes": ["rectangle", "triangle", "line"],
+    "styles": [
+      "doodle",
+      "line-art"
+    ],
+    "moods": [
+      "calm",
+      "cozy"
+    ],
+    "tags": [
+      "envelope",
+      "letter",
+      "mail",
+      "object",
+      "note"
+    ],
+    "aliases": [
+      "love letter",
+      "paper envelope",
+      "opened mail"
+    ],
+    "startingShapes": [
+      "rectangle",
+      "triangle",
+      "line"
+    ],
     "image": {
       "src": "/images/drawings/objects/open-envelope.webp",
       "alt": "Tilted warm cream envelope with an open triangular top flap marked with a tiny coral heart and a mint note card with wavy lines peeking inside",
@@ -57,10 +77,198 @@
       "Let two tiny folded tabs or a pressed flower peek beside the note."
     ],
     "challenge": "Draw the same envelope seen slightly from the side so the open flap looks lifted forward.",
-    "relatedDrawingIds": ["short-yellow-pencil", "paper-airplane", "daisy-teacup"],
+    "relatedDrawingIds": [
+      "short-yellow-pencil",
+      "paper-airplane",
+      "daisy-teacup"
+    ],
     "guideSlug": null,
     "featured": false,
     "editorialOrder": 11,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "brass-key",
+    "slug": "brass-key",
+    "title": "Brass Key",
+    "shortTitle": "Brass Key",
+    "description": "Sketch a diagonal vintage key with a rounded clover cutout handle, raised collar ring, straight shaft, and two squared teeth.",
+    "category": "objects",
+    "collections": [
+      "easy-things-to-draw",
+      "cool-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "calm",
+      "curious"
+    ],
+    "tags": [
+      "objects",
+      "key",
+      "brass",
+      "vintage",
+      "easy"
+    ],
+    "aliases": [
+      "vintage key",
+      "old key drawing",
+      "skeleton key"
+    ],
+    "startingShapes": [
+      "diagonal-line",
+      "clover-bow",
+      "two-rectangles"
+    ],
+    "image": {
+      "src": "/images/drawings/objects/brass-key.webp",
+      "alt": "Warm yellow and tan-gold vintage brass key tilted diagonally up-right with a rounded clover cutout handle, raised collar ring, straight cylindrical shaft, and two squared teeth in dark indigo outlines",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Lay down one faint straight diagonal centerline first so the bow, collar, shaft, and teeth stay aligned.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Mark the diagonal shaft",
+        "description": "Draw two parallel straight lines tilted up-right for the key shaft, stopping slightly short of the top tip and leaving room on the lower left for the handle.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Shape the clover bow and collar",
+        "description": "Cap the lower-left end of the shaft with a small rounded collar oval, then build a plump three-lobed handle contour around a matching inner cutout.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Block the two squared teeth",
+        "description": "Drop one notched rectangle off the lower side of the shaft near the tip, cutting a clean gap between the two teeth and adding subtle edge thickness on the right.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Swap the clover bow for a simple heart or keyhole cutout.",
+      "Add a tiny loop tag or a second overlapping key angled the opposite way."
+    ],
+    "challenge": "Draw the key tilted up-left instead of up-right while keeping the collar ring perpendicular to the shaft.",
+    "relatedDrawingIds": [
+      "short-yellow-pencil",
+      "paper-airplane",
+      "daisy-teacup"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 35,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "alarm-clock",
+    "slug": "alarm-clock",
+    "title": "Alarm Clock",
+    "shortTitle": "Alarm Clock",
+    "description": "Draw a plump coral twin-bell alarm clock with warm yellow bells, stubby feet, simple hands, and ringing ticks.",
+    "category": "objects",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "objects",
+      "clock",
+      "alarm-clock",
+      "desk",
+      "easy"
+    ],
+    "aliases": [
+      "twin bell clock",
+      "retro alarm clock",
+      "ringing clock"
+    ],
+    "startingShapes": [
+      "nested-circles",
+      "two-half-ovals",
+      "angled-feet"
+    ],
+    "image": {
+      "src": "/images/drawings/objects/alarm-clock.webp",
+      "alt": "Plump coral-red twin-bell alarm clock with a warm cream numberless face, dark indigo hands, two warm yellow rounded top bells, a tiny center hammer, two stubby angled feet, and two curved ringing ticks beside each bell",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Keep the two inner circles evenly centered and skip clock numbers so the hands stay easy to read.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the double-ring body",
+        "description": "Sketch one plump circle for the coral case and a slightly smaller circle inside it for the warm cream face, checking that the rim stays even all around.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Attach twin bells, hammer, and feet",
+        "description": "Add two tilted half-oval bells on short pegs at the upper left and right, place one tiny flat hammer post between them, and ground the clock on two stubby angled feet.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add hands and ringing ticks",
+        "description": "Place one small center dot slightly below halfway with a short hour hand and longer minute hand angling up, then add two crisp curved ringing lines beside each bell.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Draw the hands pointing straight down for a sleepy afternoon clock.",
+      "Swap the coral body for soft periwinkle or mint green."
+    ],
+    "challenge": "Tilt the clock slightly as if hopping on one foot during a loud ring.",
+    "relatedDrawingIds": [
+      "daisy-teacup",
+      "short-yellow-pencil",
+      "paper-airplane"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 36,
     "status": "draft",
     "review": {
       "illustrationApproved": false,

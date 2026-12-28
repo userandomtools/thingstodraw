@@ -55,6 +55,12 @@ const RELATED_LINKS: readonly RelatedCollectionLink[] = [
     tone: "mint",
   },
   {
+    title: "What to Draw Wheel",
+    description: "Spin an editable drawing shortlist and take turns with friends.",
+    href: "/what-to-draw-wheel",
+    tone: "yellow",
+  },
+  {
     title: "Things to Draw When Bored",
     description: "Quick solo tasks with exact first marks and finish cues.",
     href: "/things-to-draw-when-bored",
@@ -71,6 +77,18 @@ const RELATED_LINKS: readonly RelatedCollectionLink[] = [
     description: "Soft rounded shapes, smiles, and cozy creature ideas.",
     href: "/cute-things-to-draw",
     tone: "coral",
+  },
+  {
+    title: "Birthday Card Drawing Ideas",
+    description: "Draw a candle border front cover with roomy inside note space.",
+    href: "/guides/birthday-card-drawing-ideas",
+    tone: "mint",
+  },
+  {
+    title: "Whiteboard Drawing Ideas",
+    description: "Erase one robot arm to change pose and run a pass-the-marker relay.",
+    href: "/guides/whiteboard-drawing-ideas",
+    tone: "lavender",
   },
 ];
 

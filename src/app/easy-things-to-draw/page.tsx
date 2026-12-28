@@ -48,6 +48,66 @@ const BEGINNER_TIPS = [
   },
 ] as const;
 
+const MARGIN_SUBJECT_SPECS = [
+  {
+    id: "happy-ghost",
+    hint: "One dome, raised arms, and a wavy hem.",
+  },
+  {
+    id: "five-point-star",
+    hint: "Five even dots around a faint circle.",
+  },
+  {
+    id: "open-envelope",
+    hint: "Tilted rectangle, open flap, and a note.",
+  },
+  {
+    id: "raindrop-on-grass",
+    hint: "One curved grass arc holding a teardrop.",
+  },
+] as const;
+
+const OVAL_SUBJECT_SPECS = [
+  {
+    id: "loaf-rabbit",
+    label: "Loaf Rabbit",
+    how: "Keep the oval low and rounded; add two tilted ears, a tiny fluffy tail on the left, and closed smiling eyes.",
+  },
+  {
+    id: "glazed-doughnut",
+    label: "Glazed Doughnut",
+    how: "Tuck a smaller oval inside the middle, dip a wavy icing line across the front, and stop once the ring reads.",
+  },
+  {
+    id: "sideways-crab",
+    label: "Sideways Crab",
+    how: "Keep the shell oval wide, add two dot eyes on short stalks above, then attach two raised claws and three legs per side.",
+  },
+] as const;
+
+const SKIPPABLE_DETAILS = [
+  {
+    subject: "Sleepy Tabby Cat",
+    skip: "Stripes and tiny fur ticks",
+    why: "The wide body oval, round head, triangle ears, and curled tail read as a cat before you add markings.",
+  },
+  {
+    subject: "Glazed Doughnut",
+    skip: "Individual sprinkles and shine dots",
+    why: "Two nested ovals plus one wavy icing edge already show a doughnut — save sprinkles for a second pass.",
+  },
+  {
+    subject: "Sideways Crab",
+    skip: "Edge hatching and cheek blush",
+    why: "The flat oval shell, pale belly arc, claws, and legs carry the silhouette cleanly without shading lines.",
+  },
+  {
+    subject: "Happy Ghost",
+    skip: "Blue underside fold shading",
+    why: "One smooth dome with raised arms and a wavy bottom reads clearly even as plain unshaded line art.",
+  },
+] as const;
+
 const EASY_FAQS = [
   {
     question: "What can I draw with just a circle?",
@@ -157,6 +217,19 @@ export default function EasyThingsToDrawPage() {
   const featured = byId.get("sleepy-tabby-cat") ?? easyCards[0];
   const featuredShapes = featured ? shapesById.get(featured.id) ?? [] : [];
 
+  const marginSubjects = MARGIN_SUBJECT_SPECS.map((spec) => {
+    const card = byId.get(spec.id);
+    return card ? { card, hint: spec.hint } : null;
+  }).filter((item): item is NonNullable<typeof item> => item !== null);
+
+  const ovalSubjects = OVAL_SUBJECT_SPECS.map((spec) => {
+    const card = byId.get(spec.id);
+    return card ? { card, label: spec.label, how: spec.how } : null;
+  }).filter((item): item is NonNullable<typeof item> => item !== null);
+
+  const showShapesGuide = isHrefEnabled("/guides/drawing-with-shapes", mode);
+  const showAnimalsHub = isHrefEnabled("/animals-to-draw", mode);
+
   const { groups, coverage } = buildEasyShapeGroups(drawingCards, shapesById);
 
   const enabledRelatedLinks = RELATED_LINKS.filter((item) => {
@@ -218,12 +291,29 @@ export default function EasyThingsToDrawPage() {
                     <span>Roll an Easy drawing</span>
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </Link>
-                  <Link
-                    href="/#how-it-starts"
-                    className="inline-flex min-h-9 items-center gap-1.5 text-ink-secondary underline underline-offset-4 [@media(hover:hover)]:hover:text-ink"
-                  >
-                    <span>See the shape guide</span>
-                  </Link>
+                  {showShapesGuide ? (
+                    <Link
+                      href="/guides/drawing-with-shapes"
+                      className="inline-flex min-h-9 items-center gap-1.5 text-ink-secondary underline underline-offset-4 [@media(hover:hover)]:hover:text-ink"
+                    >
+                      <span>Drawing With Basic Shapes</span>
+                    </Link>
+                  ) : (
+                    <Link
+                      href="/#how-it-starts"
+                      className="inline-flex min-h-9 items-center gap-1.5 text-ink-secondary underline underline-offset-4 [@media(hover:hover)]:hover:text-ink"
+                    >
+                      <span>See the shape guide</span>
+                    </Link>
+                  )}
+                  {showAnimalsHub && (
+                    <Link
+                      href="/animals-to-draw"
+                      className="inline-flex min-h-9 items-center gap-1.5 text-ink-secondary underline underline-offset-4 [@media(hover:hover)]:hover:text-ink"
+                    >
+                      <span>Animals to Draw</span>
+                    </Link>
+                  )}
                 </div>
               </div>
 
@@ -271,6 +361,164 @@ export default function EasyThingsToDrawPage() {
               )}
             </Container>
           </section>
+
+          {marginSubjects.length > 0 && (
+            <section
+              id="margin-sketches"
+              aria-labelledby="margin-sketches-heading"
+              className="border-b border-border bg-paper py-8 sm:py-10"
+            >
+              <Container className="flex flex-col gap-5">
+                <SectionHeading
+                  level={2}
+                  id="margin-sketches-heading"
+                  title="Small Margin-Sized Warm-Ups"
+                  description="Four compact, low-detail ideas small enough to practice beside your notes."
+                />
+                <ul
+                  role="list"
+                  className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4"
+                >
+                  {marginSubjects.map(({ card, hint }) => (
+                    <li
+                      key={card.id}
+                      className="flex flex-col items-center gap-2.5 rounded-card-lg border border-border bg-surface p-3.5 text-center shadow-subtle"
+                    >
+                      <div className="w-full max-w-[120px] overflow-hidden rounded-card border border-ink/8 bg-paper p-1.5">
+                        <DrawingImage
+                          image={card.image}
+                          variant="category-preview"
+                          eager
+                          className="rounded-none p-1"
+                        />
+                      </div>
+                      <div className="flex flex-col gap-1">
+                        <h3 className="font-display text-sm leading-5 font-extrabold text-ink sm:text-base">
+                          {card.shortTitle}
+                        </h3>
+                        <p className="text-xs leading-4 text-ink-secondary">
+                          {hint}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </Container>
+            </section>
+          )}
+
+          {ovalSubjects.length === 3 && (
+            <section
+              id="one-oval-three-ways"
+              aria-labelledby="one-oval-heading"
+              className="border-b border-border bg-paper-muted/45 py-[var(--section-space)]"
+            >
+              <Container className="flex flex-col gap-6">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                  <SectionHeading
+                    level={2}
+                    id="one-oval-heading"
+                    title="One Oval, Three Different Drawings"
+                    description="Start every card below with the same flat horizontal oval, then change only the attachments."
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="inline-flex shrink-0 items-center gap-2 self-start rounded-pill border border-border bg-surface px-3.5 py-2 shadow-subtle sm:self-auto"
+                  >
+                    <svg
+                      viewBox="0 0 64 32"
+                      fill="none"
+                      className="h-6 w-12"
+                    >
+                      <ellipse
+                        cx="32"
+                        cy="16"
+                        rx="26"
+                        ry="11"
+                        fill="#D9F2E8"
+                        stroke="#222849"
+                        strokeWidth="2.8"
+                        strokeDasharray="5 3"
+                      />
+                    </svg>
+                    <span className="text-xs font-extrabold text-ink">
+                      Shared starting oval
+                    </span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                  {ovalSubjects.map(({ card, label, how }) => (
+                    <article
+                      key={card.id}
+                      className="flex flex-col gap-3 rounded-card-lg border border-border bg-surface p-5 shadow-subtle"
+                    >
+                      <div className="flex items-center justify-center gap-3 rounded-card border border-ink/8 bg-paper/70 px-3 py-3">
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 64 44"
+                          fill="none"
+                          className="h-9 w-12 shrink-0"
+                        >
+                          <ellipse
+                            cx="32"
+                            cy="22"
+                            rx="25"
+                            ry="13"
+                            fill="#FFF3DB"
+                            stroke="#14645D"
+                            strokeWidth="2.6"
+                            strokeDasharray="5 3"
+                          />
+                        </svg>
+                        <ArrowRight
+                          className="size-4 shrink-0 text-teal"
+                          aria-hidden="true"
+                        />
+                        <div className="w-24 shrink-0 overflow-hidden rounded-card-sm border border-ink/8 bg-surface p-1">
+                          <DrawingImage
+                            image={card.image}
+                            variant="category-preview"
+                            eager
+                            className="rounded-none p-0.5"
+                          />
+                        </div>
+                      </div>
+                      <h3 className="font-display text-lg font-extrabold text-ink">
+                        {label}
+                      </h3>
+                      <p className="text-sm leading-5 text-ink-secondary">
+                        {how}
+                      </p>
+                    </article>
+                  ))}
+                </div>
+
+                {(showShapesGuide || showAnimalsHub) && (
+                  <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-ink-secondary">
+                    {showShapesGuide && (
+                      <Link
+                        href="/guides/drawing-with-shapes"
+                        className="inline-flex items-center gap-1 font-extrabold text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-ink"
+                      >
+                        <span>Practice Drawing With Basic Shapes</span>
+                        <ArrowRight className="size-3.5" aria-hidden="true" />
+                      </Link>
+                    )}
+                    {showAnimalsHub && (
+                      <Link
+                        href="/animals-to-draw"
+                        className="inline-flex items-center gap-1 font-extrabold text-teal underline underline-offset-4 [@media(hover:hover)]:hover:text-ink"
+                      >
+                        <span>Browse Animals to Draw</span>
+                        <ArrowRight className="size-3.5" aria-hidden="true" />
+                      </Link>
+                    )}
+                  </p>
+                )}
+              </Container>
+            </section>
+          )}
 
           {groups.length > 0 && (
             <section
@@ -326,27 +574,63 @@ export default function EasyThingsToDrawPage() {
             aria-labelledby="beginner-tips-heading"
             className="border-t border-border py-[var(--section-space)]"
           >
-            <Container className="flex flex-col gap-6">
-              <SectionHeading
-                level={2}
-                id="beginner-tips-heading"
-                title="Beginner Drawing Tips"
-              />
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                {BEGINNER_TIPS.map((tip) => (
-                  <div
-                    key={tip.title}
-                    className="flex flex-col gap-2 rounded-card-lg border border-border bg-surface p-5 shadow-subtle"
-                  >
-                    <Lightbulb className="size-5 text-teal" aria-hidden="true" />
-                    <h3 className="font-display text-base font-extrabold text-ink">
-                      {tip.title}
-                    </h3>
-                    <p className="text-sm leading-6 text-ink-secondary">
-                      {tip.body}
-                    </p>
-                  </div>
-                ))}
+            <Container className="flex flex-col gap-8">
+              <div className="flex flex-col gap-5">
+                <SectionHeading
+                  level={2}
+                  id="beginner-tips-heading"
+                  title="Beginner Drawing Tips"
+                />
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                  {BEGINNER_TIPS.map((tip) => (
+                    <div
+                      key={tip.title}
+                      className="flex flex-col gap-2 rounded-card-lg border border-border bg-surface p-5 shadow-subtle"
+                    >
+                      <Lightbulb className="size-5 text-teal" aria-hidden="true" />
+                      <h3 className="font-display text-base font-extrabold text-ink">
+                        {tip.title}
+                      </h3>
+                      <p className="text-sm leading-6 text-ink-secondary">
+                        {tip.body}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div
+                id="skip-details"
+                className="flex flex-col gap-4 rounded-card-lg border border-border bg-mint/30 p-5 sm:p-6"
+              >
+                <div className="flex flex-col gap-1">
+                  <h3 className="font-display text-xl font-extrabold text-ink">
+                    Details You Can Skip at First
+                  </h3>
+                  <p className="text-sm leading-5 text-ink-secondary">
+                    If a drawing looks right as a simple outline, you are already
+                    done practicing the shape. Leave these finishing touches for
+                    later:
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {SKIPPABLE_DETAILS.map((item) => (
+                    <div
+                      key={item.subject}
+                      className="flex flex-col gap-1 rounded-card border border-ink/8 bg-surface p-4 shadow-subtle"
+                    >
+                      <p className="text-xs font-extrabold tracking-[0.03em] text-teal uppercase">
+                        {item.subject}
+                      </p>
+                      <p className="font-display text-base font-extrabold text-ink">
+                        Skip: {item.skip}
+                      </p>
+                      <p className="text-sm leading-5 text-ink-secondary">
+                        {item.why}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </Container>
           </section>

@@ -80,6 +80,12 @@ const RELATED_LINKS: readonly RelatedCollectionLink[] = [
     tone: "mint",
   },
   {
+    title: "What to Draw in a Sketchbook",
+    description: "Repeat one key from three angles, then invent three keys.",
+    href: "/guides/what-to-draw-in-a-sketchbook",
+    tone: "coral",
+  },
+  {
     title: "Cool Things to Draw",
     description: "Try depth tricks, shadows, and clean tilted viewpoints.",
     href: "/cool-things-to-draw",
