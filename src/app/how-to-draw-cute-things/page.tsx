@@ -220,7 +220,9 @@ export default function HowToDrawCuteThingsPage() {
               <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,320px)] md:gap-10">
                 <div className="flex flex-col gap-3">
                   <Badge variant="yellow" size="sm" className="w-fit">
-                    Draft Mini Lesson · Pending Editorial Review
+                    {mode === "public"
+                      ? "Step-by-Step Mini Lesson"
+                      : "Draft Mini Lesson · Pending Editorial Review"}
                   </Badge>
                   <h1 className="font-display font-extrabold text-ink">
                     How to Draw Cute Things

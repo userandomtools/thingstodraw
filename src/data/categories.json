@@ -7,7 +7,7 @@
     "thumbnailDrawingId": "sleepy-tabby-cat",
     "theme": "mint",
     "editorialOrder": 1,
-    "landingPage": null,
+    "landingPage": "/animals-to-draw",
     "enabled": true
   },
   {
@@ -18,7 +18,7 @@
     "thumbnailDrawingId": "daisy-teacup",
     "theme": "yellow",
     "editorialOrder": 2,
-    "landingPage": null,
+    "landingPage": "/objects-to-draw",
     "enabled": true
   },
   {
@@ -29,7 +29,7 @@
     "thumbnailDrawingId": "spotted-mushroom",
     "theme": "teal",
     "editorialOrder": 3,
-    "landingPage": null,
+    "landingPage": "/nature-drawing-ideas",
     "enabled": true
   },
   {
@@ -40,7 +40,7 @@
     "thumbnailDrawingId": "smiling-strawberry",
     "theme": "coral",
     "editorialOrder": 4,
-    "landingPage": null,
+    "landingPage": "/food-drawing-ideas",
     "enabled": true
   },
   {
@@ -51,7 +51,7 @@
     "thumbnailDrawingId": "ringed-planet",
     "theme": "neutral",
     "editorialOrder": 5,
-    "landingPage": null,
+    "landingPage": "/space-drawing-ideas",
     "enabled": true
   },
   {
@@ -62,7 +62,7 @@
     "thumbnailDrawingId": "pocket-dragon",
     "theme": "lavender",
     "editorialOrder": 6,
-    "landingPage": null,
+    "landingPage": "/fantasy-drawing-ideas",
     "enabled": true
   }
 ]

@@ -80,8 +80,8 @@
       "pocket-dragon",
       "paper-airplane"
     ],
-    "indexable": false,
-    "status": "draft"
+    "indexable": true,
+    "status": "published"
   },
   {
     "id": "things-to-draw-when-bored",

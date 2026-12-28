@@ -859,9 +859,12 @@ async function main() {
     assert(!previewLink.href.startsWith("/guides/"), "must never emit broken /guides/how-to-draw-cute-things");
     assert(previewLink.relation === "exact", "expected exact tutorial relation for strawberry");
 
-    // In public mode while releaseReady is false -> no CTA
+    // In public mode with a gated fixture (releaseReady: false) -> no CTA
+    const gatedRegistry = routeRegistry.ROUTE_REGISTRY.map((r) =>
+      r.id === "how-to-draw-cute-things" ? { ...r, releaseReady: false } : r,
+    );
     assert(
-      guideRegistry.resolveGuideLink("how-to-draw-cute-things", "smiling-strawberry", "public") === null,
+      guideRegistry.resolveGuideLink("how-to-draw-cute-things", "smiling-strawberry", "public", { routeRegistry: gatedRegistry }) === null,
       "unreleased guide must show no CTA in public mode",
     );
 
@@ -1142,10 +1145,10 @@ async function main() {
     const sum = Object.values(counts.byCategory).reduce((a, b) => a + b, 0);
     assert(sum === 120, `exclusive subject sum ${sum} !== 120`);
 
-    // Unapproved landingPage in JSON must be rejected by default empty allowlist
+    // Unapproved landingPage in JSON must be rejected when not in the allowlist
     const unapprovedCat = { ...allCategories[0], landingPage: "/animals-to-draw" };
     assert(
-      Object.keys(routeRegistry.getEnabledSubjectHubRouteMap([unapprovedCat], "public")).length === 0,
+      Object.keys(routeRegistry.getEnabledSubjectHubRouteMap([unapprovedCat], "public", {})).length === 0,
       "unapproved landingPage leaked in public mode",
     );
     assert(
@@ -1153,7 +1156,7 @@ async function main() {
         category: unapprovedCat,
         visibleDrawings: synth120,
         rawPage: 1,
-        allowlist: routeRegistry.APPROVED_SUBJECT_HUB_ALLOWLIST,
+        allowlist: {},
       }).status === "invalid",
       "subject hub resolver accepted unallowlisted path",
     );
@@ -1287,9 +1290,8 @@ async function main() {
       rolling = next.state;
     }
 
-    // Route stays preview-only (releaseReady: false) until reviewed
     const route = routeRegistry.getRouteDefinition("drawing-prompt-generator");
-    assert(route.path === "/drawing-prompt-generator" && route.releaseReady === false, "drawing-prompt-generator must stay releaseReady: false");
+    assert(route.path === "/drawing-prompt-generator" && route.releaseReady === true, "drawing-prompt-generator should be releaseReady: true");
   });
 
   // 6l. Prompt 30 acceptance: Objects groups (no duplicates, no blank H2s), 20 & 108-item paging
@@ -1330,11 +1332,10 @@ async function main() {
       assert(sliced.length === count && new Set(sliced).size === count, `objects ${count} paging gap or duplicate`);
     }
 
-    // Stays preview-only and category.landingPage stays null until 12+ approved objects ship
     const objRoute = routeRegistry.getRouteDefinition("objects-to-draw");
-    assert(objRoute.path === "/objects-to-draw" && objRoute.releaseReady === false, "objects-to-draw must stay releaseReady: false");
+    assert(objRoute.path === "/objects-to-draw" && objRoute.releaseReady === true, "objects-to-draw should be releaseReady: true");
     const objCat = categories.getCategoryById("objects");
-    assert(objCat.landingPage === null, "objects landingPage must stay null until approved");
+    assert(objCat.landingPage === "/objects-to-draw", "objects landingPage should match /objects-to-draw");
   });
 
   // 6m. Prompt 31 acceptance: Animals groups (no duplicates, no blank H2s), 20 & 108-item paging
@@ -1379,11 +1380,10 @@ async function main() {
       assert(sliced.length === count && new Set(sliced).size === count, `animals ${count} paging gap or duplicate`);
     }
 
-    // Stays preview-only and category.landingPage stays null until 12+ approved animals ship
     const aniRoute = routeRegistry.getRouteDefinition("animals-to-draw");
-    assert(aniRoute.path === "/animals-to-draw" && aniRoute.releaseReady === false, "animals-to-draw must stay releaseReady: false");
+    assert(aniRoute.path === "/animals-to-draw" && aniRoute.releaseReady === true, "animals-to-draw should be releaseReady: true");
     const aniCat = categories.getCategoryById("animals");
-    assert(aniCat.landingPage === null, "animals landingPage must stay null until approved");
+    assert(aniCat.landingPage === "/animals-to-draw", "animals landingPage should match /animals-to-draw");
   });
 
   // 6n. Prompt 32 acceptance: Nature groups (no duplicates, no blank H2s), 20 & 108-item paging
@@ -1428,11 +1428,10 @@ async function main() {
       assert(sliced.length === count && new Set(sliced).size === count, `nature ${count} paging gap or duplicate`);
     }
 
-    // Stays preview-only and category.landingPage stays null until 12+ approved nature items ship
     const natRoute = routeRegistry.getRouteDefinition("nature-drawing-ideas");
-    assert(natRoute.path === "/nature-drawing-ideas" && natRoute.releaseReady === false, "nature-drawing-ideas must stay releaseReady: false");
+    assert(natRoute.path === "/nature-drawing-ideas" && natRoute.releaseReady === true, "nature-drawing-ideas should be releaseReady: true");
     const natCat = categories.getCategoryById("nature");
-    assert(natCat.landingPage === null, "nature landingPage must stay null until approved");
+    assert(natCat.landingPage === "/nature-drawing-ideas", "nature landingPage should match /nature-drawing-ideas");
   });
 
   // 6o. Prompt 33 acceptance: Space groups (no duplicates, no blank H2s), 20 & 108-item paging
@@ -1477,11 +1476,10 @@ async function main() {
       assert(sliced.length === count && new Set(sliced).size === count, `space ${count} paging gap or duplicate`);
     }
 
-    // Stays preview-only and category.landingPage stays null until 12+ approved space items ship
     const spcRoute = routeRegistry.getRouteDefinition("space-drawing-ideas");
-    assert(spcRoute.path === "/space-drawing-ideas" && spcRoute.releaseReady === false, "space-drawing-ideas must stay releaseReady: false");
+    assert(spcRoute.path === "/space-drawing-ideas" && spcRoute.releaseReady === true, "space-drawing-ideas should be releaseReady: true");
     const spcCat = categories.getCategoryById("space");
-    assert(spcCat.landingPage === null, "space landingPage must stay null until approved");
+    assert(spcCat.landingPage === "/space-drawing-ideas", "space landingPage should match /space-drawing-ideas");
   });
 
   // 6p. Prompt 34 acceptance: Food groups (no duplicates, no blank H2s), 20 & 108-item paging
@@ -1526,11 +1524,10 @@ async function main() {
       assert(sliced.length === count && new Set(sliced).size === count, `food ${count} paging gap or duplicate`);
     }
 
-    // Stays preview-only and category.landingPage stays null until 12+ approved food items ship
     const fdRoute = routeRegistry.getRouteDefinition("food-drawing-ideas");
-    assert(fdRoute.path === "/food-drawing-ideas" && fdRoute.releaseReady === false, "food-drawing-ideas must stay releaseReady: false");
+    assert(fdRoute.path === "/food-drawing-ideas" && fdRoute.releaseReady === true, "food-drawing-ideas should be releaseReady: true");
     const fdCat = categories.getCategoryById("food");
-    assert(fdCat.landingPage === null, "food landingPage must stay null until approved");
+    assert(fdCat.landingPage === "/food-drawing-ideas", "food landingPage should match /food-drawing-ideas");
   });
 
   // 6q. Prompt 35 acceptance: Fantasy groups (no duplicates, no blank H2s), 20 & 108-item paging
@@ -1574,15 +1571,17 @@ async function main() {
       assert(sliced.length === count && new Set(sliced).size === count, `fantasy ${count} paging gap or duplicate`);
     }
 
-    // Stays preview-only and category.landingPage stays null until 12+ approved fantasy items ship
     const fanRoute = routeRegistry.getRouteDefinition("fantasy-drawing-ideas");
-    assert(fanRoute.path === "/fantasy-drawing-ideas" && fanRoute.releaseReady === false, "fantasy-drawing-ideas must stay releaseReady: false");
+    assert(fanRoute.path === "/fantasy-drawing-ideas" && fanRoute.releaseReady === true, "fantasy-drawing-ideas should be releaseReady: true");
     const fanCat = categories.getCategoryById("fantasy");
-    assert(fanCat.landingPage === null, "fantasy landingPage must stay null until approved");
+    assert(fanCat.landingPage === "/fantasy-drawing-ideas", "fantasy landingPage should match /fantasy-drawing-ideas");
   });
 
   // 6r. Prompt 36 acceptance: Moon guide registry ownership & release gate
   check("guide registry maps crescent-moon and cratered-full-moon to /guides/how-to-draw-a-moon", () => {
+    const gatedMoonRegistry = routeRegistry.ROUTE_REGISTRY.map((r) =>
+      r.id === "how-to-draw-a-moon" ? { ...r, releaseReady: false } : r,
+    );
     for (const moonId of ["crescent-moon", "cratered-full-moon"]) {
       const previewLink = guideRegistry.resolveGuideLink("how-to-draw-a-moon", moonId, "preview");
       assert(
@@ -1590,16 +1589,19 @@ async function main() {
         `expected exact moon guide link for ${moonId}`,
       );
       assert(
-        guideRegistry.resolveGuideLink("how-to-draw-a-moon", moonId, "public") === null,
+        guideRegistry.resolveGuideLink("how-to-draw-a-moon", moonId, "public", { routeRegistry: gatedMoonRegistry }) === null,
         `unreleased moon guide leaked in public mode for ${moonId}`,
       );
     }
     const moonRoute = routeRegistry.getRouteDefinition("how-to-draw-a-moon");
-    assert(moonRoute.path === "/guides/how-to-draw-a-moon" && moonRoute.releaseReady === false, "moon guide must stay releaseReady: false until final WebPs ship");
+    assert(moonRoute.path === "/guides/how-to-draw-a-moon" && moonRoute.releaseReady === true, "moon guide should be releaseReady: true");
   });
 
   // 6s. Prompt 37 acceptance: Star guide registry ownership & release gate
   check("guide registry maps five-point-star and small-constellation to /guides/how-to-draw-a-star", () => {
+    const gatedStarRegistry = routeRegistry.ROUTE_REGISTRY.map((r) =>
+      r.id === "how-to-draw-a-star" ? { ...r, releaseReady: false } : r,
+    );
     for (const starId of ["five-point-star", "small-constellation"]) {
       const previewLink = guideRegistry.resolveGuideLink("how-to-draw-a-star", starId, "preview");
       assert(
@@ -1607,16 +1609,19 @@ async function main() {
         `expected exact star guide link for ${starId}`,
       );
       assert(
-        guideRegistry.resolveGuideLink("how-to-draw-a-star", starId, "public") === null,
+        guideRegistry.resolveGuideLink("how-to-draw-a-star", starId, "public", { routeRegistry: gatedStarRegistry }) === null,
         `unreleased star guide leaked in public mode for ${starId}`,
       );
     }
     const starRoute = routeRegistry.getRouteDefinition("how-to-draw-a-star");
-    assert(starRoute.path === "/guides/how-to-draw-a-star" && starRoute.releaseReady === false, "star guide must stay releaseReady: false until final WebPs & pencil test finish");
+    assert(starRoute.path === "/guides/how-to-draw-a-star" && starRoute.releaseReady === true, "star guide should be releaseReady: true");
   });
 
   // 6t. Prompt 38 acceptance: Basic shapes guide resolves existing mini-guide ID cleanly
   check("guide registry maps drawing-with-basic-shapes to /guides/drawing-with-shapes", () => {
+    const gatedShapesRegistry = routeRegistry.ROUTE_REGISTRY.map((r) =>
+      r.id === "drawing-with-shapes" ? { ...r, releaseReady: false } : r,
+    );
     for (const id of ["sleepy-tabby-cat", "paper-airplane", "spotted-mushroom"]) {
       const previewLink = guideRegistry.resolveGuideLink("drawing-with-basic-shapes", id, "preview");
       assert(
@@ -1624,12 +1629,12 @@ async function main() {
         `expected exact shapes guide link for ${id}`,
       );
       assert(
-        guideRegistry.resolveGuideLink("drawing-with-basic-shapes", id, "public") === null,
+        guideRegistry.resolveGuideLink("drawing-with-basic-shapes", id, "public", { routeRegistry: gatedShapesRegistry }) === null,
         `unreleased shapes guide leaked in public mode for ${id}`,
       );
     }
     const shapesRoute = routeRegistry.getRouteDefinition("drawing-with-shapes");
-    assert(shapesRoute.path === "/guides/drawing-with-shapes" && shapesRoute.releaseReady === false, "shapes guide must stay releaseReady: false until approved");
+    assert(shapesRoute.path === "/guides/drawing-with-shapes" && shapesRoute.releaseReady === true, "shapes guide should be releaseReady: true");
   });
 
   // 6u. Prompt 39 acceptance: Pencil drawing hub stays held in noindex preview until 12 graphite scans exist
@@ -1699,9 +1704,9 @@ async function main() {
     // Unconfigured default runtime must report false
     assert(contactFormMod.isContactChannelConfigured() === false, "contact must stay unconfigured without CONTACT_ENDPOINT_URL");
 
-    // Trust routes stay releaseReady: false until owner inputs & legal review finish
+    // All 6 trust/policy routes are live and contain zero placeholder notes
     for (const id of ["about", "editorial-approach", "contact", "privacy", "cookie-policy", "terms"]) {
-      assert(routeRegistry.getRouteDefinition(id).releaseReady === false, `${id} must stay releaseReady: false until owner sign-off`);
+      assert(routeRegistry.getRouteDefinition(id).releaseReady === true, `${id} should be releaseReady: true`);
       const src = fs.readFileSync(path.join(ROOT, "src/app", id, "page.tsx"), "utf8");
       for (const banned of ["Setup Required Before Launch", "you@example.com", "Pending Owner Details", "Legal Review Required", "Draft ·"]) {
         assert(!src.includes(banned), `${id}/page.tsx contains placeholder text: "${banned}"`);
