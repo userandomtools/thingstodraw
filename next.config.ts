@@ -18,6 +18,9 @@ function isPreviewBuild(): boolean {
 
 const nextConfig: NextConfig = {
   /* config options here */
+  images: {
+    unoptimized: true,
+  },
   turbopack: {
     root: PROJECT_ROOT,
     rules: {
@@ -28,9 +31,19 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
-    if (!isPreviewBuild()) return [];
-    return [
+    const rules = [
       {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=2592000, stale-while-revalidate=86400",
+          },
+        ],
+      },
+    ];
+    if (isPreviewBuild()) {
+      rules.push({
         source: "/:path*",
         headers: [
           {
@@ -38,8 +51,9 @@ const nextConfig: NextConfig = {
             value: "noindex, nofollow",
           },
         ],
-      },
-    ];
+      });
+    }
+    return rules;
   },
 };
 

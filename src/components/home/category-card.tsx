@@ -63,6 +63,7 @@ export function CategoryCard({
           <DrawingImage
             image={thumbnail.image}
             variant="category-preview"
+            eager
             className="rounded-none p-1.5 sm:p-2"
           />
         </div>

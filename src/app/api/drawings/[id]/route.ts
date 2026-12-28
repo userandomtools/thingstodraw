@@ -5,7 +5,7 @@ import { getVisibleDrawings, toPublicDrawingDetail } from "@/lib/drawings";
 
 function cacheHeader(mode: "preview" | "public"): string {
   return mode === "public"
-    ? "public, max-age=300, stale-while-revalidate=86400"
+    ? "public, max-age=86400, stale-while-revalidate=604800"
     : "private, no-store";
 }
 

@@ -74,6 +74,7 @@ export function DrawingImage({
         height={image.height}
         sizes={config.sizes}
         quality={quality}
+        decoding="async"
         loading={shouldPreload ? undefined : eager ? "eager" : "lazy"}
         preload={shouldPreload || undefined}
         fetchPriority={fetchPriority}

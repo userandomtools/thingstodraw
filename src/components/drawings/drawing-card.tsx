@@ -1,6 +1,12 @@
+"use client";
+
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
+import {
+  prefetchDrawingDetail,
+  preloadDrawingImage,
+} from "@/lib/drawing-client-cache";
 import type { PublicDrawingCard } from "@/types/content";
 import { DifficultyBadge } from "./difficulty-badge";
 import { DrawingImage } from "./drawing-image";
@@ -73,9 +79,16 @@ export function DrawingCard({
     </>
   );
 
+  const handlePrefetch = () => {
+    if (onOpen) prefetchDrawingDetail(drawing.id, drawing.image.src);
+    else if (guideHref) preloadDrawingImage(drawing.image.src);
+  };
+
   const primary = guideHref ? (
     <Link
       href={guideHref}
+      onPointerEnter={handlePrefetch}
+      onFocus={handlePrefetch}
       className={cardSurfaceClasses}
       aria-label={`${drawing.title} — ${drawing.difficulty} ${categoryLabel} drawing guide`}
     >
@@ -85,6 +98,8 @@ export function DrawingCard({
     <button
       type="button"
       onClick={() => onOpen(drawing.id)}
+      onPointerEnter={handlePrefetch}
+      onFocus={handlePrefetch}
       className={cardSurfaceClasses}
       aria-label={`View drawing reference for ${drawing.title}`}
     >

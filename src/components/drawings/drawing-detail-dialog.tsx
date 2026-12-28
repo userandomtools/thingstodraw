@@ -259,6 +259,7 @@ export function DrawingDetailDialog({
                         image={activeImage}
                         variant="detail-reference"
                         eager
+                        fetchPriority="high"
                         className="rounded-none"
                       />
                     </div>
@@ -578,6 +579,7 @@ export function DrawingDetailDialog({
                           <DrawingImage
                             image={related.image}
                             variant="category-preview"
+                            eager
                             className="rounded-none p-1.5"
                           />
                         </div>

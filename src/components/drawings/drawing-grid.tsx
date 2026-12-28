@@ -22,7 +22,7 @@ export function DrawingGrid({
   categoryNames,
   onOpenDrawing,
   renderSaveSlot,
-  eagerCount = 0,
+  eagerCount = 4,
   className,
   itemClassName,
 }: DrawingGridProps) {

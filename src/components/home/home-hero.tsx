@@ -10,8 +10,10 @@ import { Container } from "@/components/ui/container";
 import { trackEvent } from "@/lib/analytics";
 import { scrollElementToResults } from "@/lib/scroll";
 import {
+  fetchDrawingBatch,
   fetchDrawingDetail,
   getCachedDrawingDetail,
+  preloadDrawingImage,
   seedDrawingCache,
 } from "@/lib/drawing-client-cache";
 import {
@@ -87,6 +89,25 @@ export function HomeHero({
   const discoveryTrackedRef = useRef(false);
 
   useEffect(() => () => abortRef.current?.abort(), []);
+  useEffect(() => {
+    if (catalogIndex.length === 0) return;
+    const idsToWarm = catalogIndex.slice(0, 40).map((d) => d.id);
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      fetchDrawingBatch(idsToWarm, controller.signal)
+        .then((items) => {
+          if (controller.signal.aborted) return;
+          for (const item of items.slice(0, 12)) {
+            if (item.image?.src) preloadDrawingImage(item.image.src);
+          }
+        })
+        .catch(() => {});
+    }, 300);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [catalogIndex]);
   useEffect(() => {
     if (discoveryTrackedRef.current) return;
     discoveryTrackedRef.current = true;
