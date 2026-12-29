@@ -280,5 +280,183 @@
       "method": "ai-assisted",
       "styleVersion": "sketchbook-v1"
     }
+  },
+  {
+    "id": "instant-camera",
+    "slug": "instant-camera",
+    "title": "Instant Camera",
+    "shortTitle": "Instant Camera",
+    "description": "Sketch a chunky retro instant camera in three-quarter view with a blank photo sliding out the front slot.",
+    "category": "objects",
+    "collections": [
+      "cool-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "medium",
+    "estimatedMinutes": 8,
+    "styles": [
+      "sketch",
+      "colored-pencil"
+    ],
+    "moods": [
+      "curious",
+      "cozy"
+    ],
+    "tags": [
+      "objects",
+      "camera",
+      "retro",
+      "perspective",
+      "medium"
+    ],
+    "aliases": [
+      "retro camera",
+      "polaroid style camera",
+      "vintage instant camera"
+    ],
+    "startingShapes": [
+      "beveled-box",
+      "nested-lens-ovals",
+      "angled-card"
+    ],
+    "image": {
+      "src": "/images/drawings/objects/instant-camera.webp",
+      "alt": "Chunky cream-and-periwinkle retro instant camera angled in three-quarter view with layered round lens rings, square flash window, coral shutter button, thin red-yellow-blue center stripe, and blank white photo card sliding out the front slot",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Keep the front face, flash window, and photo slot receding slightly toward the same right-hand vanishing line.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block the three-quarter camera body",
+        "description": "Draw a rounded front face stepping down into a jutting lower ledge, then extend the angled periwinkle side wall behind it.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Place lens rings, flash, and shutter",
+        "description": "Sketch nested slightly oval circles centered on the upper face for the lens barrel, a square flash box on the left, a viewfinder on the right, and a round coral shutter button.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Slide out the photo card",
+        "description": "Add the thin three-color center stripe down to a dark front slot and draw a tilted blank photo rectangle extending forward with its inner frame border.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Sketch a tiny moon or smiling cat inside the emerging blank photo.",
+      "Swap the periwinkle body panels for soft mint green."
+    ],
+    "challenge": "Draw the same instant camera seen from the opposite three-quarter angle.",
+    "relatedDrawingIds": [
+      "daisy-teacup",
+      "short-yellow-pencil"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 42,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "desk-lamp",
+    "slug": "desk-lamp",
+    "title": "Desk Lamp",
+    "shortTitle": "Desk Lamp",
+    "description": "Sketch a classic bent-arm mint desk lamp with a glowing yellow bulb and tiny pull-chain cord.",
+    "category": "objects",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "objects",
+      "desk",
+      "lamp",
+      "easy"
+    ],
+    "aliases": [
+      "desk lamp"
+    ],
+    "startingShapes": [
+      "oval-base",
+      "angled-arm",
+      "dome-shade"
+    ],
+    "image": {
+      "src": "/images/drawings/objects/desk-lamp.webp",
+      "alt": "Classic bent-arm desk lamp with a soft mint-green oval base, warm cream angled arm with circular hinge joint, tilted mint dome shade, small glowing yellow bulb inside, slate underside rim shadow, and hanging pull chain",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Sketch the two angled arm segments and the center hinge circle lightly before placing the tilted dome shade.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Ground the oval base and lower arm",
+        "description": "Draw a plump flattened mint oval at the bottom and angle a short cream neck upward to the left.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Pivot the hinge and upper arm",
+        "description": "Place a small circular hinge joint, then angle the upper arm segment up-right toward the shade cap.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add the dome shade, bulb, and chain",
+        "description": "Cap the end with a tilted mint dome aiming down-right, tuck an oval yellow bulb inside the shaded rim, and drop a thin beaded pull chain below.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Swap the mint base and shade for warm yellow or coral.",
+      "Angle the shade straight downward as if lighting a notebook below."
+    ],
+    "challenge": "Try sketching Desk Lamp tilted at the opposite angle using light guide shapes first.",
+    "relatedDrawingIds": [
+      "alarm-clock",
+      "short-yellow-pencil"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 50,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
   }
 ]

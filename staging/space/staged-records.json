@@ -365,5 +365,184 @@
       "method": "ai-assisted",
       "styleVersion": "sketchbook-v1"
     }
+  },
+  {
+    "id": "space-station",
+    "slug": "space-station",
+    "title": "Space Station",
+    "shortTitle": "Space Station",
+    "description": "Build an orbital station in three-quarter perspective using a central truss, linked cylinders, and four solar grids.",
+    "category": "space",
+    "collections": [
+      "cool-things-to-draw",
+      "hard-things-to-draw"
+    ],
+    "difficulty": "hard",
+    "estimatedMinutes": 18,
+    "styles": [
+      "sketch",
+      "colored-pencil",
+      "shaded"
+    ],
+    "moods": [
+      "curious",
+      "adventurous"
+    ],
+    "tags": [
+      "space",
+      "station",
+      "perspective",
+      "architecture",
+      "hard"
+    ],
+    "aliases": [
+      "orbital space station",
+      "satellite station",
+      "iss style drawing"
+    ],
+    "startingShapes": [
+      "receding-truss-beam",
+      "linked-cylinders",
+      "four-solar-rectangles"
+    ],
+    "image": {
+      "src": "/images/drawings/space/space-station.webp",
+      "alt": "Modular cream-and-periwinkle orbital space station in three-quarter perspective with overlapping cylindrical habitation modules, coral and yellow collar bands, open dark-indigo metal truss beams, small docking hatches, dish antennas, and four gridded solar array wings",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Lay down two crisp crossing perspective guidelines first: one along the central module spine and one along the solar truss.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the crossing perspective axes",
+        "description": "Sketch the angled central spine for the cylindrical modules and a perpendicular crossbeam truss running cleanly front-left to back-right.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Stack cylindrical modules and collars",
+        "description": "Build overlapping rounded cream cylinders along the spine with elliptical end caps, narrow coral and yellow ring collars, tiny docking hatches, and two small dish antennas.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Grid the solar arrays and shade undersides",
+        "description": "Extend four parallel foreshortened solar wings off the outer truss ends, draw clean perspective grid divisions across each panel, fill the open X-bracing along the truss, and shade module undersides lightly.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Simplify to two main modules and two solar wings for a quicker warm-up.",
+      "Add one faint curved planet horizon far behind the lower edge."
+    ],
+    "challenge": "Check that all parallel edges of the four solar wings tilt consistently toward the same vanishing direction.",
+    "relatedDrawingIds": [
+      "ringed-planet",
+      "five-point-star"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 45,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "shooting-star",
+    "slug": "shooting-star",
+    "title": "Shooting Star",
+    "shortTitle": "Shooting Star",
+    "description": "Sweep a chunky butter-yellow five-point star across the frame with curved cream, coral, and periwinkle motion ribbons.",
+    "category": "space",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "fun-things-to-draw"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "calm"
+    ],
+    "tags": [
+      "space",
+      "shooting",
+      "star",
+      "easy"
+    ],
+    "aliases": [
+      "shooting star"
+    ],
+    "startingShapes": [
+      "tilted-star",
+      "curved-arc-bands",
+      "tiny-sparkles"
+    ],
+    "image": {
+      "src": "/images/drawings/space/shooting-star.webp",
+      "alt": "Chunky butter-yellow five-point shooting star sweeping down-right with three curved tapering motion ribbons in cream, soft coral, and periwinkle blue, four tiny round dots, and two small four-point sparkles",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Sketch the sweeping curved tail ribbon first so the tilted five-point star anchors cleanly at the leading end.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Trace the curving motion tail",
+        "description": "Draw three parallel tapering curved ribbon bands arching gently down-right across the frame.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Anchor the plump star head",
+        "description": "Place a tilted chunky five-point star right at the lower-right leading end so it overlaps the ribbon ends cleanly.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add dust dots and sparkles",
+        "description": "Scatter four tiny round dots and two small four-point sparkles above and below the curving tail.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Split the tail into wavy zig-zag comet lines.",
+      "Add tiny smiling eyes on the star center."
+    ],
+    "challenge": "Try sketching Shooting Star facing the opposite direction using light starting shapes first.",
+    "relatedDrawingIds": [
+      "five-point-star",
+      "ringed-planet"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 51,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
   }
 ]

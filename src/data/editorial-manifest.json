@@ -12,8 +12,8 @@
         "fun-things-to-draw"
       ],
       "poseBrief": "Plump striped honeybee flying diagonally up-right with translucent rounded periwinkle-tinted wings, curled antennae, and short looping dashed trail.",
-      "stage": "briefed",
-      "notes": "Generation blocked by image-generator HTTP 503 (No capacity available for model gemini-nano-banana-3). Retry when capacity recovers."
+      "stage": "ready-for-catalog",
+      "notes": "Calibration Batch 01 (2026-12-29): generated sketchbook-v1 1200x1200 WebP at staging/animals/honeybee-in-flight.webp. All 4 review flags remain false; awaiting human review."
     },
     {
       "briefId": "pond-turtle",
@@ -26,8 +26,8 @@
         "things-to-draw-when-bored"
       ],
       "poseBrief": "Gentle turtle walking left in side view with rounded mint-and-yellow dome shell, 3-4 plate lines, cream belly rim, smiling oval head, and stubby feet.",
-      "stage": "briefed",
-      "notes": "Generation blocked by image-generator HTTP 503 (No capacity available for model gemini-nano-banana-3). Retry when capacity recovers."
+      "stage": "ready-for-catalog",
+      "notes": "Batch 03 (2026-12-29): staged 1200x1200 WebP. All 4 review flags false."
     },
     {
       "briefId": "puffin-on-a-rock",
@@ -122,8 +122,8 @@
         "things-to-draw-when-bored"
       ],
       "poseBrief": "Classic bent-arm desk lamp with oval base, angled dome shade, tiny bulb peek, and simple pull switch.",
-      "stage": "briefed",
-      "notes": "Interrupted on 2026-12-28 by HTTP 503 UNAVAILABLE (No capacity available for gemini-nano-banana-3). Not retried; resume here next batch."
+      "stage": "ready-for-catalog",
+      "notes": "Batch 02 (2026-12-29): staged 1200x1200 WebP. All 4 review flags false."
     },
     {
       "briefId": "alarm-clock",
@@ -190,8 +190,8 @@
         "fun-things-to-draw"
       ],
       "poseBrief": "Chunky retro instant camera angled slightly with layered round lens rings, flash window, coral shutter button, and blank white photo card sliding out the slot.",
-      "stage": "briefed",
-      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
+      "stage": "ready-for-catalog",
+      "notes": "Calibration Batch 01 (2026-12-29): generated sketchbook-v1 1200x1200 WebP at staging/objects/instant-camera.webp. All 4 review flags remain false; awaiting human review."
     },
     {
       "briefId": "watering-can",
@@ -216,8 +216,8 @@
         "things-to-draw-when-bored"
       ],
       "poseBrief": "Short curved twig holding two plump acorns with crosshatched caps and one small rounded oak leaf.",
-      "stage": "briefed",
-      "notes": "Interrupted on 2026-12-28 by HTTP 503 UNAVAILABLE (No capacity available for gemini-nano-banana-3). Not retried; resume here next batch."
+      "stage": "ready-for-catalog",
+      "notes": "Calibration Batch 01 (2026-12-29): generated sketchbook-v1 1200x1200 WebP at staging/nature/branch-with-acorns.webp. All 4 review flags remain false; awaiting human review."
     },
     {
       "briefId": "potted-cactus",
@@ -231,7 +231,7 @@
       ],
       "poseBrief": "Rounded mint cactus with two short curved arms in a simple coral terracotta pot with vertical rib lines and one tiny yellow flower on top.",
       "stage": "briefed",
-      "notes": "Held back after HTTP 503 capacity error on gemini-nano-banana-3."
+      "notes": "Blocked by HTTP 429 RESOURCE_EXHAUSTED on gemini-nano-banana-3 at 2026-12-29T01:29:32Z (resets ~2026-12-29T06:23:36Z / 11:53 IST). Not retried; resume here."
     },
     {
       "briefId": "sun-behind-a-cloud",
@@ -285,7 +285,7 @@
       ],
       "poseBrief": "Tilted cream-and-coral spiral snail/conch shell with clean coiled ridges tapering toward one rounded point.",
       "stage": "briefed",
-      "notes": "Held back after HTTP 503 capacity error on gemini-nano-banana-3."
+      "notes": "Blocked by HTTP 429 RESOURCE_EXHAUSTED on gemini-nano-banana-3 at 2026-12-29T01:29:32Z (resets ~2026-12-29T06:23:36Z / 11:53 IST). Not retried; resume here."
     },
     {
       "briefId": "sunflower-head",
@@ -367,8 +367,8 @@
         "things-to-draw-when-bored"
       ],
       "poseBrief": "Rounded warm yellow star streaking diagonally down-left with three curving ribbon tail stripes in soft coral, periwinkle, and warm cream.",
-      "stage": "briefed",
-      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+      "stage": "ready-for-catalog",
+      "notes": "Batch 03 (2026-12-29): staged 1200x1200 WebP. All 4 review flags false."
     },
     {
       "briefId": "cratered-full-moon",
@@ -490,8 +490,8 @@
         "fun-things-to-draw"
       ],
       "poseBrief": "Plump teardrop-blob periwinkle slime resting softly with a curved translucent jelly shine, two dark oval eyes, tiny smile, and soft coral blush cheeks.",
-      "stage": "briefed",
-      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+      "stage": "ready-for-catalog",
+      "notes": "Batch 02 (2026-12-29): staged 1200x1200 WebP. All 4 review flags false."
     },
     {
       "briefId": "winged-heart",
@@ -518,8 +518,8 @@
         "things-to-draw-when-bored"
       ],
       "poseBrief": "Periwinkle pointed wizard hat with a floppy bent crown tip, wide curved brim, and a warm yellow ribbon band stamped with one tiny crescent moon.",
-      "stage": "briefed",
-      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+      "stage": "ready-for-catalog",
+      "notes": "Batch 02 (2026-12-29): staged 1200x1200 WebP. All 4 review flags false."
     },
     {
       "briefId": "floating-spell-book",
@@ -532,8 +532,8 @@
         "fun-things-to-draw"
       ],
       "poseBrief": "Open hardcover spell book hovering slightly tilted with curved cream pages, coral cover edges, a mint bookmark ribbon, and three tiny yellow sparkles.",
-      "stage": "briefed",
-      "notes": "Interrupted on 2026-12-28 by HTTP 503 UNAVAILABLE (No capacity available for gemini-nano-banana-3). Not retried; resume here next batch."
+      "stage": "ready-for-catalog",
+      "notes": "Batch 02 (2026-12-29): staged 1200x1200 WebP. All 4 review flags false."
     },
     {
       "briefId": "mushroom-cottage",
@@ -546,8 +546,8 @@
         "things-to-draw-when-bored"
       ],
       "poseBrief": "Cozy tiny cottage carved into a plump coral-capped spotted mushroom stem with one arched wooden door, round glowing yellow window, and tiny chimney puff.",
-      "stage": "briefed",
-      "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+      "stage": "ready-for-catalog",
+      "notes": "Batch 02 (2026-12-29): staged 1200x1200 WebP. All 4 review flags false."
     },
     {
       "briefId": "cloud-whale",
@@ -666,8 +666,8 @@
         "cool-things-to-draw"
       ],
       "poseBrief": "Side-three-quarter warm cream-and-orange horse mid-lope demonstrating realistic shoulder/hip bend, flowing curved mane, and tucked overlapping hooves.",
-      "stage": "briefed",
-      "notes": "Wave-2 animals (13-20). Hard anatomy/motion study. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+      "stage": "ready-for-catalog",
+      "notes": "Calibration Batch 01 (2026-12-29): generated sketchbook-v1 1200x1200 WebP at staging/animals/loping-horse.webp. All 4 review flags remain false; awaiting human review."
     },
     {
       "briefId": "octopus-reaching-up",
@@ -909,8 +909,8 @@
         "things-to-draw-when-bored"
       ],
       "poseBrief": "Three thick warm-yellow-and-cream pancakes stacked slightly askew on a shallow periwinkle plate, topped with one tilted melting butter square and wavy coral-orange syrup drips overlapping the rounded edges.",
-      "stage": "briefed",
-      "notes": "Wave-2 food & drinks (13-20). Medium stacked ellipse & syrup drip overlap challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+      "stage": "ready-for-catalog",
+      "notes": "Calibration Batch 01 (2026-12-29): generated sketchbook-v1 1200x1200 WebP at staging/food/stack-of-pancakes.webp. All 4 review flags remain false; awaiting human review."
     },
     {
       "briefId": "open-avocado",
@@ -1077,8 +1077,8 @@
         "cool-things-to-draw"
       ],
       "poseBrief": "Modular orbital space station angled sharply in three-quarter perspective showing cylindrical cream habitation modules linked along a dark-indigo truss, four tilted gridded periwinkle solar arrays, docking hatch ellipses, and soft underside shading.",
-      "stage": "briefed",
-      "notes": "Wave-2 space (13-20). Hard cylindrical truss perspective & repeated angled solar arrays challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
+      "stage": "ready-for-catalog",
+      "notes": "Calibration Batch 01 (2026-12-29): generated sketchbook-v1 1200x1200 WebP at staging/space/space-station.webp. All 4 review flags remain false; awaiting human review."
     },
     {
       "briefId": "astronaut-on-a-tether",

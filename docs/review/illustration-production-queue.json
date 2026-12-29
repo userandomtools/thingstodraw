@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T15:08:34.632Z",
+  "generatedAt": "2026-12-29T01:30:28.037Z",
   "note": "Persistent resumable illustration production queue (internal only). Do not import into runtime pages.",
   "targetMilestone1PerCategory": 12,
   "counts": {
     "completedPublished": 29,
-    "awaitingReviewStaged": 7,
+    "awaitingReviewStaged": 20,
     "promotedStagingBackups": 20,
-    "awaitingGenerationBriefed": 92,
+    "awaitingGenerationBriefed": 79,
     "missingBriefIdeaOnly": 61,
     "blockedGuideAndGateTasks": 6,
     "writtenIdeasWithoutPublishedArt": 160,
@@ -30,16 +30,16 @@
         "hard": 0
       },
       "stagedAwaitingReview": {
-        "total": 0,
-        "easy": 0,
+        "total": 3,
+        "easy": 2,
         "medium": 0,
-        "hard": 0
+        "hard": 1
       },
       "briefedAwaitingGeneration": {
-        "total": 15,
-        "easy": 5,
+        "total": 12,
+        "easy": 3,
         "medium": 7,
-        "hard": 3
+        "hard": 2
       },
       "ideasWithoutBrief": {
         "total": 11,
@@ -47,7 +47,7 @@
         "medium": 3,
         "hard": 2
       },
-      "gapTo12IncludingStaged": 7,
+      "gapTo12IncludingStaged": 4,
       "gapTo12PublishedOnly": 7
     },
     "objects": {
@@ -58,15 +58,15 @@
         "hard": 0
       },
       "stagedAwaitingReview": {
-        "total": 2,
-        "easy": 2,
-        "medium": 0,
+        "total": 4,
+        "easy": 3,
+        "medium": 1,
         "hard": 0
       },
       "briefedAwaitingGeneration": {
-        "total": 22,
-        "easy": 7,
-        "medium": 10,
+        "total": 20,
+        "easy": 6,
+        "medium": 9,
         "hard": 5
       },
       "ideasWithoutBrief": {
@@ -75,7 +75,7 @@
         "medium": 2,
         "hard": 0
       },
-      "gapTo12IncludingStaged": 6,
+      "gapTo12IncludingStaged": 4,
       "gapTo12PublishedOnly": 8
     },
     "nature": {
@@ -86,14 +86,14 @@
         "hard": 0
       },
       "stagedAwaitingReview": {
-        "total": 0,
-        "easy": 0,
+        "total": 1,
+        "easy": 1,
         "medium": 0,
         "hard": 0
       },
       "briefedAwaitingGeneration": {
-        "total": 16,
-        "easy": 6,
+        "total": 15,
+        "easy": 5,
         "medium": 7,
         "hard": 3
       },
@@ -103,7 +103,7 @@
         "medium": 3,
         "hard": 2
       },
-      "gapTo12IncludingStaged": 8,
+      "gapTo12IncludingStaged": 7,
       "gapTo12PublishedOnly": 8
     },
     "food": {
@@ -114,15 +114,15 @@
         "hard": 0
       },
       "stagedAwaitingReview": {
-        "total": 0,
+        "total": 1,
         "easy": 0,
-        "medium": 0,
+        "medium": 1,
         "hard": 0
       },
       "briefedAwaitingGeneration": {
-        "total": 9,
+        "total": 8,
         "easy": 1,
-        "medium": 5,
+        "medium": 4,
         "hard": 3
       },
       "ideasWithoutBrief": {
@@ -131,7 +131,7 @@
         "medium": 4,
         "hard": 2
       },
-      "gapTo12IncludingStaged": 1,
+      "gapTo12IncludingStaged": 0,
       "gapTo12PublishedOnly": 1
     },
     "space": {
@@ -142,16 +142,16 @@
         "hard": 0
       },
       "stagedAwaitingReview": {
-        "total": 3,
-        "easy": 3,
+        "total": 5,
+        "easy": 4,
         "medium": 0,
-        "hard": 0
+        "hard": 1
       },
       "briefedAwaitingGeneration": {
-        "total": 15,
-        "easy": 5,
+        "total": 13,
+        "easy": 4,
         "medium": 7,
-        "hard": 3
+        "hard": 2
       },
       "ideasWithoutBrief": {
         "total": 11,
@@ -159,7 +159,7 @@
         "medium": 4,
         "hard": 2
       },
-      "gapTo12IncludingStaged": 7,
+      "gapTo12IncludingStaged": 5,
       "gapTo12PublishedOnly": 10
     },
     "fantasy": {
@@ -170,14 +170,14 @@
         "hard": 0
       },
       "stagedAwaitingReview": {
-        "total": 2,
-        "easy": 2,
+        "total": 6,
+        "easy": 6,
         "medium": 0,
         "hard": 0
       },
       "briefedAwaitingGeneration": {
-        "total": 15,
-        "easy": 5,
+        "total": 11,
+        "easy": 1,
         "medium": 7,
         "hard": 3
       },
@@ -187,11 +187,65 @@
         "medium": 5,
         "hard": 2
       },
-      "gapTo12IncludingStaged": 7,
+      "gapTo12IncludingStaged": 3,
       "gapTo12PublishedOnly": 9
     }
   },
   "items": [
+    {
+      "id": "honeybee-in-flight",
+      "title": "Honeybee in Flight",
+      "category": "animals",
+      "difficulty": "easy",
+      "assetRequirement": "1200x1200 WebP complete (staging/animals/honeybee-in-flight.webp); needs human editorial review only",
+      "status": "awaiting_review",
+      "priorityTier": "P0_REVIEW",
+      "dependencies": [
+        "Human review of illustration, instructions, difficulty, and time"
+      ],
+      "nextAction": "Inspect staging/animals/honeybee-in-flight.webp, record real reviewEvidence in editorial-manifest.json, then run: npm run import:batch -- --ids honeybee-in-flight --dry-run",
+      "sourceRefs": [
+        "staging/animals/honeybee-in-flight.webp",
+        "staging/animals/staged-records.json",
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "loping-horse",
+      "title": "Loping Horse",
+      "category": "animals",
+      "difficulty": "hard",
+      "assetRequirement": "1200x1200 WebP complete (staging/animals/loping-horse.webp); needs human editorial review only",
+      "status": "awaiting_review",
+      "priorityTier": "P0_REVIEW",
+      "dependencies": [
+        "Human review of illustration, instructions, difficulty, and time"
+      ],
+      "nextAction": "Inspect staging/animals/loping-horse.webp, record real reviewEvidence in editorial-manifest.json, then run: npm run import:batch -- --ids loping-horse --dry-run",
+      "sourceRefs": [
+        "staging/animals/loping-horse.webp",
+        "staging/animals/staged-records.json",
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "pond-turtle",
+      "title": "Pond Turtle",
+      "category": "animals",
+      "difficulty": "easy",
+      "assetRequirement": "1200x1200 WebP complete (staging/animals/pond-turtle.webp); needs human editorial review only",
+      "status": "awaiting_review",
+      "priorityTier": "P0_REVIEW",
+      "dependencies": [
+        "Human review of illustration, instructions, difficulty, and time"
+      ],
+      "nextAction": "Inspect staging/animals/pond-turtle.webp, record real reviewEvidence in editorial-manifest.json, then run: npm run import:batch -- --ids pond-turtle --dry-run",
+      "sourceRefs": [
+        "staging/animals/pond-turtle.webp",
+        "staging/animals/staged-records.json",
+        "src/data/editorial-manifest.json"
+      ]
+    },
     {
       "id": "brass-key",
       "title": "Brass Key",
@@ -225,6 +279,78 @@
       "sourceRefs": [
         "staging/objects/alarm-clock.webp",
         "staging/objects/staged-records.json",
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "instant-camera",
+      "title": "Instant Camera",
+      "category": "objects",
+      "difficulty": "medium",
+      "assetRequirement": "1200x1200 WebP complete (staging/objects/instant-camera.webp); needs human editorial review only",
+      "status": "awaiting_review",
+      "priorityTier": "P0_REVIEW",
+      "dependencies": [
+        "Human review of illustration, instructions, difficulty, and time"
+      ],
+      "nextAction": "Inspect staging/objects/instant-camera.webp, record real reviewEvidence in editorial-manifest.json, then run: npm run import:batch -- --ids instant-camera --dry-run",
+      "sourceRefs": [
+        "staging/objects/instant-camera.webp",
+        "staging/objects/staged-records.json",
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "desk-lamp",
+      "title": "Desk Lamp",
+      "category": "objects",
+      "difficulty": "easy",
+      "assetRequirement": "1200x1200 WebP complete (staging/objects/desk-lamp.webp); needs human editorial review only",
+      "status": "awaiting_review",
+      "priorityTier": "P0_REVIEW",
+      "dependencies": [
+        "Human review of illustration, instructions, difficulty, and time"
+      ],
+      "nextAction": "Inspect staging/objects/desk-lamp.webp, record real reviewEvidence in editorial-manifest.json, then run: npm run import:batch -- --ids desk-lamp --dry-run",
+      "sourceRefs": [
+        "staging/objects/desk-lamp.webp",
+        "staging/objects/staged-records.json",
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "branch-with-acorns",
+      "title": "Branch with Acorns",
+      "category": "nature",
+      "difficulty": "easy",
+      "assetRequirement": "1200x1200 WebP complete (staging/nature/branch-with-acorns.webp); needs human editorial review only",
+      "status": "awaiting_review",
+      "priorityTier": "P0_REVIEW",
+      "dependencies": [
+        "Human review of illustration, instructions, difficulty, and time"
+      ],
+      "nextAction": "Inspect staging/nature/branch-with-acorns.webp, record real reviewEvidence in editorial-manifest.json, then run: npm run import:batch -- --ids branch-with-acorns --dry-run",
+      "sourceRefs": [
+        "staging/nature/branch-with-acorns.webp",
+        "staging/nature/staged-records.json",
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "stack-of-pancakes",
+      "title": "Stack of Pancakes",
+      "category": "food",
+      "difficulty": "medium",
+      "assetRequirement": "1200x1200 WebP complete (staging/food/stack-of-pancakes.webp); needs human editorial review only",
+      "status": "awaiting_review",
+      "priorityTier": "P0_REVIEW",
+      "dependencies": [
+        "Human review of illustration, instructions, difficulty, and time"
+      ],
+      "nextAction": "Inspect staging/food/stack-of-pancakes.webp, record real reviewEvidence in editorial-manifest.json, then run: npm run import:batch -- --ids stack-of-pancakes --dry-run",
+      "sourceRefs": [
+        "staging/food/stack-of-pancakes.webp",
+        "staging/food/staged-records.json",
         "src/data/editorial-manifest.json"
       ]
     },
@@ -283,6 +409,42 @@
       ]
     },
     {
+      "id": "space-station",
+      "title": "Space Station",
+      "category": "space",
+      "difficulty": "hard",
+      "assetRequirement": "1200x1200 WebP complete (staging/space/space-station.webp); needs human editorial review only",
+      "status": "awaiting_review",
+      "priorityTier": "P0_REVIEW",
+      "dependencies": [
+        "Human review of illustration, instructions, difficulty, and time"
+      ],
+      "nextAction": "Inspect staging/space/space-station.webp, record real reviewEvidence in editorial-manifest.json, then run: npm run import:batch -- --ids space-station --dry-run",
+      "sourceRefs": [
+        "staging/space/space-station.webp",
+        "staging/space/staged-records.json",
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "shooting-star",
+      "title": "Shooting Star",
+      "category": "space",
+      "difficulty": "easy",
+      "assetRequirement": "1200x1200 WebP complete (staging/space/shooting-star.webp); needs human editorial review only",
+      "status": "awaiting_review",
+      "priorityTier": "P0_REVIEW",
+      "dependencies": [
+        "Human review of illustration, instructions, difficulty, and time"
+      ],
+      "nextAction": "Inspect staging/space/shooting-star.webp, record real reviewEvidence in editorial-manifest.json, then run: npm run import:batch -- --ids shooting-star --dry-run",
+      "sourceRefs": [
+        "staging/space/shooting-star.webp",
+        "staging/space/staged-records.json",
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "corked-potion-bottle",
       "title": "Corked Potion Bottle",
       "category": "fantasy",
@@ -319,19 +481,74 @@
       ]
     },
     {
-      "id": "branch-with-acorns",
-      "title": "Branch with Acorns",
-      "category": "nature",
+      "id": "floating-spell-book",
+      "title": "Floating Spell Book",
+      "category": "fantasy",
       "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Short curved twig holding two plump acorns with crosshatched caps and one small rounded oak leaf.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
+      "assetRequirement": "1200x1200 WebP complete (staging/fantasy/floating-spell-book.webp); needs human editorial review only",
+      "status": "awaiting_review",
+      "priorityTier": "P0_REVIEW",
       "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
+        "Human review of illustration, instructions, difficulty, and time"
       ],
-      "nextAction": "Generate 1 original illustration for branch-with-acorns, convert to centered 1200x1200 WebP at staging/nature/branch-with-acorns.webp, append draft record to staging/nature/staged-records.json.",
+      "nextAction": "Inspect staging/fantasy/floating-spell-book.webp, record real reviewEvidence in editorial-manifest.json, then run: npm run import:batch -- --ids floating-spell-book --dry-run",
       "sourceRefs": [
+        "staging/fantasy/floating-spell-book.webp",
+        "staging/fantasy/staged-records.json",
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "mushroom-cottage",
+      "title": "Mushroom Cottage",
+      "category": "fantasy",
+      "difficulty": "easy",
+      "assetRequirement": "1200x1200 WebP complete (staging/fantasy/mushroom-cottage.webp); needs human editorial review only",
+      "status": "awaiting_review",
+      "priorityTier": "P0_REVIEW",
+      "dependencies": [
+        "Human review of illustration, instructions, difficulty, and time"
+      ],
+      "nextAction": "Inspect staging/fantasy/mushroom-cottage.webp, record real reviewEvidence in editorial-manifest.json, then run: npm run import:batch -- --ids mushroom-cottage --dry-run",
+      "sourceRefs": [
+        "staging/fantasy/mushroom-cottage.webp",
+        "staging/fantasy/staged-records.json",
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "wizard-hat",
+      "title": "Wizard Hat",
+      "category": "fantasy",
+      "difficulty": "easy",
+      "assetRequirement": "1200x1200 WebP complete (staging/fantasy/wizard-hat.webp); needs human editorial review only",
+      "status": "awaiting_review",
+      "priorityTier": "P0_REVIEW",
+      "dependencies": [
+        "Human review of illustration, instructions, difficulty, and time"
+      ],
+      "nextAction": "Inspect staging/fantasy/wizard-hat.webp, record real reviewEvidence in editorial-manifest.json, then run: npm run import:batch -- --ids wizard-hat --dry-run",
+      "sourceRefs": [
+        "staging/fantasy/wizard-hat.webp",
+        "staging/fantasy/staged-records.json",
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "tiny-slime-creature",
+      "title": "Tiny Slime Creature",
+      "category": "fantasy",
+      "difficulty": "easy",
+      "assetRequirement": "1200x1200 WebP complete (staging/fantasy/tiny-slime-creature.webp); needs human editorial review only",
+      "status": "awaiting_review",
+      "priorityTier": "P0_REVIEW",
+      "dependencies": [
+        "Human review of illustration, instructions, difficulty, and time"
+      ],
+      "nextAction": "Inspect staging/fantasy/tiny-slime-creature.webp, record real reviewEvidence in editorial-manifest.json, then run: npm run import:batch -- --ids tiny-slime-creature --dry-run",
+      "sourceRefs": [
+        "staging/fantasy/tiny-slime-creature.webp",
+        "staging/fantasy/staged-records.json",
         "src/data/editorial-manifest.json"
       ]
     },
@@ -455,74 +672,6 @@
       ]
     },
     {
-      "id": "floating-spell-book",
-      "title": "Floating Spell Book",
-      "category": "fantasy",
-      "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Open hardcover spell book hovering slightly tilted with curved cream pages, coral cover edges, a mint bookmark ribbon, and three tiny yellow sparkles.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for floating-spell-book, convert to centered 1200x1200 WebP at staging/fantasy/floating-spell-book.webp, append draft record to staging/fantasy/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "floppy-eared-puppy",
-      "title": "Floppy-Eared Puppy",
-      "category": "animals",
-      "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Sitting puppy facing front-left with long drooping ears, rounded muzzle, one paw slightly raised, and short wagging tail.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for floppy-eared-puppy, convert to centered 1200x1200 WebP at staging/animals/floppy-eared-puppy.webp, append draft record to staging/animals/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "honeybee-in-flight",
-      "title": "Honeybee in Flight",
-      "category": "animals",
-      "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Plump striped honeybee flying diagonally up-right with translucent rounded periwinkle-tinted wings, curled antennae, and short looping dashed trail.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for honeybee-in-flight, convert to centered 1200x1200 WebP at staging/animals/honeybee-in-flight.webp, append draft record to staging/animals/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "jumping-dolphin",
-      "title": "Jumping Dolphin",
-      "category": "animals",
-      "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Smiling periwinkle-blue dolphin curving in a clean upward arc with rounded dorsal fin, flippers, forked tail, and two tiny motion droplets.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for jumping-dolphin, convert to centered 1200x1200 WebP at staging/animals/jumping-dolphin.webp, append draft record to staging/animals/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
       "id": "lunar-flag",
       "title": "Lunar Flag",
       "category": "space",
@@ -540,23 +689,6 @@
       ]
     },
     {
-      "id": "mushroom-cottage",
-      "title": "Mushroom Cottage",
-      "category": "fantasy",
-      "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Cozy tiny cottage carved into a plump coral-capped spotted mushroom stem with one arched wooden door, round glowing yellow window, and tiny chimney puff.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for mushroom-cottage, convert to centered 1200x1200 WebP at staging/fantasy/mushroom-cottage.webp, append draft record to staging/fantasy/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
       "id": "orbiting-satellite",
       "title": "Orbiting Satellite",
       "category": "space",
@@ -569,57 +701,6 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for orbiting-satellite, convert to centered 1200x1200 WebP at staging/space/orbiting-satellite.webp, append draft record to staging/space/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "pond-turtle",
-      "title": "Pond Turtle",
-      "category": "animals",
-      "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Gentle turtle walking left in side view with rounded mint-and-yellow dome shell, 3-4 plate lines, cream belly rim, smiling oval head, and stubby feet.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for pond-turtle, convert to centered 1200x1200 WebP at staging/animals/pond-turtle.webp, append draft record to staging/animals/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "puffin-on-a-rock",
-      "title": "Puffin on a Rock",
-      "category": "animals",
-      "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Sturdy puffin perched sideways on a single small rounded rock with bold striped coral-and-yellow beak, white cheek patch, and tucked wing.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for puffin-on-a-rock, convert to centered 1200x1200 WebP at staging/animals/puffin-on-a-rock.webp, append draft record to staging/animals/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "shooting-star",
-      "title": "Shooting Star",
-      "category": "space",
-      "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Rounded warm yellow star streaking diagonally down-left with three curving ribbon tail stripes in soft coral, periwinkle, and warm cream.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for shooting-star, convert to centered 1200x1200 WebP at staging/space/shooting-star.webp, append draft record to staging/space/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -659,57 +740,6 @@
       ]
     },
     {
-      "id": "tiny-slime-creature",
-      "title": "Tiny Slime Creature",
-      "category": "fantasy",
-      "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Plump teardrop-blob periwinkle slime resting softly with a curved translucent jelly shine, two dark oval eyes, tiny smile, and soft coral blush cheeks.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for tiny-slime-creature, convert to centered 1200x1200 WebP at staging/fantasy/tiny-slime-creature.webp, append draft record to staging/fantasy/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "winged-heart",
-      "title": "Winged Heart",
-      "category": "fantasy",
-      "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Rounded coral heart flanked symmetrically by two small scalloped cream-and-periwinkle feathered wings with soft highlight sheen.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for winged-heart, convert to centered 1200x1200 WebP at staging/fantasy/winged-heart.webp, append draft record to staging/fantasy/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "wizard-hat",
-      "title": "Wizard Hat",
-      "category": "fantasy",
-      "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Periwinkle pointed wizard hat with a floppy bent crown tip, wide curved brim, and a warm yellow ribbon band stamped with one tiny crescent moon.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for wizard-hat, convert to centered 1200x1200 WebP at staging/fantasy/wizard-hat.webp, append draft record to staging/fantasy/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
       "id": "astronaut-helmet",
       "title": "Astronaut Helmet",
       "category": "space",
@@ -722,91 +752,6 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for astronaut-helmet, convert to centered 1200x1200 WebP at staging/space/astronaut-helmet.webp, append draft record to staging/space/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "binary-stars",
-      "title": "Binary Stars",
-      "category": "space",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Paired unequal space stars — one larger warm-yellow glowing star and one smaller coral-orange companion — orbiting on tilted overlapping elliptical paths with delicate dashed trails, soft halo rays, and tiny sparkle dots.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for binary-stars, convert to centered 1200x1200 WebP at staging/space/binary-stars.webp, append draft record to staging/space/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "coiled-snail",
-      "title": "Coiled Snail",
-      "category": "animals",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Side-view snail gliding right with warm yellow-and-coral spiral shell overlapping a soft cream body and two slender eyestalks.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for coiled-snail, convert to centered 1200x1200 WebP at staging/animals/coiled-snail.webp, append draft record to staging/animals/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "crystal-cluster",
-      "title": "Crystal Cluster",
-      "category": "fantasy",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Group of five overlapping faceted hexagonal quartz crystals rising from a rounded base in translucent periwinkle, mint, and cream planes with crisp edge highlights.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for crystal-cluster, convert to centered 1200x1200 WebP at staging/fantasy/crystal-cluster.webp, append draft record to staging/fantasy/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "enchanted-door",
-      "title": "Enchanted Door",
-      "category": "fantasy",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Compact isolated arched wooden fairy door framed by stacked mossy cream-and-periwinkle stones, curved plank grain, oversized warm-yellow brass ring knocker, tiny coral lantern sconce, and curling mint ivy vines wrapping one side.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for enchanted-door, convert to centered 1200x1200 WebP at staging/fantasy/enchanted-door.webp, append draft record to staging/fantasy/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "grazing-deer",
-      "title": "Grazing Deer",
-      "category": "animals",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Young soft-orange fawn/deer in side profile lowering its neck gently to graze with overlapping legs, cream belly spots, and short raised ears.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for grazing-deer, convert to centered 1200x1200 WebP at staging/animals/grazing-deer.webp, append draft record to staging/animals/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -829,18 +774,18 @@
       ]
     },
     {
-      "id": "desk-lamp",
-      "title": "Desk Lamp",
-      "category": "objects",
+      "id": "floppy-eared-puppy",
+      "title": "Floppy-Eared Puppy",
+      "category": "animals",
       "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Classic bent-arm desk lamp with oval base, angled dome shade, tiny bulb peek, and simple pull switch.",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Sitting puppy facing front-left with long drooping ears, rounded muzzle, one paw slightly raised, and short wagging tail.",
       "status": "awaiting_generation",
       "priorityTier": "P1_MILESTONE_12",
       "dependencies": [
         "Image generator capacity available (batch 2-3 at a time)",
         "Approved category style references"
       ],
-      "nextAction": "Generate 1 original illustration for desk-lamp, convert to centered 1200x1200 WebP at staging/objects/desk-lamp.webp, append draft record to staging/objects/staged-records.json.",
+      "nextAction": "Generate 1 original illustration for floppy-eared-puppy, convert to centered 1200x1200 WebP at staging/animals/floppy-eared-puppy.webp, append draft record to staging/animals/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -880,6 +825,23 @@
       ]
     },
     {
+      "id": "jumping-dolphin",
+      "title": "Jumping Dolphin",
+      "category": "animals",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Smiling periwinkle-blue dolphin curving in a clean upward arc with rounded dorsal fin, flippers, forked tail, and two tiny motion droplets.",
+      "status": "awaiting_generation",
+      "priorityTier": "P1_MILESTONE_12",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for jumping-dolphin, convert to centered 1200x1200 WebP at staging/animals/jumping-dolphin.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "laced-sneaker",
       "title": "Laced Sneaker",
       "category": "objects",
@@ -897,35 +859,86 @@
       ]
     },
     {
-      "id": "wooden-chair",
-      "title": "Wooden Chair",
-      "category": "objects",
+      "id": "puffin-on-a-rock",
+      "title": "Puffin on a Rock",
+      "category": "animals",
       "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Simple slatted wooden chair in three-quarter view with rounded backrest slats, flat seat plane, and four slightly tapered legs.",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Sturdy puffin perched sideways on a single small rounded rock with bold striped coral-and-yellow beak, white cheek patch, and tucked wing.",
       "status": "awaiting_generation",
       "priorityTier": "P1_MILESTONE_12",
       "dependencies": [
         "Image generator capacity available (batch 2-3 at a time)",
         "Approved category style references"
       ],
-      "nextAction": "Generate 1 original illustration for wooden-chair, convert to centered 1200x1200 WebP at staging/objects/wooden-chair.webp, append draft record to staging/objects/staged-records.json.",
+      "nextAction": "Generate 1 original illustration for puffin-on-a-rock, convert to centered 1200x1200 WebP at staging/animals/puffin-on-a-rock.webp, append draft record to staging/animals/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
     },
     {
-      "id": "toast-with-jam",
-      "title": "Toast with Jam",
-      "category": "food",
-      "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Arched toasted bread slice tilted gently upright with golden-brown rim crust and glossy wavy coral-red jam spread with tiny highlights.",
+      "id": "coiled-snail",
+      "title": "Coiled Snail",
+      "category": "animals",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Side-view snail gliding right with warm yellow-and-coral spiral shell overlapping a soft cream body and two slender eyestalks.",
       "status": "awaiting_generation",
       "priorityTier": "P1_MILESTONE_12",
       "dependencies": [
         "Image generator capacity available (batch 2-3 at a time)",
         "Approved category style references"
       ],
-      "nextAction": "Generate 1 original illustration for toast-with-jam, convert to centered 1200x1200 WebP at staging/food/toast-with-jam.webp, append draft record to staging/food/staged-records.json.",
+      "nextAction": "Generate 1 original illustration for coiled-snail, convert to centered 1200x1200 WebP at staging/animals/coiled-snail.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "winged-heart",
+      "title": "Winged Heart",
+      "category": "fantasy",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Rounded coral heart flanked symmetrically by two small scalloped cream-and-periwinkle feathered wings with soft highlight sheen.",
+      "status": "awaiting_generation",
+      "priorityTier": "P1_MILESTONE_12",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for winged-heart, convert to centered 1200x1200 WebP at staging/fantasy/winged-heart.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "crystal-cluster",
+      "title": "Crystal Cluster",
+      "category": "fantasy",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Group of five overlapping faceted hexagonal quartz crystals rising from a rounded base in translucent periwinkle, mint, and cream planes with crisp edge highlights.",
+      "status": "awaiting_generation",
+      "priorityTier": "P1_MILESTONE_12",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for crystal-cluster, convert to centered 1200x1200 WebP at staging/fantasy/crystal-cluster.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "enchanted-door",
+      "title": "Enchanted Door",
+      "category": "fantasy",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Compact isolated arched wooden fairy door framed by stacked mossy cream-and-periwinkle stones, curved plank grain, oversized warm-yellow brass ring knocker, tiny coral lantern sconce, and curling mint ivy vines wrapping one side.",
+      "status": "awaiting_generation",
+      "priorityTier": "P1_MILESTONE_12",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for enchanted-door, convert to centered 1200x1200 WebP at staging/fantasy/enchanted-door.webp, append draft record to staging/fantasy/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -999,18 +1012,35 @@
       ]
     },
     {
-      "id": "castle-on-a-cliff",
-      "title": "Castle on a Cliff",
-      "category": "fantasy",
+      "id": "nebula-over-mountains",
+      "title": "Nebula Over Mountains",
+      "category": "space",
       "difficulty": "hard",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Compact storybook fantasy castle perched atop a jagged stepped cream-and-indigo cliff face seen from a low three-quarter angle with cylindrical turrets, pointed coral roofs, crenellated curtain walls, arched gate bridge, and soft cliffside shadow planes.",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Compact rounded diamond vignette featuring layered jagged dark-indigo-and-cream mountain ridges framing swirling overlapping periwinkle, coral, and warm-yellow nebula cloud wisps dotted with fine pinprick stars.",
       "status": "awaiting_generation",
       "priorityTier": "P2_HARD_FOUNDATION",
       "dependencies": [
         "Image generator capacity available (batch 2-3 at a time)",
         "Approved category style references"
       ],
-      "nextAction": "Generate 1 original illustration for castle-on-a-cliff, convert to centered 1200x1200 WebP at staging/fantasy/castle-on-a-cliff.webp, append draft record to staging/fantasy/staged-records.json.",
+      "nextAction": "Generate 1 original illustration for nebula-over-mountains, convert to centered 1200x1200 WebP at staging/space/nebula-over-mountains.webp, append draft record to staging/space/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "folding-bicycle",
+      "title": "Folding Bicycle",
+      "category": "objects",
+      "difficulty": "hard",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Compact mint folding bicycle in angled side-three-quarter view showing hinge frame overlap, twin small spoked wheels, curved handlebars, pedals, and saddle.",
+      "status": "awaiting_generation",
+      "priorityTier": "P2_HARD_FOUNDATION",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for folding-bicycle, convert to centered 1200x1200 WebP at staging/objects/folding-bicycle.webp, append draft record to staging/objects/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -1033,40 +1063,6 @@
       ]
     },
     {
-      "id": "loping-horse",
-      "title": "Loping Horse",
-      "category": "animals",
-      "difficulty": "hard",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Side-three-quarter warm cream-and-orange horse mid-lope demonstrating realistic shoulder/hip bend, flowing curved mane, and tucked overlapping hooves.",
-      "status": "awaiting_generation",
-      "priorityTier": "P2_HARD_FOUNDATION",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for loping-horse, convert to centered 1200x1200 WebP at staging/animals/loping-horse.webp, append draft record to staging/animals/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "nebula-over-mountains",
-      "title": "Nebula Over Mountains",
-      "category": "space",
-      "difficulty": "hard",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Compact rounded diamond vignette featuring layered jagged dark-indigo-and-cream mountain ridges framing swirling overlapping periwinkle, coral, and warm-yellow nebula cloud wisps dotted with fine pinprick stars.",
-      "status": "awaiting_generation",
-      "priorityTier": "P2_HARD_FOUNDATION",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for nebula-over-mountains, convert to centered 1200x1200 WebP at staging/space/nebula-over-mountains.webp, append draft record to staging/space/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
       "id": "octopus-reaching-up",
       "title": "Octopus Reaching Up",
       "category": "animals",
@@ -1079,74 +1075,6 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for octopus-reaching-up, convert to centered 1200x1200 WebP at staging/animals/octopus-reaching-up.webp, append draft record to staging/animals/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "phoenix-rising",
-      "title": "Phoenix Rising",
-      "category": "fantasy",
-      "difficulty": "hard",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Original stylized coral-and-warm-yellow phoenix ascending diagonally with an S-curved neck, sweeping layered wing feathers fanned wide in foreshortened view, tucked talons, head crest plumes, and looping golden flame tail ribbons trailing downward.",
-      "status": "awaiting_generation",
-      "priorityTier": "P2_HARD_FOUNDATION",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for phoenix-rising, convert to centered 1200x1200 WebP at staging/fantasy/phoenix-rising.webp, append draft record to staging/fantasy/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "space-station",
-      "title": "Space Station",
-      "category": "space",
-      "difficulty": "hard",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Modular orbital space station angled sharply in three-quarter perspective showing cylindrical cream habitation modules linked along a dark-indigo truss, four tilted gridded periwinkle solar arrays, docking hatch ellipses, and soft underside shading.",
-      "status": "awaiting_generation",
-      "priorityTier": "P2_HARD_FOUNDATION",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for space-station, convert to centered 1200x1200 WebP at staging/space/space-station.webp, append draft record to staging/space/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "unicorn-in-motion",
-      "title": "Unicorn in Motion",
-      "category": "fantasy",
-      "difficulty": "hard",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Graceful cream unicorn captured mid-bound in side-three-quarter view with tucked bent forelegs, extended hind hooves, spiraling warm-yellow horn, arching neck, and layered periwinkle-and-coral mane and tail ribbons swept back by motion.",
-      "status": "awaiting_generation",
-      "priorityTier": "P2_HARD_FOUNDATION",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for unicorn-in-motion, convert to centered 1200x1200 WebP at staging/fantasy/unicorn-in-motion.webp, append draft record to staging/fantasy/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "folding-bicycle",
-      "title": "Folding Bicycle",
-      "category": "objects",
-      "difficulty": "hard",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Compact mint folding bicycle in angled side-three-quarter view showing hinge frame overlap, twin small spoked wheels, curved handlebars, pedals, and saddle.",
-      "status": "awaiting_generation",
-      "priorityTier": "P2_HARD_FOUNDATION",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for folding-bicycle, convert to centered 1200x1200 WebP at staging/objects/folding-bicycle.webp, append draft record to staging/objects/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -1215,6 +1143,57 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for wind-up-metronome, convert to centered 1200x1200 WebP at staging/objects/wind-up-metronome.webp, append draft record to staging/objects/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "castle-on-a-cliff",
+      "title": "Castle on a Cliff",
+      "category": "fantasy",
+      "difficulty": "hard",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Compact storybook fantasy castle perched atop a jagged stepped cream-and-indigo cliff face seen from a low three-quarter angle with cylindrical turrets, pointed coral roofs, crenellated curtain walls, arched gate bridge, and soft cliffside shadow planes.",
+      "status": "awaiting_generation",
+      "priorityTier": "P2_HARD_FOUNDATION",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for castle-on-a-cliff, convert to centered 1200x1200 WebP at staging/fantasy/castle-on-a-cliff.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "phoenix-rising",
+      "title": "Phoenix Rising",
+      "category": "fantasy",
+      "difficulty": "hard",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Original stylized coral-and-warm-yellow phoenix ascending diagonally with an S-curved neck, sweeping layered wing feathers fanned wide in foreshortened view, tucked talons, head crest plumes, and looping golden flame tail ribbons trailing downward.",
+      "status": "awaiting_generation",
+      "priorityTier": "P2_HARD_FOUNDATION",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for phoenix-rising, convert to centered 1200x1200 WebP at staging/fantasy/phoenix-rising.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "unicorn-in-motion",
+      "title": "Unicorn in Motion",
+      "category": "fantasy",
+      "difficulty": "hard",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Graceful cream unicorn captured mid-bound in side-three-quarter view with tucked bent forelegs, extended hind hooves, spiraling warm-yellow horn, arching neck, and layered periwinkle-and-coral mane and tail ribbons swept back by motion.",
+      "status": "awaiting_generation",
+      "priorityTier": "P2_HARD_FOUNDATION",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for unicorn-in-motion, convert to centered 1200x1200 WebP at staging/fantasy/unicorn-in-motion.webp, append draft record to staging/fantasy/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -1356,6 +1335,23 @@
       ]
     },
     {
+      "id": "binary-stars",
+      "title": "Binary Stars",
+      "category": "space",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Paired unequal space stars — one larger warm-yellow glowing star and one smaller coral-orange companion — orbiting on tilted overlapping elliptical paths with delicate dashed trails, soft halo rays, and tiny sparkle dots.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for binary-stars, convert to centered 1200x1200 WebP at staging/space/binary-stars.webp, append draft record to staging/space/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "earth-from-orbit",
       "title": "Earth from Orbit",
       "category": "space",
@@ -1368,91 +1364,6 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for earth-from-orbit, convert to centered 1200x1200 WebP at staging/space/earth-from-orbit.webp, append draft record to staging/space/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "fairy-lantern",
-      "title": "Fairy Lantern",
-      "category": "fantasy",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Hanging glass jar lantern with arched indigo wire handle, overlapping mint leaf cap, and warm yellow glowing firefly orbs swirling inside.",
-      "status": "awaiting_generation",
-      "priorityTier": "P3_BRIEFED_BACKLOG",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for fairy-lantern, convert to centered 1200x1200 WebP at staging/fantasy/fairy-lantern.webp, append draft record to staging/fantasy/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "floating-island",
-      "title": "Floating Island",
-      "category": "fantasy",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Levitating teardrop rock island angled slightly from below with flat soft-mint grassy cap, one small leaning tree and stone arch on top, dangling cream rootlets, rocky faceted underside cone, and two tiny orbiting pebble chunks.",
-      "status": "awaiting_generation",
-      "priorityTier": "P3_BRIEFED_BACKLOG",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for floating-island, convert to centered 1200x1200 WebP at staging/fantasy/floating-island.webp, append draft record to staging/fantasy/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "forest-sprite",
-      "title": "Forest Sprite",
-      "category": "fantasy",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Small perched woodland sprite with a pointed soft-mint leaf cap, short cream tunic, overlapping translucent periwinkle leaf-vein wings, dangling legs, and one glowing warm-yellow acorn lantern held forward.",
-      "status": "awaiting_generation",
-      "priorityTier": "P3_BRIEFED_BACKLOG",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for forest-sprite, convert to centered 1200x1200 WebP at staging/fantasy/forest-sprite.webp, append draft record to staging/fantasy/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "hanging-bat",
-      "title": "Hanging Bat",
-      "category": "animals",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Small periwinkle-indigo bat hanging upside down from a tiny curved twig with scalloped wings wrapped neatly over its chest and big rounded ears.",
-      "status": "awaiting_generation",
-      "priorityTier": "P3_BRIEFED_BACKLOG",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for hanging-bat, convert to centered 1200x1200 WebP at staging/animals/hanging-bat.webp, append draft record to staging/animals/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "hummingbird-at-a-flower",
-      "title": "Hummingbird at a Flower",
-      "category": "animals",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Hovering mint-and-periwinkle hummingbird tilted near one coral bell flower with slender beak reaching the bloom and fanned swept wings.",
-      "status": "awaiting_generation",
-      "priorityTier": "P3_BRIEFED_BACKLOG",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for hummingbird-at-a-flower, convert to centered 1200x1200 WebP at staging/animals/hummingbird-at-a-flower.webp, append draft record to staging/animals/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -1475,23 +1386,6 @@
       ]
     },
     {
-      "id": "mermaid-on-a-rock",
-      "title": "Mermaid on a Rock",
-      "category": "fantasy",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Friendly cartoon mermaid seated sideways on a rounded cream sea rock with flowing coral hair draping across one shoulder, soft-mint curving scaly tail looping gracefully down the rock edge with forked fluke fins, and one tiny starfish perched nearby.",
-      "status": "awaiting_generation",
-      "priorityTier": "P3_BRIEFED_BACKLOG",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for mermaid-on-a-rock, convert to centered 1200x1200 WebP at staging/fantasy/mermaid-on-a-rock.webp, append draft record to staging/fantasy/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
       "id": "meteor-with-a-trail",
       "title": "Meteor with a Trail",
       "category": "space",
@@ -1504,40 +1398,6 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for meteor-with-a-trail, convert to centered 1200x1200 WebP at staging/space/meteor-with-a-trail.webp, append draft record to staging/space/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "perched-owl",
-      "title": "Perched Owl",
-      "category": "animals",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Plump owl perched facing forward on one short curved twig branch with overlapping scalloped wing feathers, ear tufts, and big ringed eyes.",
-      "status": "awaiting_generation",
-      "priorityTier": "P3_BRIEFED_BACKLOG",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for perched-owl, convert to centered 1200x1200 WebP at staging/animals/perched-owl.webp, append draft record to staging/animals/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "seated-panda",
-      "title": "Seated Panda",
-      "category": "animals",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Plump seated panda facing three-quarter front with rounded dark-indigo eye patches, overlapping front paws, and one short mint bamboo sprig.",
-      "status": "awaiting_generation",
-      "priorityTier": "P3_BRIEFED_BACKLOG",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for seated-panda, convert to centered 1200x1200 WebP at staging/animals/seated-panda.webp, append draft record to staging/animals/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -1560,40 +1420,6 @@
       ]
     },
     {
-      "id": "spotted-gecko",
-      "title": "Spotted Gecko",
-      "category": "animals",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Small soft mint gecko in an S-curved top-three-quarter view with rounded sticky toe pads, curled tail, and gentle warm yellow back spots.",
-      "status": "awaiting_generation",
-      "priorityTier": "P3_BRIEFED_BACKLOG",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for spotted-gecko, convert to centered 1200x1200 WebP at staging/animals/spotted-gecko.webp, append draft record to staging/animals/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "stone-golem",
-      "title": "Stone Golem",
-      "category": "fantasy",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Stocky gentle fantasy stone golem facing three-quarter front built from chunky overlapping cream-and-periwinkle boulder blocks, mossy soft-mint shoulder tufts, one tiny glowing yellow eye-band slit, and heavy rounded forearms resting forward.",
-      "status": "awaiting_generation",
-      "priorityTier": "P3_BRIEFED_BACKLOG",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for stone-golem, convert to centered 1200x1200 WebP at staging/fantasy/stone-golem.webp, append draft record to staging/fantasy/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
       "id": "telescope-on-tripod",
       "title": "Telescope on Tripod",
       "category": "space",
@@ -1606,6 +1432,23 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for telescope-on-tripod, convert to centered 1200x1200 WebP at staging/space/telescope-on-tripod.webp, append draft record to staging/space/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "wooden-chair",
+      "title": "Wooden Chair",
+      "category": "objects",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Simple slatted wooden chair in three-quarter view with rounded backrest slats, flat seat plane, and four slightly tapered legs.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for wooden-chair, convert to centered 1200x1200 WebP at staging/objects/wooden-chair.webp, append draft record to staging/objects/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -1662,6 +1505,40 @@
       ]
     },
     {
+      "id": "grazing-deer",
+      "title": "Grazing Deer",
+      "category": "animals",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Young soft-orange fawn/deer in side profile lowering its neck gently to graze with overlapping legs, cream belly spots, and short raised ears.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for grazing-deer, convert to centered 1200x1200 WebP at staging/animals/grazing-deer.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "hanging-bat",
+      "title": "Hanging Bat",
+      "category": "animals",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Small periwinkle-indigo bat hanging upside down from a tiny curved twig with scalloped wings wrapped neatly over its chest and big rounded ears.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for hanging-bat, convert to centered 1200x1200 WebP at staging/animals/hanging-bat.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "headphones",
       "title": "Headphones",
       "category": "objects",
@@ -1679,18 +1556,18 @@
       ]
     },
     {
-      "id": "instant-camera",
-      "title": "Instant Camera",
-      "category": "objects",
+      "id": "hummingbird-at-a-flower",
+      "title": "Hummingbird at a Flower",
+      "category": "animals",
       "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Chunky retro instant camera angled slightly with layered round lens rings, flash window, coral shutter button, and blank white photo card sliding out the slot.",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Hovering mint-and-periwinkle hummingbird tilted near one coral bell flower with slender beak reaching the bloom and fanned swept wings.",
       "status": "awaiting_generation",
       "priorityTier": "P3_BRIEFED_BACKLOG",
       "dependencies": [
         "Image generator capacity available (batch 2-3 at a time)",
         "Approved category style references"
       ],
-      "nextAction": "Generate 1 original illustration for instant-camera, convert to centered 1200x1200 WebP at staging/objects/instant-camera.webp, append draft record to staging/objects/staged-records.json.",
+      "nextAction": "Generate 1 original illustration for hummingbird-at-a-flower, convert to centered 1200x1200 WebP at staging/animals/hummingbird-at-a-flower.webp, append draft record to staging/animals/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -1708,6 +1585,23 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for open-scissors, convert to centered 1200x1200 WebP at staging/objects/open-scissors.webp, append draft record to staging/objects/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "perched-owl",
+      "title": "Perched Owl",
+      "category": "animals",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Plump owl perched facing forward on one short curved twig branch with overlapping scalloped wing feathers, ear tufts, and big ringed eyes.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for perched-owl, convert to centered 1200x1200 WebP at staging/animals/perched-owl.webp, append draft record to staging/animals/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -1764,6 +1658,40 @@
       ]
     },
     {
+      "id": "seated-panda",
+      "title": "Seated Panda",
+      "category": "animals",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Plump seated panda facing three-quarter front with rounded dark-indigo eye patches, overlapping front paws, and one short mint bamboo sprig.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for seated-panda, convert to centered 1200x1200 WebP at staging/animals/seated-panda.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "spotted-gecko",
+      "title": "Spotted Gecko",
+      "category": "animals",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Small soft mint gecko in an S-curved top-three-quarter view with rounded sticky toe pads, curled tail, and gentle warm yellow back spots.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for spotted-gecko, convert to centered 1200x1200 WebP at staging/animals/spotted-gecko.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "violin-and-bow",
       "title": "Violin and Bow",
       "category": "objects",
@@ -1793,6 +1721,108 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for watering-can, convert to centered 1200x1200 WebP at staging/objects/watering-can.webp, append draft record to staging/objects/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "fairy-lantern",
+      "title": "Fairy Lantern",
+      "category": "fantasy",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Hanging glass jar lantern with arched indigo wire handle, overlapping mint leaf cap, and warm yellow glowing firefly orbs swirling inside.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for fairy-lantern, convert to centered 1200x1200 WebP at staging/fantasy/fairy-lantern.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "floating-island",
+      "title": "Floating Island",
+      "category": "fantasy",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Levitating teardrop rock island angled slightly from below with flat soft-mint grassy cap, one small leaning tree and stone arch on top, dangling cream rootlets, rocky faceted underside cone, and two tiny orbiting pebble chunks.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for floating-island, convert to centered 1200x1200 WebP at staging/fantasy/floating-island.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "forest-sprite",
+      "title": "Forest Sprite",
+      "category": "fantasy",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Small perched woodland sprite with a pointed soft-mint leaf cap, short cream tunic, overlapping translucent periwinkle leaf-vein wings, dangling legs, and one glowing warm-yellow acorn lantern held forward.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for forest-sprite, convert to centered 1200x1200 WebP at staging/fantasy/forest-sprite.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "mermaid-on-a-rock",
+      "title": "Mermaid on a Rock",
+      "category": "fantasy",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Friendly cartoon mermaid seated sideways on a rounded cream sea rock with flowing coral hair draping across one shoulder, soft-mint curving scaly tail looping gracefully down the rock edge with forked fluke fins, and one tiny starfish perched nearby.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for mermaid-on-a-rock, convert to centered 1200x1200 WebP at staging/fantasy/mermaid-on-a-rock.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "stone-golem",
+      "title": "Stone Golem",
+      "category": "fantasy",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Stocky gentle fantasy stone golem facing three-quarter front built from chunky overlapping cream-and-periwinkle boulder blocks, mossy soft-mint shoulder tufts, one tiny glowing yellow eye-band slit, and heavy rounded forearms resting forward.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for stone-golem, convert to centered 1200x1200 WebP at staging/fantasy/stone-golem.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "toast-with-jam",
+      "title": "Toast with Jam",
+      "category": "food",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Arched toasted bread slice tilted gently upright with golden-brown rim crust and glossy wavy coral-red jam spread with tiny highlights.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for toast-with-jam, convert to centered 1200x1200 WebP at staging/food/toast-with-jam.webp, append draft record to staging/food/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -1844,23 +1874,6 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for open-avocado, convert to centered 1200x1200 WebP at staging/food/open-avocado.webp, append draft record to staging/food/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "stack-of-pancakes",
-      "title": "Stack of Pancakes",
-      "category": "food",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Three thick warm-yellow-and-cream pancakes stacked slightly askew on a shallow periwinkle plate, topped with one tilted melting butter square and wavy coral-orange syrup drips overlapping the rounded edges.",
-      "status": "awaiting_generation",
-      "priorityTier": "P3_BRIEFED_BACKLOG",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for stack-of-pancakes, convert to centered 1200x1200 WebP at staging/food/stack-of-pancakes.webp, append draft record to staging/food/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]

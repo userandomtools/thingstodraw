@@ -273,5 +273,359 @@
       "method": "ai-assisted",
       "styleVersion": "sketchbook-v1"
     }
+  },
+  {
+    "id": "floating-spell-book",
+    "slug": "floating-spell-book",
+    "title": "Floating Spell Book",
+    "shortTitle": "Spell Book",
+    "description": "Sketch an open hovering hardcover spell book with curved cream pages, wavy lines, a mint ribbon, and sparkles.",
+    "category": "fantasy",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "fantasy",
+      "floating",
+      "spell",
+      "book",
+      "easy"
+    ],
+    "aliases": [
+      "floating spell book"
+    ],
+    "startingShapes": [
+      "paired-page-trapezoids",
+      "cover-rim",
+      "ribbon-tail"
+    ],
+    "image": {
+      "src": "/images/drawings/fantasy/floating-spell-book.webp",
+      "alt": "Tilted open hardcover spell book with warm cream curved pages, wavy blank lines, coral-red cover edges, a mint bookmark ribbon peeking from the spine, and four small yellow four-point sparkles",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Curve the left and right page tops softly upward from the spine so the book feels open and buoyant.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the central spine and open pages",
+        "description": "Sketch a gently curved spine seam with two flaring curved page planes leaning diagonally.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Wrap the coral hardcover rim",
+        "description": "Frame the outer edges of the pages in a slightly wider coral cover border and tuck thin stacked page edges underneath.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add ribbon, blank lines, and sparkles",
+        "description": "Drop a forked mint bookmark from the spine, add loose wavy blank lines on each page, and scatter four tiny four-point sparkles above.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Replace the wavy lines with tiny star and moon doodles.",
+      "Add a second overlapping ribbon hanging to the side."
+    ],
+    "challenge": "Try sketching Floating Spell Book tilted at the opposite angle using light guide shapes first.",
+    "relatedDrawingIds": [
+      "star-tipped-wand",
+      "corked-potion-bottle"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 46,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "mushroom-cottage",
+    "slug": "mushroom-cottage",
+    "title": "Mushroom Cottage",
+    "shortTitle": "Mushroom House",
+    "description": "Turn a plump spotted mushroom into a cozy fairy house with an arched door, round window, and tiny chimney.",
+    "category": "fantasy",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "fantasy",
+      "mushroom",
+      "cottage",
+      "easy"
+    ],
+    "aliases": [
+      "mushroom cottage"
+    ],
+    "startingShapes": [
+      "dome-cap",
+      "tapered-stem",
+      "arch-and-circle"
+    ],
+    "image": {
+      "src": "/images/drawings/fantasy/mushroom-cottage.webp",
+      "alt": "Cozy spotted coral-red mushroom cottage with cream dots, a crooked brick chimney trailing cream smoke, warm cream stem wall, arched wooden door with round knob, glowing yellow round window, and mint grass tufts at the base",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Sketch the arched door and round window following the slight curve of the stem so they sit snugly inside the wall.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Shape the mushroom roof and stem house",
+        "description": "Draw a wide coral dome cap overlapping a plump tapered cream stem with thin gills tucked underneath.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Place the door, window, and chimney",
+        "description": "Set an arched wooden door with a brass knob low on the left, a round glowing yellow window on the right, and a tiny brick chimney peeking up behind the right cap.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Finish spots, smoke, and grass",
+        "description": "Scatter varied cream oval dots across the cap, trail a soft cream smoke curl from the chimney, and tuck two mint grass tufts around the base.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Add two tiny stepping stones curving out from the doorway.",
+      "Swap the round window for a tiny heart-shaped attic window."
+    ],
+    "challenge": "Try sketching Mushroom Cottage tilted at the opposite angle using light guide shapes first.",
+    "relatedDrawingIds": [
+      "spotted-mushroom",
+      "pocket-dragon"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 47,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "wizard-hat",
+    "slug": "wizard-hat",
+    "title": "Wizard Hat",
+    "shortTitle": "Wizard Hat",
+    "description": "Draw a floppy periwinkle wizard hat with a wavy brim and warm yellow moon-stamped band.",
+    "category": "fantasy",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "fantasy",
+      "wizard",
+      "hat",
+      "easy"
+    ],
+    "aliases": [
+      "wizard hat"
+    ],
+    "startingShapes": [
+      "tilted-oval-brim",
+      "bent-cone",
+      "curved-band"
+    ],
+    "image": {
+      "src": "/images/drawings/fantasy/wizard-hat.webp",
+      "alt": "Tilted periwinkle-blue pointed wizard hat with a floppy bent tip, wide wavy curved brim with dark slate underside shading, and a warm yellow ribbon band marked with one tiny crescent moon and two sparkles",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Start with the wide tilted oval brim first so the crooked cone sits solidly over the center crown.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Sketch the wavy wide brim",
+        "description": "Draw a loose tilted oval brim dipping gently on the left and sweeping upward slightly on the right, showing a thin slate underside curve.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Raise the floppy cone crown",
+        "description": "Sweep two curving sides up from the crown and bend the pointed tip softly to the right with two small fold creases.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Wrap the yellow moon band",
+        "description": "Curve a narrow yellow ribbon neatly around the base of the cone and stamp one tiny crescent moon flanked by two small sparkles.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Add a few tiny star dots across the blue crown fabric.",
+      "Bend the floppy cone tip sharply forward instead of to the side."
+    ],
+    "challenge": "Try sketching Wizard Hat tilted at the opposite angle using light guide shapes first.",
+    "relatedDrawingIds": [
+      "star-tipped-wand",
+      "floating-spell-book"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 48,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "tiny-slime-creature",
+    "slug": "tiny-slime-creature",
+    "title": "Tiny Slime Creature",
+    "shortTitle": "Slime Creature",
+    "description": "Build a friendly plump teardrop slime with a glossy cream highlight and rosy blush cheeks.",
+    "category": "fantasy",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "fantasy",
+      "tiny",
+      "slime",
+      "creature",
+      "easy"
+    ],
+    "aliases": [
+      "tiny slime creature"
+    ],
+    "startingShapes": [
+      "teardrop-dome",
+      "curved-base",
+      "oval-eyes"
+    ],
+    "image": {
+      "src": "/images/drawings/fantasy/tiny-slime-creature.webp",
+      "alt": "Cute plump periwinkle-blue teardrop-dome slime creature with a curved cream highlight and dot, dark oval eyes, tiny smiling mouth, and soft coral blush cheeks",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Keep the eyes and smile low on the plump dome—below the halfway line—for a soft friendly expression.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the plump teardrop body",
+        "description": "Sketch a soft dome with a gently pinched top point and a wide slightly flattened resting bottom.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Place the low friendly face",
+        "description": "Add two dark oval eyes below halfway, a tiny curved smile centered between them, and two soft coral blush ovals just outside the eyes.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add the jelly shine and shadow",
+        "description": "Leave a curved cream highlight strip plus one dot on the upper left and lightly hatch gentle blue shading along the lower right rim.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Balance a tiny sprout leaf or mini crown on the pointed tip.",
+      "Draw a matching mint-green slime leaning right beside it."
+    ],
+    "challenge": "Try sketching Tiny Slime Creature tilted at the opposite angle using light guide shapes first.",
+    "relatedDrawingIds": [
+      "happy-ghost",
+      "cloud-whale"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 49,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
   }
 ]

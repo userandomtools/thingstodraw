@@ -281,5 +281,95 @@
       "method": "ai-assisted",
       "styleVersion": "sketchbook-v1"
     }
+  },
+  {
+    "id": "branch-with-acorns",
+    "slug": "branch-with-acorns",
+    "title": "Branch with Acorns",
+    "shortTitle": "Acorns",
+    "description": "Sketch a short oak twig holding two crosshatched acorns and one wavy-lobed sage leaf.",
+    "category": "nature",
+    "collections": [
+      "easy-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "calm",
+      "cozy"
+    ],
+    "tags": [
+      "nature",
+      "acorn",
+      "oak",
+      "autumn",
+      "leaf"
+    ],
+    "aliases": [
+      "oak twig",
+      "two acorns",
+      "autumn leaf"
+    ],
+    "startingShapes": [
+      "curved-twig",
+      "two-ovals",
+      "scalloped-leaf"
+    ],
+    "image": {
+      "src": "/images/drawings/nature/branch-with-acorns.webp",
+      "alt": "Short curved diagonal brown oak twig holding two plump golden-tan acorns with textured scale caps and one wavy-lobed sage-green oak leaf",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Draw the diagonal curved twig line first so both acorn stems and the oak leaf sprout from the same natural branch.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the curved twig",
+        "description": "Sketch a slim brown twig angling up-right with one short fork near the middle.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Hang two plump acorns",
+        "description": "Drop two rounded oval nuts below the twig on tiny stems and cap each with a domed half-circle.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add leaf and cap texture",
+        "description": "Draw a wavy-lobed sage oak leaf extending up-right with a central vein, then layer overlapping rounded scale arcs across both acorn caps.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Draw a single fallen acorn beside the oak leaf.",
+      "Warm the leaf with soft yellow and coral autumn shading."
+    ],
+    "challenge": "Sketch the same two acorns turned so one cap peeks slightly from above.",
+    "relatedDrawingIds": [
+      "maple-leaf",
+      "spotted-mushroom"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 40,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
   }
 ]

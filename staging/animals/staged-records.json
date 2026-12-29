@@ -373,5 +373,275 @@
       "method": "ai-assisted",
       "styleVersion": "sketchbook-v1"
     }
+  },
+  {
+    "id": "honeybee-in-flight",
+    "slug": "honeybee-in-flight",
+    "title": "Honeybee in Flight",
+    "shortTitle": "Honeybee",
+    "description": "Draw a plump striped honeybee with translucent periwinkle-tinted wings and a curved flight trail.",
+    "category": "animals",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "fun-things-to-draw"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "animals",
+      "bee",
+      "honeybee",
+      "insect",
+      "cute"
+    ],
+    "aliases": [
+      "cute bee",
+      "bumblebee doodle",
+      "flying bee"
+    ],
+    "startingShapes": [
+      "plump-oval",
+      "two-teardrop-wings",
+      "dashed-arc"
+    ],
+    "image": {
+      "src": "/images/drawings/animals/honeybee-in-flight.webp",
+      "alt": "Plump yellow-and-dark-striped honeybee flying right with two translucent periwinkle-tinted wings, curled antennae, four tiny tucked legs, blush cheek, small stinger, and curved dashed flight arc",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Keep the stripes gently curved around the plump oval body so the bee looks round rather than flat.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Shape the plump body",
+        "description": "Draw a tilted oval tilted slightly upward on the right, tucking a tiny rounded triangle stinger on the left tip.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Raise both teardrop wings",
+        "description": "Attach two overlapping teardrop wings along the upper back, keeping soft light veins inside each wing.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add stripes, face, and trail",
+        "description": "Wrap three curved dark bands across the yellow body, add a small eye, smile, blush dot, curled antennae, four tiny legs, and a short dashed flight arc.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Draw a tiny daisy just ahead of the bee.",
+      "Curve the dashed flight line into a small loop-de-loop."
+    ],
+    "challenge": "Sketch three bees flying at three slightly different wing angles.",
+    "relatedDrawingIds": [
+      "sleepy-tabby-cat",
+      "penguin-chick"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 41,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "loping-horse",
+    "slug": "loping-horse",
+    "title": "Loping Horse",
+    "shortTitle": "Loping Horse",
+    "description": "Practice equine proportions, shoulder and hip bends, and flowing hair lines with a horse mid-lope.",
+    "category": "animals",
+    "collections": [
+      "cool-things-to-draw",
+      "hard-things-to-draw"
+    ],
+    "difficulty": "hard",
+    "estimatedMinutes": 15,
+    "styles": [
+      "sketch",
+      "colored-pencil",
+      "shaded"
+    ],
+    "moods": [
+      "adventurous",
+      "curious"
+    ],
+    "tags": [
+      "animals",
+      "horse",
+      "anatomy",
+      "motion",
+      "hard"
+    ],
+    "aliases": [
+      "running horse",
+      "galloping horse",
+      "horse in motion"
+    ],
+    "startingShapes": [
+      "ribcage-and-hip-ovals",
+      "neck-wedge",
+      "jointed-leg-cylinders"
+    ],
+    "image": {
+      "src": "/images/drawings/animals/loping-horse.webp",
+      "alt": "Warm cream and honey-orange horse moving left mid-lope in three-quarter side view with dark indigo outlines, flowing mane and wind-swept tail, arched neck, bent tucked forelegs, extended hind legs, and four dark hooves",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Link the ribcage oval, hip oval, and tapered head wedge lightly first so all four legs anchor naturally under the shoulders and pelvis.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block torso ovals and neck wedge",
+        "description": "Draw two slightly tilted connected ovals for the chest and hips, extend an arched wedge forward for the neck, and place a tapered muzzle oval facing left.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Map jointed legs and hooves",
+        "description": "Sketch the bent upper and lower segments of both lifted forelegs, push both hind legs slightly back in stride, and finish each lower leg with an angled dark hoof.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Layer mane, tail, and coat shading",
+        "description": "Flow curved layered strands back across the neck and hindquarters, define subtle chest and flank planes, and hatch slate-indigo shadow softly beneath the neck, belly, and far legs.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Draw the horse with a soft cream blaze widening gently down the nose.",
+      "Switch the stride into a calm walking profile with all four legs relaxed."
+    ],
+    "challenge": "Block the same stride from a slightly lower camera angle to increase the chest foreshortening.",
+    "relatedDrawingIds": [
+      "curled-fox",
+      "sleepy-tabby-cat"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 44,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "pond-turtle",
+    "slug": "pond-turtle",
+    "title": "Pond Turtle",
+    "shortTitle": "Pond Turtle",
+    "description": "Draw a gentle smiling turtle with a mint dome shell, segmented scutes, cream belly rim, and four stubby feet.",
+    "category": "animals",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "fun-things-to-draw"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "calm"
+    ],
+    "tags": [
+      "animals",
+      "pond",
+      "turtle",
+      "easy"
+    ],
+    "aliases": [
+      "pond turtle"
+    ],
+    "startingShapes": [
+      "dome-shell",
+      "belly-rim",
+      "oval-head"
+    ],
+    "image": {
+      "src": "/images/drawings/animals/pond-turtle.webp",
+      "alt": "Gentle cream-and-mint pond turtle walking left in side view with a rounded green dome shell divided into curved plates, warm yellow rim border, smiling oval head with dark eye and coral blush dot, four stubby legs with tiny toes, and a small pointed tail",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Draw the arched dome shell and flat yellow rim strip first so the head, tail, and legs tuck cleanly underneath.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Build the dome shell and rim",
+        "description": "Sketch a generous curved dome resting on a narrow tilted yellow rim band with short vertical segment marks.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Extend head, tail, and four stubby legs",
+        "description": "Tuck a smiling oval head extending left on a thick neck, ground the turtle on four short legs with tiny rounded toes, and point a slim tail behind.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Divide shell plates and add expression",
+        "description": "Sketch rounded hexagonal scute lines curving across the green shell, then place one dark eye, tiny nostril ticks, a soft smile, and a coral blush dot.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Draw a tiny water lily pad floating beneath its feet.",
+      "Give the shell alternating mint and pale yellow plate patches."
+    ],
+    "challenge": "Try sketching Pond Turtle facing the opposite direction using light starting shapes first.",
+    "relatedDrawingIds": [
+      "sleepy-tabby-cat",
+      "loaf-rabbit"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 52,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
   }
 ]

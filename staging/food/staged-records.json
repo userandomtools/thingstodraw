@@ -969,5 +969,96 @@
       "method": "ai-assisted",
       "styleVersion": "sketchbook-v1"
     }
+  },
+  {
+    "id": "stack-of-pancakes",
+    "slug": "stack-of-pancakes",
+    "title": "Stack of Pancakes",
+    "shortTitle": "Pancakes",
+    "description": "Layer three plump golden pancakes on a periwinkle plate with melting butter and wavy syrup drips.",
+    "category": "food",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "medium",
+    "estimatedMinutes": 8,
+    "styles": [
+      "sketch",
+      "colored-pencil"
+    ],
+    "moods": [
+      "cozy",
+      "calm"
+    ],
+    "tags": [
+      "food",
+      "pancakes",
+      "breakfast",
+      "syrup",
+      "medium"
+    ],
+    "aliases": [
+      "pancake stack",
+      "breakfast pancakes",
+      "syrup pancakes"
+    ],
+    "startingShapes": [
+      "three-stacked-ovals",
+      "plate-ellipse",
+      "tilted-square"
+    ],
+    "image": {
+      "src": "/images/drawings/food/stack-of-pancakes.webp",
+      "alt": "Three thick golden-yellow and cream pancakes stacked slightly askew on a shallow periwinkle plate, topped with a tilted melting square of butter and warm amber-coral syrup dripping down the rounded sides",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Sketch the full shallow plate ellipse first so the bottom pancake sits naturally inside the rim curve.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Set the plate and three pancake discs",
+        "description": "Draw a wide shallow oval for the periwinkle plate, then stack three rounded flattened discs slightly offset so every rim reads clearly.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Top with a tilted butter pat",
+        "description": "Place a small beveled square angled lightly at the center of the top pancake with a gentle melted puddle ring around its base.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Wrap wavy syrup drips downward",
+        "description": "Draw irregular scalloped syrup ribbons pooling down across each rounded pancake lip and landing in tiny rounded puddles on the plate.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Crown the butter with two tiny berries or a sliced strawberry.",
+      "Add soft curved steam curls drifting up above the top pancake."
+    ],
+    "challenge": "Draw the stack from a slightly higher view so more of the toasted top pancake shows.",
+    "relatedDrawingIds": [
+      "croissant",
+      "fried-egg"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 43,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
   }
 ]
