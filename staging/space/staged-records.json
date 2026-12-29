@@ -374,8 +374,7 @@
     "description": "Build an orbital station in three-quarter perspective using a central truss, linked cylinders, and four solar grids.",
     "category": "space",
     "collections": [
-      "cool-things-to-draw",
-      "hard-things-to-draw"
+      "cool-things-to-draw"
     ],
     "difficulty": "hard",
     "estimatedMinutes": 18,

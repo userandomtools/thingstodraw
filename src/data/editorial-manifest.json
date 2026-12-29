@@ -1310,6 +1310,1368 @@
       "poseBrief": "Original wind-up metronome in angled three-quarter view, matching the attached project master’s indigo pencil line, grain, framing and palette. Show the tapered pyramid wooden body, recessed dark-indigo front cavity, swinging diagonal pendulum rod with sliding trapezoid weight, and side winding key clearly. One subject centered on pure white, no clipping, unrelated scenery, text or watermark.",
       "stage": "briefed",
       "notes": "Batch 41 Objects (21-28 toward 108). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, expected reset ~2026-12-26T14:55Z / 20:25 IST). Hard tapered pyramid foreshortening, recessed face depth, and diagonal rod alignment."
+    },
+    {
+      "briefId": "tiny-hedgehog",
+      "proposedTitle": "Tiny Hedgehog",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Draw a round woodland hedgehog with spiky back lines and a soft nose.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/animals.json)."
+    },
+    {
+      "briefId": "sleeping-koala",
+      "proposedTitle": "Sleeping Koala",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Draw a fluffy koala hugging a vertical tree trunk with fuzzy round ears.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/animals.json)."
+    },
+    {
+      "briefId": "floating-jellyfish",
+      "proposedTitle": "Floating Jellyfish",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Sketch a glowing bell jellyfish trailing wavy flowing ribbons.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/animals.json)."
+    },
+    {
+      "briefId": "curious-squirrel",
+      "proposedTitle": "Curious Squirrel",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Build a perched squirrel from one bean body and one huge question-mark tail.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/animals.json)."
+    },
+    {
+      "briefId": "happy-whale",
+      "proposedTitle": "Happy Whale",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Draw a friendly chubby whale sending up a tiny curved water spout.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/animals.json)."
+    },
+    {
+      "briefId": "sitting-frog",
+      "proposedTitle": "Sitting Frog",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Sketch a round pond frog with big top-mounted eyes sitting on a lily pad.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/animals.json)."
+    },
+    {
+      "briefId": "chameleon-on-a-twig",
+      "proposedTitle": "Chameleon on a Twig",
+      "category": "animals",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Combine a tight spiral tail, domed crest head, and curled gripping feet.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/animals.json)."
+    },
+    {
+      "briefId": "red-panda-balancing",
+      "proposedTitle": "Red Panda Balancing",
+      "category": "animals",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Draw a playful striped-tail red panda walking along a slender branch.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/animals.json)."
+    },
+    {
+      "briefId": "sea-otter-floating",
+      "proposedTitle": "Sea Otter Floating",
+      "category": "animals",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Sketch an otter relaxing on its back holding a clam shell on its belly.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/animals.json)."
+    },
+    {
+      "briefId": "barn-owl-in-flight",
+      "proposedTitle": "Barn Owl in Flight",
+      "category": "animals",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Practice wide symmetrical wing perspective and a heart-shaped facial disk.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/animals.json)."
+    },
+    {
+      "briefId": "roaring-tiger-cub",
+      "proposedTitle": "Tiger Cub Pouncing",
+      "category": "animals",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Combine compact big-cat paws, bold stripe rhythm, and a playful crouch.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/animals.json)."
+    },
+    {
+      "briefId": "round-daisy",
+      "proposedTitle": "Round Daisy",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Draw a classic cheerful daisy with evenly spaced rounded spoon petals.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/nature.json)."
+    },
+    {
+      "briefId": "fluffy-cumulus-cloud",
+      "proposedTitle": "Fluffy Cloud",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Build a breezy sky cloud by mixing large and small rounded bump arcs.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/nature.json)."
+    },
+    {
+      "briefId": "clover-trio",
+      "proposedTitle": "Three-Leaf Clover",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Arrange three soft heart-shaped leaves spinning smoothly around one center dot.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/nature.json)."
+    },
+    {
+      "briefId": "smooth-pebble-stack",
+      "proposedTitle": "River Stone Stack",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Balance three or four flattened oval river stones in descending size.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/nature.json)."
+    },
+    {
+      "briefId": "ginkgo-leaf",
+      "proposedTitle": "Ginkgo Leaf",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Sketch the graceful fan silhouette and crisp center notch of a ginkgo leaf.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/nature.json)."
+    },
+    {
+      "briefId": "berry-sprig",
+      "proposedTitle": "Berry Sprig",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Cluster tiny round berries along a slender curving twig with pointed leaves.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/nature.json)."
+    },
+    {
+      "briefId": "birch-bark-log",
+      "proposedTitle": "Birch Bark Log",
+      "category": "nature",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Practice cylindrical foreshortening with crisp horizontal paper-birch markings.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/nature.json)."
+    },
+    {
+      "briefId": "lotus-pod",
+      "proposedTitle": "Dried Lotus Pod",
+      "category": "nature",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Explore organic ellipse openings grouped inside a flat-topped cone.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/nature.json)."
+    },
+    {
+      "briefId": "bamboo-cluster",
+      "proposedTitle": "Bamboo Stalks",
+      "category": "nature",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Contrast crisp segmented straight joints against delicate overlapping lance leaves.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/nature.json)."
+    },
+    {
+      "briefId": "volcanic-island-ridge",
+      "proposedTitle": "Island Ridge",
+      "category": "nature",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Layer shoreline curves, sloped cliffs, and distant atmospheric hill bands.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/nature.json)."
+    },
+    {
+      "briefId": "layered-canyon-wall",
+      "proposedTitle": "Canyon Wall Study",
+      "category": "nature",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Practice stepped rock depth and bold contour shading along layered cliffs.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/nature.json)."
+    },
+    {
+      "briefId": "coffee-mug-stacked-spoons",
+      "proposedTitle": "Glass Jar of Brushes",
+      "category": "objects",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Group three simple wooden paintbrushes resting inside a wide mason jar.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/objects.json)."
+    },
+    {
+      "briefId": "folded-paper-boat",
+      "proposedTitle": "Folded Paper Boat",
+      "category": "objects",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Sketch the crisp angles of a classic origami boat resting on gentle ripples.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/objects.json)."
+    },
+    {
+      "briefId": "ceramic-teapot",
+      "proposedTitle": "Ceramic Teapot",
+      "category": "objects",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Balance a curvy S-spout and generous ear handle across a plump round pot.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/objects.json)."
+    },
+    {
+      "briefId": "polaroid-stack",
+      "proposedTitle": "Taped Snapshot",
+      "category": "objects",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Draw a classic instant photo print pinned diagonally with two strips of tape.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/objects.json)."
+    },
+    {
+      "briefId": "pocket-notebook",
+      "proposedTitle": "Open Sketchbook",
+      "category": "objects",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Show curved open pages and a bookmark ribbon in a relaxed desktop view.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/objects.json)."
+    },
+    {
+      "briefId": "cupcake-swirl",
+      "proposedTitle": "Frosted Cupcake",
+      "category": "food",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Stack soft swooping frosting swirls atop a pleated paper wrapper.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/food.json)."
+    },
+    {
+      "briefId": "ice-cream-cone",
+      "proposedTitle": "Ice Cream Cone",
+      "category": "food",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Draw a crisp waffle cone holding one plump scalloped ice cream scoop.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/food.json)."
+    },
+    {
+      "briefId": "slice-of-cheese",
+      "proposedTitle": "Swiss Cheese Wedge",
+      "category": "food",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Turn a simple 3D triangular wedge into a classic Swiss cheese block.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/food.json)."
+    },
+    {
+      "briefId": "steaming-coffee-cup",
+      "proposedTitle": "Espresso Cup",
+      "category": "food",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Draw a petite espresso cup and spoon with two loose curling steam swirls.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/food.json)."
+    },
+    {
+      "briefId": "round-apple",
+      "proposedTitle": "Crisp Apple",
+      "category": "food",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Draw a slightly asymmetric juicy apple with one curved leaf and shine mark.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/food.json)."
+    },
+    {
+      "briefId": "strawberry-shortcake",
+      "proposedTitle": "Cake Slice",
+      "category": "food",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Show layered cream sponge planes in a neat triangular slice of cake.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/food.json)."
+    },
+    {
+      "briefId": "bento-box",
+      "proposedTitle": "Simple Bento Box",
+      "category": "food",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Practice angled rectangular compartments packed with simple tidy shapes.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/food.json)."
+    },
+    {
+      "briefId": "honey-jar-dipper",
+      "proposedTitle": "Honey Jar & Dipper",
+      "category": "food",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Combine curved jar glass, a cloth-tied lid, and a grooved wooden honey dipper.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/food.json)."
+    },
+    {
+      "briefId": "teatime-tray",
+      "proposedTitle": "Teatime Tray",
+      "category": "food",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Arrange a tilted serving tray holding a teapot, cup, and small plate of biscuits.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/food.json)."
+    },
+    {
+      "briefId": "farmers-bread-board",
+      "proposedTitle": "Bread & Knife Board",
+      "category": "food",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Practice angled wood plane foreshortening, sliced bread depth, and clean cast shadows.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/food.json)."
+    },
+    {
+      "briefId": "comet-arc",
+      "proposedTitle": "Twin-Tail Comet",
+      "category": "space",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Draw a round bright comet head splitting into one curved dust tail and one straight ray.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/space.json)."
+    },
+    {
+      "briefId": "alien-planet-moons",
+      "proposedTitle": "Planet with Two Moons",
+      "category": "space",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Contrast one bold striped planet alongside two tiny mismatched orbiting moons.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/space.json)."
+    },
+    {
+      "briefId": "space-helmet-cat",
+      "proposedTitle": "Astro-Cat Portrait",
+      "category": "space",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Pop a cute wide-eyed cat head snugly inside a clear glass bubble helmet.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/space.json)."
+    },
+    {
+      "briefId": "sun-with-rays",
+      "proposedTitle": "Sketchbook Sun",
+      "category": "space",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Alternate crisp long straight rays with short rounded flares around one warm circle.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/space.json)."
+    },
+    {
+      "briefId": "ufo-saucer",
+      "proposedTitle": "Retro Flying Saucer",
+      "category": "space",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Layer a wide tilted saucer disk under a bright glass dome and glowing beam.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/space.json)."
+    },
+    {
+      "briefId": "eclipse-phases-strip",
+      "proposedTitle": "Moon Phases Strip",
+      "category": "space",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Line up five equal circles tracking crisp shadow arcs from new to full moon.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/space.json)."
+    },
+    {
+      "briefId": "space-shuttle-launch",
+      "proposedTitle": "Gliding Space Shuttle",
+      "category": "space",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Draw swept delta wings, crisp cockpit windows, and a chunky tail fin in three-quarter view.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/space.json)."
+    },
+    {
+      "briefId": "cosmic-hourglass",
+      "proposedTitle": "Starry Hourglass",
+      "category": "space",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Fill two clear symmetrical glass bulbs with tiny twinkling stardust falling downward.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/space.json)."
+    },
+    {
+      "briefId": "black-hole-disk",
+      "proposedTitle": "Black Hole & Disk",
+      "category": "space",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Wrap glowing layered accretion ribbons both behind and across a stark central void.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/space.json)."
+    },
+    {
+      "briefId": "observatory-dome",
+      "proposedTitle": "Hilltop Observatory",
+      "category": "space",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Practice curved slit dome geometry, a peeking telescope barrel, and starlit hill depth.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/space.json)."
+    },
+    {
+      "briefId": "mini-crown",
+      "proposedTitle": "Storybook Crown",
+      "category": "fantasy",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Curve a plump golden crown wrapped around a soft oval rim with jewel dots.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/fantasy.json)."
+    },
+    {
+      "briefId": "magic-acorn-house",
+      "proposedTitle": "Acorn Treehouse",
+      "category": "fantasy",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Convert a chunky capped acorn into a snug woodland fairy hideaway.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/fantasy.json)."
+    },
+    {
+      "briefId": "sleeping-pixie-cat",
+      "proposedTitle": "Winged Kitten",
+      "category": "fantasy",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Give a simple curled sleeping kitten two tiny soft feathered angel wings.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/fantasy.json)."
+    },
+    {
+      "briefId": "magic-scroll",
+      "proposedTitle": "Rolled Spell Scroll",
+      "category": "fantasy",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Draw a parchment scroll rolled tightly around a neat crimson ribbon bow.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/fantasy.json)."
+    },
+    {
+      "briefId": "smiling-moon-fairy",
+      "proposedTitle": "Cloud Spirit",
+      "category": "fantasy",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Give a floating puffy sky cloud tiny dangling feet and rosy cheeks.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/fantasy.json)."
+    },
+    {
+      "briefId": "griffin-cub",
+      "proposedTitle": "Baby Griffin",
+      "category": "fantasy",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Blend a chunky sitting lion body with crisp eagle beak, ears, and folded wings.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/fantasy.json)."
+    },
+    {
+      "briefId": "enchanted-mirror",
+      "proposedTitle": "Magic Hand Mirror",
+      "category": "fantasy",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Frame an ornate oval mirror swirling softly with tiny inner mist arcs.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/fantasy.json)."
+    },
+    {
+      "briefId": "flying-broomstick",
+      "proposedTitle": "Flying Broomstick",
+      "category": "fantasy",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Balance a crooked slender twig handle ending in a tied sweeping bristle bundle.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/fantasy.json)."
+    },
+    {
+      "briefId": "jackalope-profile",
+      "proposedTitle": "Jackalope",
+      "category": "fantasy",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Pair a gentle seated rabbit silhouette with delicate branching mini antlers.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/fantasy.json)."
+    },
+    {
+      "briefId": "clockwork-owl",
+      "proposedTitle": "Clockwork Owl",
+      "category": "fantasy",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Combine neat overlapping metal feather plates with delicate exposed chest gears.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/fantasy.json)."
+    },
+    {
+      "briefId": "skyship-balloon",
+      "proposedTitle": "Skyship Air Balloon",
+      "category": "fantasy",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Balance a billowing striped balloon hull suspending a wooden winged boat gondola.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (src/data/ideas/fantasy.json)."
+    },
+    {
+      "briefId": "baby-duckling",
+      "proposedTitle": "Baby Duckling",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Round warm-yellow duckling walking right with tiny coral-orange webbed feet, small curved wing, stubby tail, and gentle dark eye.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "baby-elephant",
+      "proposedTitle": "Baby Elephant",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Plump soft-periwinkle baby elephant sitting in three-quarter view with big rounded ears, short curled trunk, tiny tail tuft, and friendly oval eye.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "monarch-butterfly",
+      "proposedTitle": "Simple Butterfly",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Symmetrical cheerful butterfly seen top-down with rounded warm-yellow and coral-orange patterned upper/lower wings and curled dark-indigo antennae.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "spotted-ladybug",
+      "proposedTitle": "Spotted Ladybug",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Round coral-red ladybug crawling diagonally up-right with dark-indigo head, center wing seam, six small symmetrical spots, and tiny stubby legs.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "sleeping-puppy",
+      "proposedTitle": "Sleeping Puppy",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Small cream-and-tan puppy curled asleep with floppy ears draped softly over its paws, closed smiling eyes, and curved tucked tail.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "round-goldfish",
+      "proposedTitle": "Simple Goldfish",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Plump light-orange goldfish swimming left with fanned translucent cream tail, small top fin, curved gill line, and two tiny rising bubbles.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "baby-chick",
+      "proposedTitle": "Baby Chick",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Fluffy oval warm-yellow baby chick with two tiny wing bumps, small coral triangle beak, thin stick feet, and one playful tuft on top.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "panda-face",
+      "proposedTitle": "Panda Face",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Rounded cream panda face centered front-on with soft dark-indigo ears, tilted oval eye patches, tiny button nose, and gentle smile.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "cute-seal",
+      "proposedTitle": "Cute Seal",
+      "category": "animals",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Plump resting cream-and-periwinkle baby seal curving sideways with swept-back flippers, small round head, tiny nose dot, and whisker ticks.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "resting-flamingo",
+      "proposedTitle": "Flamingo",
+      "category": "animals",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Coral-pink flamingo standing on one slender leg with the other tucked, S-curved neck, curved hooked beak tip, and layered folded wing feathers.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "horse-head-profile",
+      "proposedTitle": "Horse Head Profile",
+      "category": "animals",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Clean horse head and upper neck in side profile facing left with calm dark eye, upright ears, soft cream forehead blaze, and flowing curved mane lines.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "detailed-wolf-portrait",
+      "proposedTitle": "Detailed Wolf Portrait",
+      "category": "animals",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Three-quarter wolf head and chest ruff study with layered fur hatching, sharp upright ears, foreshortened muzzle plane, dark eyes, and cool slate shadow shading.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "simple-pine-tree",
+      "proposedTitle": "Pine Tree",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Symmetrical layered mint-green evergreen pine tree built from three scalloped conical tiers resting on a short warm-brown trunk.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "pastel-rainbow",
+      "proposedTitle": "Simple Rainbow",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Four clean curved rainbow arcs in coral, warm yellow, soft mint, and periwinkle anchored between two fluffy cream cloud puffs.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "rain-cloud-drops",
+      "proposedTitle": "Rain Cloud",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Plump scalloped periwinkle-tinted cloud hovering above five crisp teardrop raindrops staggered diagonally downward.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "small-waterfall",
+      "proposedTitle": "Small Waterfall",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Compact curved blue-mint water ribbon spilling over a rounded cream-and-slate rock ledge into two gentle ripple arcs and a soft foam puff.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "palm-tree",
+      "proposedTitle": "Palm Tree",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Gently curving segmented tan trunk leaning right crowned with five arched mint palm fronds fanning outward and two tiny round coconuts.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "simple-mountain",
+      "proposedTitle": "Simple Mountain",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Compact triangular mountain peak with jagged cream snowcap zigzag, slate shadow slope on the right, and two tiny pine silhouettes at the base.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "lavender-sprig",
+      "proposedTitle": "Lavender Sprig",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Slender curving mint stem holding stacked teardrop clusters of soft periwinkle lavender buds and two slim opposite leaves.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "ocean-wave-curl",
+      "proposedTitle": "Ocean Wave",
+      "category": "nature",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Single stylized curling wave crest in soft periwinkle and mint with white foamy lip arcs tucking cleanly beneath the curving tunnel.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "bonsai-tree",
+      "proposedTitle": "Bonsai Tree",
+      "category": "nature",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Gnarled leaning miniature tree in a shallow rectangular coral ceramic tray, with twisting brown trunk, exposed surface roots, and three layered mint foliage pads.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "autumn-maple-tree",
+      "proposedTitle": "Autumn Tree",
+      "category": "nature",
+      "targetDifficulty": "medium",
+      "targetCollections": [
+        "cool-things-to-draw",
+        "things-to-draw-when-bored"
+      ],
+      "poseBrief": "Full rounded maple tree with visible branching trunk, overlapping warm-yellow, light-orange, and coral leaf clusters, and three fallen leaves at the base.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "rocky-ocean-coast",
+      "proposedTitle": "Rocky Ocean Coastline",
+      "category": "nature",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Layered headland cliff overlooking curling sea foam and foreground craggy boulders, using directional hatching, water ripples, and clear atmospheric depth.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "canvas-backpack",
+      "proposedTitle": "Backpack",
+      "category": "objects",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Plump rounded soft-mint backpack angled slightly showing front zip pocket, curved top flap, fabric carry loop, and twin peeking padded straps.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "closed-hardcover-book",
+      "proposedTitle": "Closed Hardcover Book",
+      "category": "objects",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Slightly angled closed periwinkle hardcover book showing crisp spine seam, warm cream stacked page edges, and a tiny coral ribbon bookmark peeking out.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "desk-scissors",
+      "proposedTitle": "Craft Scissors",
+      "category": "objects",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Slightly opened pair of beginner scissors seen top-down with two tapered overlapping blades, center pivot dot, and rounded coral finger loops.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "retro-sunglasses",
+      "proposedTitle": "Sunglasses",
+      "category": "objects",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Slightly angled rounded sunglasses with warm-yellow frames, dark-indigo shaded lenses with diagonal cream shine bands, and tucked side arms.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "water-bottle",
+      "proposedTitle": "Reusable Water Bottle",
+      "category": "objects",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Upright rounded cylindrical mint water bottle with tapered shoulder, dark-indigo twist loop cap, soft curved shine strip, and simple wave band accent.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "mechanical-pocket-watch",
+      "proposedTitle": "Mechanical Pocket Watch",
+      "category": "objects",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Detailed three-quarter open brass pocket watch revealing layered recessed gears, balance wheel bridge, hinged scalloped lid, crown winder, and crisp curved glass rim reflections.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "fresh-pineapple",
+      "proposedTitle": "Pineapple",
+      "category": "food",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Plump golden-yellow oval pineapple textured with diagonal diamond cross-lines and soft inner dots, topped by a fanning mint crown of curved spiky leaves.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "halved-avocado",
+      "proposedTitle": "Halved Avocado",
+      "category": "food",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Pear-shaped green avocado half facing slightly tilted with creamy pale-yellow inner flesh, smooth round tan pit protruding slightly, and darker forest rim.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "ripe-banana",
+      "proposedTitle": "Peeled Banana",
+      "category": "food",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Curved warm-yellow half-peeled banana showing creamy tapered fruit rising out of three curled outer peel flaps with tiny brown stem tip.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "chocolate-bar",
+      "proposedTitle": "Chocolate Bar",
+      "category": "food",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Chunky tilted scored chocolate bar built from neat beveled squares with one tiny corner bite taken out and a folded coral-cream foil wrapper band.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "friendly-alien",
+      "proposedTitle": "Friendly Alien",
+      "category": "space",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Small round mint-green alien peeking upright with two waving antennae, large dark oval eyes, happy tiny smile, and simple plump pear body.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "mars-planet",
+      "proposedTitle": "Mars Planet",
+      "category": "space",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Tilted dusty-coral Mars sphere featuring two curved cream-white polar cap edges, simple uneven crater shadows, and subtle orange-red surface bands.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "cartoon-astronaut",
+      "proposedTitle": "Cartoon Astronaut",
+      "category": "space",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Chubby floating cream-suited astronaut waving one mitten hand with large round periwinkle helmet visor, compact backpack, and coral cuff stripes.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "mercury-planet",
+      "proposedTitle": "Mercury Planet",
+      "category": "space",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "fun-things-to-draw"
+      ],
+      "poseBrief": "Compact warm-cream and soft-slate rocky Mercury sphere speckled with clustered shallow circular craters and gentle curved shadow hatching along one side.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "rocket-launch-scene",
+      "proposedTitle": "Rocket Launch Scene",
+      "category": "space",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Detailed angled spacecraft lifting off a launch gantry tower above billowy layered warm-yellow and cream exhaust plumes, showing receding truss girders and dynamic directional lighting.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "baby-unicorn",
+      "proposedTitle": "Baby Unicorn",
+      "category": "fantasy",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Plump sitting cream baby unicorn with stubby rounded hooves, spiraling warm-yellow horn, tufted periwinkle mane and tail, and friendly blinking eye.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "crystal-ball",
+      "proposedTitle": "Crystal Ball",
+      "category": "fantasy",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Clear rounded glass orb resting inside a compact curved wooden stand with soft periwinkle swirl wisps inside, clean white dome highlight, and two tiny sparkle dots.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "tiny-castle",
+      "proposedTitle": "Tiny Castle",
+      "category": "fantasy",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Compact storybook castle keep with three rounded cream towers, coral cone roofs, tiny fluttering triangular flags, and an arched wooden doorway.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "friendly-monster",
+      "proposedTitle": "Friendly Monster",
+      "category": "fantasy",
+      "targetDifficulty": "easy",
+      "targetCollections": [
+        "easy-things-to-draw",
+        "things-to-draw-when-bored",
+        "cute-things-to-draw"
+      ],
+      "poseBrief": "Fluffy rounded coral-and-yellow one-eyed fuzzy monster with two stubby curved horns, tiny grinning tooth, and bouncy round feet.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
+    },
+    {
+      "briefId": "armored-dragon-flight",
+      "proposedTitle": "Armored Dragon in Flight",
+      "category": "fantasy",
+      "targetDifficulty": "hard",
+      "targetCollections": [
+        "cool-things-to-draw"
+      ],
+      "poseBrief": "Original winged dragon banking sharply in three-quarter flight view with layered chest plates, foreshortened outstretched bat-like membrane wings, tucked horned skull, coiled tail, and crisp indigo shadow shading.",
+      "stage": "briefed",
+      "notes": "Synced from docs/review/production-200-manifest.json (production-200-expansion)."
     }
   ],
   "reviewEvidence": [

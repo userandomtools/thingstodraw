@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T01:30:28.037Z",
+  "generatedAt": "2026-12-29T02:02:23.228Z",
   "note": "Persistent resumable illustration production queue (internal only). Do not import into runtime pages.",
   "targetMilestone1PerCategory": 12,
   "counts": {
     "completedPublished": 29,
     "awaitingReviewStaged": 20,
     "promotedStagingBackups": 20,
-    "awaitingGenerationBriefed": 79,
-    "missingBriefIdeaOnly": 61,
+    "awaitingGenerationBriefed": 180,
+    "missingBriefIdeaOnly": 3,
     "blockedGuideAndGateTasks": 6,
     "writtenIdeasWithoutPublishedArt": 160,
     "inlineSvgGuideComponents": 20,
@@ -36,16 +36,16 @@
         "hard": 1
       },
       "briefedAwaitingGeneration": {
-        "total": 12,
-        "easy": 3,
-        "medium": 7,
-        "hard": 2
+        "total": 35,
+        "easy": 18,
+        "medium": 12,
+        "hard": 5
       },
       "ideasWithoutBrief": {
-        "total": 11,
-        "easy": 6,
-        "medium": 3,
-        "hard": 2
+        "total": 0,
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
       },
       "gapTo12IncludingStaged": 4,
       "gapTo12PublishedOnly": 7
@@ -64,15 +64,15 @@
         "hard": 0
       },
       "briefedAwaitingGeneration": {
-        "total": 20,
-        "easy": 6,
-        "medium": 9,
-        "hard": 5
+        "total": 31,
+        "easy": 14,
+        "medium": 11,
+        "hard": 6
       },
       "ideasWithoutBrief": {
-        "total": 5,
-        "easy": 3,
-        "medium": 2,
+        "total": 0,
+        "easy": 0,
+        "medium": 0,
         "hard": 0
       },
       "gapTo12IncludingStaged": 4,
@@ -92,16 +92,16 @@
         "hard": 0
       },
       "briefedAwaitingGeneration": {
-        "total": 15,
-        "easy": 5,
-        "medium": 7,
-        "hard": 3
+        "total": 37,
+        "easy": 19,
+        "medium": 12,
+        "hard": 6
       },
       "ideasWithoutBrief": {
-        "total": 11,
-        "easy": 6,
-        "medium": 3,
-        "hard": 2
+        "total": 0,
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
       },
       "gapTo12IncludingStaged": 7,
       "gapTo12PublishedOnly": 8
@@ -120,16 +120,16 @@
         "hard": 0
       },
       "briefedAwaitingGeneration": {
-        "total": 8,
-        "easy": 1,
-        "medium": 4,
-        "hard": 3
+        "total": 22,
+        "easy": 10,
+        "medium": 7,
+        "hard": 5
       },
       "ideasWithoutBrief": {
-        "total": 11,
-        "easy": 5,
-        "medium": 4,
-        "hard": 2
+        "total": 1,
+        "easy": 0,
+        "medium": 1,
+        "hard": 0
       },
       "gapTo12IncludingStaged": 0,
       "gapTo12PublishedOnly": 1
@@ -148,16 +148,16 @@
         "hard": 1
       },
       "briefedAwaitingGeneration": {
-        "total": 13,
-        "easy": 4,
-        "medium": 7,
-        "hard": 2
+        "total": 28,
+        "easy": 13,
+        "medium": 10,
+        "hard": 5
       },
       "ideasWithoutBrief": {
-        "total": 11,
-        "easy": 5,
-        "medium": 4,
-        "hard": 2
+        "total": 1,
+        "easy": 0,
+        "medium": 1,
+        "hard": 0
       },
       "gapTo12IncludingStaged": 5,
       "gapTo12PublishedOnly": 10
@@ -176,16 +176,16 @@
         "hard": 0
       },
       "briefedAwaitingGeneration": {
-        "total": 11,
-        "easy": 1,
-        "medium": 7,
-        "hard": 3
+        "total": 27,
+        "easy": 10,
+        "medium": 11,
+        "hard": 6
       },
       "ideasWithoutBrief": {
-        "total": 12,
-        "easy": 5,
-        "medium": 5,
-        "hard": 2
+        "total": 1,
+        "easy": 0,
+        "medium": 1,
+        "hard": 0
       },
       "gapTo12IncludingStaged": 3,
       "gapTo12PublishedOnly": 9
@@ -553,6 +553,40 @@
       ]
     },
     {
+      "id": "berry-sprig",
+      "title": "Berry Sprig",
+      "category": "nature",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Cluster tiny round berries along a slender curving twig with pointed leaves.",
+      "status": "awaiting_generation",
+      "priorityTier": "P1_MILESTONE_12",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for berry-sprig, convert to centered 1200x1200 WebP at staging/nature/berry-sprig.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "clover-trio",
+      "title": "Three-Leaf Clover",
+      "category": "nature",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Arrange three soft heart-shaped leaves spinning smoothly around one center dot.",
+      "status": "awaiting_generation",
+      "priorityTier": "P1_MILESTONE_12",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for clover-trio, convert to centered 1200x1200 WebP at staging/nature/clover-trio.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "fern-frond",
       "title": "Fern Frond",
       "category": "nature",
@@ -565,6 +599,57 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for fern-frond, convert to centered 1200x1200 WebP at staging/nature/fern-frond.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "fluffy-cumulus-cloud",
+      "title": "Fluffy Cloud",
+      "category": "nature",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Build a breezy sky cloud by mixing large and small rounded bump arcs.",
+      "status": "awaiting_generation",
+      "priorityTier": "P1_MILESTONE_12",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for fluffy-cumulus-cloud, convert to centered 1200x1200 WebP at staging/nature/fluffy-cumulus-cloud.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "ginkgo-leaf",
+      "title": "Ginkgo Leaf",
+      "category": "nature",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Sketch the graceful fan silhouette and crisp center notch of a ginkgo leaf.",
+      "status": "awaiting_generation",
+      "priorityTier": "P1_MILESTONE_12",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for ginkgo-leaf, convert to centered 1200x1200 WebP at staging/nature/ginkgo-leaf.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "lavender-sprig",
+      "title": "Lavender Sprig",
+      "category": "nature",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Slender curving mint stem holding stacked teardrop clusters of soft periwinkle lavender buds and two slim opposite leaves.",
+      "status": "awaiting_generation",
+      "priorityTier": "P1_MILESTONE_12",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for lavender-sprig, convert to centered 1200x1200 WebP at staging/nature/lavender-sprig.webp, append draft record to staging/nature/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -587,86 +672,69 @@
       ]
     },
     {
-      "id": "potted-cactus",
-      "title": "Potted Cactus",
-      "category": "nature",
+      "id": "alien-planet-moons",
+      "title": "Planet with Two Moons",
+      "category": "space",
       "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Rounded mint cactus with two short curved arms in a simple coral terracotta pot with vertical rib lines and one tiny yellow flower on top.",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Contrast one bold striped planet alongside two tiny mismatched orbiting moons.",
       "status": "awaiting_generation",
       "priorityTier": "P1_MILESTONE_12",
       "dependencies": [
         "Image generator capacity available (batch 2-3 at a time)",
         "Approved category style references"
       ],
-      "nextAction": "Generate 1 original illustration for potted-cactus, convert to centered 1200x1200 WebP at staging/nature/potted-cactus.webp, append draft record to staging/nature/staged-records.json.",
+      "nextAction": "Generate 1 original illustration for alien-planet-moons, convert to centered 1200x1200 WebP at staging/space/alien-planet-moons.webp, append draft record to staging/space/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
     },
     {
-      "id": "spiral-seashell",
-      "title": "Spiral Seashell",
-      "category": "nature",
+      "id": "cartoon-astronaut",
+      "title": "Cartoon Astronaut",
+      "category": "space",
       "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Tilted cream-and-coral spiral snail/conch shell with clean coiled ridges tapering toward one rounded point.",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Chubby floating cream-suited astronaut waving one mitten hand with large round periwinkle helmet visor, compact backpack, and coral cuff stripes.",
       "status": "awaiting_generation",
       "priorityTier": "P1_MILESTONE_12",
       "dependencies": [
         "Image generator capacity available (batch 2-3 at a time)",
         "Approved category style references"
       ],
-      "nextAction": "Generate 1 original illustration for spiral-seashell, convert to centered 1200x1200 WebP at staging/nature/spiral-seashell.webp, append draft record to staging/nature/staged-records.json.",
+      "nextAction": "Generate 1 original illustration for cartoon-astronaut, convert to centered 1200x1200 WebP at staging/space/cartoon-astronaut.webp, append draft record to staging/space/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
     },
     {
-      "id": "sun-behind-a-cloud",
-      "title": "Sun Behind a Cloud",
-      "category": "nature",
+      "id": "comet-arc",
+      "title": "Twin-Tail Comet",
+      "category": "space",
       "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Fluffy scalloped cream cloud in front of a warm yellow peeking sun disc with short rounded sun rays.",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Draw a round bright comet head splitting into one curved dust tail and one straight ray.",
       "status": "awaiting_generation",
       "priorityTier": "P1_MILESTONE_12",
       "dependencies": [
         "Image generator capacity available (batch 2-3 at a time)",
         "Approved category style references"
       ],
-      "nextAction": "Generate 1 original illustration for sun-behind-a-cloud, convert to centered 1200x1200 WebP at staging/nature/sun-behind-a-cloud.webp, append draft record to staging/nature/staged-records.json.",
+      "nextAction": "Generate 1 original illustration for comet-arc, convert to centered 1200x1200 WebP at staging/space/comet-arc.webp, append draft record to staging/space/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
     },
     {
-      "id": "dandelion-clock",
-      "title": "Dandelion Clock",
-      "category": "nature",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Tilted soft-mint dandelion stem crowned by a round airy seed head of overlapping radiating parachute tufts with dark-indigo seed tips and three loose seeds drifting gently to the right.",
+      "id": "friendly-alien",
+      "title": "Friendly Alien",
+      "category": "space",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Small round mint-green alien peeking upright with two waving antennae, large dark oval eyes, happy tiny smile, and simple plump pear body.",
       "status": "awaiting_generation",
       "priorityTier": "P1_MILESTONE_12",
       "dependencies": [
         "Image generator capacity available (batch 2-3 at a time)",
         "Approved category style references"
       ],
-      "nextAction": "Generate 1 original illustration for dandelion-clock, convert to centered 1200x1200 WebP at staging/nature/dandelion-clock.webp, append draft record to staging/nature/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "pine-cone",
-      "title": "Pine Cone",
-      "category": "nature",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Slightly tilted ovoid warm-orange-and-cream pine cone showing staggered overlapping rounded scales spiraling from base to tip, shaded lightly inside each gap in dark indigo, with one tiny stem nub.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for pine-cone, convert to centered 1200x1200 WebP at staging/nature/pine-cone.webp, append draft record to staging/nature/staged-records.json.",
+      "nextAction": "Generate 1 original illustration for friendly-alien, convert to centered 1200x1200 WebP at staging/space/friendly-alien.webp, append draft record to staging/space/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -689,69 +757,52 @@
       ]
     },
     {
-      "id": "orbiting-satellite",
-      "title": "Orbiting Satellite",
-      "category": "space",
+      "id": "baby-chick",
+      "title": "Baby Chick",
+      "category": "animals",
       "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Friendly boxy satellite tilted diagonally with a small cream drum body, round coral dish antenna, and two gridded periwinkle solar wing panels.",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Fluffy oval warm-yellow baby chick with two tiny wing bumps, small coral triangle beak, thin stick feet, and one playful tuft on top.",
       "status": "awaiting_generation",
       "priorityTier": "P1_MILESTONE_12",
       "dependencies": [
         "Image generator capacity available (batch 2-3 at a time)",
         "Approved category style references"
       ],
-      "nextAction": "Generate 1 original illustration for orbiting-satellite, convert to centered 1200x1200 WebP at staging/space/orbiting-satellite.webp, append draft record to staging/space/staged-records.json.",
+      "nextAction": "Generate 1 original illustration for baby-chick, convert to centered 1200x1200 WebP at staging/animals/baby-chick.webp, append draft record to staging/animals/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
     },
     {
-      "id": "small-constellation",
-      "title": "Small Constellation",
-      "category": "space",
+      "id": "baby-duckling",
+      "title": "Baby Duckling",
+      "category": "animals",
       "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Compact dipper-style constellation of seven varied warm yellow and cream stars joined cleanly by delicate dashed periwinkle connecting lines.",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Round warm-yellow duckling walking right with tiny coral-orange webbed feet, small curved wing, stubby tail, and gentle dark eye.",
       "status": "awaiting_generation",
       "priorityTier": "P1_MILESTONE_12",
       "dependencies": [
         "Image generator capacity available (batch 2-3 at a time)",
         "Approved category style references"
       ],
-      "nextAction": "Generate 1 original illustration for small-constellation, convert to centered 1200x1200 WebP at staging/space/small-constellation.webp, append draft record to staging/space/staged-records.json.",
+      "nextAction": "Generate 1 original illustration for baby-duckling, convert to centered 1200x1200 WebP at staging/animals/baby-duckling.webp, append draft record to staging/animals/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
     },
     {
-      "id": "solar-eclipse",
-      "title": "Solar Eclipse",
-      "category": "space",
+      "id": "baby-elephant",
+      "title": "Baby Elephant",
+      "category": "animals",
       "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Dark indigo disc overlapping a bright warm yellow ring corona with soft scalloped orange outer halo flares and one crisp diamond-ring sparkle.",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Plump soft-periwinkle baby elephant sitting in three-quarter view with big rounded ears, short curled trunk, tiny tail tuft, and friendly oval eye.",
       "status": "awaiting_generation",
       "priorityTier": "P1_MILESTONE_12",
       "dependencies": [
         "Image generator capacity available (batch 2-3 at a time)",
         "Approved category style references"
       ],
-      "nextAction": "Generate 1 original illustration for solar-eclipse, convert to centered 1200x1200 WebP at staging/space/solar-eclipse.webp, append draft record to staging/space/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "astronaut-helmet",
-      "title": "Astronaut Helmet",
-      "category": "space",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Chunky cream rounded astronaut helmet angled in three-quarter view with a large domed periwinkle visor reflecting a tiny yellow crescent star, recessed collar ring, side light nubs, and subtle coral stripe trim.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for astronaut-helmet, convert to centered 1200x1200 WebP at staging/space/astronaut-helmet.webp, append draft record to staging/space/staged-records.json.",
+      "nextAction": "Generate 1 original illustration for baby-elephant, convert to centered 1200x1200 WebP at staging/animals/baby-elephant.webp, append draft record to staging/animals/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -774,171 +825,120 @@
       ]
     },
     {
-      "id": "floppy-eared-puppy",
-      "title": "Floppy-Eared Puppy",
-      "category": "animals",
-      "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Sitting puppy facing front-left with long drooping ears, rounded muzzle, one paw slightly raised, and short wagging tail.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for floppy-eared-puppy, convert to centered 1200x1200 WebP at staging/animals/floppy-eared-puppy.webp, append draft record to staging/animals/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "folded-umbrella",
-      "title": "Folded Umbrella",
+      "id": "canvas-backpack",
+      "title": "Backpack",
       "category": "objects",
       "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Slightly tilted closed umbrella with scalloped fabric folds, snug button strap, pointed ferrule tip, and J-shaped curved handle.",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Plump rounded soft-mint backpack angled slightly showing front zip pocket, curved top flap, fabric carry loop, and twin peeking padded straps.",
       "status": "awaiting_generation",
       "priorityTier": "P1_MILESTONE_12",
       "dependencies": [
         "Image generator capacity available (batch 2-3 at a time)",
         "Approved category style references"
       ],
-      "nextAction": "Generate 1 original illustration for folded-umbrella, convert to centered 1200x1200 WebP at staging/objects/folded-umbrella.webp, append draft record to staging/objects/staged-records.json.",
+      "nextAction": "Generate 1 original illustration for canvas-backpack, convert to centered 1200x1200 WebP at staging/objects/canvas-backpack.webp, append draft record to staging/objects/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
     },
     {
-      "id": "handheld-mirror",
-      "title": "Handheld Mirror",
+      "id": "closed-hardcover-book",
+      "title": "Closed Hardcover Book",
       "category": "objects",
       "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Original handheld mirror tilted gently diagonally, matching the attached project master’s indigo pencil line, grain, framing and palette. Show the rounded warm-yellow oval rim, diagonal periwinkle glass sheen lines, and tapered scalloped handle clearly. One subject centered on pure white, no clipping, unrelated scenery, text or watermark.",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Slightly angled closed periwinkle hardcover book showing crisp spine seam, warm cream stacked page edges, and a tiny coral ribbon bookmark peeking out.",
       "status": "awaiting_generation",
       "priorityTier": "P1_MILESTONE_12",
       "dependencies": [
         "Image generator capacity available (batch 2-3 at a time)",
         "Approved category style references"
       ],
-      "nextAction": "Generate 1 original illustration for handheld-mirror, convert to centered 1200x1200 WebP at staging/objects/handheld-mirror.webp, append draft record to staging/objects/staged-records.json.",
+      "nextAction": "Generate 1 original illustration for closed-hardcover-book, convert to centered 1200x1200 WebP at staging/objects/closed-hardcover-book.webp, append draft record to staging/objects/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
     },
     {
-      "id": "jumping-dolphin",
-      "title": "Jumping Dolphin",
-      "category": "animals",
-      "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Smiling periwinkle-blue dolphin curving in a clean upward arc with rounded dorsal fin, flippers, forked tail, and two tiny motion droplets.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for jumping-dolphin, convert to centered 1200x1200 WebP at staging/animals/jumping-dolphin.webp, append draft record to staging/animals/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "laced-sneaker",
-      "title": "Laced Sneaker",
+      "id": "coffee-mug-stacked-spoons",
+      "title": "Glass Jar of Brushes",
       "category": "objects",
       "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Side-profile low-top canvas sneaker with thick cream rubber sole, rounded toe cap, simple crisscrossed laces, and curved side stripe.",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Group three simple wooden paintbrushes resting inside a wide mason jar.",
       "status": "awaiting_generation",
       "priorityTier": "P1_MILESTONE_12",
       "dependencies": [
         "Image generator capacity available (batch 2-3 at a time)",
         "Approved category style references"
       ],
-      "nextAction": "Generate 1 original illustration for laced-sneaker, convert to centered 1200x1200 WebP at staging/objects/laced-sneaker.webp, append draft record to staging/objects/staged-records.json.",
+      "nextAction": "Generate 1 original illustration for coffee-mug-stacked-spoons, convert to centered 1200x1200 WebP at staging/objects/coffee-mug-stacked-spoons.webp, append draft record to staging/objects/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
     },
     {
-      "id": "puffin-on-a-rock",
-      "title": "Puffin on a Rock",
+      "id": "curious-squirrel",
+      "title": "Curious Squirrel",
       "category": "animals",
       "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Sturdy puffin perched sideways on a single small rounded rock with bold striped coral-and-yellow beak, white cheek patch, and tucked wing.",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Build a perched squirrel from one bean body and one huge question-mark tail.",
       "status": "awaiting_generation",
       "priorityTier": "P1_MILESTONE_12",
       "dependencies": [
         "Image generator capacity available (batch 2-3 at a time)",
         "Approved category style references"
       ],
-      "nextAction": "Generate 1 original illustration for puffin-on-a-rock, convert to centered 1200x1200 WebP at staging/animals/puffin-on-a-rock.webp, append draft record to staging/animals/staged-records.json.",
+      "nextAction": "Generate 1 original illustration for curious-squirrel, convert to centered 1200x1200 WebP at staging/animals/curious-squirrel.webp, append draft record to staging/animals/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
     },
     {
-      "id": "coiled-snail",
-      "title": "Coiled Snail",
-      "category": "animals",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Side-view snail gliding right with warm yellow-and-coral spiral shell overlapping a soft cream body and two slender eyestalks.",
-      "status": "awaiting_generation",
-      "priorityTier": "P1_MILESTONE_12",
-      "dependencies": [
-        "Image generator capacity available (batch 2-3 at a time)",
-        "Approved category style references"
-      ],
-      "nextAction": "Generate 1 original illustration for coiled-snail, convert to centered 1200x1200 WebP at staging/animals/coiled-snail.webp, append draft record to staging/animals/staged-records.json.",
-      "sourceRefs": [
-        "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "winged-heart",
-      "title": "Winged Heart",
+      "id": "baby-unicorn",
+      "title": "Baby Unicorn",
       "category": "fantasy",
       "difficulty": "easy",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Rounded coral heart flanked symmetrically by two small scalloped cream-and-periwinkle feathered wings with soft highlight sheen.",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Plump sitting cream baby unicorn with stubby rounded hooves, spiraling warm-yellow horn, tufted periwinkle mane and tail, and friendly blinking eye.",
       "status": "awaiting_generation",
       "priorityTier": "P1_MILESTONE_12",
       "dependencies": [
         "Image generator capacity available (batch 2-3 at a time)",
         "Approved category style references"
       ],
-      "nextAction": "Generate 1 original illustration for winged-heart, convert to centered 1200x1200 WebP at staging/fantasy/winged-heart.webp, append draft record to staging/fantasy/staged-records.json.",
+      "nextAction": "Generate 1 original illustration for baby-unicorn, convert to centered 1200x1200 WebP at staging/fantasy/baby-unicorn.webp, append draft record to staging/fantasy/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
     },
     {
-      "id": "crystal-cluster",
-      "title": "Crystal Cluster",
+      "id": "crystal-ball",
+      "title": "Crystal Ball",
       "category": "fantasy",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Group of five overlapping faceted hexagonal quartz crystals rising from a rounded base in translucent periwinkle, mint, and cream planes with crisp edge highlights.",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Clear rounded glass orb resting inside a compact curved wooden stand with soft periwinkle swirl wisps inside, clean white dome highlight, and two tiny sparkle dots.",
       "status": "awaiting_generation",
       "priorityTier": "P1_MILESTONE_12",
       "dependencies": [
         "Image generator capacity available (batch 2-3 at a time)",
         "Approved category style references"
       ],
-      "nextAction": "Generate 1 original illustration for crystal-cluster, convert to centered 1200x1200 WebP at staging/fantasy/crystal-cluster.webp, append draft record to staging/fantasy/staged-records.json.",
+      "nextAction": "Generate 1 original illustration for crystal-ball, convert to centered 1200x1200 WebP at staging/fantasy/crystal-ball.webp, append draft record to staging/fantasy/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
     },
     {
-      "id": "enchanted-door",
-      "title": "Enchanted Door",
+      "id": "friendly-monster",
+      "title": "Friendly Monster",
       "category": "fantasy",
-      "difficulty": "medium",
-      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Compact isolated arched wooden fairy door framed by stacked mossy cream-and-periwinkle stones, curved plank grain, oversized warm-yellow brass ring knocker, tiny coral lantern sconce, and curling mint ivy vines wrapping one side.",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Fluffy rounded coral-and-yellow one-eyed fuzzy monster with two stubby curved horns, tiny grinning tooth, and bouncy round feet.",
       "status": "awaiting_generation",
       "priorityTier": "P1_MILESTONE_12",
       "dependencies": [
         "Image generator capacity available (batch 2-3 at a time)",
         "Approved category style references"
       ],
-      "nextAction": "Generate 1 original illustration for enchanted-door, convert to centered 1200x1200 WebP at staging/fantasy/enchanted-door.webp, append draft record to staging/fantasy/staged-records.json.",
+      "nextAction": "Generate 1 original illustration for friendly-monster, convert to centered 1200x1200 WebP at staging/fantasy/friendly-monster.webp, append draft record to staging/fantasy/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -956,6 +956,40 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for desert-arch, convert to centered 1200x1200 WebP at staging/nature/desert-arch.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "layered-canyon-wall",
+      "title": "Canyon Wall Study",
+      "category": "nature",
+      "difficulty": "hard",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Practice stepped rock depth and bold contour shading along layered cliffs.",
+      "status": "awaiting_generation",
+      "priorityTier": "P2_HARD_FOUNDATION",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for layered-canyon-wall, convert to centered 1200x1200 WebP at staging/nature/layered-canyon-wall.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "rocky-ocean-coast",
+      "title": "Rocky Ocean Coastline",
+      "category": "nature",
+      "difficulty": "hard",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Layered headland cliff overlooking curling sea foam and foreground craggy boulders, using directional hatching, water ripples, and clear atmospheric depth.",
+      "status": "awaiting_generation",
+      "priorityTier": "P2_HARD_FOUNDATION",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for rocky-ocean-coast, convert to centered 1200x1200 WebP at staging/nature/rocky-ocean-coast.webp, append draft record to staging/nature/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -995,6 +1029,23 @@
       ]
     },
     {
+      "id": "volcanic-island-ridge",
+      "title": "Island Ridge",
+      "category": "nature",
+      "difficulty": "hard",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Layer shoreline curves, sloped cliffs, and distant atmospheric hill bands.",
+      "status": "awaiting_generation",
+      "priorityTier": "P2_HARD_FOUNDATION",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for volcanic-island-ridge, convert to centered 1200x1200 WebP at staging/nature/volcanic-island-ridge.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "astronaut-on-a-tether",
       "title": "Astronaut on a Tether",
       "category": "space",
@@ -1012,6 +1063,23 @@
       ]
     },
     {
+      "id": "black-hole-disk",
+      "title": "Black Hole & Disk",
+      "category": "space",
+      "difficulty": "hard",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Wrap glowing layered accretion ribbons both behind and across a stark central void.",
+      "status": "awaiting_generation",
+      "priorityTier": "P2_HARD_FOUNDATION",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for black-hole-disk, convert to centered 1200x1200 WebP at staging/space/black-hole-disk.webp, append draft record to staging/space/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "nebula-over-mountains",
       "title": "Nebula Over Mountains",
       "category": "space",
@@ -1024,6 +1092,74 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for nebula-over-mountains, convert to centered 1200x1200 WebP at staging/space/nebula-over-mountains.webp, append draft record to staging/space/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "observatory-dome",
+      "title": "Hilltop Observatory",
+      "category": "space",
+      "difficulty": "hard",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Practice curved slit dome geometry, a peeking telescope barrel, and starlit hill depth.",
+      "status": "awaiting_generation",
+      "priorityTier": "P2_HARD_FOUNDATION",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for observatory-dome, convert to centered 1200x1200 WebP at staging/space/observatory-dome.webp, append draft record to staging/space/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "rocket-launch-scene",
+      "title": "Rocket Launch Scene",
+      "category": "space",
+      "difficulty": "hard",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Detailed angled spacecraft lifting off a launch gantry tower above billowy layered warm-yellow and cream exhaust plumes, showing receding truss girders and dynamic directional lighting.",
+      "status": "awaiting_generation",
+      "priorityTier": "P2_HARD_FOUNDATION",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for rocket-launch-scene, convert to centered 1200x1200 WebP at staging/space/rocket-launch-scene.webp, append draft record to staging/space/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "barn-owl-in-flight",
+      "title": "Barn Owl in Flight",
+      "category": "animals",
+      "difficulty": "hard",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Practice wide symmetrical wing perspective and a heart-shaped facial disk.",
+      "status": "awaiting_generation",
+      "priorityTier": "P2_HARD_FOUNDATION",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for barn-owl-in-flight, convert to centered 1200x1200 WebP at staging/animals/barn-owl-in-flight.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "detailed-wolf-portrait",
+      "title": "Detailed Wolf Portrait",
+      "category": "animals",
+      "difficulty": "hard",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Three-quarter wolf head and chest ruff study with layered fur hatching, sharp upright ears, foreshortened muzzle plane, dark eyes, and cool slate shadow shading.",
+      "status": "awaiting_generation",
+      "priorityTier": "P2_HARD_FOUNDATION",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for detailed-wolf-portrait, convert to centered 1200x1200 WebP at staging/animals/detailed-wolf-portrait.webp, append draft record to staging/animals/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -1063,6 +1199,23 @@
       ]
     },
     {
+      "id": "mechanical-pocket-watch",
+      "title": "Mechanical Pocket Watch",
+      "category": "objects",
+      "difficulty": "hard",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Detailed three-quarter open brass pocket watch revealing layered recessed gears, balance wheel bridge, hinged scalloped lid, crown winder, and crisp curved glass rim reflections.",
+      "status": "awaiting_generation",
+      "priorityTier": "P2_HARD_FOUNDATION",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for mechanical-pocket-watch, convert to centered 1200x1200 WebP at staging/objects/mechanical-pocket-watch.webp, append draft record to staging/objects/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "octopus-reaching-up",
       "title": "Octopus Reaching Up",
       "category": "animals",
@@ -1092,6 +1245,23 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for open-toolbox, convert to centered 1200x1200 WebP at staging/objects/open-toolbox.webp, append draft record to staging/objects/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "roaring-tiger-cub",
+      "title": "Tiger Cub Pouncing",
+      "category": "animals",
+      "difficulty": "hard",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Combine compact big-cat paws, bold stripe rhythm, and a playful crouch.",
+      "status": "awaiting_generation",
+      "priorityTier": "P2_HARD_FOUNDATION",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for roaring-tiger-cub, convert to centered 1200x1200 WebP at staging/animals/roaring-tiger-cub.webp, append draft record to staging/animals/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -1148,6 +1318,23 @@
       ]
     },
     {
+      "id": "armored-dragon-flight",
+      "title": "Armored Dragon in Flight",
+      "category": "fantasy",
+      "difficulty": "hard",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Original winged dragon banking sharply in three-quarter flight view with layered chest plates, foreshortened outstretched bat-like membrane wings, tucked horned skull, coiled tail, and crisp indigo shadow shading.",
+      "status": "awaiting_generation",
+      "priorityTier": "P2_HARD_FOUNDATION",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for armored-dragon-flight, convert to centered 1200x1200 WebP at staging/fantasy/armored-dragon-flight.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "castle-on-a-cliff",
       "title": "Castle on a Cliff",
       "category": "fantasy",
@@ -1165,6 +1352,23 @@
       ]
     },
     {
+      "id": "clockwork-owl",
+      "title": "Clockwork Owl",
+      "category": "fantasy",
+      "difficulty": "hard",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Combine neat overlapping metal feather plates with delicate exposed chest gears.",
+      "status": "awaiting_generation",
+      "priorityTier": "P2_HARD_FOUNDATION",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for clockwork-owl, convert to centered 1200x1200 WebP at staging/fantasy/clockwork-owl.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "phoenix-rising",
       "title": "Phoenix Rising",
       "category": "fantasy",
@@ -1177,6 +1381,23 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for phoenix-rising, convert to centered 1200x1200 WebP at staging/fantasy/phoenix-rising.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "skyship-balloon",
+      "title": "Skyship Air Balloon",
+      "category": "fantasy",
+      "difficulty": "hard",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Balance a billowing striped balloon hull suspending a wooden winged boat gondola.",
+      "status": "awaiting_generation",
+      "priorityTier": "P2_HARD_FOUNDATION",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for skyship-balloon, convert to centered 1200x1200 WebP at staging/fantasy/skyship-balloon.webp, append draft record to staging/fantasy/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -1216,6 +1437,23 @@
       ]
     },
     {
+      "id": "farmers-bread-board",
+      "title": "Bread & Knife Board",
+      "category": "food",
+      "difficulty": "hard",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Practice angled wood plane foreshortening, sliced bread depth, and clean cast shadows.",
+      "status": "awaiting_generation",
+      "priorityTier": "P2_HARD_FOUNDATION",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for farmers-bread-board, convert to centered 1200x1200 WebP at staging/food/farmers-bread-board.webp, append draft record to staging/food/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "fruit-market-basket",
       "title": "Fruit Market Basket",
       "category": "food",
@@ -1245,6 +1483,346 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for glass-of-lemonade, convert to centered 1200x1200 WebP at staging/food/glass-of-lemonade.webp, append draft record to staging/food/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "teatime-tray",
+      "title": "Teatime Tray",
+      "category": "food",
+      "difficulty": "hard",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Arrange a tilted serving tray holding a teapot, cup, and small plate of biscuits.",
+      "status": "awaiting_generation",
+      "priorityTier": "P2_HARD_FOUNDATION",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for teatime-tray, convert to centered 1200x1200 WebP at staging/food/teatime-tray.webp, append draft record to staging/food/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "ocean-wave-curl",
+      "title": "Ocean Wave",
+      "category": "nature",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Single stylized curling wave crest in soft periwinkle and mint with white foamy lip arcs tucking cleanly beneath the curving tunnel.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for ocean-wave-curl, convert to centered 1200x1200 WebP at staging/nature/ocean-wave-curl.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "palm-tree",
+      "title": "Palm Tree",
+      "category": "nature",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Gently curving segmented tan trunk leaning right crowned with five arched mint palm fronds fanning outward and two tiny round coconuts.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for palm-tree, convert to centered 1200x1200 WebP at staging/nature/palm-tree.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "pastel-rainbow",
+      "title": "Simple Rainbow",
+      "category": "nature",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Four clean curved rainbow arcs in coral, warm yellow, soft mint, and periwinkle anchored between two fluffy cream cloud puffs.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for pastel-rainbow, convert to centered 1200x1200 WebP at staging/nature/pastel-rainbow.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "potted-cactus",
+      "title": "Potted Cactus",
+      "category": "nature",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Rounded mint cactus with two short curved arms in a simple coral terracotta pot with vertical rib lines and one tiny yellow flower on top.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for potted-cactus, convert to centered 1200x1200 WebP at staging/nature/potted-cactus.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "rain-cloud-drops",
+      "title": "Rain Cloud",
+      "category": "nature",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Plump scalloped periwinkle-tinted cloud hovering above five crisp teardrop raindrops staggered diagonally downward.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for rain-cloud-drops, convert to centered 1200x1200 WebP at staging/nature/rain-cloud-drops.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "round-daisy",
+      "title": "Round Daisy",
+      "category": "nature",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Draw a classic cheerful daisy with evenly spaced rounded spoon petals.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for round-daisy, convert to centered 1200x1200 WebP at staging/nature/round-daisy.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "simple-mountain",
+      "title": "Simple Mountain",
+      "category": "nature",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Compact triangular mountain peak with jagged cream snowcap zigzag, slate shadow slope on the right, and two tiny pine silhouettes at the base.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for simple-mountain, convert to centered 1200x1200 WebP at staging/nature/simple-mountain.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "simple-pine-tree",
+      "title": "Pine Tree",
+      "category": "nature",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Symmetrical layered mint-green evergreen pine tree built from three scalloped conical tiers resting on a short warm-brown trunk.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for simple-pine-tree, convert to centered 1200x1200 WebP at staging/nature/simple-pine-tree.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "small-waterfall",
+      "title": "Small Waterfall",
+      "category": "nature",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Compact curved blue-mint water ribbon spilling over a rounded cream-and-slate rock ledge into two gentle ripple arcs and a soft foam puff.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for small-waterfall, convert to centered 1200x1200 WebP at staging/nature/small-waterfall.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "smooth-pebble-stack",
+      "title": "River Stone Stack",
+      "category": "nature",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Balance three or four flattened oval river stones in descending size.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for smooth-pebble-stack, convert to centered 1200x1200 WebP at staging/nature/smooth-pebble-stack.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "spiral-seashell",
+      "title": "Spiral Seashell",
+      "category": "nature",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Tilted cream-and-coral spiral snail/conch shell with clean coiled ridges tapering toward one rounded point.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for spiral-seashell, convert to centered 1200x1200 WebP at staging/nature/spiral-seashell.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "sun-behind-a-cloud",
+      "title": "Sun Behind a Cloud",
+      "category": "nature",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Fluffy scalloped cream cloud in front of a warm yellow peeking sun disc with short rounded sun rays.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for sun-behind-a-cloud, convert to centered 1200x1200 WebP at staging/nature/sun-behind-a-cloud.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "autumn-maple-tree",
+      "title": "Autumn Tree",
+      "category": "nature",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Full rounded maple tree with visible branching trunk, overlapping warm-yellow, light-orange, and coral leaf clusters, and three fallen leaves at the base.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for autumn-maple-tree, convert to centered 1200x1200 WebP at staging/nature/autumn-maple-tree.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "bamboo-cluster",
+      "title": "Bamboo Stalks",
+      "category": "nature",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Contrast crisp segmented straight joints against delicate overlapping lance leaves.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for bamboo-cluster, convert to centered 1200x1200 WebP at staging/nature/bamboo-cluster.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "birch-bark-log",
+      "title": "Birch Bark Log",
+      "category": "nature",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Practice cylindrical foreshortening with crisp horizontal paper-birch markings.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for birch-bark-log, convert to centered 1200x1200 WebP at staging/nature/birch-bark-log.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "bonsai-tree",
+      "title": "Bonsai Tree",
+      "category": "nature",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Gnarled leaning miniature tree in a shallow rectangular coral ceramic tray, with twisting brown trunk, exposed surface roots, and three layered mint foliage pads.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for bonsai-tree, convert to centered 1200x1200 WebP at staging/nature/bonsai-tree.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "dandelion-clock",
+      "title": "Dandelion Clock",
+      "category": "nature",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Tilted soft-mint dandelion stem crowned by a round airy seed head of overlapping radiating parachute tufts with dark-indigo seed tips and three loose seeds drifting gently to the right.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for dandelion-clock, convert to centered 1200x1200 WebP at staging/nature/dandelion-clock.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "lotus-pod",
+      "title": "Dried Lotus Pod",
+      "category": "nature",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Explore organic ellipse openings grouped inside a flat-topped cone.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for lotus-pod, convert to centered 1200x1200 WebP at staging/nature/lotus-pod.webp, append draft record to staging/nature/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "pine-cone",
+      "title": "Pine Cone",
+      "category": "nature",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Slightly tilted ovoid warm-orange-and-cream pine cone showing staggered overlapping rounded scales spiraling from base to tip, shaded lightly inside each gap in dark indigo, with one tiny stem nub.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for pine-cone, convert to centered 1200x1200 WebP at staging/nature/pine-cone.webp, append draft record to staging/nature/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -1335,6 +1913,159 @@
       ]
     },
     {
+      "id": "mars-planet",
+      "title": "Mars Planet",
+      "category": "space",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Tilted dusty-coral Mars sphere featuring two curved cream-white polar cap edges, simple uneven crater shadows, and subtle orange-red surface bands.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for mars-planet, convert to centered 1200x1200 WebP at staging/space/mars-planet.webp, append draft record to staging/space/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "mercury-planet",
+      "title": "Mercury Planet",
+      "category": "space",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Compact warm-cream and soft-slate rocky Mercury sphere speckled with clustered shallow circular craters and gentle curved shadow hatching along one side.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for mercury-planet, convert to centered 1200x1200 WebP at staging/space/mercury-planet.webp, append draft record to staging/space/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "orbiting-satellite",
+      "title": "Orbiting Satellite",
+      "category": "space",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Friendly boxy satellite tilted diagonally with a small cream drum body, round coral dish antenna, and two gridded periwinkle solar wing panels.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for orbiting-satellite, convert to centered 1200x1200 WebP at staging/space/orbiting-satellite.webp, append draft record to staging/space/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "small-constellation",
+      "title": "Small Constellation",
+      "category": "space",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Compact dipper-style constellation of seven varied warm yellow and cream stars joined cleanly by delicate dashed periwinkle connecting lines.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for small-constellation, convert to centered 1200x1200 WebP at staging/space/small-constellation.webp, append draft record to staging/space/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "solar-eclipse",
+      "title": "Solar Eclipse",
+      "category": "space",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Dark indigo disc overlapping a bright warm yellow ring corona with soft scalloped orange outer halo flares and one crisp diamond-ring sparkle.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for solar-eclipse, convert to centered 1200x1200 WebP at staging/space/solar-eclipse.webp, append draft record to staging/space/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "space-helmet-cat",
+      "title": "Astro-Cat Portrait",
+      "category": "space",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Pop a cute wide-eyed cat head snugly inside a clear glass bubble helmet.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for space-helmet-cat, convert to centered 1200x1200 WebP at staging/space/space-helmet-cat.webp, append draft record to staging/space/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "sun-with-rays",
+      "title": "Sketchbook Sun",
+      "category": "space",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Alternate crisp long straight rays with short rounded flares around one warm circle.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for sun-with-rays, convert to centered 1200x1200 WebP at staging/space/sun-with-rays.webp, append draft record to staging/space/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "ufo-saucer",
+      "title": "Retro Flying Saucer",
+      "category": "space",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Layer a wide tilted saucer disk under a bright glass dome and glowing beam.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for ufo-saucer, convert to centered 1200x1200 WebP at staging/space/ufo-saucer.webp, append draft record to staging/space/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "astronaut-helmet",
+      "title": "Astronaut Helmet",
+      "category": "space",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Chunky cream rounded astronaut helmet angled in three-quarter view with a large domed periwinkle visor reflecting a tiny yellow crescent star, recessed collar ring, side light nubs, and subtle coral stripe trim.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for astronaut-helmet, convert to centered 1200x1200 WebP at staging/space/astronaut-helmet.webp, append draft record to staging/space/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "binary-stars",
       "title": "Binary Stars",
       "category": "space",
@@ -1352,6 +2083,23 @@
       ]
     },
     {
+      "id": "cosmic-hourglass",
+      "title": "Starry Hourglass",
+      "category": "space",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Fill two clear symmetrical glass bulbs with tiny twinkling stardust falling downward.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for cosmic-hourglass, convert to centered 1200x1200 WebP at staging/space/cosmic-hourglass.webp, append draft record to staging/space/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "earth-from-orbit",
       "title": "Earth from Orbit",
       "category": "space",
@@ -1364,6 +2112,23 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for earth-from-orbit, convert to centered 1200x1200 WebP at staging/space/earth-from-orbit.webp, append draft record to staging/space/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "eclipse-phases-strip",
+      "title": "Moon Phases Strip",
+      "category": "space",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Line up five equal circles tracking crisp shadow arcs from new to full moon.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for eclipse-phases-strip, convert to centered 1200x1200 WebP at staging/space/eclipse-phases-strip.webp, append draft record to staging/space/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -1403,6 +2168,23 @@
       ]
     },
     {
+      "id": "space-shuttle-launch",
+      "title": "Gliding Space Shuttle",
+      "category": "space",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Draw swept delta wings, crisp cockpit windows, and a chunky tail fin in three-quarter view.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for space-shuttle-launch, convert to centered 1200x1200 WebP at staging/space/space-shuttle-launch.webp, append draft record to staging/space/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "spiral-galaxy",
       "title": "Spiral Galaxy",
       "category": "space",
@@ -1432,6 +2214,380 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for telescope-on-tripod, convert to centered 1200x1200 WebP at staging/space/telescope-on-tripod.webp, append draft record to staging/space/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "cute-seal",
+      "title": "Cute Seal",
+      "category": "animals",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Plump resting cream-and-periwinkle baby seal curving sideways with swept-back flippers, small round head, tiny nose dot, and whisker ticks.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for cute-seal, convert to centered 1200x1200 WebP at staging/animals/cute-seal.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "desk-scissors",
+      "title": "Craft Scissors",
+      "category": "objects",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Slightly opened pair of beginner scissors seen top-down with two tapered overlapping blades, center pivot dot, and rounded coral finger loops.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for desk-scissors, convert to centered 1200x1200 WebP at staging/objects/desk-scissors.webp, append draft record to staging/objects/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "floating-jellyfish",
+      "title": "Floating Jellyfish",
+      "category": "animals",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Sketch a glowing bell jellyfish trailing wavy flowing ribbons.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for floating-jellyfish, convert to centered 1200x1200 WebP at staging/animals/floating-jellyfish.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "floppy-eared-puppy",
+      "title": "Floppy-Eared Puppy",
+      "category": "animals",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Sitting puppy facing front-left with long drooping ears, rounded muzzle, one paw slightly raised, and short wagging tail.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for floppy-eared-puppy, convert to centered 1200x1200 WebP at staging/animals/floppy-eared-puppy.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "folded-paper-boat",
+      "title": "Folded Paper Boat",
+      "category": "objects",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Sketch the crisp angles of a classic origami boat resting on gentle ripples.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for folded-paper-boat, convert to centered 1200x1200 WebP at staging/objects/folded-paper-boat.webp, append draft record to staging/objects/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "folded-umbrella",
+      "title": "Folded Umbrella",
+      "category": "objects",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Slightly tilted closed umbrella with scalloped fabric folds, snug button strap, pointed ferrule tip, and J-shaped curved handle.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for folded-umbrella, convert to centered 1200x1200 WebP at staging/objects/folded-umbrella.webp, append draft record to staging/objects/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "handheld-mirror",
+      "title": "Handheld Mirror",
+      "category": "objects",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Original handheld mirror tilted gently diagonally, matching the attached project master’s indigo pencil line, grain, framing and palette. Show the rounded warm-yellow oval rim, diagonal periwinkle glass sheen lines, and tapered scalloped handle clearly. One subject centered on pure white, no clipping, unrelated scenery, text or watermark.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for handheld-mirror, convert to centered 1200x1200 WebP at staging/objects/handheld-mirror.webp, append draft record to staging/objects/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "happy-whale",
+      "title": "Happy Whale",
+      "category": "animals",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Draw a friendly chubby whale sending up a tiny curved water spout.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for happy-whale, convert to centered 1200x1200 WebP at staging/animals/happy-whale.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "jumping-dolphin",
+      "title": "Jumping Dolphin",
+      "category": "animals",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Smiling periwinkle-blue dolphin curving in a clean upward arc with rounded dorsal fin, flippers, forked tail, and two tiny motion droplets.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for jumping-dolphin, convert to centered 1200x1200 WebP at staging/animals/jumping-dolphin.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "laced-sneaker",
+      "title": "Laced Sneaker",
+      "category": "objects",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Side-profile low-top canvas sneaker with thick cream rubber sole, rounded toe cap, simple crisscrossed laces, and curved side stripe.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for laced-sneaker, convert to centered 1200x1200 WebP at staging/objects/laced-sneaker.webp, append draft record to staging/objects/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "monarch-butterfly",
+      "title": "Simple Butterfly",
+      "category": "animals",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Symmetrical cheerful butterfly seen top-down with rounded warm-yellow and coral-orange patterned upper/lower wings and curled dark-indigo antennae.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for monarch-butterfly, convert to centered 1200x1200 WebP at staging/animals/monarch-butterfly.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "panda-face",
+      "title": "Panda Face",
+      "category": "animals",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Rounded cream panda face centered front-on with soft dark-indigo ears, tilted oval eye patches, tiny button nose, and gentle smile.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for panda-face, convert to centered 1200x1200 WebP at staging/animals/panda-face.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "polaroid-stack",
+      "title": "Taped Snapshot",
+      "category": "objects",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Draw a classic instant photo print pinned diagonally with two strips of tape.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for polaroid-stack, convert to centered 1200x1200 WebP at staging/objects/polaroid-stack.webp, append draft record to staging/objects/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "puffin-on-a-rock",
+      "title": "Puffin on a Rock",
+      "category": "animals",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Sturdy puffin perched sideways on a single small rounded rock with bold striped coral-and-yellow beak, white cheek patch, and tucked wing.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for puffin-on-a-rock, convert to centered 1200x1200 WebP at staging/animals/puffin-on-a-rock.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "retro-sunglasses",
+      "title": "Sunglasses",
+      "category": "objects",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Slightly angled rounded sunglasses with warm-yellow frames, dark-indigo shaded lenses with diagonal cream shine bands, and tucked side arms.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for retro-sunglasses, convert to centered 1200x1200 WebP at staging/objects/retro-sunglasses.webp, append draft record to staging/objects/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "round-goldfish",
+      "title": "Simple Goldfish",
+      "category": "animals",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Plump light-orange goldfish swimming left with fanned translucent cream tail, small top fin, curved gill line, and two tiny rising bubbles.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for round-goldfish, convert to centered 1200x1200 WebP at staging/animals/round-goldfish.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "sitting-frog",
+      "title": "Sitting Frog",
+      "category": "animals",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Sketch a round pond frog with big top-mounted eyes sitting on a lily pad.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for sitting-frog, convert to centered 1200x1200 WebP at staging/animals/sitting-frog.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "sleeping-koala",
+      "title": "Sleeping Koala",
+      "category": "animals",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Draw a fluffy koala hugging a vertical tree trunk with fuzzy round ears.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for sleeping-koala, convert to centered 1200x1200 WebP at staging/animals/sleeping-koala.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "sleeping-puppy",
+      "title": "Sleeping Puppy",
+      "category": "animals",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Small cream-and-tan puppy curled asleep with floppy ears draped softly over its paws, closed smiling eyes, and curved tucked tail.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for sleeping-puppy, convert to centered 1200x1200 WebP at staging/animals/sleeping-puppy.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "spotted-ladybug",
+      "title": "Spotted Ladybug",
+      "category": "animals",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Round coral-red ladybug crawling diagonally up-right with dark-indigo head, center wing seam, six small symmetrical spots, and tiny stubby legs.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for spotted-ladybug, convert to centered 1200x1200 WebP at staging/animals/spotted-ladybug.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "tiny-hedgehog",
+      "title": "Tiny Hedgehog",
+      "category": "animals",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Draw a round woodland hedgehog with spiky back lines and a soft nose.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for tiny-hedgehog, convert to centered 1200x1200 WebP at staging/animals/tiny-hedgehog.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "water-bottle",
+      "title": "Reusable Water Bottle",
+      "category": "objects",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Upright rounded cylindrical mint water bottle with tapered shoulder, dark-indigo twist loop cap, soft curved shine strip, and simple wave band accent.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for water-bottle, convert to centered 1200x1200 WebP at staging/objects/water-bottle.webp, append draft record to staging/objects/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -1483,6 +2639,57 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for camping-lantern, convert to centered 1200x1200 WebP at staging/objects/camping-lantern.webp, append draft record to staging/objects/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "ceramic-teapot",
+      "title": "Ceramic Teapot",
+      "category": "objects",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Balance a curvy S-spout and generous ear handle across a plump round pot.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for ceramic-teapot, convert to centered 1200x1200 WebP at staging/objects/ceramic-teapot.webp, append draft record to staging/objects/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "chameleon-on-a-twig",
+      "title": "Chameleon on a Twig",
+      "category": "animals",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Combine a tight spiral tail, domed crest head, and curled gripping feet.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for chameleon-on-a-twig, convert to centered 1200x1200 WebP at staging/animals/chameleon-on-a-twig.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "coiled-snail",
+      "title": "Coiled Snail",
+      "category": "animals",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Side-view snail gliding right with warm yellow-and-coral spiral shell overlapping a soft cream body and two slender eyestalks.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for coiled-snail, convert to centered 1200x1200 WebP at staging/animals/coiled-snail.webp, append draft record to staging/animals/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -1556,6 +2763,23 @@
       ]
     },
     {
+      "id": "horse-head-profile",
+      "title": "Horse Head Profile",
+      "category": "animals",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Clean horse head and upper neck in side profile facing left with calm dark eye, upright ears, soft cream forehead blaze, and flowing curved mane lines.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for horse-head-profile, convert to centered 1200x1200 WebP at staging/animals/horse-head-profile.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "hummingbird-at-a-flower",
       "title": "Hummingbird at a Flower",
       "category": "animals",
@@ -1624,6 +2848,57 @@
       ]
     },
     {
+      "id": "pocket-notebook",
+      "title": "Open Sketchbook",
+      "category": "objects",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Show curved open pages and a bookmark ribbon in a relaxed desktop view.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for pocket-notebook, convert to centered 1200x1200 WebP at staging/objects/pocket-notebook.webp, append draft record to staging/objects/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "red-panda-balancing",
+      "title": "Red Panda Balancing",
+      "category": "animals",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Draw a playful striped-tail red panda walking along a slender branch.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for red-panda-balancing, convert to centered 1200x1200 WebP at staging/animals/red-panda-balancing.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "resting-flamingo",
+      "title": "Flamingo",
+      "category": "animals",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Coral-pink flamingo standing on one slender leg with the other tucked, S-curved neck, curved hooked beak tip, and layered folded wing feathers.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for resting-flamingo, convert to centered 1200x1200 WebP at staging/animals/resting-flamingo.webp, append draft record to staging/animals/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "rotary-egg-whisk",
       "title": "Rotary Egg Whisk",
       "category": "objects",
@@ -1653,6 +2928,23 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for rotary-telephone, convert to centered 1200x1200 WebP at staging/objects/rotary-telephone.webp, append draft record to staging/objects/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "sea-otter-floating",
+      "title": "Sea Otter Floating",
+      "category": "animals",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Sketch an otter relaxing on its back holding a clam shell on its belly.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for sea-otter-floating, convert to centered 1200x1200 WebP at staging/animals/sea-otter-floating.webp, append draft record to staging/animals/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -1726,6 +3018,176 @@
       ]
     },
     {
+      "id": "magic-acorn-house",
+      "title": "Acorn Treehouse",
+      "category": "fantasy",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Convert a chunky capped acorn into a snug woodland fairy hideaway.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for magic-acorn-house, convert to centered 1200x1200 WebP at staging/fantasy/magic-acorn-house.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "magic-scroll",
+      "title": "Rolled Spell Scroll",
+      "category": "fantasy",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Draw a parchment scroll rolled tightly around a neat crimson ribbon bow.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for magic-scroll, convert to centered 1200x1200 WebP at staging/fantasy/magic-scroll.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "mini-crown",
+      "title": "Storybook Crown",
+      "category": "fantasy",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Curve a plump golden crown wrapped around a soft oval rim with jewel dots.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for mini-crown, convert to centered 1200x1200 WebP at staging/fantasy/mini-crown.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "sleeping-pixie-cat",
+      "title": "Winged Kitten",
+      "category": "fantasy",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Give a simple curled sleeping kitten two tiny soft feathered angel wings.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for sleeping-pixie-cat, convert to centered 1200x1200 WebP at staging/fantasy/sleeping-pixie-cat.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "smiling-moon-fairy",
+      "title": "Cloud Spirit",
+      "category": "fantasy",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Give a floating puffy sky cloud tiny dangling feet and rosy cheeks.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for smiling-moon-fairy, convert to centered 1200x1200 WebP at staging/fantasy/smiling-moon-fairy.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "tiny-castle",
+      "title": "Tiny Castle",
+      "category": "fantasy",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Compact storybook castle keep with three rounded cream towers, coral cone roofs, tiny fluttering triangular flags, and an arched wooden doorway.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for tiny-castle, convert to centered 1200x1200 WebP at staging/fantasy/tiny-castle.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "winged-heart",
+      "title": "Winged Heart",
+      "category": "fantasy",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Rounded coral heart flanked symmetrically by two small scalloped cream-and-periwinkle feathered wings with soft highlight sheen.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for winged-heart, convert to centered 1200x1200 WebP at staging/fantasy/winged-heart.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "crystal-cluster",
+      "title": "Crystal Cluster",
+      "category": "fantasy",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Group of five overlapping faceted hexagonal quartz crystals rising from a rounded base in translucent periwinkle, mint, and cream planes with crisp edge highlights.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for crystal-cluster, convert to centered 1200x1200 WebP at staging/fantasy/crystal-cluster.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "enchanted-door",
+      "title": "Enchanted Door",
+      "category": "fantasy",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Compact isolated arched wooden fairy door framed by stacked mossy cream-and-periwinkle stones, curved plank grain, oversized warm-yellow brass ring knocker, tiny coral lantern sconce, and curling mint ivy vines wrapping one side.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for enchanted-door, convert to centered 1200x1200 WebP at staging/fantasy/enchanted-door.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "enchanted-mirror",
+      "title": "Magic Hand Mirror",
+      "category": "fantasy",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Frame an ornate oval mirror swirling softly with tiny inner mist arcs.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for enchanted-mirror, convert to centered 1200x1200 WebP at staging/fantasy/enchanted-mirror.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "fairy-lantern",
       "title": "Fairy Lantern",
       "category": "fantasy",
@@ -1760,6 +3222,23 @@
       ]
     },
     {
+      "id": "flying-broomstick",
+      "title": "Flying Broomstick",
+      "category": "fantasy",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Balance a crooked slender twig handle ending in a tied sweeping bristle bundle.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for flying-broomstick, convert to centered 1200x1200 WebP at staging/fantasy/flying-broomstick.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "forest-sprite",
       "title": "Forest Sprite",
       "category": "fantasy",
@@ -1772,6 +3251,40 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for forest-sprite, convert to centered 1200x1200 WebP at staging/fantasy/forest-sprite.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "griffin-cub",
+      "title": "Baby Griffin",
+      "category": "fantasy",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Blend a chunky sitting lion body with crisp eagle beak, ears, and folded wings.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for griffin-cub, convert to centered 1200x1200 WebP at staging/fantasy/griffin-cub.webp, append draft record to staging/fantasy/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "jackalope-profile",
+      "title": "Jackalope",
+      "category": "fantasy",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Pair a gentle seated rabbit silhouette with delicate branching mini antlers.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for jackalope-profile, convert to centered 1200x1200 WebP at staging/fantasy/jackalope-profile.webp, append draft record to staging/fantasy/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -1811,6 +3324,159 @@
       ]
     },
     {
+      "id": "chocolate-bar",
+      "title": "Chocolate Bar",
+      "category": "food",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Chunky tilted scored chocolate bar built from neat beveled squares with one tiny corner bite taken out and a folded coral-cream foil wrapper band.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for chocolate-bar, convert to centered 1200x1200 WebP at staging/food/chocolate-bar.webp, append draft record to staging/food/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "cupcake-swirl",
+      "title": "Frosted Cupcake",
+      "category": "food",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Stack soft swooping frosting swirls atop a pleated paper wrapper.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for cupcake-swirl, convert to centered 1200x1200 WebP at staging/food/cupcake-swirl.webp, append draft record to staging/food/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "fresh-pineapple",
+      "title": "Pineapple",
+      "category": "food",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Plump golden-yellow oval pineapple textured with diagonal diamond cross-lines and soft inner dots, topped by a fanning mint crown of curved spiky leaves.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for fresh-pineapple, convert to centered 1200x1200 WebP at staging/food/fresh-pineapple.webp, append draft record to staging/food/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "halved-avocado",
+      "title": "Halved Avocado",
+      "category": "food",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Pear-shaped green avocado half facing slightly tilted with creamy pale-yellow inner flesh, smooth round tan pit protruding slightly, and darker forest rim.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for halved-avocado, convert to centered 1200x1200 WebP at staging/food/halved-avocado.webp, append draft record to staging/food/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "ice-cream-cone",
+      "title": "Ice Cream Cone",
+      "category": "food",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Draw a crisp waffle cone holding one plump scalloped ice cream scoop.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for ice-cream-cone, convert to centered 1200x1200 WebP at staging/food/ice-cream-cone.webp, append draft record to staging/food/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "ripe-banana",
+      "title": "Peeled Banana",
+      "category": "food",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Curved warm-yellow half-peeled banana showing creamy tapered fruit rising out of three curled outer peel flaps with tiny brown stem tip.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for ripe-banana, convert to centered 1200x1200 WebP at staging/food/ripe-banana.webp, append draft record to staging/food/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "round-apple",
+      "title": "Crisp Apple",
+      "category": "food",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Draw a slightly asymmetric juicy apple with one curved leaf and shine mark.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for round-apple, convert to centered 1200x1200 WebP at staging/food/round-apple.webp, append draft record to staging/food/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "slice-of-cheese",
+      "title": "Swiss Cheese Wedge",
+      "category": "food",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Turn a simple 3D triangular wedge into a classic Swiss cheese block.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for slice-of-cheese, convert to centered 1200x1200 WebP at staging/food/slice-of-cheese.webp, append draft record to staging/food/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "steaming-coffee-cup",
+      "title": "Espresso Cup",
+      "category": "food",
+      "difficulty": "easy",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Draw a petite espresso cup and spoon with two loose curling steam swirls.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for steaming-coffee-cup, convert to centered 1200x1200 WebP at staging/food/steaming-coffee-cup.webp, append draft record to staging/food/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "toast-with-jam",
       "title": "Toast with Jam",
       "category": "food",
@@ -1828,6 +3494,23 @@
       ]
     },
     {
+      "id": "bento-box",
+      "title": "Simple Bento Box",
+      "category": "food",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Practice angled rectangular compartments packed with simple tidy shapes.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for bento-box, convert to centered 1200x1200 WebP at staging/food/bento-box.webp, append draft record to staging/food/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "bowl-of-noodles",
       "title": "Bowl of Noodles",
       "category": "food",
@@ -1840,6 +3523,23 @@
         "Approved category style references"
       ],
       "nextAction": "Generate 1 original illustration for bowl-of-noodles, convert to centered 1200x1200 WebP at staging/food/bowl-of-noodles.webp, append draft record to staging/food/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
+      "id": "honey-jar-dipper",
+      "title": "Honey Jar & Dipper",
+      "category": "food",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Combine curved jar glass, a cloth-tied lid, and a grooved wooden honey dipper.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for honey-jar-dipper, convert to centered 1200x1200 WebP at staging/food/honey-jar-dipper.webp, append draft record to staging/food/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
       ]
@@ -1879,6 +3579,23 @@
       ]
     },
     {
+      "id": "strawberry-shortcake",
+      "title": "Cake Slice",
+      "category": "food",
+      "difficulty": "medium",
+      "assetRequirement": "Original sketchbook-v1 1200x1200 WebP on #FFFFFF: Show layered cream sponge planes in a neat triangular slice of cake.",
+      "status": "awaiting_generation",
+      "priorityTier": "P3_BRIEFED_BACKLOG",
+      "dependencies": [
+        "Image generator capacity available (batch 2-3 at a time)",
+        "Approved category style references"
+      ],
+      "nextAction": "Generate 1 original illustration for strawberry-shortcake, convert to centered 1200x1200 WebP at staging/food/strawberry-shortcake.webp, append draft record to staging/food/staged-records.json.",
+      "sourceRefs": [
+        "src/data/editorial-manifest.json"
+      ]
+    },
+    {
       "id": "taco-with-lettuce",
       "title": "Taco with Lettuce",
       "category": "food",
@@ -1893,518 +3610,6 @@
       "nextAction": "Generate 1 original illustration for taco-with-lettuce, convert to centered 1200x1200 WebP at staging/food/taco-with-lettuce.webp, append draft record to staging/food/staged-records.json.",
       "sourceRefs": [
         "src/data/editorial-manifest.json"
-      ]
-    },
-    {
-      "id": "tiny-hedgehog",
-      "title": "Tiny Hedgehog",
-      "category": "animals",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote tiny-hedgehog from src/data/ideas/animals.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/animals.json"
-      ]
-    },
-    {
-      "id": "sleeping-koala",
-      "title": "Sleeping Koala",
-      "category": "animals",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote sleeping-koala from src/data/ideas/animals.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/animals.json"
-      ]
-    },
-    {
-      "id": "floating-jellyfish",
-      "title": "Floating Jellyfish",
-      "category": "animals",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote floating-jellyfish from src/data/ideas/animals.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/animals.json"
-      ]
-    },
-    {
-      "id": "curious-squirrel",
-      "title": "Curious Squirrel",
-      "category": "animals",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote curious-squirrel from src/data/ideas/animals.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/animals.json"
-      ]
-    },
-    {
-      "id": "happy-whale",
-      "title": "Happy Whale",
-      "category": "animals",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote happy-whale from src/data/ideas/animals.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/animals.json"
-      ]
-    },
-    {
-      "id": "sitting-frog",
-      "title": "Sitting Frog",
-      "category": "animals",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote sitting-frog from src/data/ideas/animals.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/animals.json"
-      ]
-    },
-    {
-      "id": "chameleon-on-a-twig",
-      "title": "Chameleon on a Twig",
-      "category": "animals",
-      "difficulty": "medium",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote chameleon-on-a-twig from src/data/ideas/animals.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/animals.json"
-      ]
-    },
-    {
-      "id": "red-panda-balancing",
-      "title": "Red Panda Balancing",
-      "category": "animals",
-      "difficulty": "medium",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote red-panda-balancing from src/data/ideas/animals.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/animals.json"
-      ]
-    },
-    {
-      "id": "sea-otter-floating",
-      "title": "Sea Otter Floating",
-      "category": "animals",
-      "difficulty": "medium",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote sea-otter-floating from src/data/ideas/animals.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/animals.json"
-      ]
-    },
-    {
-      "id": "barn-owl-in-flight",
-      "title": "Barn Owl in Flight",
-      "category": "animals",
-      "difficulty": "hard",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote barn-owl-in-flight from src/data/ideas/animals.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/animals.json"
-      ]
-    },
-    {
-      "id": "roaring-tiger-cub",
-      "title": "Tiger Cub Pouncing",
-      "category": "animals",
-      "difficulty": "hard",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote roaring-tiger-cub from src/data/ideas/animals.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/animals.json"
-      ]
-    },
-    {
-      "id": "coffee-mug-stacked-spoons",
-      "title": "Glass Jar of Brushes",
-      "category": "objects",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote coffee-mug-stacked-spoons from src/data/ideas/objects.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/objects.json"
-      ]
-    },
-    {
-      "id": "folded-paper-boat",
-      "title": "Folded Paper Boat",
-      "category": "objects",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote folded-paper-boat from src/data/ideas/objects.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/objects.json"
-      ]
-    },
-    {
-      "id": "ceramic-teapot",
-      "title": "Ceramic Teapot",
-      "category": "objects",
-      "difficulty": "medium",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote ceramic-teapot from src/data/ideas/objects.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/objects.json"
-      ]
-    },
-    {
-      "id": "polaroid-stack",
-      "title": "Taped Snapshot",
-      "category": "objects",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote polaroid-stack from src/data/ideas/objects.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/objects.json"
-      ]
-    },
-    {
-      "id": "pocket-notebook",
-      "title": "Open Sketchbook",
-      "category": "objects",
-      "difficulty": "medium",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote pocket-notebook from src/data/ideas/objects.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/objects.json"
-      ]
-    },
-    {
-      "id": "round-daisy",
-      "title": "Round Daisy",
-      "category": "nature",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote round-daisy from src/data/ideas/nature.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/nature.json"
-      ]
-    },
-    {
-      "id": "fluffy-cumulus-cloud",
-      "title": "Fluffy Cloud",
-      "category": "nature",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote fluffy-cumulus-cloud from src/data/ideas/nature.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/nature.json"
-      ]
-    },
-    {
-      "id": "clover-trio",
-      "title": "Three-Leaf Clover",
-      "category": "nature",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote clover-trio from src/data/ideas/nature.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/nature.json"
-      ]
-    },
-    {
-      "id": "smooth-pebble-stack",
-      "title": "River Stone Stack",
-      "category": "nature",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote smooth-pebble-stack from src/data/ideas/nature.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/nature.json"
-      ]
-    },
-    {
-      "id": "ginkgo-leaf",
-      "title": "Ginkgo Leaf",
-      "category": "nature",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote ginkgo-leaf from src/data/ideas/nature.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/nature.json"
-      ]
-    },
-    {
-      "id": "berry-sprig",
-      "title": "Berry Sprig",
-      "category": "nature",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote berry-sprig from src/data/ideas/nature.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/nature.json"
-      ]
-    },
-    {
-      "id": "birch-bark-log",
-      "title": "Birch Bark Log",
-      "category": "nature",
-      "difficulty": "medium",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote birch-bark-log from src/data/ideas/nature.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/nature.json"
-      ]
-    },
-    {
-      "id": "lotus-pod",
-      "title": "Dried Lotus Pod",
-      "category": "nature",
-      "difficulty": "medium",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote lotus-pod from src/data/ideas/nature.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/nature.json"
-      ]
-    },
-    {
-      "id": "bamboo-cluster",
-      "title": "Bamboo Stalks",
-      "category": "nature",
-      "difficulty": "medium",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote bamboo-cluster from src/data/ideas/nature.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/nature.json"
-      ]
-    },
-    {
-      "id": "volcanic-island-ridge",
-      "title": "Island Ridge",
-      "category": "nature",
-      "difficulty": "hard",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote volcanic-island-ridge from src/data/ideas/nature.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/nature.json"
-      ]
-    },
-    {
-      "id": "layered-canyon-wall",
-      "title": "Canyon Wall Study",
-      "category": "nature",
-      "difficulty": "hard",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote layered-canyon-wall from src/data/ideas/nature.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/nature.json"
-      ]
-    },
-    {
-      "id": "cupcake-swirl",
-      "title": "Frosted Cupcake",
-      "category": "food",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote cupcake-swirl from src/data/ideas/food.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/food.json"
-      ]
-    },
-    {
-      "id": "ice-cream-cone",
-      "title": "Ice Cream Cone",
-      "category": "food",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote ice-cream-cone from src/data/ideas/food.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/food.json"
-      ]
-    },
-    {
-      "id": "slice-of-cheese",
-      "title": "Swiss Cheese Wedge",
-      "category": "food",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote slice-of-cheese from src/data/ideas/food.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/food.json"
-      ]
-    },
-    {
-      "id": "steaming-coffee-cup",
-      "title": "Espresso Cup",
-      "category": "food",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote steaming-coffee-cup from src/data/ideas/food.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/food.json"
-      ]
-    },
-    {
-      "id": "round-apple",
-      "title": "Crisp Apple",
-      "category": "food",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote round-apple from src/data/ideas/food.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/food.json"
       ]
     },
     {
@@ -2424,166 +3629,6 @@
       ]
     },
     {
-      "id": "strawberry-shortcake",
-      "title": "Cake Slice",
-      "category": "food",
-      "difficulty": "medium",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote strawberry-shortcake from src/data/ideas/food.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/food.json"
-      ]
-    },
-    {
-      "id": "bento-box",
-      "title": "Simple Bento Box",
-      "category": "food",
-      "difficulty": "medium",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote bento-box from src/data/ideas/food.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/food.json"
-      ]
-    },
-    {
-      "id": "honey-jar-dipper",
-      "title": "Honey Jar & Dipper",
-      "category": "food",
-      "difficulty": "medium",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote honey-jar-dipper from src/data/ideas/food.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/food.json"
-      ]
-    },
-    {
-      "id": "teatime-tray",
-      "title": "Teatime Tray",
-      "category": "food",
-      "difficulty": "hard",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote teatime-tray from src/data/ideas/food.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/food.json"
-      ]
-    },
-    {
-      "id": "farmers-bread-board",
-      "title": "Bread & Knife Board",
-      "category": "food",
-      "difficulty": "hard",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote farmers-bread-board from src/data/ideas/food.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/food.json"
-      ]
-    },
-    {
-      "id": "comet-arc",
-      "title": "Twin-Tail Comet",
-      "category": "space",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote comet-arc from src/data/ideas/space.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/space.json"
-      ]
-    },
-    {
-      "id": "alien-planet-moons",
-      "title": "Planet with Two Moons",
-      "category": "space",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote alien-planet-moons from src/data/ideas/space.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/space.json"
-      ]
-    },
-    {
-      "id": "space-helmet-cat",
-      "title": "Astro-Cat Portrait",
-      "category": "space",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote space-helmet-cat from src/data/ideas/space.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/space.json"
-      ]
-    },
-    {
-      "id": "sun-with-rays",
-      "title": "Sketchbook Sun",
-      "category": "space",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote sun-with-rays from src/data/ideas/space.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/space.json"
-      ]
-    },
-    {
-      "id": "ufo-saucer",
-      "title": "Retro Flying Saucer",
-      "category": "space",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote ufo-saucer from src/data/ideas/space.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/space.json"
-      ]
-    },
-    {
       "id": "planet-cross-section",
       "title": "Sliced Planet Core",
       "category": "space",
@@ -2600,166 +3645,6 @@
       ]
     },
     {
-      "id": "eclipse-phases-strip",
-      "title": "Moon Phases Strip",
-      "category": "space",
-      "difficulty": "medium",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote eclipse-phases-strip from src/data/ideas/space.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/space.json"
-      ]
-    },
-    {
-      "id": "space-shuttle-launch",
-      "title": "Gliding Space Shuttle",
-      "category": "space",
-      "difficulty": "medium",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote space-shuttle-launch from src/data/ideas/space.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/space.json"
-      ]
-    },
-    {
-      "id": "cosmic-hourglass",
-      "title": "Starry Hourglass",
-      "category": "space",
-      "difficulty": "medium",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote cosmic-hourglass from src/data/ideas/space.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/space.json"
-      ]
-    },
-    {
-      "id": "black-hole-disk",
-      "title": "Black Hole & Disk",
-      "category": "space",
-      "difficulty": "hard",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote black-hole-disk from src/data/ideas/space.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/space.json"
-      ]
-    },
-    {
-      "id": "observatory-dome",
-      "title": "Hilltop Observatory",
-      "category": "space",
-      "difficulty": "hard",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote observatory-dome from src/data/ideas/space.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/space.json"
-      ]
-    },
-    {
-      "id": "mini-crown",
-      "title": "Storybook Crown",
-      "category": "fantasy",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote mini-crown from src/data/ideas/fantasy.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/fantasy.json"
-      ]
-    },
-    {
-      "id": "magic-acorn-house",
-      "title": "Acorn Treehouse",
-      "category": "fantasy",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote magic-acorn-house from src/data/ideas/fantasy.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/fantasy.json"
-      ]
-    },
-    {
-      "id": "sleeping-pixie-cat",
-      "title": "Winged Kitten",
-      "category": "fantasy",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote sleeping-pixie-cat from src/data/ideas/fantasy.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/fantasy.json"
-      ]
-    },
-    {
-      "id": "magic-scroll",
-      "title": "Rolled Spell Scroll",
-      "category": "fantasy",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote magic-scroll from src/data/ideas/fantasy.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/fantasy.json"
-      ]
-    },
-    {
-      "id": "smiling-moon-fairy",
-      "title": "Cloud Spirit",
-      "category": "fantasy",
-      "difficulty": "easy",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote smiling-moon-fairy from src/data/ideas/fantasy.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/fantasy.json"
-      ]
-    },
-    {
       "id": "treasure-chest",
       "title": "Treasure Chest",
       "category": "fantasy",
@@ -2771,102 +3656,6 @@
         "Write poseBrief, targetCollections, and visual check notes"
       ],
       "nextAction": "Promote treasure-chest from src/data/ideas/fantasy.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/fantasy.json"
-      ]
-    },
-    {
-      "id": "griffin-cub",
-      "title": "Baby Griffin",
-      "category": "fantasy",
-      "difficulty": "medium",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote griffin-cub from src/data/ideas/fantasy.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/fantasy.json"
-      ]
-    },
-    {
-      "id": "enchanted-mirror",
-      "title": "Magic Hand Mirror",
-      "category": "fantasy",
-      "difficulty": "medium",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote enchanted-mirror from src/data/ideas/fantasy.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/fantasy.json"
-      ]
-    },
-    {
-      "id": "flying-broomstick",
-      "title": "Flying Broomstick",
-      "category": "fantasy",
-      "difficulty": "medium",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote flying-broomstick from src/data/ideas/fantasy.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/fantasy.json"
-      ]
-    },
-    {
-      "id": "jackalope-profile",
-      "title": "Jackalope",
-      "category": "fantasy",
-      "difficulty": "medium",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote jackalope-profile from src/data/ideas/fantasy.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/fantasy.json"
-      ]
-    },
-    {
-      "id": "clockwork-owl",
-      "title": "Clockwork Owl",
-      "category": "fantasy",
-      "difficulty": "hard",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote clockwork-owl from src/data/ideas/fantasy.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
-      "sourceRefs": [
-        "src/data/ideas/fantasy.json"
-      ]
-    },
-    {
-      "id": "skyship-balloon",
-      "title": "Skyship Air Balloon",
-      "category": "fantasy",
-      "difficulty": "hard",
-      "assetRequirement": "Editorial pose brief required before sketchbook-v1 illustration generation",
-      "status": "missing_brief",
-      "priorityTier": "P4_NEEDS_BRIEF",
-      "dependencies": [
-        "Write poseBrief, targetCollections, and visual check notes"
-      ],
-      "nextAction": "Promote skyship-balloon from src/data/ideas/fantasy.json into src/data/editorial-manifest.json pendingBriefs with stage: \"briefed\".",
       "sourceRefs": [
         "src/data/ideas/fantasy.json"
       ]
