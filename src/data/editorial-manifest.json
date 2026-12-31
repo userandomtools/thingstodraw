@@ -2,48 +2,6 @@
   "schemaVersion": 1,
   "pendingBriefs": [
     {
-      "briefId": "honeybee-in-flight",
-      "proposedTitle": "Honeybee in Flight",
-      "category": "animals",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cute-things-to-draw",
-        "fun-things-to-draw"
-      ],
-      "poseBrief": "Plump striped honeybee flying diagonally up-right with translucent rounded periwinkle-tinted wings, curled antennae, and short looping dashed trail.",
-      "stage": "ready-for-catalog",
-      "notes": "Calibration Batch 01 (2026-12-29): generated sketchbook-v1 1200x1200 WebP at staging/animals/honeybee-in-flight.webp. All 4 review flags remain false; awaiting human review."
-    },
-    {
-      "briefId": "pond-turtle",
-      "proposedTitle": "Pond Turtle",
-      "category": "animals",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cute-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Gentle turtle walking left in side view with rounded mint-and-yellow dome shell, 3-4 plate lines, cream belly rim, smiling oval head, and stubby feet.",
-      "stage": "ready-for-catalog",
-      "notes": "Batch 03 (2026-12-29): staged 1200x1200 WebP. All 4 review flags false."
-    },
-    {
-      "briefId": "puffin-on-a-rock",
-      "proposedTitle": "Puffin on a Rock",
-      "category": "animals",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cool-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Sturdy puffin perched sideways on a single small rounded rock with bold striped coral-and-yellow beak, white cheek patch, and tucked wing.",
-      "stage": "briefed",
-      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
-    },
-    {
       "briefId": "jumping-dolphin",
       "proposedTitle": "Jumping Dolphin",
       "category": "animals",
@@ -70,74 +28,6 @@
       "poseBrief": "Sitting puppy facing front-left with long drooping ears, rounded muzzle, one paw slightly raised, and short wagging tail.",
       "stage": "briefed",
       "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
-    },
-    {
-      "briefId": "coiled-snail",
-      "proposedTitle": "Coiled Snail",
-      "category": "animals",
-      "targetDifficulty": "medium",
-      "targetCollections": [
-        "cute-things-to-draw",
-        "things-to-draw-when-bored",
-        "cool-things-to-draw"
-      ],
-      "poseBrief": "Side-view snail gliding right with warm yellow-and-coral spiral shell overlapping a soft cream body and two slender eyestalks.",
-      "stage": "briefed",
-      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
-    },
-    {
-      "briefId": "perched-owl",
-      "proposedTitle": "Perched Owl",
-      "category": "animals",
-      "targetDifficulty": "medium",
-      "targetCollections": [
-        "cute-things-to-draw",
-        "cool-things-to-draw"
-      ],
-      "poseBrief": "Plump owl perched facing forward on one short curved twig branch with overlapping scalloped wing feathers, ear tufts, and big ringed eyes.",
-      "stage": "briefed",
-      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
-    },
-    {
-      "briefId": "brass-key",
-      "proposedTitle": "Brass Key",
-      "category": "objects",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cool-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Diagonal vintage brass key with rounded heart/circle cutout bow, collar ring, straight shaft, and two squared teeth.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated original sketchbook-v1 1200x1200 WebP in staging/objects/brass-key.webp (2026-12-28 Objects M1 batch). All 4 review flags remain false; awaiting human review."
-    },
-    {
-      "briefId": "desk-lamp",
-      "proposedTitle": "Desk Lamp",
-      "category": "objects",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Classic bent-arm desk lamp with oval base, angled dome shade, tiny bulb peek, and simple pull switch.",
-      "stage": "ready-for-catalog",
-      "notes": "Batch 02 (2026-12-29): staged 1200x1200 WebP. All 4 review flags false."
-    },
-    {
-      "briefId": "alarm-clock",
-      "proposedTitle": "Alarm Clock",
-      "category": "objects",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cute-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Round twin-bell alarm clock with two stubby feet, simple hands (no numbers), top hammer, and tiny motion ticks.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated original sketchbook-v1 1200x1200 WebP in staging/objects/alarm-clock.webp (2026-12-28 Objects M1 batch). All 4 review flags remain false; awaiting human review."
     },
     {
       "briefId": "folded-umbrella",
@@ -180,60 +70,6 @@
       "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3. Queued in Batch 46-A (resume after 2026-12-26T14:55:04Z / 20:25:04 IST)."
     },
     {
-      "briefId": "instant-camera",
-      "proposedTitle": "Instant Camera",
-      "category": "objects",
-      "targetDifficulty": "medium",
-      "targetCollections": [
-        "cute-things-to-draw",
-        "cool-things-to-draw",
-        "fun-things-to-draw"
-      ],
-      "poseBrief": "Chunky retro instant camera angled slightly with layered round lens rings, flash window, coral shutter button, and blank white photo card sliding out the slot.",
-      "stage": "ready-for-catalog",
-      "notes": "Calibration Batch 01 (2026-12-29): generated sketchbook-v1 1200x1200 WebP at staging/objects/instant-camera.webp. All 4 review flags remain false; awaiting human review."
-    },
-    {
-      "briefId": "watering-can",
-      "proposedTitle": "Watering Can",
-      "category": "objects",
-      "targetDifficulty": "medium",
-      "targetCollections": [
-        "cute-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Mint metal watering can tilted gently with cylindrical body, long diagonal spout overlapping front rim, rose sprinkler head, and arched rear handle.",
-      "stage": "briefed",
-      "notes": "Not yet dispatched after HTTP 503 capacity outage on gemini-nano-banana-3."
-    },
-    {
-      "briefId": "branch-with-acorns",
-      "proposedTitle": "Branch with Acorns",
-      "category": "nature",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Short curved twig holding two plump acorns with crosshatched caps and one small rounded oak leaf.",
-      "stage": "ready-for-catalog",
-      "notes": "Calibration Batch 01 (2026-12-29): generated sketchbook-v1 1200x1200 WebP at staging/nature/branch-with-acorns.webp. All 4 review flags remain false; awaiting human review."
-    },
-    {
-      "briefId": "potted-cactus",
-      "proposedTitle": "Potted Cactus",
-      "category": "nature",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cute-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Rounded mint cactus with two short curved arms in a simple coral terracotta pot with vertical rib lines and one tiny yellow flower on top.",
-      "stage": "briefed",
-      "notes": "Blocked by HTTP 429 RESOURCE_EXHAUSTED on gemini-nano-banana-3 at 2026-12-29T01:29:32Z (resets ~2026-12-29T06:23:36Z / 11:53 IST). Not retried; resume here."
-    },
-    {
       "briefId": "sun-behind-a-cloud",
       "proposedTitle": "Sun Behind a Cloud",
       "category": "nature",
@@ -244,19 +80,6 @@
         "fun-things-to-draw"
       ],
       "poseBrief": "Fluffy scalloped cream cloud in front of a warm yellow peeking sun disc with short rounded sun rays.",
-      "stage": "briefed",
-      "notes": "Held back after HTTP 503 capacity error on gemini-nano-banana-3."
-    },
-    {
-      "briefId": "fern-frond",
-      "proposedTitle": "Fern Frond",
-      "category": "nature",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cool-things-to-draw"
-      ],
-      "poseBrief": "Gracefully arching mint fern stem lined with paired tapering oval leaflets shrinking gently toward a curled tip.",
       "stage": "briefed",
       "notes": "Held back after HTTP 503 capacity error on gemini-nano-banana-3."
     },
@@ -288,19 +111,6 @@
       "notes": "Blocked by HTTP 429 RESOURCE_EXHAUSTED on gemini-nano-banana-3 at 2026-12-29T01:29:32Z (resets ~2026-12-29T06:23:36Z / 11:53 IST). Not retried; resume here."
     },
     {
-      "briefId": "sunflower-head",
-      "proposedTitle": "Sunflower Head",
-      "category": "nature",
-      "targetDifficulty": "medium",
-      "targetCollections": [
-        "cute-things-to-draw",
-        "cool-things-to-draw"
-      ],
-      "poseBrief": "Front-three-quarter sunflower bloom with textured crosshatched brown-indigo seed center and two overlapping layers of warm yellow petals.",
-      "stage": "briefed",
-      "notes": "Held back after HTTP 503 capacity error on gemini-nano-banana-3."
-    },
-    {
       "briefId": "sprouting-seed",
       "proposedTitle": "Sprouting Seed",
       "category": "nature",
@@ -327,62 +137,6 @@
       "poseBrief": "Arched toasted bread slice tilted gently upright with golden-brown rim crust and glossy wavy coral-red jam spread with tiny highlights.",
       "stage": "briefed",
       "notes": "First attempt hit HTTP 503 on gemini-nano-banana-3; held back after HTTP 429 RESOURCE_EXHAUSTED on striped-popsicle retry. Retry when quota resets. Queued in Batch 46-A (resume after 2026-12-26T14:55:04Z / 20:25:04 IST)."
-    },
-    {
-      "briefId": "crescent-moon",
-      "proposedTitle": "Crescent Moon",
-      "category": "space",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cute-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Plump tilted warm yellow crescent moon with soft cream rim highlight, two tiny gentle crater ovals, and periwinkle outer shadow tick.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated original sketchbook-v1 1200x1200 WebP in staging/space/crescent-moon.webp (Batch 23). All 4 review flags remain false; awaiting human review before publication."
-    },
-    {
-      "briefId": "launching-rocket",
-      "proposedTitle": "Launching Rocket",
-      "category": "space",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cool-things-to-draw",
-        "fun-things-to-draw"
-      ],
-      "poseBrief": "Chunky retro rocket tilted diagonally up-right with coral nose cone, cream hull, round periwinkle porthole, side fins, and warm yellow/orange exhaust puff.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated original sketchbook-v1 1200x1200 WebP in staging/space/launching-rocket.webp (Batch 23). All 4 review flags remain false; awaiting human review before publication."
-    },
-    {
-      "briefId": "shooting-star",
-      "proposedTitle": "Shooting Star",
-      "category": "space",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cool-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Rounded warm yellow star streaking diagonally down-left with three curving ribbon tail stripes in soft coral, periwinkle, and warm cream.",
-      "stage": "ready-for-catalog",
-      "notes": "Batch 03 (2026-12-29): staged 1200x1200 WebP. All 4 review flags false."
-    },
-    {
-      "briefId": "cratered-full-moon",
-      "proposedTitle": "Cratered Full Moon",
-      "category": "space",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cool-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Round warm cream full moon with five varied indented periwinkle-shaded craters and gentle crescent shadow hatching on the lower-right side.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated original sketchbook-v1 1200x1200 WebP in staging/space/cratered-full-moon.webp (Batch 23). All 4 review flags remain false; awaiting human review before publication."
     },
     {
       "briefId": "lunar-flag",
@@ -466,34 +220,6 @@
       "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
     },
     {
-      "briefId": "corked-potion-bottle",
-      "proposedTitle": "Corked Potion Bottle",
-      "category": "fantasy",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cool-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Round glass flask with a snug tan cork stopper, glowing soft mint liquid half-filling the belly, two rising bubbles, and a tiny curved shine.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated original sketchbook-v1 1200x1200 WebP in staging/fantasy/corked-potion-bottle.webp (2026-12-28 Fantasy M1 batch). All 4 review flags remain false; awaiting human review."
-    },
-    {
-      "briefId": "tiny-slime-creature",
-      "proposedTitle": "Tiny Slime Creature",
-      "category": "fantasy",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cute-things-to-draw",
-        "fun-things-to-draw"
-      ],
-      "poseBrief": "Plump teardrop-blob periwinkle slime resting softly with a curved translucent jelly shine, two dark oval eyes, tiny smile, and soft coral blush cheeks.",
-      "stage": "ready-for-catalog",
-      "notes": "Batch 02 (2026-12-29): staged 1200x1200 WebP. All 4 review flags false."
-    },
-    {
       "briefId": "winged-heart",
       "proposedTitle": "Winged Heart",
       "category": "fantasy",
@@ -506,62 +232,6 @@
       "poseBrief": "Rounded coral heart flanked symmetrically by two small scalloped cream-and-periwinkle feathered wings with soft highlight sheen.",
       "stage": "briefed",
       "notes": "Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
-    },
-    {
-      "briefId": "wizard-hat",
-      "proposedTitle": "Wizard Hat",
-      "category": "fantasy",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cool-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Periwinkle pointed wizard hat with a floppy bent crown tip, wide curved brim, and a warm yellow ribbon band stamped with one tiny crescent moon.",
-      "stage": "ready-for-catalog",
-      "notes": "Batch 02 (2026-12-29): staged 1200x1200 WebP. All 4 review flags false."
-    },
-    {
-      "briefId": "floating-spell-book",
-      "proposedTitle": "Floating Spell Book",
-      "category": "fantasy",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cool-things-to-draw",
-        "fun-things-to-draw"
-      ],
-      "poseBrief": "Open hardcover spell book hovering slightly tilted with curved cream pages, coral cover edges, a mint bookmark ribbon, and three tiny yellow sparkles.",
-      "stage": "ready-for-catalog",
-      "notes": "Batch 02 (2026-12-29): staged 1200x1200 WebP. All 4 review flags false."
-    },
-    {
-      "briefId": "mushroom-cottage",
-      "proposedTitle": "Mushroom Cottage",
-      "category": "fantasy",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cute-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Cozy tiny cottage carved into a plump coral-capped spotted mushroom stem with one arched wooden door, round glowing yellow window, and tiny chimney puff.",
-      "stage": "ready-for-catalog",
-      "notes": "Batch 02 (2026-12-29): staged 1200x1200 WebP. All 4 review flags false."
-    },
-    {
-      "briefId": "cloud-whale",
-      "proposedTitle": "Cloud Whale",
-      "category": "fantasy",
-      "targetDifficulty": "easy",
-      "targetCollections": [
-        "easy-things-to-draw",
-        "cute-things-to-draw",
-        "cool-things-to-draw"
-      ],
-      "poseBrief": "Gentle flying periwinkle whale with scalloped cream cloud belly, tiny smiling eye, stubby side fin, and wispy cloud curl trailing from its tail.",
-      "stage": "ready-for-catalog",
-      "notes": "Generated original sketchbook-v1 1200x1200 WebP in staging/fantasy/cloud-whale.webp (2026-12-28 Fantasy M1 batch). All 4 review flags remain false; awaiting human review."
     },
     {
       "briefId": "crystal-cluster",
@@ -658,31 +328,6 @@
       "notes": "Wave-2 animals (13-20). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
     },
     {
-      "briefId": "loping-horse",
-      "proposedTitle": "Loping Horse",
-      "category": "animals",
-      "targetDifficulty": "hard",
-      "targetCollections": [
-        "cool-things-to-draw"
-      ],
-      "poseBrief": "Side-three-quarter warm cream-and-orange horse mid-lope demonstrating realistic shoulder/hip bend, flowing curved mane, and tucked overlapping hooves.",
-      "stage": "ready-for-catalog",
-      "notes": "Calibration Batch 01 (2026-12-29): generated sketchbook-v1 1200x1200 WebP at staging/animals/loping-horse.webp. All 4 review flags remain false; awaiting human review."
-    },
-    {
-      "briefId": "octopus-reaching-up",
-      "proposedTitle": "Octopus Reaching Up",
-      "category": "animals",
-      "targetDifficulty": "hard",
-      "targetCollections": [
-        "cool-things-to-draw",
-        "fun-things-to-draw"
-      ],
-      "poseBrief": "Coral-orange octopus curving upward in foreshortened three-quarter view with six visible twisting tentacles overlapping with cream undersides and rounded suction cups.",
-      "stage": "briefed",
-      "notes": "Wave-2 animals (13-20). Hard foreshortening/overlap study. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
-    },
-    {
       "briefId": "heron-taking-off",
       "proposedTitle": "Heron Taking Off",
       "category": "animals",
@@ -758,30 +403,6 @@
       "poseBrief": "Chunky retro coral desk telephone with curved handset resting on cradle, tilted round dial wheel (no numbers), and short coiled cord.",
       "stage": "briefed",
       "notes": "Wave-2 objects (13-20). Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
-    },
-    {
-      "briefId": "folding-bicycle",
-      "proposedTitle": "Folding Bicycle",
-      "category": "objects",
-      "targetDifficulty": "hard",
-      "targetCollections": [
-        "cool-things-to-draw"
-      ],
-      "poseBrief": "Compact mint folding bicycle in angled side-three-quarter view showing hinge frame overlap, twin small spoked wheels, curved handlebars, pedals, and saddle.",
-      "stage": "briefed",
-      "notes": "Wave-2 objects (13-20). Hard mechanical symmetry & wheel ellipse challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
-    },
-    {
-      "briefId": "vintage-sewing-machine",
-      "proposedTitle": "Vintage Sewing Machine",
-      "category": "objects",
-      "targetDifficulty": "hard",
-      "targetCollections": [
-        "cool-things-to-draw"
-      ],
-      "poseBrief": "Classic dark-indigo and cream tabletop sewing machine in three-quarter perspective with arched throat arm, side handwheel, spool pin, needle bar, and flat bed plate.",
-      "stage": "briefed",
-      "notes": "Wave-2 objects (13-20). Hard three-quarter volume & mechanical alignment challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
     },
     {
       "briefId": "stacked-books-in-perspective",
@@ -862,57 +483,6 @@
       "notes": "Wave-2 nature (13-20). Medium overlapping rock ledges & curving liquid ribbon fall. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
     },
     {
-      "briefId": "twisted-oak",
-      "proposedTitle": "Twisted Oak",
-      "category": "nature",
-      "targetDifficulty": "hard",
-      "targetCollections": [
-        "cool-things-to-draw"
-      ],
-      "poseBrief": "Sturdy warm-orange-and-indigo oak tree with a gnarled twisting trunk tapering upward into three overlapping primary boughs, flared roots grounding the base, and softly layered mint-and-yellow leaf canopy clusters.",
-      "stage": "briefed",
-      "notes": "Wave-2 nature (13-20). Hard organic taper, trunk torsion & layered canopy depth challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
-    },
-    {
-      "briefId": "desert-arch",
-      "proposedTitle": "Desert Arch",
-      "category": "nature",
-      "targetDifficulty": "hard",
-      "targetCollections": [
-        "cool-things-to-draw"
-      ],
-      "poseBrief": "Isolated coral-orange-and-cream sandstone rock arch viewed from a low three-quarter angle showing inner vault perspective, horizontal strata lines curving around the stone mass, shaded underside, and two tiny mint scrub tufts at the base.",
-      "stage": "briefed",
-      "notes": "Wave-2 nature (13-20). Hard inner-vault perspective, curved strata & cast shadow shading challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
-    },
-    {
-      "briefId": "rose-in-bloom",
-      "proposedTitle": "Rose in Bloom",
-      "category": "nature",
-      "targetDifficulty": "hard",
-      "targetCollections": [
-        "cool-things-to-draw",
-        "cute-things-to-draw"
-      ],
-      "poseBrief": "Upright coral-red rose in three-quarter bloom showing a tight spiral inner bud unfolding into cupped overlapping outer petals with rolled edges, delicate sepal curls, shaded petal folds, and a short mint stem with two serrated leaves.",
-      "stage": "briefed",
-      "notes": "Wave-2 nature (13-20). Hard spiral petal nesting, rolled edges & soft interior shading challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
-    },
-    {
-      "briefId": "stack-of-pancakes",
-      "proposedTitle": "Stack of Pancakes",
-      "category": "food",
-      "targetDifficulty": "medium",
-      "targetCollections": [
-        "cute-things-to-draw",
-        "cool-things-to-draw",
-        "things-to-draw-when-bored"
-      ],
-      "poseBrief": "Three thick warm-yellow-and-cream pancakes stacked slightly askew on a shallow periwinkle plate, topped with one tilted melting butter square and wavy coral-orange syrup drips overlapping the rounded edges.",
-      "stage": "ready-for-catalog",
-      "notes": "Calibration Batch 01 (2026-12-29): generated sketchbook-v1 1200x1200 WebP at staging/food/stack-of-pancakes.webp. All 4 review flags remain false; awaiting human review."
-    },
-    {
       "briefId": "open-avocado",
       "proposedTitle": "Open Avocado",
       "category": "food",
@@ -964,30 +534,6 @@
       "poseBrief": "Thick triangular cut sandwich resting on its crust edge in three-quarter angle showing two cream bread slices sandwiching wavy mint lettuce, overlapping coral tomato rounds, melted yellow cheese corners, and a tilted wooden pick.",
       "stage": "briefed",
       "notes": "Wave-2 food & drinks (13-20). Medium angled triangular depth & stacked filling offsets. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
-    },
-    {
-      "briefId": "glass-of-lemonade",
-      "proposedTitle": "Glass of Lemonade",
-      "category": "food",
-      "targetDifficulty": "hard",
-      "targetCollections": [
-        "cool-things-to-draw"
-      ],
-      "poseBrief": "Tall slightly tapered clear glass seen in subtle perspective filled with warm-yellow lemonade, three tilted ice cubes floating across the liquid ellipse, a halved lemon wheel perched on the rim, one coral-striped bent straw showing refraction shift, and a soft base reflection.",
-      "stage": "briefed",
-      "notes": "Wave-2 food & drinks (13-20). Hard transparency, straw refraction & submerged cube perspective challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
-    },
-    {
-      "briefId": "braided-loaf",
-      "proposedTitle": "Braided Loaf",
-      "category": "food",
-      "targetDifficulty": "hard",
-      "targetCollections": [
-        "cool-things-to-draw"
-      ],
-      "poseBrief": "Plump golden-orange braided bread loaf angled in three-quarter view showing three interlocking curved dough strands tucking rhythmically over and under one another, glossy warm cream highlights, tiny scattered sesame seeds, and soft crevice shading.",
-      "stage": "briefed",
-      "notes": "Wave-2 food & drinks (13-20). Hard three-strand interlocking weave & rounded tonal shading challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
     },
     {
       "briefId": "fruit-market-basket",
@@ -1067,31 +613,6 @@
       "poseBrief": "Compact retro cream-and-orange wheeled lunar rover angled in three-quarter view with four chunky dark-indigo mesh tires, angled solar deck, round dish antenna, and paired camera mast overlapping the body.",
       "stage": "briefed",
       "notes": "Wave-2 space (13-20). Medium four-wheel ground alignment & three-quarter chassis overlap. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
-    },
-    {
-      "briefId": "space-station",
-      "proposedTitle": "Space Station",
-      "category": "space",
-      "targetDifficulty": "hard",
-      "targetCollections": [
-        "cool-things-to-draw"
-      ],
-      "poseBrief": "Modular orbital space station angled sharply in three-quarter perspective showing cylindrical cream habitation modules linked along a dark-indigo truss, four tilted gridded periwinkle solar arrays, docking hatch ellipses, and soft underside shading.",
-      "stage": "ready-for-catalog",
-      "notes": "Calibration Batch 01 (2026-12-29): generated sketchbook-v1 1200x1200 WebP at staging/space/space-station.webp. All 4 review flags remain false; awaiting human review."
-    },
-    {
-      "briefId": "astronaut-on-a-tether",
-      "proposedTitle": "Astronaut on a Tether",
-      "category": "space",
-      "targetDifficulty": "hard",
-      "targetCollections": [
-        "cool-things-to-draw",
-        "fun-things-to-draw"
-      ],
-      "poseBrief": "Weightless astronaut floating diagonally with tucked bent knees, reaching forward arms, boxy backpack life-support pack, domed helmet visor, and a looping S-curved coral safety tether trailing behind the waist.",
-      "stage": "briefed",
-      "notes": "Wave-2 space (13-20). Hard floating human proportion, foreshortened limbs & twisting tether challenge. Not dispatched yet; gemini-nano-banana-3 quota exhausted (HTTP 429 RESOURCE_EXHAUSTED, resets ~3h 9m after 2026-12-26T11:46Z)."
     },
     {
       "briefId": "nebula-over-mountains",
@@ -3486,6 +3007,1014 @@
       "passed": true,
       "recordedAt": "2026-12-27T15:10:54.534Z",
       "note": "Owner-approved via staged 20-drawing contact-sheet visual and technical review for live publication."
+    },
+    {
+      "drawingId": "honeybee-in-flight",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "honeybee-in-flight",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "honeybee-in-flight",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "honeybee-in-flight",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "pond-turtle",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "pond-turtle",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "pond-turtle",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "pond-turtle",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "brass-key",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "brass-key",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "brass-key",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "brass-key",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "desk-lamp",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "desk-lamp",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "desk-lamp",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "desk-lamp",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "alarm-clock",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "alarm-clock",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "alarm-clock",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "alarm-clock",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "instant-camera",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "instant-camera",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "instant-camera",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "instant-camera",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "branch-with-acorns",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "branch-with-acorns",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "branch-with-acorns",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "branch-with-acorns",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "crescent-moon",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "crescent-moon",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "crescent-moon",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "crescent-moon",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "launching-rocket",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "launching-rocket",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "launching-rocket",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "launching-rocket",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "shooting-star",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "shooting-star",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "shooting-star",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "shooting-star",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "cratered-full-moon",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "cratered-full-moon",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "cratered-full-moon",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "cratered-full-moon",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "corked-potion-bottle",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "corked-potion-bottle",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "corked-potion-bottle",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "corked-potion-bottle",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "tiny-slime-creature",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "tiny-slime-creature",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "tiny-slime-creature",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "tiny-slime-creature",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "wizard-hat",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "wizard-hat",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "wizard-hat",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "wizard-hat",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "floating-spell-book",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "floating-spell-book",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "floating-spell-book",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "floating-spell-book",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "mushroom-cottage",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "mushroom-cottage",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "mushroom-cottage",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "mushroom-cottage",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "cloud-whale",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "cloud-whale",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "cloud-whale",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "cloud-whale",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "loping-horse",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "loping-horse",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "loping-horse",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "loping-horse",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "stack-of-pancakes",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "stack-of-pancakes",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "stack-of-pancakes",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "stack-of-pancakes",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "space-station",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "space-station",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "space-station",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "space-station",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-29T15:12:54Z",
+      "note": "Owner-approved in chat (\"good approve\") following 20-drawing visual and pixel QA review gallery report."
+    },
+    {
+      "drawingId": "puffin-on-a-rock",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "puffin-on-a-rock",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "puffin-on-a-rock",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "puffin-on-a-rock",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "coiled-snail",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "coiled-snail",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "coiled-snail",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "coiled-snail",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "perched-owl",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "perched-owl",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "perched-owl",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "perched-owl",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "watering-can",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "watering-can",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "watering-can",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "watering-can",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "potted-cactus",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "potted-cactus",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "potted-cactus",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "potted-cactus",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "fern-frond",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "fern-frond",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "fern-frond",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "fern-frond",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "sunflower-head",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "sunflower-head",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "sunflower-head",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "sunflower-head",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "octopus-reaching-up",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "octopus-reaching-up",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "octopus-reaching-up",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "octopus-reaching-up",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "folding-bicycle",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "folding-bicycle",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "folding-bicycle",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "folding-bicycle",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "vintage-sewing-machine",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "vintage-sewing-machine",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "vintage-sewing-machine",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "vintage-sewing-machine",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "twisted-oak",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "twisted-oak",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "twisted-oak",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "twisted-oak",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "desert-arch",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "desert-arch",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "desert-arch",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "desert-arch",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "rose-in-bloom",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "rose-in-bloom",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "rose-in-bloom",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "rose-in-bloom",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "glass-of-lemonade",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "glass-of-lemonade",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "glass-of-lemonade",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "glass-of-lemonade",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "braided-loaf",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "braided-loaf",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "braided-loaf",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "braided-loaf",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "astronaut-on-a-tether",
+      "check": "illustrationApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "astronaut-on-a-tether",
+      "check": "instructionsApproved",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "astronaut-on-a-tether",
+      "check": "difficultyVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
+    },
+    {
+      "drawingId": "astronaut-on-a-tether",
+      "check": "timeVerified",
+      "passed": true,
+      "recordedAt": "2026-12-31T02:30:25Z",
+      "note": "Owner-approved in chat (\"good approve\") following staged-new-review-gallery.html visual and pixel QA report (including noted details on coiled-snail and astronaut-on-a-tether)."
     }
   ]
 }

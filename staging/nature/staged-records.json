@@ -371,5 +371,551 @@
       "method": "ai-assisted",
       "styleVersion": "sketchbook-v1"
     }
+  },
+  {
+    "id": "potted-cactus",
+    "slug": "potted-cactus",
+    "title": "Potted Cactus",
+    "shortTitle": "Cactus",
+    "description": "Draw a plump mint-green cactus with two curved arms, vertical ribs, tiny spines, and a yellow flower in a terracotta pot.",
+    "category": "nature",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "calm",
+      "cozy"
+    ],
+    "tags": [
+      "nature",
+      "cactus",
+      "plant",
+      "succulent",
+      "pot"
+    ],
+    "aliases": [
+      "cactus drawing",
+      "cute cactus",
+      "houseplant doodle",
+      "desert plant"
+    ],
+    "startingShapes": [
+      "tall-oval",
+      "two-curved-tubes",
+      "trapezoid-pot"
+    ],
+    "image": {
+      "src": "/images/drawings/nature/potted-cactus.webp",
+      "alt": "Rounded mint-green potted cactus with two short curved arms, vertical rib lines, tiny dark-indigo spine ticks, a warm yellow blooming flower on top, soil rim, and a coral terracotta pot",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Draw the oval cactus body and wide terracotta pot rim together first so the plant sits snugly inside the soil ellipse.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block the pot and main body",
+        "description": "Sketch a tapered terracotta pot topped with a shallow oval rim band, then rise a tall rounded oval right out of the center.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Add two curved arms and flower",
+        "description": "Attach one shorter curved arm on the left and a lower curved arm on the right, then crown the top with a seven-petal warm yellow flower.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Draw ribs, spines, and shading",
+        "description": "Run gentle curving vertical rib lines down the cactus, tuck tiny dark spine ticks along the edges, and shade the right side of both the mint body and coral pot.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Swap the yellow bloom for a tiny coral flower bud.",
+      "Add two cheerful oval eyes and a small smile on the terracotta pot."
+    ],
+    "challenge": "Draw three tiny cacti of different heights lined up side by side in matching pots.",
+    "relatedDrawingIds": [
+      "spotted-mushroom",
+      "single-tulip"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 42,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "sunflower-head",
+    "slug": "sunflower-head",
+    "title": "Sunflower Head",
+    "shortTitle": "Sunflower",
+    "description": "Build a sunny three-quarter sunflower with a crosshatched seed disc, two layered rings of golden petals, and a veined leaf.",
+    "category": "nature",
+    "collections": [
+      "cute-things-to-draw",
+      "cool-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "medium",
+    "estimatedMinutes": 8,
+    "styles": [
+      "colored-pencil",
+      "sketch"
+    ],
+    "moods": [
+      "playful",
+      "calm"
+    ],
+    "tags": [
+      "nature",
+      "flower",
+      "sunflower",
+      "petals",
+      "botanical"
+    ],
+    "aliases": [
+      "sunflower drawing",
+      "yellow flower",
+      "easy sunflower",
+      "flower head sketch"
+    ],
+    "startingShapes": [
+      "tilted-oval",
+      "outer-ring-guide",
+      "curved-stem"
+    ],
+    "image": {
+      "src": "/images/drawings/nature/sunflower-head.webp",
+      "alt": "Front-three-quarter golden-yellow sunflower bloom tilted slightly up-right with a textured crosshatched brown-and-indigo seed center, two overlapping layers of tapering petals, and a short sage-green stem with one pointed leaf",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Draw the tilted oval seed center and a light outer circle guide first so the petals shorten naturally along the upper edge.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Map the center and petal guide",
+        "description": "Sketch a plump tilted oval for the dark seed disc, then draw a faint larger oval framing how far the petal tips will reach.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Layer two rings of tapering petals",
+        "description": "Draw the front row of rounded teardrop petals first, tucking a second ring behind the gaps so every golden tip overlaps naturally.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add stem, leaf, and seed texture",
+        "description": "Drop a curved sage stem with one veined leaf below the bloom, then crisscross tiny curved seed arcs around the brown center and shade along the base of each petal.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Draw the sunflower straight-on as a symmetrical round circle.",
+      "Add a second smaller tilted bud peeking off the left side of the stem."
+    ],
+    "challenge": "Sketch the same bloom turned sideways so only the dark dome edge and back sepals show.",
+    "relatedDrawingIds": [
+      "single-tulip",
+      "maple-leaf"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 44,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "fern-frond",
+    "slug": "fern-frond",
+    "title": "Fern Frond",
+    "shortTitle": "Fern Frond",
+    "description": "Sketch an arching green fern stem lined with paired tapering leaflets shrinking toward a curled fiddlehead tip.",
+    "category": "nature",
+    "collections": [
+      "easy-things-to-draw",
+      "cool-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "calm",
+      "cozy"
+    ],
+    "tags": [
+      "nature",
+      "fern",
+      "leaf",
+      "plant",
+      "botanical"
+    ],
+    "aliases": [
+      "fern leaf",
+      "simple fern",
+      "fiddlehead fern",
+      "botanical leaf doodle"
+    ],
+    "startingShapes": [
+      "arching-stem",
+      "paired-teardrops",
+      "spiral-tip"
+    ],
+    "image": {
+      "src": "/images/drawings/nature/fern-frond.webp",
+      "alt": "Single arching mint-and-sage-green fern frond angling up-right with a slender brown-green stem, paired tapering veined leaflets shrinking smoothly toward a tight curled fiddlehead spiral tip",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Draw the single graceful S-curved stem and its tiny curled tip spiral first so every leaflet follows the same natural rhythm.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the arching stem and curl",
+        "description": "Sweep one slender curve diagonally up-right and wind the tip into a small open fiddlehead spiral.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Pair tapering leaflets along both sides",
+        "description": "Attach wide angled teardrop leaflets near the lower stem, gradually shrinking and spacing them closer as they climb into the spiral.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add central veins and soft shading",
+        "description": "Trace a light midrib line down each leaflet, blend warm yellow-green highlights near the upper edges, and shade lightly along the lower stem side.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Curve two smaller fronds crossing softly at the base.",
+      "Tint a few leaflet tips warm ochre for an autumn fern."
+    ],
+    "challenge": "Try drawing the same fern frond from straight overhead in a balanced rosette of five fronds.",
+    "relatedDrawingIds": [
+      "maple-leaf",
+      "branch-with-acorns"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 46,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "twisted-oak",
+    "slug": "twisted-oak",
+    "title": "Twisted Oak",
+    "shortTitle": "Twisted Oak",
+    "description": "Build a sturdy oak tree with a gnarled twisting trunk, flared roots, overlapping boughs, and sunlit green-and-gold foliage clusters.",
+    "category": "nature",
+    "collections": [
+      "cool-things-to-draw"
+    ],
+    "difficulty": "hard",
+    "estimatedMinutes": 20,
+    "styles": [
+      "colored-pencil",
+      "sketch"
+    ],
+    "moods": [
+      "calm",
+      "curious"
+    ],
+    "tags": [
+      "nature",
+      "tree",
+      "oak",
+      "bark",
+      "foliage"
+    ],
+    "aliases": [
+      "oak tree",
+      "gnarled tree",
+      "old oak drawing",
+      "tree canopy sketch"
+    ],
+    "startingShapes": [
+      "flared-s-trunk",
+      "branching-y-boughs",
+      "overlapping-clouds"
+    ],
+    "image": {
+      "src": "/images/drawings/nature/twisted-oak.webp",
+      "alt": "Sturdy gnarled oak tree with a twisting warm orange-brown trunk and dark knot hollow, flared surface roots, three main overlapping branches, and layered sage-mint and golden-yellow leaf canopy clusters",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Draw the flared roots, twisting trunk, and major branch forks first before grouping the leaves into three to five big overlapping cloud clusters.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block the roots and twisting trunk",
+        "description": "Sketch a gentle S-curved trunk flaring wide at the ground into five curving surface roots, placing a small oval knot hollow on the lower right side.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Branch primary boughs into space",
+        "description": "Split the upper trunk into three main tapering limbs plus smaller secondary forks reaching outward left, up-center, and right.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Group foliage clusters and shade bark",
+        "description": "Wrap irregular scalloped leaf mounds over and behind the branch tips, tint the upper edges warm yellow and lower undersides sage green, and hatch curved bark lines following the trunk twist.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Swap the sage-and-gold canopy for bare winding winter branches.",
+      "Add two tiny mushrooms tucked neatly between the flared roots."
+    ],
+    "challenge": "Shade the oak from the opposite side so sunlit bark and golden leaf rims flip cleanly to the left.",
+    "relatedDrawingIds": [
+      "branch-with-acorns",
+      "maple-leaf"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 47,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "desert-arch",
+    "slug": "desert-arch",
+    "title": "Desert Arch",
+    "shortTitle": "Desert Arch",
+    "description": "Practice geological volume, vault perspective, layered sandstone strata, and crisp cast shadow planes with a desert rock arch.",
+    "category": "nature",
+    "collections": [
+      "cool-things-to-draw"
+    ],
+    "difficulty": "hard",
+    "estimatedMinutes": 20,
+    "styles": [
+      "colored-pencil",
+      "sketch"
+    ],
+    "moods": [
+      "calm",
+      "curious"
+    ],
+    "tags": [
+      "nature",
+      "desert",
+      "arch",
+      "rock",
+      "landscape"
+    ],
+    "aliases": [
+      "sandstone arch",
+      "rock arch drawing",
+      "natural arch",
+      "desert rock sketch"
+    ],
+    "startingShapes": [
+      "horseshoe-bridge",
+      "angled-pillars",
+      "curved-strata"
+    ],
+    "image": {
+      "src": "/images/drawings/nature/desert-arch.webp",
+      "alt": "Isolated coral-orange and warm cream sandstone natural rock arch seen from a low three-quarter angle with inner vault underside shadow, horizontal layered strata lines, pinched left pillar, and two small sage-mint scrub tufts near the base",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Block the sweeping outer arch silhouette and inner vault curve together first so the shaded underside turns naturally over your head.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block the outer silhouette and vault",
+        "description": "Sketch the slightly wider right pillar, narrow waisted left pillar, and thick overhead stone bridge curving around a deep inverted-U opening.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Wrap perspective strata bands",
+        "description": "Draw slightly tilted horizontal crack and layer lines following the block planes of each pillar and arching across the inner ceiling vault.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Shade underside planes and add tufts",
+        "description": "Deepen the cool slate-indigo underside shadow inside the arch opening, leave warm cream sunlit rock bands along the right face, and tuck two tiny mint scrub tufts near the base contours.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Shift the arch wider and lower for a broad canyon bridge.",
+      "Tint the sunlit rock rim pale peach-yellow for a soft sunrise glow."
+    ],
+    "challenge": "Add a faint distant flat-topped mesa silhouette tucked behind the inner opening.",
+    "relatedDrawingIds": [
+      "spotted-mushroom",
+      "maple-leaf"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 53,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "rose-in-bloom",
+    "slug": "rose-in-bloom",
+    "title": "Rose in Bloom",
+    "shortTitle": "Rose",
+    "description": "Learn overlapping petal cups, tight spiral centers, rolled coral edges, and serrated botanical leaves with a blooming garden rose.",
+    "category": "nature",
+    "collections": [
+      "cool-things-to-draw"
+    ],
+    "difficulty": "hard",
+    "estimatedMinutes": 18,
+    "styles": [
+      "colored-pencil",
+      "sketch"
+    ],
+    "moods": [
+      "calm",
+      "curious"
+    ],
+    "tags": [
+      "nature",
+      "rose",
+      "flower",
+      "petals",
+      "botanical"
+    ],
+    "aliases": [
+      "rose drawing",
+      "blooming rose",
+      "red rose sketch",
+      "realistic rose"
+    ],
+    "startingShapes": [
+      "egg-cup-guide",
+      "spiral-bud",
+      "stem-and-two-leaves"
+    ],
+    "image": {
+      "src": "/images/drawings/nature/rose-in-bloom.webp",
+      "alt": "Upright coral-red garden rose in three-quarter bloom showing a tight spiral inner bud unfolding into cupped overlapping outer petals with rolled edges, pointed sage-green sepals beneath, and a mint-green stem with two serrated veined leaves",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Block the overall rounded rose goblet shape and inner oval opening first so every overlapping petal wraps around the same central cone.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block the goblet and spiral core",
+        "description": "Sketch a plump rounded cup above a gently curving stem line, then coil a tight vertical oval spiral inside the upper center for the unfolding bud.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Wrap overlapping cupped petals",
+        "description": "Layer wider curving petals around the spiral core, adding softly rolled top rims and tucking the lower sides neatly behind neighboring folds.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add sepals, serrated leaves, and shading",
+        "description": "Flare four pointed sage sepals down under the base, attach two toothed veined mint leaves along opposite sides of the stem, and deepen coral-plum shading inside the inner petal crevices.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Swap the coral-red petals for blush pink or warm butter yellow.",
+      "Add a single tiny dew drop resting on the lower front rolled petal."
+    ],
+    "challenge": "Draw the rose tilted gently left as a half-open tight bud with taller hugging sepals.",
+    "relatedDrawingIds": [
+      "single-tulip",
+      "maple-leaf"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 56,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
   }
 ]

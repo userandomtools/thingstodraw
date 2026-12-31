@@ -474,5 +474,643 @@
       "method": "ai-assisted",
       "styleVersion": "sketchbook-v1"
     }
+  },
+  {
+    "id": "honeybee-in-flight",
+    "slug": "honeybee-in-flight",
+    "title": "Honeybee in Flight",
+    "shortTitle": "Honeybee",
+    "description": "Draw a plump striped honeybee with translucent periwinkle-tinted wings and a curved flight trail.",
+    "category": "animals",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "fun-things-to-draw"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "animals",
+      "bee",
+      "honeybee",
+      "insect",
+      "cute"
+    ],
+    "aliases": [
+      "cute bee",
+      "bumblebee doodle",
+      "flying bee"
+    ],
+    "startingShapes": [
+      "plump-oval",
+      "two-teardrop-wings",
+      "dashed-arc"
+    ],
+    "image": {
+      "src": "/images/drawings/animals/honeybee-in-flight.webp",
+      "alt": "Plump yellow-and-dark-striped honeybee flying right with two translucent periwinkle-tinted wings, curled antennae, four tiny tucked legs, blush cheek, small stinger, and curved dashed flight arc",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Keep the stripes gently curved around the plump oval body so the bee looks round rather than flat.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Shape the plump body",
+        "description": "Draw a tilted oval tilted slightly upward on the right, tucking a tiny rounded triangle stinger on the left tip.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Raise both teardrop wings",
+        "description": "Attach two overlapping teardrop wings along the upper back, keeping soft light veins inside each wing.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add stripes, face, and trail",
+        "description": "Wrap three curved dark bands across the yellow body, add a small eye, smile, blush dot, curled antennae, four tiny legs, and a short dashed flight arc.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Draw a tiny daisy just ahead of the bee.",
+      "Curve the dashed flight line into a small loop-de-loop."
+    ],
+    "challenge": "Sketch three bees flying at three slightly different wing angles.",
+    "relatedDrawingIds": [
+      "sleepy-tabby-cat",
+      "penguin-chick"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 41,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "pond-turtle",
+    "slug": "pond-turtle",
+    "title": "Pond Turtle",
+    "shortTitle": "Pond Turtle",
+    "description": "Draw a gentle smiling turtle with a mint dome shell, segmented scutes, cream belly rim, and four stubby feet.",
+    "category": "animals",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "fun-things-to-draw"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "calm"
+    ],
+    "tags": [
+      "animals",
+      "pond",
+      "turtle",
+      "easy"
+    ],
+    "aliases": [
+      "cute turtle",
+      "simple turtle",
+      "cartoon turtle",
+      "shell turtle"
+    ],
+    "startingShapes": [
+      "dome-shell",
+      "belly-rim",
+      "oval-head"
+    ],
+    "image": {
+      "src": "/images/drawings/animals/pond-turtle.webp",
+      "alt": "Gentle cream-and-mint pond turtle walking left in side view with a rounded green dome shell divided into curved plates, warm yellow rim border, smiling oval head with dark eye and coral blush dot, four stubby legs with tiny toes, and a small pointed tail",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Draw the arched dome shell and flat yellow rim strip first so the head, tail, and legs tuck cleanly underneath.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Build the dome shell and rim",
+        "description": "Sketch a generous curved dome resting on a narrow tilted yellow rim band with short vertical segment marks.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Extend head, tail, and four stubby legs",
+        "description": "Tuck a smiling oval head extending left on a thick neck, ground the turtle on four short legs with tiny rounded toes, and point a slim tail behind.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Divide shell plates and add expression",
+        "description": "Sketch rounded hexagonal scute lines curving across the green shell, then place one dark eye, tiny nostril ticks, a soft smile, and a coral blush dot.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Draw a tiny water lily pad floating beneath its feet.",
+      "Give the shell alternating mint and pale yellow plate patches."
+    ],
+    "challenge": "Try sketching Pond Turtle facing the opposite direction using light starting shapes first.",
+    "relatedDrawingIds": [
+      "sleepy-tabby-cat",
+      "loaf-rabbit"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 52,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "loping-horse",
+    "slug": "loping-horse",
+    "title": "Loping Horse",
+    "shortTitle": "Loping Horse",
+    "description": "Practice equine proportions, shoulder and hip bends, and flowing hair lines with a horse mid-lope.",
+    "category": "animals",
+    "collections": [
+      "cool-things-to-draw"
+    ],
+    "difficulty": "hard",
+    "estimatedMinutes": 15,
+    "styles": [
+      "sketch",
+      "colored-pencil",
+      "shaded"
+    ],
+    "moods": [
+      "adventurous",
+      "curious"
+    ],
+    "tags": [
+      "animals",
+      "horse",
+      "anatomy",
+      "motion",
+      "hard"
+    ],
+    "aliases": [
+      "running horse",
+      "galloping horse",
+      "horse in motion"
+    ],
+    "startingShapes": [
+      "ribcage-and-hip-ovals",
+      "neck-wedge",
+      "jointed-leg-cylinders"
+    ],
+    "image": {
+      "src": "/images/drawings/animals/loping-horse.webp",
+      "alt": "Warm cream and honey-orange horse moving left mid-lope in three-quarter side view with dark indigo outlines, flowing mane and wind-swept tail, arched neck, bent tucked forelegs, extended hind legs, and four dark hooves",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Link the ribcage oval, hip oval, and tapered head wedge lightly first so all four legs anchor naturally under the shoulders and pelvis.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block torso ovals and neck wedge",
+        "description": "Draw two slightly tilted connected ovals for the chest and hips, extend an arched wedge forward for the neck, and place a tapered muzzle oval facing left.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Map jointed legs and hooves",
+        "description": "Sketch the bent upper and lower segments of both lifted forelegs, push both hind legs slightly back in stride, and finish each lower leg with an angled dark hoof.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Layer mane, tail, and coat shading",
+        "description": "Flow curved layered strands back across the neck and hindquarters, define subtle chest and flank planes, and hatch slate-indigo shadow softly beneath the neck, belly, and far legs.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Draw the horse with a soft cream blaze widening gently down the nose.",
+      "Switch the stride into a calm walking profile with all four legs relaxed."
+    ],
+    "challenge": "Block the same stride from a slightly lower camera angle to increase the chest foreshortening.",
+    "relatedDrawingIds": [
+      "curled-fox",
+      "sleepy-tabby-cat"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 44,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "octopus-reaching-up",
+    "slug": "octopus-reaching-up",
+    "title": "Octopus Reaching Up",
+    "shortTitle": "Octopus",
+    "description": "Practice flowing overlapping ribbons, foreshortened curves, and repeating suction cups with a coral octopus reaching outward.",
+    "category": "animals",
+    "collections": [
+      "cool-things-to-draw"
+    ],
+    "difficulty": "hard",
+    "estimatedMinutes": 18,
+    "styles": [
+      "colored-pencil",
+      "sketch"
+    ],
+    "moods": [
+      "calm",
+      "curious"
+    ],
+    "tags": [
+      "animals",
+      "octopus",
+      "ocean",
+      "sea-creature",
+      "tentacles"
+    ],
+    "aliases": [
+      "realistic octopus",
+      "coral octopus",
+      "octopus tentacles",
+      "sea octopus drawing"
+    ],
+    "startingShapes": [
+      "tilted-bulb-oval",
+      "eight-s-curves",
+      "suction-ovals"
+    ],
+    "image": {
+      "src": "/images/drawings/animals/octopus-reaching-up.webp",
+      "alt": "Coral-orange octopus curving upward in three-quarter view with a rounded bulbous mantle, small eye and siphon tube, and eight twisting tentacles showing cream undersides lined with rounded suction cups",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Draw the tilted oval mantle head and eight single-line S-curve centerlines first so the arms fan outward naturally without tangling.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block the mantle and arm axes",
+        "description": "Sketch a tilted oval mantle pointing up-right with a small lower eye socket and side siphon, then sweep eight loose S-curve centerlines radiating around the body.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Thicken twisting tentacles cleanly",
+        "description": "Flesh each centerline into a tapering ribbon that twists once, erasing back edges wherever one foreground arm crosses over another.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Place suction cups and layer shading",
+        "description": "Draw pairs of foreshortened cream suction-cup ovals along the inner edges of each curling arm, then build warm coral and soft slate-indigo shading along the underside folds.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Swap the warm coral coat for soft periwinkle or deep terracotta.",
+      "Add faint flowing kelp curves loosely framing one lower arm."
+    ],
+    "challenge": "Draw the same octopus swimming straight upward with its arms trailing together beneath the mantle.",
+    "relatedDrawingIds": [
+      "sideways-crab",
+      "pond-turtle"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 43,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "coiled-snail",
+    "slug": "coiled-snail",
+    "title": "Coiled Snail",
+    "shortTitle": "Snail",
+    "description": "Sketch a gliding garden snail with a warm yellow-and-coral striped spiral shell resting on a softly rippled cream body.",
+    "category": "animals",
+    "collections": [
+      "cute-things-to-draw",
+      "things-to-draw-when-bored",
+      "fun-things-to-draw"
+    ],
+    "difficulty": "medium",
+    "estimatedMinutes": 8,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "calm",
+      "cozy"
+    ],
+    "tags": [
+      "animals",
+      "snail",
+      "shell",
+      "spiral",
+      "garden"
+    ],
+    "aliases": [
+      "garden snail",
+      "cute snail",
+      "snail shell spiral",
+      "snail doodle"
+    ],
+    "startingShapes": [
+      "large-circle-spiral",
+      "wavy-foot-oval",
+      "two-stalks"
+    ],
+    "image": {
+      "src": "/images/drawings/animals/coiled-snail.webp",
+      "alt": "Friendly side-view cream garden snail gliding right with a warm yellow-and-coral striped spiral shell, softly ruffled foot base, tiny smiling face, blush cheek dot, two upturned eyestalks with round tips, and one small front feeler",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Draw the round spiral shell circle first so the ruffled cream body wraps cleanly underneath and curves up into the head.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block the shell circle and body curve",
+        "description": "Sketch one generous rounded circle slightly left of center for the shell, then sweep a low wavy base underneath that curves smoothly upward on the right for the head.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Wind the spiral and curved lip",
+        "description": "Start a smooth outward spiral from the inner shell center, flaring into a rounded lip cuff where the cream body tucks underneath.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add stripes, stalks, and friendly face",
+        "description": "Wrap curved coral bands following the round volume of the yellow shell, add two upturned stalks and one tiny lower feeler, and shade softly along the lower belly edge.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Swap the coral shell stripes for soft mint or periwinkle bands.",
+      "Draw two tiny oval eyes on the stalks only and leave the cheek smooth."
+    ],
+    "challenge": "Draw a second tiny baby snail following gently behind the curved tail tip.",
+    "relatedDrawingIds": [
+      "pond-turtle",
+      "honeybee-in-flight"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 49,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "puffin-on-a-rock",
+    "slug": "puffin-on-a-rock",
+    "title": "Puffin on a Rock",
+    "shortTitle": "Puffin",
+    "description": "Draw a plump Atlantic puffin with a bold striped beak, soft cheek patch, and coral webbed feet perched on a smooth rock.",
+    "category": "animals",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "animals",
+      "bird",
+      "puffin",
+      "seabird",
+      "ocean"
+    ],
+    "aliases": [
+      "cute puffin",
+      "puffin bird",
+      "seabird doodle",
+      "easy bird drawing"
+    ],
+    "startingShapes": [
+      "tilted-egg-body",
+      "rounded-head",
+      "triangle-beak"
+    ],
+    "image": {
+      "src": "/images/drawings/animals/puffin-on-a-rock.webp",
+      "alt": "Sturdy cute Atlantic puffin facing right perched on a rounded gray-slate rock with a dark indigo back and cap, warm cream belly, pale cheek patch with blush dot, bold coral-and-slate striped beak, tucked wing, and two coral webbed feet",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Draw the plump tilted egg body and rounded rock mound together first so both webbed feet sit firmly across the top curve.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block the puffin body and rock",
+        "description": "Sketch a plump tilted oval perched atop a low rounded rock mound, adding a slightly smaller rounded head overlapping the upper chest.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Place the bold beak and wing",
+        "description": "Extend a sturdy curved triangle beak to the right divided by vertical stripes, tuck a teardrop indigo wing against the back, and drop two short coral webbed feet onto the rock.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Finish cheek markings and feather shading",
+        "description": "Curve the pale cheek patch around the dark eye with a tiny blush dot, add scalloped feather arcs along the tucked wing, and shade softly along the cream belly and slate rock.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Add a tiny curved silver fish tucked inside the puffin beak.",
+      "Draw a second smaller puffin peeking out behind the rock."
+    ],
+    "challenge": "Turn the puffin head to face left while keeping its body perched facing right.",
+    "relatedDrawingIds": [
+      "penguin-chick",
+      "pond-turtle"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 50,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "perched-owl",
+    "slug": "perched-owl",
+    "title": "Perched Owl",
+    "shortTitle": "Perched Owl",
+    "description": "Sketch a plump owl perched on a forked wooden twig with golden ringed eyes, ear tufts, and overlapping scalloped wing feathers.",
+    "category": "animals",
+    "collections": [
+      "cute-things-to-draw",
+      "cool-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "medium",
+    "estimatedMinutes": 10,
+    "styles": [
+      "colored-pencil",
+      "sketch"
+    ],
+    "moods": [
+      "calm",
+      "cozy"
+    ],
+    "tags": [
+      "animals",
+      "owl",
+      "bird",
+      "feathers",
+      "woodland"
+    ],
+    "aliases": [
+      "owl on branch",
+      "cute owl drawing",
+      "screech owl",
+      "woodland owl sketch"
+    ],
+    "startingShapes": [
+      "tilted-egg-body",
+      "heart-face-disc",
+      "diagonal-twig"
+    ],
+    "image": {
+      "src": "/images/drawings/animals/perched-owl.webp",
+      "alt": "Plump warm tan-and-cream owl perched facing forward on a short forked brown twig with large golden-amber ringed eyes, small triangular beak, soft ear tufts, scalloped chest markings, layered folded wings, and curled toes gripping the branch",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Draw the plump egg torso and tilted twig together first so the owl weight balances squarely above both gripping talons.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block the egg body and branch",
+        "description": "Sketch one plump upright oval tilting slightly right over a gentle diagonal wooden twig with a small fork on the right end.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Place the facial disc, tufts, and wings",
+        "description": "Frame the upper face with two sweeping heart-shaped brow arcs rising into soft ear tufts, add two large round eyes and a diamond beak, then tuck a curved folded wing on each side and three tiny curled toes per foot gripping the twig.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Layer feather scallops and shading",
+        "description": "Fill the wings with tidy overlapping teardrop feather rows, scatter soft U-shaped tan scallops across the cream belly, and hatch darker brown shading beneath the chin and along the tail underside.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Hang a tiny curled oak leaf off the forked right twig tip.",
+      "Draw the owl eyes closed into peaceful curved crescent smiles."
+    ],
+    "challenge": "Shift the owl head gently toward the right as if glancing toward the branch tip.",
+    "relatedDrawingIds": [
+      "sleepy-tabby-cat",
+      "curled-fox"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 55,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
   }
 ]

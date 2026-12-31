@@ -978,7 +978,6 @@
     "description": "Layer three plump golden pancakes on a periwinkle plate with melting butter and wavy syrup drips.",
     "category": "food",
     "collections": [
-      "easy-things-to-draw",
       "cute-things-to-draw",
       "things-to-draw-when-bored"
     ],
@@ -1049,6 +1048,186 @@
     "guideSlug": null,
     "featured": false,
     "editorialOrder": 43,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "glass-of-lemonade",
+    "slug": "glass-of-lemonade",
+    "title": "Glass of Lemonade",
+    "shortTitle": "Lemonade Glass",
+    "description": "Practice clear glass ellipses, translucent ice cubes, layered liquid tint, and bent straw alignment with a tall glass of lemonade.",
+    "category": "food",
+    "collections": [
+      "cool-things-to-draw"
+    ],
+    "difficulty": "hard",
+    "estimatedMinutes": 18,
+    "styles": [
+      "colored-pencil",
+      "sketch"
+    ],
+    "moods": [
+      "playful",
+      "curious"
+    ],
+    "tags": [
+      "food",
+      "drink",
+      "lemonade",
+      "glass",
+      "summer"
+    ],
+    "aliases": [
+      "lemonade glass",
+      "cold drink drawing",
+      "glass with ice",
+      "striped straw drink"
+    ],
+    "startingShapes": [
+      "tapered-cylinder",
+      "three-ellipses",
+      "tilted-cubes"
+    ],
+    "image": {
+      "src": "/images/drawings/food/glass-of-lemonade.webp",
+      "alt": "Tall slightly tapered clear glass seen in perspective filled with warm butter-yellow lemonade, three translucent floating ice cubes, a full lemon wheel slice notched on the right rim, one coral-and-cream striped bent straw, and a thick glass base reflection",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Sketch the top rim, liquid surface, and thick bottom base ellipses together lightly first so every horizontal ring shares the same perspective curve.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block the tapered glass and ellipses",
+        "description": "Draw two slightly converging straight sides between a wider top rim oval, a mid-high liquid ellipse, and a narrower double-ring base oval for thick glass.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Place ice cubes, lemon wheel, and straw",
+        "description": "Draw three slightly tilted rounded cubes floating at the liquid line, notch a round lemon wheel onto the upper-right rim, and thread a coral-striped bent straw behind the rim and down inside.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Tint liquid, glass walls, and highlights",
+        "description": "Fill the submerged straw softly with warm yellow to read through the lemonade, shade the lemon wedges and ice faces lightly, and leave crisp white specular streaks along the glass sides.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Swap the butter-yellow lemonade for soft coral pink lemonade.",
+      "Add two small mint leaves tucked cleanly beside the floating ice cubes."
+    ],
+    "challenge": "Shift the straw so it tilts toward the right side and passes straight behind the lemon slice.",
+    "relatedDrawingIds": [
+      "bubble-tea",
+      "striped-popsicle"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 51,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "braided-loaf",
+    "slug": "braided-loaf",
+    "title": "Braided Loaf",
+    "shortTitle": "Braided Loaf",
+    "description": "Practice repeating over-under woven dough geometry, plump crust shading, and sesame seed highlights with a braided loaf.",
+    "category": "food",
+    "collections": [
+      "cool-things-to-draw"
+    ],
+    "difficulty": "hard",
+    "estimatedMinutes": 16,
+    "styles": [
+      "colored-pencil",
+      "sketch"
+    ],
+    "moods": [
+      "cozy",
+      "curious"
+    ],
+    "tags": [
+      "food",
+      "bread",
+      "challah",
+      "bakery",
+      "braid"
+    ],
+    "aliases": [
+      "challah bread",
+      "braided bread",
+      "woven loaf",
+      "bakery bread drawing"
+    ],
+    "startingShapes": [
+      "tapered-oval-loaf",
+      "diagonal-guide-ribs",
+      "interlocking-arcs"
+    ],
+    "image": {
+      "src": "/images/drawings/food/braided-loaf.webp",
+      "alt": "Plump golden-orange challah-style braided bread loaf angled in three-quarter view with three interlocking curved dough strands tucking rhythmically over and under one another, glossy cream highlights, scattered sesame seeds, and warm brown crevice shading",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Lightly sketch one tapered oval loaf envelope and divide it with diagonal center crosses first so every braided strand aligns evenly from end to end.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block the loaf envelope and guides",
+        "description": "Draw a plump horizontal oval angling gently down-right and lightly sketch alternating V-shaped chevrons down its spine to space each twist.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Carve plump interlocking dough humps",
+        "description": "Turn each chevron section into a rounded pillowy strand that curves smoothly over its neighbor and tucks cleanly underneath into the pinched crevice.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Shade crust glaze and scatter sesame seeds",
+        "description": "Blend deeper amber-brown along the lower undersides and tucked folds, leave glossy cream highlights atop every hump, and sprinkle small teardrop sesame seeds along the sunlit crests.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Swap the sesame seeds for tiny dark poppy seed specks.",
+      "Taper the ends sharply to draw a crusty bakery dinner braid."
+    ],
+    "challenge": "Draw the same braided loaf sliced open on the front end showing the pale swirling crumb inside.",
+    "relatedDrawingIds": [
+      "croissant",
+      "pizza-slice"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 57,
     "status": "draft",
     "review": {
       "illustrationApproved": false,

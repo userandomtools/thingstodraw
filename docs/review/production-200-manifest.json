@@ -89,6 +89,163 @@
         "potted-cactus",
         "spiral-seashell"
       ]
+    },
+    {
+      "recordedAt": "2026-12-29T15:03:45Z",
+      "provider": "gemini-nano-banana-3",
+      "error": "HTTP 503 UNAVAILABLE: No capacity available for model gemini-nano-banana-3 on the server",
+      "attemptedIds": [
+        "potted-cactus",
+        "spiral-seashell",
+        "fern-frond",
+        "mountain-lake",
+        "sun-behind-a-cloud"
+      ],
+      "succeededIds": [],
+      "failedIds": [
+        "potted-cactus",
+        "spiral-seashell",
+        "fern-frond",
+        "mountain-lake",
+        "sun-behind-a-cloud"
+      ],
+      "notes": "All 5 single-pass requests failed immediately with server capacity UNAVAILABLE (code 503). Halted without retrying."
+    },
+    {
+      "recordedAt": "2026-12-29T15:15:20.819Z",
+      "provider": "gemini-nano-banana-3",
+      "errorClass": "capacity_unavailable",
+      "httpStatus": 503,
+      "error": "image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server",
+      "attemptedIds": [
+        "potted-cactus"
+      ],
+      "succeededIds": [],
+      "failedIds": [
+        "potted-cactus"
+      ],
+      "nextEligibleRetryAt": "2026-12-29T15:15:49.774Z",
+      "circuitBreakerState": "closed",
+      "concurrencyAfter": 1
+    },
+    {
+      "recordedAt": "2026-12-29T15:18:21.083Z",
+      "provider": "gemini-nano-banana-3",
+      "errorClass": "capacity_unavailable",
+      "httpStatus": 503,
+      "error": "image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server",
+      "attemptedIds": [
+        "octopus-reaching-up"
+      ],
+      "succeededIds": [],
+      "failedIds": [
+        "octopus-reaching-up"
+      ],
+      "nextEligibleRetryAt": "2026-12-29T15:18:49.633Z",
+      "circuitBreakerState": "closed",
+      "concurrencyAfter": 1
+    },
+    {
+      "recordedAt": "2026-12-29T15:20:13.450Z",
+      "provider": "gemini-nano-banana-3",
+      "errorClass": "capacity_unavailable",
+      "httpStatus": 503,
+      "error": "image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server",
+      "attemptedIds": [
+        "sunflower-head"
+      ],
+      "succeededIds": [],
+      "failedIds": [
+        "sunflower-head"
+      ],
+      "nextEligibleRetryAt": "2026-12-29T15:20:44.113Z",
+      "circuitBreakerState": "closed",
+      "concurrencyAfter": 1
+    },
+    {
+      "recordedAt": "2026-12-29T15:21:57.997Z",
+      "provider": "gemini-nano-banana-3",
+      "errorClass": "capacity_unavailable",
+      "httpStatus": 503,
+      "error": "image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server",
+      "attemptedIds": [
+        "folding-bicycle"
+      ],
+      "succeededIds": [],
+      "failedIds": [
+        "folding-bicycle"
+      ],
+      "nextEligibleRetryAt": "2026-12-29T15:22:24.672Z",
+      "circuitBreakerState": "closed",
+      "concurrencyAfter": 1
+    },
+    {
+      "recordedAt": "2026-12-29T15:22:53.783Z",
+      "provider": "gemini-nano-banana-3",
+      "errorClass": "capacity_unavailable",
+      "httpStatus": 503,
+      "error": "image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server",
+      "attemptedIds": [
+        "folding-bicycle"
+      ],
+      "succeededIds": [],
+      "failedIds": [
+        "folding-bicycle"
+      ],
+      "nextEligibleRetryAt": "2026-12-29T15:24:34.249Z",
+      "circuitBreakerState": "closed",
+      "concurrencyAfter": 1
+    },
+    {
+      "recordedAt": "2026-12-29T15:25:17.793Z",
+      "provider": "gemini-nano-banana-3",
+      "errorClass": "capacity_unavailable",
+      "httpStatus": 503,
+      "error": "image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server",
+      "attemptedIds": [
+        "folding-bicycle"
+      ],
+      "succeededIds": [],
+      "failedIds": [
+        "folding-bicycle"
+      ],
+      "nextEligibleRetryAt": "2026-12-29T15:28:25.741Z",
+      "circuitBreakerState": "open",
+      "concurrencyAfter": 1
+    },
+    {
+      "recordedAt": "2026-12-31T02:23:54.499Z",
+      "provider": "gemini-nano-banana-3",
+      "errorClass": "quota_exhausted",
+      "httpStatus": 429,
+      "error": "image generation quota exceeded, try again later: transport error (ResourceExhausted, HTTP 429): You have exhausted your capacity on this model. Your quota will reset after 4h48m51s.: RESOURCE_EXHAUSTED (code 429): You have exhausted your capacity on this model. Your quota will reset after 4h48m51s.",
+      "attemptedIds": [
+        "heron-taking-off"
+      ],
+      "succeededIds": [],
+      "failedIds": [
+        "heron-taking-off"
+      ],
+      "nextEligibleRetryAt": "2026-12-31T07:12:45.499Z",
+      "circuitBreakerState": "closed",
+      "concurrencyAfter": 1
+    },
+    {
+      "recordedAt": "2026-12-31T02:26:22.260Z",
+      "provider": "gemini-nano-banana-3",
+      "errorClass": "quota_exhausted",
+      "httpStatus": 429,
+      "error": "image generation quota exceeded, try again later: transport error (ResourceExhausted, HTTP 429): You have exhausted your capacity on this model. Your quota will reset after 4h47m53s.: RESOURCE_EXHAUSTED (code 429): You have exhausted your capacity on this model. Your quota will reset after 4h47m53s.",
+      "attemptedIds": [
+        "spiral-seashell"
+      ],
+      "succeededIds": [],
+      "failedIds": [
+        "spiral-seashell"
+      ],
+      "nextEligibleRetryAt": "2026-12-31T07:14:15.260Z",
+      "circuitBreakerState": "closed",
+      "concurrencyAfter": 1
     }
   ],
   "batches": [
@@ -141,36 +298,79 @@
       "title": "Honeybee in Flight",
       "category": "animals",
       "difficulty": "easy",
-      "status": "awaiting-review",
+      "status": "published",
       "poseBrief": "Plump striped honeybee flying diagonally up-right with translucent rounded periwinkle-tinted wings, curled antennae, and short looping dashed trail.",
       "source": "editorial-manifest.json",
-      "assetPath": "staging/animals/honeybee-in-flight.webp",
-      "updatedAt": "2026-12-29T01:27:10.773Z",
-      "notes": "Calibration Batch 01 complete; contact sheet: docs/review/contact-sheets/calibration-batch-01.png"
+      "assetPath": "/images/drawings/animals/honeybee-in-flight.webp",
+      "updatedAt": "2026-12-29T15:14:47.769Z",
+      "notes": "QA passed (minor note: stylized 4 legs accurately noted in alt & step 3). Awaiting human review.",
+      "qaStatus": "approved",
+      "qaCheckedAt": "2026-12-29T15:11:33.495Z",
+      "assetMeta": {
+        "width": 1200,
+        "height": 1200,
+        "bytes": 73514,
+        "minMarginPct": 10,
+        "sha12": "0ee77f93e1bb"
+      },
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "integrationStatus": "published"
     },
     {
       "id": "pond-turtle",
       "title": "Pond Turtle",
       "category": "animals",
       "difficulty": "easy",
-      "status": "awaiting-review",
+      "status": "published",
       "poseBrief": "Gentle turtle walking left in side view with rounded mint-and-yellow dome shell, 3-4 plate lines, cream belly rim, smiling oval head, and stubby feet.",
       "source": "editorial-manifest.json",
-      "assetPath": "staging/animals/pond-turtle.webp",
-      "updatedAt": "2026-12-29T01:30:27.834Z",
-      "notes": "Batch 03 partial complete; contact sheet: docs/review/contact-sheets/batch-03-partial.png"
+      "assetPath": "/images/drawings/animals/pond-turtle.webp",
+      "updatedAt": "2026-12-29T15:14:47.769Z",
+      "notes": "Batch 03 partial complete; contact sheet: docs/review/contact-sheets/batch-03-partial.png",
+      "qaStatus": "approved",
+      "qaCheckedAt": "2026-12-29T15:11:33.495Z",
+      "assetMeta": {
+        "width": 1200,
+        "height": 1200,
+        "bytes": 65956,
+        "minMarginPct": 10,
+        "sha12": "31efc61dd402"
+      },
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "integrationStatus": "published"
     },
     {
       "id": "puffin-on-a-rock",
       "title": "Puffin on a Rock",
       "category": "animals",
       "difficulty": "easy",
-      "status": "brief-ready",
+      "status": "published",
       "poseBrief": "Sturdy puffin perched sideways on a single small rounded rock with bold striped coral-and-yellow beak, white cheek patch, and tucked wing.",
       "source": "editorial-manifest.json",
-      "assetPath": null,
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "assetPath": "/images/drawings/animals/puffin-on-a-rock.webp",
+      "updatedAt": "2026-12-31T02:33:07.300Z",
+      "notes": "",
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": "2026-12-31T02:17:38.366Z",
+      "nextEligibleRetryAt": null,
+      "qaStatus": "approved",
+      "integrationStatus": "published"
     },
     {
       "id": "jumping-dolphin",
@@ -182,7 +382,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "floppy-eared-puppy",
@@ -194,67 +403,145 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "coiled-snail",
       "title": "Coiled Snail",
       "category": "animals",
       "difficulty": "medium",
-      "status": "brief-ready",
+      "status": "published",
       "poseBrief": "Side-view snail gliding right with warm yellow-and-coral spiral shell overlapping a soft cream body and two slender eyestalks.",
       "source": "editorial-manifest.json",
-      "assetPath": null,
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "assetPath": "/images/drawings/animals/coiled-snail.webp",
+      "updatedAt": "2026-12-31T02:33:07.300Z",
+      "notes": "",
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": "2026-12-31T02:16:32.186Z",
+      "nextEligibleRetryAt": null,
+      "qaStatus": "approved",
+      "integrationStatus": "published"
     },
     {
       "id": "perched-owl",
       "title": "Perched Owl",
       "category": "animals",
       "difficulty": "medium",
-      "status": "brief-ready",
+      "status": "published",
       "poseBrief": "Plump owl perched facing forward on one short curved twig branch with overlapping scalloped wing feathers, ear tufts, and big ringed eyes.",
       "source": "editorial-manifest.json",
-      "assetPath": null,
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "assetPath": "/images/drawings/animals/perched-owl.webp",
+      "updatedAt": "2026-12-31T02:33:07.300Z",
+      "notes": "",
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": "2026-12-31T02:21:35.185Z",
+      "nextEligibleRetryAt": null,
+      "qaStatus": "approved",
+      "integrationStatus": "published"
     },
     {
       "id": "brass-key",
       "title": "Brass Key",
       "category": "objects",
       "difficulty": "easy",
-      "status": "awaiting-review",
+      "status": "published",
       "poseBrief": "Diagonal vintage brass key with rounded heart/circle cutout bow, collar ring, straight shaft, and two squared teeth.",
       "source": "editorial-manifest.json",
-      "assetPath": "staging/objects/brass-key.webp",
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": "Staged 1200x1200 WebP; all 4 review flags false."
+      "assetPath": "/images/drawings/objects/brass-key.webp",
+      "updatedAt": "2026-12-29T15:14:47.769Z",
+      "notes": "Staged 1200x1200 WebP; all 4 review flags false.",
+      "qaStatus": "approved",
+      "qaCheckedAt": "2026-12-29T15:11:33.495Z",
+      "assetMeta": {
+        "width": 1200,
+        "height": 1200,
+        "bytes": 56418,
+        "minMarginPct": 10,
+        "sha12": "c722d7086871"
+      },
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "integrationStatus": "published"
     },
     {
       "id": "desk-lamp",
       "title": "Desk Lamp",
       "category": "objects",
       "difficulty": "easy",
-      "status": "awaiting-review",
+      "status": "published",
       "poseBrief": "Classic bent-arm desk lamp with oval base, angled dome shade, tiny bulb peek, and simple pull switch.",
       "source": "editorial-manifest.json",
-      "assetPath": "staging/objects/desk-lamp.webp",
-      "updatedAt": "2026-12-29T01:29:04.838Z",
-      "notes": "Batch 02 complete; contact sheet: docs/review/contact-sheets/batch-02.png"
+      "assetPath": "/images/drawings/objects/desk-lamp.webp",
+      "updatedAt": "2026-12-29T15:14:47.769Z",
+      "notes": "QA passed (minor note: two hinges verified and synced in alt & step 2; relatedDrawingIds fixed to published). Awaiting human review.",
+      "qaStatus": "approved",
+      "qaCheckedAt": "2026-12-29T15:11:33.495Z",
+      "assetMeta": {
+        "width": 1200,
+        "height": 1200,
+        "bytes": 49476,
+        "minMarginPct": 10,
+        "sha12": "6a9cef10ed34"
+      },
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "integrationStatus": "published"
     },
     {
       "id": "alarm-clock",
       "title": "Alarm Clock",
       "category": "objects",
       "difficulty": "easy",
-      "status": "awaiting-review",
+      "status": "published",
       "poseBrief": "Round twin-bell alarm clock with two stubby feet, simple hands (no numbers), top hammer, and tiny motion ticks.",
       "source": "editorial-manifest.json",
-      "assetPath": "staging/objects/alarm-clock.webp",
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": "Staged 1200x1200 WebP; all 4 review flags false."
+      "assetPath": "/images/drawings/objects/alarm-clock.webp",
+      "updatedAt": "2026-12-29T15:14:47.769Z",
+      "notes": "Staged 1200x1200 WebP; all 4 review flags false.",
+      "qaStatus": "approved",
+      "qaCheckedAt": "2026-12-29T15:11:33.495Z",
+      "assetMeta": {
+        "width": 1200,
+        "height": 1200,
+        "bytes": 84420,
+        "minMarginPct": 10,
+        "sha12": "be05a969f3c0"
+      },
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "integrationStatus": "published"
     },
     {
       "id": "folded-umbrella",
@@ -266,7 +553,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "laced-sneaker",
@@ -278,7 +574,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "wooden-chair",
@@ -290,55 +595,116 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "instant-camera",
       "title": "Instant Camera",
       "category": "objects",
       "difficulty": "medium",
-      "status": "awaiting-review",
+      "status": "published",
       "poseBrief": "Chunky retro instant camera angled slightly with layered round lens rings, flash window, coral shutter button, and blank white photo card sliding out the slot.",
       "source": "editorial-manifest.json",
-      "assetPath": "staging/objects/instant-camera.webp",
-      "updatedAt": "2026-12-29T01:27:10.779Z",
-      "notes": "Calibration Batch 01 complete; contact sheet: docs/review/contact-sheets/calibration-batch-01.png"
+      "assetPath": "/images/drawings/objects/instant-camera.webp",
+      "updatedAt": "2026-12-29T15:14:47.769Z",
+      "notes": "Calibration Batch 01 complete; contact sheet: docs/review/contact-sheets/calibration-batch-01.png",
+      "qaStatus": "approved",
+      "qaCheckedAt": "2026-12-29T15:11:33.495Z",
+      "assetMeta": {
+        "width": 1200,
+        "height": 1200,
+        "bytes": 102848,
+        "minMarginPct": 10,
+        "sha12": "55f78ebce509"
+      },
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "integrationStatus": "published"
     },
     {
       "id": "watering-can",
       "title": "Watering Can",
       "category": "objects",
       "difficulty": "medium",
-      "status": "brief-ready",
+      "status": "published",
       "poseBrief": "Mint metal watering can tilted gently with cylindrical body, long diagonal spout overlapping front rim, rose sprinkler head, and arched rear handle.",
       "source": "editorial-manifest.json",
-      "assetPath": null,
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "assetPath": "/images/drawings/objects/watering-can.webp",
+      "updatedAt": "2026-12-31T02:33:07.300Z",
+      "notes": "",
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": "2026-12-31T02:18:54.819Z",
+      "nextEligibleRetryAt": null,
+      "qaStatus": "approved",
+      "integrationStatus": "published"
     },
     {
       "id": "branch-with-acorns",
       "title": "Branch with Acorns",
       "category": "nature",
       "difficulty": "easy",
-      "status": "awaiting-review",
+      "status": "published",
       "poseBrief": "Short curved twig holding two plump acorns with crosshatched caps and one small rounded oak leaf.",
       "source": "editorial-manifest.json",
-      "assetPath": "staging/nature/branch-with-acorns.webp",
-      "updatedAt": "2026-12-29T01:27:10.779Z",
-      "notes": "Calibration Batch 01 complete; contact sheet: docs/review/contact-sheets/calibration-batch-01.png"
+      "assetPath": "/images/drawings/nature/branch-with-acorns.webp",
+      "updatedAt": "2026-12-29T15:14:47.769Z",
+      "notes": "Calibration Batch 01 complete; contact sheet: docs/review/contact-sheets/calibration-batch-01.png",
+      "qaStatus": "approved",
+      "qaCheckedAt": "2026-12-29T15:11:33.495Z",
+      "assetMeta": {
+        "width": 1200,
+        "height": 1200,
+        "bytes": 92714,
+        "minMarginPct": 10,
+        "sha12": "a27349f5d2c0"
+      },
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "integrationStatus": "published"
     },
     {
       "id": "potted-cactus",
       "title": "Potted Cactus",
       "category": "nature",
       "difficulty": "easy",
-      "status": "brief-ready",
+      "status": "published",
       "poseBrief": "Rounded mint cactus with two short curved arms in a simple coral terracotta pot with vertical rib lines and one tiny yellow flower on top.",
       "source": "editorial-manifest.json",
-      "assetPath": null,
-      "updatedAt": "2026-12-29T01:30:27.839Z",
-      "notes": "Interrupted by HTTP 429 RESOURCE_EXHAUSTED at 2026-12-29T01:29:32Z; resume after 2026-12-29T06:23:36Z (11:53 IST)."
+      "assetPath": "/images/drawings/nature/potted-cactus.webp",
+      "updatedAt": "2026-12-31T02:33:07.300Z",
+      "notes": "Interrupted by HTTP 429 RESOURCE_EXHAUSTED at 2026-12-29T01:29:32Z; resume after 2026-12-29T06:23:36Z (11:53 IST).",
+      "generationStatus": "completed",
+      "attemptCount": 2,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": "2026-12-29T15:18:20.963Z",
+      "nextEligibleRetryAt": null,
+      "qaStatus": "approved",
+      "integrationStatus": "published"
     },
     {
       "id": "sun-behind-a-cloud",
@@ -350,19 +716,37 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "fern-frond",
       "title": "Fern Frond",
       "category": "nature",
       "difficulty": "easy",
-      "status": "brief-ready",
+      "status": "published",
       "poseBrief": "Gracefully arching mint fern stem lined with paired tapering oval leaflets shrinking gently toward a curled tip.",
       "source": "editorial-manifest.json",
-      "assetPath": null,
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "assetPath": "/images/drawings/nature/fern-frond.webp",
+      "updatedAt": "2026-12-31T02:33:07.300Z",
+      "notes": "",
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": "2026-12-31T02:13:09.784Z",
+      "nextEligibleRetryAt": null,
+      "qaStatus": "approved",
+      "integrationStatus": "published"
     },
     {
       "id": "mountain-lake",
@@ -374,7 +758,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "spiral-seashell",
@@ -385,20 +778,38 @@
       "poseBrief": "Tilted cream-and-coral spiral snail/conch shell with clean coiled ridges tapering toward one rounded point.",
       "source": "editorial-manifest.json",
       "assetPath": null,
-      "updatedAt": "2026-12-29T01:30:27.839Z",
-      "notes": "Interrupted by HTTP 429 RESOURCE_EXHAUSTED at 2026-12-29T01:29:32Z; resume after 2026-12-29T06:23:36Z (11:53 IST)."
+      "updatedAt": "2026-12-31T02:26:22.260Z",
+      "notes": "Interrupted by HTTP 429 RESOURCE_EXHAUSTED at 2026-12-29T01:29:32Z; resume after 2026-12-29T06:23:36Z (11:53 IST).",
+      "generationStatus": "retry-scheduled",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": "image generation quota exceeded, try again later: transport error (ResourceExhausted, HTTP 429): You have exhausted your capacity on this model. Your quota will reset after 4h47m53s.: RESOURCE_EXHAUSTED (code 429): You have exhausted your capacity on this model. Your quota will reset after 4h47m53s.",
+      "lastErrorClass": "quota_exhausted",
+      "lastAttemptAt": "2026-12-31T02:26:22.260Z",
+      "nextEligibleRetryAt": "2026-12-31T07:14:15.260Z",
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "sunflower-head",
       "title": "Sunflower Head",
       "category": "nature",
       "difficulty": "medium",
-      "status": "brief-ready",
+      "status": "published",
       "poseBrief": "Front-three-quarter sunflower bloom with textured crosshatched brown-indigo seed center and two overlapping layers of warm yellow petals.",
       "source": "editorial-manifest.json",
-      "assetPath": null,
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "assetPath": "/images/drawings/nature/sunflower-head.webp",
+      "updatedAt": "2026-12-31T02:33:07.300Z",
+      "notes": "",
+      "generationStatus": "completed",
+      "attemptCount": 2,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": "2026-12-29T15:21:46.142Z",
+      "nextEligibleRetryAt": null,
+      "qaStatus": "approved",
+      "integrationStatus": "published"
     },
     {
       "id": "sprouting-seed",
@@ -410,7 +821,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "toast-with-jam",
@@ -422,55 +842,132 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "crescent-moon",
       "title": "Crescent Moon",
       "category": "space",
       "difficulty": "easy",
-      "status": "awaiting-review",
+      "status": "published",
       "poseBrief": "Plump tilted warm yellow crescent moon with soft cream rim highlight, two tiny gentle crater ovals, and periwinkle outer shadow tick.",
       "source": "editorial-manifest.json",
-      "assetPath": "staging/space/crescent-moon.webp",
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": "Staged 1200x1200 WebP; all 4 review flags false."
+      "assetPath": "/images/drawings/space/crescent-moon.webp",
+      "updatedAt": "2026-12-29T15:14:47.769Z",
+      "notes": "Staged 1200x1200 WebP; all 4 review flags false.",
+      "qaStatus": "approved",
+      "qaCheckedAt": "2026-12-29T15:11:33.495Z",
+      "assetMeta": {
+        "width": 1200,
+        "height": 1200,
+        "bytes": 69704,
+        "minMarginPct": 10,
+        "sha12": "eeb4d5f5175e"
+      },
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "integrationStatus": "published"
     },
     {
       "id": "launching-rocket",
       "title": "Launching Rocket",
       "category": "space",
       "difficulty": "easy",
-      "status": "awaiting-review",
+      "status": "published",
       "poseBrief": "Chunky retro rocket tilted diagonally up-right with coral nose cone, cream hull, round periwinkle porthole, side fins, and warm yellow/orange exhaust puff.",
       "source": "editorial-manifest.json",
-      "assetPath": "staging/space/launching-rocket.webp",
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": "Staged 1200x1200 WebP; all 4 review flags false."
+      "assetPath": "/images/drawings/space/launching-rocket.webp",
+      "updatedAt": "2026-12-29T15:14:47.769Z",
+      "notes": "Staged 1200x1200 WebP; all 4 review flags false.",
+      "qaStatus": "approved",
+      "qaCheckedAt": "2026-12-29T15:11:33.495Z",
+      "assetMeta": {
+        "width": 1200,
+        "height": 1200,
+        "bytes": 73902,
+        "minMarginPct": 10,
+        "sha12": "5dfd0ae9e50b"
+      },
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "integrationStatus": "published"
     },
     {
       "id": "shooting-star",
       "title": "Shooting Star",
       "category": "space",
       "difficulty": "easy",
-      "status": "awaiting-review",
+      "status": "published",
       "poseBrief": "Rounded warm yellow star streaking diagonally down-left with three curving ribbon tail stripes in soft coral, periwinkle, and warm cream.",
       "source": "editorial-manifest.json",
-      "assetPath": "staging/space/shooting-star.webp",
-      "updatedAt": "2026-12-29T01:30:27.839Z",
-      "notes": "Batch 03 partial complete; contact sheet: docs/review/contact-sheets/batch-03-partial.png"
+      "assetPath": "/images/drawings/space/shooting-star.webp",
+      "updatedAt": "2026-12-29T15:14:47.769Z",
+      "notes": "Batch 03 partial complete; contact sheet: docs/review/contact-sheets/batch-03-partial.png",
+      "qaStatus": "approved",
+      "qaCheckedAt": "2026-12-29T15:11:33.495Z",
+      "assetMeta": {
+        "width": 1200,
+        "height": 1200,
+        "bytes": 55382,
+        "minMarginPct": 10,
+        "sha12": "5f2f41e1207d"
+      },
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "integrationStatus": "published"
     },
     {
       "id": "cratered-full-moon",
       "title": "Cratered Full Moon",
       "category": "space",
       "difficulty": "easy",
-      "status": "awaiting-review",
+      "status": "published",
       "poseBrief": "Round warm cream full moon with five varied indented periwinkle-shaded craters and gentle crescent shadow hatching on the lower-right side.",
       "source": "editorial-manifest.json",
-      "assetPath": "staging/space/cratered-full-moon.webp",
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": "Staged 1200x1200 WebP; all 4 review flags false."
+      "assetPath": "/images/drawings/space/cratered-full-moon.webp",
+      "updatedAt": "2026-12-29T15:14:47.769Z",
+      "notes": "Staged 1200x1200 WebP; all 4 review flags false.",
+      "qaStatus": "approved",
+      "qaCheckedAt": "2026-12-29T15:11:33.495Z",
+      "assetMeta": {
+        "width": 1200,
+        "height": 1200,
+        "bytes": 92982,
+        "minMarginPct": 10,
+        "sha12": "07a866f2cbdd"
+      },
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "integrationStatus": "published"
     },
     {
       "id": "lunar-flag",
@@ -482,7 +979,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "solar-eclipse",
@@ -494,7 +1000,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "orbiting-satellite",
@@ -506,7 +1021,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "small-constellation",
@@ -518,7 +1042,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "spiral-galaxy",
@@ -530,7 +1063,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "meteor-with-a-trail",
@@ -542,31 +1084,74 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "corked-potion-bottle",
       "title": "Corked Potion Bottle",
       "category": "fantasy",
       "difficulty": "easy",
-      "status": "awaiting-review",
+      "status": "published",
       "poseBrief": "Round glass flask with a snug tan cork stopper, glowing soft mint liquid half-filling the belly, two rising bubbles, and a tiny curved shine.",
       "source": "editorial-manifest.json",
-      "assetPath": "staging/fantasy/corked-potion-bottle.webp",
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": "Staged 1200x1200 WebP; all 4 review flags false."
+      "assetPath": "/images/drawings/fantasy/corked-potion-bottle.webp",
+      "updatedAt": "2026-12-29T15:14:47.769Z",
+      "notes": "Staged 1200x1200 WebP; all 4 review flags false.",
+      "qaStatus": "approved",
+      "qaCheckedAt": "2026-12-29T15:11:33.495Z",
+      "assetMeta": {
+        "width": 1200,
+        "height": 1200,
+        "bytes": 64478,
+        "minMarginPct": 10,
+        "sha12": "11a9241d51ac"
+      },
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "integrationStatus": "published"
     },
     {
       "id": "tiny-slime-creature",
       "title": "Tiny Slime Creature",
       "category": "fantasy",
       "difficulty": "easy",
-      "status": "awaiting-review",
+      "status": "published",
       "poseBrief": "Plump teardrop-blob periwinkle slime resting softly with a curved translucent jelly shine, two dark oval eyes, tiny smile, and soft coral blush cheeks.",
       "source": "editorial-manifest.json",
-      "assetPath": "staging/fantasy/tiny-slime-creature.webp",
-      "updatedAt": "2026-12-29T01:29:04.843Z",
-      "notes": "Batch 02 complete; contact sheet: docs/review/contact-sheets/batch-02.png"
+      "assetPath": "/images/drawings/fantasy/tiny-slime-creature.webp",
+      "updatedAt": "2026-12-29T15:14:47.769Z",
+      "notes": "Batch 02 complete; contact sheet: docs/review/contact-sheets/batch-02.png",
+      "qaStatus": "approved",
+      "qaCheckedAt": "2026-12-29T15:11:33.495Z",
+      "assetMeta": {
+        "width": 1200,
+        "height": 1200,
+        "bytes": 74118,
+        "minMarginPct": 10,
+        "sha12": "1989f13d1970"
+      },
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "integrationStatus": "published"
     },
     {
       "id": "winged-heart",
@@ -578,55 +1163,132 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "wizard-hat",
       "title": "Wizard Hat",
       "category": "fantasy",
       "difficulty": "easy",
-      "status": "awaiting-review",
+      "status": "published",
       "poseBrief": "Periwinkle pointed wizard hat with a floppy bent crown tip, wide curved brim, and a warm yellow ribbon band stamped with one tiny crescent moon.",
       "source": "editorial-manifest.json",
-      "assetPath": "staging/fantasy/wizard-hat.webp",
-      "updatedAt": "2026-12-29T01:29:04.843Z",
-      "notes": "Batch 02 complete; contact sheet: docs/review/contact-sheets/batch-02.png"
+      "assetPath": "/images/drawings/fantasy/wizard-hat.webp",
+      "updatedAt": "2026-12-29T15:14:47.769Z",
+      "notes": "Batch 02 complete; contact sheet: docs/review/contact-sheets/batch-02.png",
+      "qaStatus": "approved",
+      "qaCheckedAt": "2026-12-29T15:11:33.495Z",
+      "assetMeta": {
+        "width": 1200,
+        "height": 1200,
+        "bytes": 64338,
+        "minMarginPct": 10,
+        "sha12": "85b5bcc2fa8e"
+      },
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "integrationStatus": "published"
     },
     {
       "id": "floating-spell-book",
       "title": "Floating Spell Book",
       "category": "fantasy",
       "difficulty": "easy",
-      "status": "awaiting-review",
+      "status": "published",
       "poseBrief": "Open hardcover spell book hovering slightly tilted with curved cream pages, coral cover edges, a mint bookmark ribbon, and three tiny yellow sparkles.",
       "source": "editorial-manifest.json",
-      "assetPath": "staging/fantasy/floating-spell-book.webp",
-      "updatedAt": "2026-12-29T01:29:04.843Z",
-      "notes": "Batch 02 complete; contact sheet: docs/review/contact-sheets/batch-02.png"
+      "assetPath": "/images/drawings/fantasy/floating-spell-book.webp",
+      "updatedAt": "2026-12-29T15:14:47.769Z",
+      "notes": "Batch 02 complete; contact sheet: docs/review/contact-sheets/batch-02.png",
+      "qaStatus": "approved",
+      "qaCheckedAt": "2026-12-29T15:11:33.495Z",
+      "assetMeta": {
+        "width": 1200,
+        "height": 1200,
+        "bytes": 79210,
+        "minMarginPct": 10,
+        "sha12": "f36d9050be74"
+      },
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "integrationStatus": "published"
     },
     {
       "id": "mushroom-cottage",
       "title": "Mushroom Cottage",
       "category": "fantasy",
       "difficulty": "easy",
-      "status": "awaiting-review",
+      "status": "published",
       "poseBrief": "Cozy tiny cottage carved into a plump coral-capped spotted mushroom stem with one arched wooden door, round glowing yellow window, and tiny chimney puff.",
       "source": "editorial-manifest.json",
-      "assetPath": "staging/fantasy/mushroom-cottage.webp",
-      "updatedAt": "2026-12-29T01:29:04.843Z",
-      "notes": "Batch 02 complete; contact sheet: docs/review/contact-sheets/batch-02.png"
+      "assetPath": "/images/drawings/fantasy/mushroom-cottage.webp",
+      "updatedAt": "2026-12-29T15:14:47.769Z",
+      "notes": "Batch 02 complete; contact sheet: docs/review/contact-sheets/batch-02.png",
+      "qaStatus": "approved",
+      "qaCheckedAt": "2026-12-29T15:11:33.495Z",
+      "assetMeta": {
+        "width": 1200,
+        "height": 1200,
+        "bytes": 96274,
+        "minMarginPct": 10,
+        "sha12": "aa6ee73904f2"
+      },
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "integrationStatus": "published"
     },
     {
       "id": "cloud-whale",
       "title": "Cloud Whale",
       "category": "fantasy",
       "difficulty": "easy",
-      "status": "awaiting-review",
+      "status": "published",
       "poseBrief": "Gentle flying periwinkle whale with scalloped cream cloud belly, tiny smiling eye, stubby side fin, and wispy cloud curl trailing from its tail.",
       "source": "editorial-manifest.json",
-      "assetPath": "staging/fantasy/cloud-whale.webp",
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": "Staged 1200x1200 WebP; all 4 review flags false."
+      "assetPath": "/images/drawings/fantasy/cloud-whale.webp",
+      "updatedAt": "2026-12-29T15:14:47.769Z",
+      "notes": "Staged 1200x1200 WebP; all 4 review flags false.",
+      "qaStatus": "approved",
+      "qaCheckedAt": "2026-12-29T15:11:33.495Z",
+      "assetMeta": {
+        "width": 1200,
+        "height": 1200,
+        "bytes": 68850,
+        "minMarginPct": 10,
+        "sha12": "4b4904fca44b"
+      },
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "integrationStatus": "published"
     },
     {
       "id": "crystal-cluster",
@@ -638,7 +1300,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "fairy-lantern",
@@ -650,7 +1321,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "spotted-gecko",
@@ -662,7 +1342,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "grazing-deer",
@@ -674,7 +1363,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "seated-panda",
@@ -686,7 +1384,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "hanging-bat",
@@ -698,7 +1405,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "hummingbird-at-a-flower",
@@ -710,31 +1426,66 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "loping-horse",
       "title": "Loping Horse",
       "category": "animals",
       "difficulty": "hard",
-      "status": "awaiting-review",
+      "status": "published",
       "poseBrief": "Side-three-quarter warm cream-and-orange horse mid-lope demonstrating realistic shoulder/hip bend, flowing curved mane, and tucked overlapping hooves.",
       "source": "editorial-manifest.json",
-      "assetPath": "staging/animals/loping-horse.webp",
-      "updatedAt": "2026-12-29T01:27:10.779Z",
-      "notes": "Calibration Batch 01 complete; contact sheet: docs/review/contact-sheets/calibration-batch-01.png"
+      "assetPath": "/images/drawings/animals/loping-horse.webp",
+      "updatedAt": "2026-12-29T15:14:47.769Z",
+      "notes": "QA passed (style check: thinner realistic linework for hard difficulty). Awaiting human review.",
+      "qaStatus": "approved",
+      "qaCheckedAt": "2026-12-29T15:11:33.495Z",
+      "assetMeta": {
+        "width": 1200,
+        "height": 1200,
+        "bytes": 100944,
+        "minMarginPct": 10,
+        "sha12": "dc419b2b4b3c"
+      },
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "integrationStatus": "published"
     },
     {
       "id": "octopus-reaching-up",
       "title": "Octopus Reaching Up",
       "category": "animals",
       "difficulty": "hard",
-      "status": "brief-ready",
+      "status": "published",
       "poseBrief": "Coral-orange octopus curving upward in foreshortened three-quarter view with six visible twisting tentacles overlapping with cream undersides and rounded suction cups.",
       "source": "editorial-manifest.json",
-      "assetPath": null,
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "assetPath": "/images/drawings/animals/octopus-reaching-up.webp",
+      "updatedAt": "2026-12-31T02:33:07.300Z",
+      "notes": "",
+      "generationStatus": "completed",
+      "attemptCount": 2,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": "2026-12-29T15:20:08.081Z",
+      "nextEligibleRetryAt": null,
+      "qaStatus": "approved",
+      "integrationStatus": "published"
     },
     {
       "id": "heron-taking-off",
@@ -745,8 +1496,17 @@
       "poseBrief": "Periwinkle-and-cream heron lifting diagonally upward with S-curved neck, long beak, layered spreading flight feathers, and trailing bent legs.",
       "source": "editorial-manifest.json",
       "assetPath": null,
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "updatedAt": "2026-12-31T02:23:54.499Z",
+      "notes": "",
+      "generationStatus": "retry-scheduled",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": "image generation quota exceeded, try again later: transport error (ResourceExhausted, HTTP 429): You have exhausted your capacity on this model. Your quota will reset after 4h48m51s.: RESOURCE_EXHAUSTED (code 429): You have exhausted your capacity on this model. Your quota will reset after 4h48m51s.",
+      "lastErrorClass": "quota_exhausted",
+      "lastAttemptAt": "2026-12-31T02:23:54.499Z",
+      "nextEligibleRetryAt": "2026-12-31T07:12:45.499Z",
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "open-scissors",
@@ -758,7 +1518,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "glass-bottle",
@@ -770,7 +1539,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "headphones",
@@ -782,7 +1560,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "violin-and-bow",
@@ -794,7 +1581,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "rotary-telephone",
@@ -806,31 +1602,58 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "folding-bicycle",
       "title": "Folding Bicycle",
       "category": "objects",
       "difficulty": "hard",
-      "status": "brief-ready",
+      "status": "published",
       "poseBrief": "Compact mint folding bicycle in angled side-three-quarter view showing hinge frame overlap, twin small spoked wheels, curved handlebars, pedals, and saddle.",
       "source": "editorial-manifest.json",
-      "assetPath": null,
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "assetPath": "/images/drawings/objects/folding-bicycle.webp",
+      "updatedAt": "2026-12-31T02:33:07.300Z",
+      "notes": "",
+      "generationStatus": "completed",
+      "attemptCount": 4,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": "2026-12-31T02:11:54.317Z",
+      "nextEligibleRetryAt": null,
+      "qaStatus": "approved",
+      "integrationStatus": "published"
     },
     {
       "id": "vintage-sewing-machine",
       "title": "Vintage Sewing Machine",
       "category": "objects",
       "difficulty": "hard",
-      "status": "brief-ready",
+      "status": "published",
       "poseBrief": "Classic dark-indigo and cream tabletop sewing machine in three-quarter perspective with arched throat arm, side handwheel, spool pin, needle bar, and flat bed plate.",
       "source": "editorial-manifest.json",
-      "assetPath": null,
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "assetPath": "/images/drawings/objects/vintage-sewing-machine.webp",
+      "updatedAt": "2026-12-31T02:33:07.300Z",
+      "notes": "",
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": "2026-12-31T02:20:35.396Z",
+      "nextEligibleRetryAt": null,
+      "qaStatus": "approved",
+      "integrationStatus": "published"
     },
     {
       "id": "stacked-books-in-perspective",
@@ -842,7 +1665,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "rolling-ocean-wave",
@@ -854,7 +1686,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "water-lily",
@@ -866,7 +1707,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "dandelion-clock",
@@ -878,7 +1728,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "pine-cone",
@@ -890,7 +1749,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "waterfall-over-rocks",
@@ -902,55 +1770,108 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "twisted-oak",
       "title": "Twisted Oak",
       "category": "nature",
       "difficulty": "hard",
-      "status": "brief-ready",
+      "status": "published",
       "poseBrief": "Sturdy warm-orange-and-indigo oak tree with a gnarled twisting trunk tapering upward into three overlapping primary boughs, flared roots grounding the base, and softly layered mint-and-yellow leaf canopy clusters.",
       "source": "editorial-manifest.json",
-      "assetPath": null,
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "assetPath": "/images/drawings/nature/twisted-oak.webp",
+      "updatedAt": "2026-12-31T02:33:07.300Z",
+      "notes": "",
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": "2026-12-31T02:13:43.506Z",
+      "nextEligibleRetryAt": null,
+      "qaStatus": "approved",
+      "integrationStatus": "published"
     },
     {
       "id": "desert-arch",
       "title": "Desert Arch",
       "category": "nature",
       "difficulty": "hard",
-      "status": "brief-ready",
+      "status": "published",
       "poseBrief": "Isolated coral-orange-and-cream sandstone rock arch viewed from a low three-quarter angle showing inner vault perspective, horizontal strata lines curving around the stone mass, shaded underside, and two tiny mint scrub tufts at the base.",
       "source": "editorial-manifest.json",
-      "assetPath": null,
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "assetPath": "/images/drawings/nature/desert-arch.webp",
+      "updatedAt": "2026-12-31T02:33:07.300Z",
+      "notes": "",
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": "2026-12-31T02:19:43.747Z",
+      "nextEligibleRetryAt": null,
+      "qaStatus": "approved",
+      "integrationStatus": "published"
     },
     {
       "id": "rose-in-bloom",
       "title": "Rose in Bloom",
       "category": "nature",
       "difficulty": "hard",
-      "status": "brief-ready",
+      "status": "published",
       "poseBrief": "Upright coral-red rose in three-quarter bloom showing a tight spiral inner bud unfolding into cupped overlapping outer petals with rolled edges, delicate sepal curls, shaded petal folds, and a short mint stem with two serrated leaves.",
       "source": "editorial-manifest.json",
-      "assetPath": null,
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "assetPath": "/images/drawings/nature/rose-in-bloom.webp",
+      "updatedAt": "2026-12-31T02:33:07.300Z",
+      "notes": "",
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": "2026-12-31T02:22:34.179Z",
+      "nextEligibleRetryAt": null,
+      "qaStatus": "approved",
+      "integrationStatus": "published"
     },
     {
       "id": "stack-of-pancakes",
       "title": "Stack of Pancakes",
       "category": "food",
       "difficulty": "medium",
-      "status": "awaiting-review",
+      "status": "published",
       "poseBrief": "Three thick warm-yellow-and-cream pancakes stacked slightly askew on a shallow periwinkle plate, topped with one tilted melting butter square and wavy coral-orange syrup drips overlapping the rounded edges.",
       "source": "editorial-manifest.json",
-      "assetPath": "staging/food/stack-of-pancakes.webp",
-      "updatedAt": "2026-12-29T01:27:10.779Z",
-      "notes": "Calibration Batch 01 complete; contact sheet: docs/review/contact-sheets/calibration-batch-01.png"
+      "assetPath": "/images/drawings/food/stack-of-pancakes.webp",
+      "updatedAt": "2026-12-29T15:14:47.769Z",
+      "notes": "QA passed (removed easy-things-to-draw from medium drawing collections). Awaiting human review.",
+      "qaStatus": "approved",
+      "qaCheckedAt": "2026-12-29T15:11:33.495Z",
+      "assetMeta": {
+        "width": 1200,
+        "height": 1200,
+        "bytes": 96856,
+        "minMarginPct": 10,
+        "sha12": "dad1e6bb423b"
+      },
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "integrationStatus": "published"
     },
     {
       "id": "open-avocado",
@@ -962,7 +1883,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "taco-with-lettuce",
@@ -974,7 +1904,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "bowl-of-noodles",
@@ -986,7 +1925,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "layered-sandwich",
@@ -998,31 +1946,58 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "glass-of-lemonade",
       "title": "Glass of Lemonade",
       "category": "food",
       "difficulty": "hard",
-      "status": "brief-ready",
+      "status": "published",
       "poseBrief": "Tall slightly tapered clear glass seen in subtle perspective filled with warm-yellow lemonade, three tilted ice cubes floating across the liquid ellipse, a halved lemon wheel perched on the rim, one coral-striped bent straw showing refraction shift, and a soft base reflection.",
       "source": "editorial-manifest.json",
-      "assetPath": null,
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "assetPath": "/images/drawings/food/glass-of-lemonade.webp",
+      "updatedAt": "2026-12-31T02:33:07.300Z",
+      "notes": "",
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": "2026-12-31T02:17:38.478Z",
+      "nextEligibleRetryAt": null,
+      "qaStatus": "approved",
+      "integrationStatus": "published"
     },
     {
       "id": "braided-loaf",
       "title": "Braided Loaf",
       "category": "food",
       "difficulty": "hard",
-      "status": "brief-ready",
+      "status": "published",
       "poseBrief": "Plump golden-orange braided bread loaf angled in three-quarter view showing three interlocking curved dough strands tucking rhythmically over and under one another, glossy warm cream highlights, tiny scattered sesame seeds, and soft crevice shading.",
       "source": "editorial-manifest.json",
-      "assetPath": null,
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "assetPath": "/images/drawings/food/braided-loaf.webp",
+      "updatedAt": "2026-12-31T02:33:07.300Z",
+      "notes": "",
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": "2026-12-31T02:23:54.385Z",
+      "nextEligibleRetryAt": null,
+      "qaStatus": "approved",
+      "integrationStatus": "published"
     },
     {
       "id": "fruit-market-basket",
@@ -1034,7 +2009,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "astronaut-helmet",
@@ -1046,7 +2030,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "telescope-on-tripod",
@@ -1058,7 +2051,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "earth-from-orbit",
@@ -1070,7 +2072,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "binary-stars",
@@ -1082,7 +2093,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "lunar-rover",
@@ -1094,31 +2114,66 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "space-station",
       "title": "Space Station",
       "category": "space",
       "difficulty": "hard",
-      "status": "awaiting-review",
+      "status": "published",
       "poseBrief": "Modular orbital space station angled sharply in three-quarter perspective showing cylindrical cream habitation modules linked along a dark-indigo truss, four tilted gridded periwinkle solar arrays, docking hatch ellipses, and soft underside shading.",
       "source": "editorial-manifest.json",
-      "assetPath": "staging/space/space-station.webp",
-      "updatedAt": "2026-12-29T01:27:10.779Z",
-      "notes": "Calibration Batch 01 complete; contact sheet: docs/review/contact-sheets/calibration-batch-01.png"
+      "assetPath": "/images/drawings/space/space-station.webp",
+      "updatedAt": "2026-12-29T15:14:47.769Z",
+      "notes": "QA passed (style check: fine isometric lines; rear solar wings synced in alt & step 3). Awaiting human review.",
+      "qaStatus": "approved",
+      "qaCheckedAt": "2026-12-29T15:11:33.495Z",
+      "assetMeta": {
+        "width": 1200,
+        "height": 1200,
+        "bytes": 96526,
+        "minMarginPct": 10,
+        "sha12": "dd28bd5e1d65"
+      },
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "integrationStatus": "published"
     },
     {
       "id": "astronaut-on-a-tether",
       "title": "Astronaut on a Tether",
       "category": "space",
       "difficulty": "hard",
-      "status": "brief-ready",
+      "status": "published",
       "poseBrief": "Weightless astronaut floating diagonally with tucked bent knees, reaching forward arms, boxy backpack life-support pack, domed helmet visor, and a looping S-curved coral safety tether trailing behind the waist.",
       "source": "editorial-manifest.json",
-      "assetPath": null,
-      "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "assetPath": "/images/drawings/space/astronaut-on-a-tether.webp",
+      "updatedAt": "2026-12-31T02:33:07.300Z",
+      "notes": "",
+      "generationStatus": "completed",
+      "attemptCount": 1,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": "2026-12-31T02:15:28.932Z",
+      "nextEligibleRetryAt": null,
+      "qaStatus": "approved",
+      "integrationStatus": "published"
     },
     {
       "id": "nebula-over-mountains",
@@ -1130,7 +2185,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "forest-sprite",
@@ -1142,7 +2206,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "stone-golem",
@@ -1154,7 +2227,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "enchanted-door",
@@ -1166,7 +2248,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "floating-island",
@@ -1178,7 +2269,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "mermaid-on-a-rock",
@@ -1190,7 +2290,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "unicorn-in-motion",
@@ -1202,7 +2311,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "castle-on-a-cliff",
@@ -1214,7 +2332,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "phoenix-rising",
@@ -1226,7 +2353,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "binder-clip-side",
@@ -1238,7 +2374,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "wooden-clothespin",
@@ -1250,7 +2395,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "handheld-mirror",
@@ -1262,7 +2416,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "pocket-compass",
@@ -1274,7 +2437,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "camping-lantern",
@@ -1286,7 +2458,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "rotary-egg-whisk",
@@ -1298,7 +2479,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "open-toolbox",
@@ -1310,7 +2500,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "wind-up-metronome",
@@ -1322,7 +2521,16 @@
       "source": "editorial-manifest.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T06:53:00+05:30",
-      "notes": ""
+      "notes": "",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "tiny-hedgehog",
@@ -1334,7 +2542,16 @@
       "source": "src/data/ideas/animals.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.781Z",
-      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "sleeping-koala",
@@ -1346,7 +2563,16 @@
       "source": "src/data/ideas/animals.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "floating-jellyfish",
@@ -1358,7 +2584,16 @@
       "source": "src/data/ideas/animals.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "curious-squirrel",
@@ -1370,7 +2605,16 @@
       "source": "src/data/ideas/animals.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "happy-whale",
@@ -1382,7 +2626,16 @@
       "source": "src/data/ideas/animals.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "sitting-frog",
@@ -1394,7 +2647,16 @@
       "source": "src/data/ideas/animals.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "chameleon-on-a-twig",
@@ -1406,7 +2668,16 @@
       "source": "src/data/ideas/animals.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "red-panda-balancing",
@@ -1418,7 +2689,16 @@
       "source": "src/data/ideas/animals.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "sea-otter-floating",
@@ -1430,7 +2710,16 @@
       "source": "src/data/ideas/animals.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "barn-owl-in-flight",
@@ -1442,7 +2731,16 @@
       "source": "src/data/ideas/animals.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "roaring-tiger-cub",
@@ -1454,7 +2752,16 @@
       "source": "src/data/ideas/animals.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/animals.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "round-daisy",
@@ -1466,7 +2773,16 @@
       "source": "src/data/ideas/nature.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "fluffy-cumulus-cloud",
@@ -1478,7 +2794,16 @@
       "source": "src/data/ideas/nature.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "clover-trio",
@@ -1490,7 +2815,16 @@
       "source": "src/data/ideas/nature.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "smooth-pebble-stack",
@@ -1502,7 +2836,16 @@
       "source": "src/data/ideas/nature.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "ginkgo-leaf",
@@ -1514,7 +2857,16 @@
       "source": "src/data/ideas/nature.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "berry-sprig",
@@ -1526,7 +2878,16 @@
       "source": "src/data/ideas/nature.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "birch-bark-log",
@@ -1538,7 +2899,16 @@
       "source": "src/data/ideas/nature.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "lotus-pod",
@@ -1550,7 +2920,16 @@
       "source": "src/data/ideas/nature.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "bamboo-cluster",
@@ -1562,7 +2941,16 @@
       "source": "src/data/ideas/nature.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "volcanic-island-ridge",
@@ -1574,7 +2962,16 @@
       "source": "src/data/ideas/nature.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "layered-canyon-wall",
@@ -1586,7 +2983,16 @@
       "source": "src/data/ideas/nature.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/nature.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "coffee-mug-stacked-spoons",
@@ -1598,7 +3004,16 @@
       "source": "src/data/ideas/objects.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/objects.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/objects.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "folded-paper-boat",
@@ -1610,7 +3025,16 @@
       "source": "src/data/ideas/objects.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/objects.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/objects.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "ceramic-teapot",
@@ -1622,7 +3046,16 @@
       "source": "src/data/ideas/objects.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/objects.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/objects.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "polaroid-stack",
@@ -1634,7 +3067,16 @@
       "source": "src/data/ideas/objects.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/objects.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/objects.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "pocket-notebook",
@@ -1646,7 +3088,16 @@
       "source": "src/data/ideas/objects.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/objects.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/objects.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "cupcake-swirl",
@@ -1658,7 +3109,16 @@
       "source": "src/data/ideas/food.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/food.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/food.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "ice-cream-cone",
@@ -1670,7 +3130,16 @@
       "source": "src/data/ideas/food.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/food.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/food.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "slice-of-cheese",
@@ -1682,7 +3151,16 @@
       "source": "src/data/ideas/food.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/food.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/food.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "steaming-coffee-cup",
@@ -1694,7 +3172,16 @@
       "source": "src/data/ideas/food.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/food.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/food.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "round-apple",
@@ -1706,7 +3193,16 @@
       "source": "src/data/ideas/food.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/food.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/food.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "strawberry-shortcake",
@@ -1718,7 +3214,16 @@
       "source": "src/data/ideas/food.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/food.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/food.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "bento-box",
@@ -1730,7 +3235,16 @@
       "source": "src/data/ideas/food.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/food.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/food.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "honey-jar-dipper",
@@ -1742,7 +3256,16 @@
       "source": "src/data/ideas/food.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/food.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/food.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "teatime-tray",
@@ -1754,7 +3277,16 @@
       "source": "src/data/ideas/food.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/food.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/food.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "farmers-bread-board",
@@ -1766,7 +3298,16 @@
       "source": "src/data/ideas/food.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/food.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/food.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "comet-arc",
@@ -1778,7 +3319,16 @@
       "source": "src/data/ideas/space.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/space.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/space.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "alien-planet-moons",
@@ -1790,7 +3340,16 @@
       "source": "src/data/ideas/space.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/space.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/space.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "space-helmet-cat",
@@ -1802,7 +3361,16 @@
       "source": "src/data/ideas/space.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/space.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/space.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "sun-with-rays",
@@ -1814,7 +3382,16 @@
       "source": "src/data/ideas/space.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/space.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/space.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "ufo-saucer",
@@ -1826,7 +3403,16 @@
       "source": "src/data/ideas/space.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/space.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/space.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "eclipse-phases-strip",
@@ -1838,7 +3424,16 @@
       "source": "src/data/ideas/space.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/space.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/space.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "space-shuttle-launch",
@@ -1850,7 +3445,16 @@
       "source": "src/data/ideas/space.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/space.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/space.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "cosmic-hourglass",
@@ -1862,7 +3466,16 @@
       "source": "src/data/ideas/space.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/space.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/space.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "black-hole-disk",
@@ -1874,7 +3487,16 @@
       "source": "src/data/ideas/space.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/space.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/space.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "observatory-dome",
@@ -1886,7 +3508,16 @@
       "source": "src/data/ideas/space.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/space.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/space.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "mini-crown",
@@ -1898,7 +3529,16 @@
       "source": "src/data/ideas/fantasy.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "magic-acorn-house",
@@ -1910,7 +3550,16 @@
       "source": "src/data/ideas/fantasy.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "sleeping-pixie-cat",
@@ -1922,7 +3571,16 @@
       "source": "src/data/ideas/fantasy.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "magic-scroll",
@@ -1934,7 +3592,16 @@
       "source": "src/data/ideas/fantasy.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "smiling-moon-fairy",
@@ -1946,7 +3613,16 @@
       "source": "src/data/ideas/fantasy.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "griffin-cub",
@@ -1958,7 +3634,16 @@
       "source": "src/data/ideas/fantasy.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "enchanted-mirror",
@@ -1970,7 +3655,16 @@
       "source": "src/data/ideas/fantasy.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "flying-broomstick",
@@ -1982,7 +3676,16 @@
       "source": "src/data/ideas/fantasy.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "jackalope-profile",
@@ -1994,7 +3697,16 @@
       "source": "src/data/ideas/fantasy.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "clockwork-owl",
@@ -2006,7 +3718,16 @@
       "source": "src/data/ideas/fantasy.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "skyship-balloon",
@@ -2018,7 +3739,16 @@
       "source": "src/data/ideas/fantasy.json",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause."
+      "notes": "Promoted from src/data/ideas/fantasy.json to brief-ready during quota pause.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "baby-duckling",
@@ -2030,7 +3760,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "baby-elephant",
@@ -2042,7 +3781,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "monarch-butterfly",
@@ -2054,7 +3802,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "spotted-ladybug",
@@ -2066,7 +3823,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "sleeping-puppy",
@@ -2078,7 +3844,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "round-goldfish",
@@ -2090,7 +3865,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "baby-chick",
@@ -2102,7 +3886,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "panda-face",
@@ -2114,7 +3907,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "cute-seal",
@@ -2126,7 +3928,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "resting-flamingo",
@@ -2138,7 +3949,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "horse-head-profile",
@@ -2150,7 +3970,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "detailed-wolf-portrait",
@@ -2162,7 +3991,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "simple-pine-tree",
@@ -2174,7 +4012,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "pastel-rainbow",
@@ -2186,7 +4033,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "rain-cloud-drops",
@@ -2198,7 +4054,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "small-waterfall",
@@ -2210,7 +4075,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "palm-tree",
@@ -2222,7 +4096,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "simple-mountain",
@@ -2234,7 +4117,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "lavender-sprig",
@@ -2246,7 +4138,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "ocean-wave-curl",
@@ -2258,7 +4159,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "bonsai-tree",
@@ -2270,7 +4180,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "autumn-maple-tree",
@@ -2282,7 +4201,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "rocky-ocean-coast",
@@ -2294,7 +4222,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "canvas-backpack",
@@ -2306,7 +4243,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "closed-hardcover-book",
@@ -2318,7 +4264,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "desk-scissors",
@@ -2330,7 +4285,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "retro-sunglasses",
@@ -2342,7 +4306,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "water-bottle",
@@ -2354,7 +4327,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "mechanical-pocket-watch",
@@ -2366,7 +4348,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "fresh-pineapple",
@@ -2378,7 +4369,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "halved-avocado",
@@ -2390,7 +4390,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "ripe-banana",
@@ -2402,7 +4411,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "chocolate-bar",
@@ -2414,7 +4432,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "friendly-alien",
@@ -2426,7 +4453,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "mars-planet",
@@ -2438,7 +4474,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "cartoon-astronaut",
@@ -2450,7 +4495,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "mercury-planet",
@@ -2462,7 +4516,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "rocket-launch-scene",
@@ -2474,7 +4537,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "baby-unicorn",
@@ -2486,7 +4558,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "crystal-ball",
@@ -2498,7 +4579,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "tiny-castle",
@@ -2510,7 +4600,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "friendly-monster",
@@ -2522,7 +4621,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     },
     {
       "id": "armored-dragon-flight",
@@ -2534,7 +4642,16 @@
       "source": "production-200-expansion",
       "assetPath": null,
       "updatedAt": "2026-12-29T01:33:25.787Z",
-      "notes": "Authored during quota pause to complete exact 200-item target matrix."
+      "notes": "Authored during quota pause to complete exact 200-item target matrix.",
+      "generationStatus": "pending",
+      "attemptCount": 0,
+      "transientRetryCount": 0,
+      "lastError": null,
+      "lastErrorClass": null,
+      "lastAttemptAt": null,
+      "nextEligibleRetryAt": null,
+      "qaStatus": "not-started",
+      "integrationStatus": "not-started"
     }
   ],
   "reserve": [
@@ -2574,5 +4691,33 @@
       "updatedAt": "2026-12-29T06:53:00+05:30",
       "notes": "Deferred to reserve pool (>200 target) so active 200-item queue matches exact 100E/65M/35H distribution."
     }
-  ]
+  ],
+  "orchestration": {
+    "provider": "gemini-nano-banana-3",
+    "priorityFirstId": "potted-cactus",
+    "currentConcurrency": 1,
+    "maxConcurrency": 2,
+    "successesToRamp": 3,
+    "consecutiveSuccesses": 0,
+    "consecutiveCapacityErrors": 0,
+    "retryPolicy": {
+      "baseBackoffSeconds": [
+        30,
+        90,
+        180
+      ],
+      "jitterFraction": 0.15,
+      "maxTransientRetries": 3
+    },
+    "circuitBreaker": {
+      "state": "closed",
+      "threshold": 3,
+      "tripCount": 0,
+      "openUntil": null,
+      "lastTrippedAt": "2026-12-29T15:25:17.793Z"
+    },
+    "quotaCooldownUntil": "2026-12-31T07:14:15.260Z",
+    "haltedReason": null,
+    "lastUpdatedAt": "2026-12-31T02:33:07.300Z"
+  }
 }

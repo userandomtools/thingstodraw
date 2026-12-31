@@ -225,7 +225,7 @@
     ],
     "image": {
       "src": "/images/drawings/space/cratered-full-moon.webp",
-      "alt": "Warm cream and pale yellow full moon with seven periwinkle-shaded crater ovals—flattened near the outer rim—and gentle periwinkle shadow hatching along the lower-right edge",
+      "alt": "Warm cream and pale yellow full moon with seven periwinkle-shaded crater ovals (flattened near the outer rim) and gentle periwinkle shadow hatching along the lower-right edge",
       "width": 1200,
       "height": 1200
     },
@@ -406,7 +406,7 @@
     ],
     "image": {
       "src": "/images/drawings/space/space-station.webp",
-      "alt": "Modular cream-and-periwinkle orbital space station in three-quarter perspective with overlapping cylindrical habitation modules, coral and yellow collar bands, open dark-indigo metal truss beams, small docking hatches, dish antennas, and four gridded solar array wings",
+      "alt": "Modular cream-and-periwinkle orbital space station in three-quarter perspective with overlapping cylindrical habitation modules, coral and yellow collar bands, open dark-indigo metal truss beams, small docking hatches, dish antennas, four large gridded solar array wings, two smaller rear solar wings, and radiator panels",
       "width": 1200,
       "height": 1200
     },
@@ -428,7 +428,7 @@
       {
         "step": 3,
         "title": "Grid the solar arrays and shade undersides",
-        "description": "Extend four parallel foreshortened solar wings off the outer truss ends, draw clean perspective grid divisions across each panel, fill the open X-bracing along the truss, and shade module undersides lightly.",
+        "description": "Extend four large parallel foreshortened solar wings off the outer truss ends plus two smaller rear solar wings and radiator panels, draw perspective grid divisions across each panel, fill the open X-bracing along the truss, and shade module undersides lightly.",
         "image": null
       }
     ],
@@ -485,7 +485,10 @@
       "easy"
     ],
     "aliases": [
-      "shooting star"
+      "falling star",
+      "comet star",
+      "star with tail",
+      "wish star"
     ],
     "startingShapes": [
       "tilted-star",
@@ -532,6 +535,95 @@
     "guideSlug": null,
     "featured": false,
     "editorialOrder": 51,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "astronaut-on-a-tether",
+    "slug": "astronaut-on-a-tether",
+    "title": "Astronaut on a Tether",
+    "shortTitle": "Astronaut",
+    "description": "Practice floating body balance, bulky spacesuit folds, foreshortened limbs, and flowing tether curves with an astronaut drifting in orbit.",
+    "category": "space",
+    "collections": [
+      "cool-things-to-draw"
+    ],
+    "difficulty": "hard",
+    "estimatedMinutes": 20,
+    "styles": [
+      "colored-pencil",
+      "sketch"
+    ],
+    "moods": [
+      "curious"
+    ],
+    "tags": [
+      "space",
+      "astronaut",
+      "spacewalk",
+      "suit",
+      "orbit"
+    ],
+    "aliases": [
+      "floating astronaut",
+      "spacewalk drawing",
+      "astronaut tether",
+      "spaceman sketch"
+    ],
+    "startingShapes": [
+      "tilted-helmet-circle",
+      "boxy-torso-and-pack",
+      "s-curve-tether"
+    ],
+    "image": {
+      "src": "/images/drawings/space/astronaut-on-a-tether.webp",
+      "alt": "Weightless cream-suited astronaut floating diagonally up-right with a domed helmet and periwinkle visor, boxy life-support backpack, chest control pack with hoses, coral suit bands, bent knees, reaching gloved arms, and a looping S-curved coral safety tether",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Sketch the tilted helmet circle, boxy torso, and loose bent stick limbs first so the floating weightless pose reads clearly before adding bulky suit folds.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block the floating pose and pack",
+        "description": "Draw the leaning helmet circle, curved chest oval, boxy life-support backpack behind the shoulders, and simple bent arm and leg centerlines drifting up-right.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Wrap bulky suit joints and visor",
+        "description": "Flesh out the thick ribbed sleeves, gloves, knee pads, and boots around the guidelines, curving the wide periwinkle visor oval inside the helmet rim and setting a small control box on the chest.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Loop the coral tether and add creases",
+        "description": "Sweep one smooth S-curved safety tether behind the waist and trailing down-right, draw short cuff and fabric fold ticks across elbows and knees, and shade the underside of the suit in soft periwinkle-gray.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Scatter three tiny four-point diamond stars floating around the tether.",
+      "Turn the astronaut upside down with knees tucked higher toward the chest."
+    ],
+    "challenge": "Draw a small circular curved planet rim in the far lower corner behind the trailing tether.",
+    "relatedDrawingIds": [
+      "launching-rocket",
+      "space-station"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 48,
     "status": "draft",
     "review": {
       "illustrationApproved": false,

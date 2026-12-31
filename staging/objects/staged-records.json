@@ -400,7 +400,10 @@
       "easy"
     ],
     "aliases": [
-      "desk lamp"
+      "study lamp",
+      "bent-arm lamp",
+      "reading lamp",
+      "table lamp"
     ],
     "startingShapes": [
       "oval-base",
@@ -409,7 +412,7 @@
     ],
     "image": {
       "src": "/images/drawings/objects/desk-lamp.webp",
-      "alt": "Classic bent-arm desk lamp with a soft mint-green oval base, warm cream angled arm with circular hinge joint, tilted mint dome shade, small glowing yellow bulb inside, slate underside rim shadow, and hanging pull chain",
+      "alt": "Classic bent-arm desk lamp with a soft mint-green oval base, warm cream angled arm with two circular hinge joints, tilted mint dome shade, small glowing yellow bulb inside, slate underside rim shadow, and hanging pull chain",
       "width": 1200,
       "height": 1200
     },
@@ -425,7 +428,7 @@
       {
         "step": 2,
         "title": "Pivot the hinge and upper arm",
-        "description": "Place a small circular hinge joint, then angle the upper arm segment up-right toward the shade cap.",
+        "description": "Place a circular elbow hinge joint, angle the upper arm segment up-right, and add a smaller neck hinge joint meeting the top cap of the shade.",
         "image": null
       },
       {
@@ -441,12 +444,283 @@
     ],
     "challenge": "Try sketching Desk Lamp tilted at the opposite angle using light guide shapes first.",
     "relatedDrawingIds": [
-      "alarm-clock",
+      "daisy-teacup",
       "short-yellow-pencil"
     ],
     "guideSlug": null,
     "featured": false,
     "editorialOrder": 50,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "folding-bicycle",
+    "slug": "folding-bicycle",
+    "title": "Folding Bicycle",
+    "shortTitle": "Folding Bike",
+    "description": "Practice foreshortened wheel ellipses, overlapping tubular frames, and mechanical hinges with a mint folding bicycle.",
+    "category": "objects",
+    "collections": [
+      "cool-things-to-draw"
+    ],
+    "difficulty": "hard",
+    "estimatedMinutes": 20,
+    "styles": [
+      "colored-pencil",
+      "sketch"
+    ],
+    "moods": [
+      "curious"
+    ],
+    "tags": [
+      "objects",
+      "bicycle",
+      "folding-bike",
+      "vehicle",
+      "perspective"
+    ],
+    "aliases": [
+      "folding bike",
+      "compact bicycle",
+      "mint bike drawing",
+      "bicycle perspective"
+    ],
+    "startingShapes": [
+      "two-foreshortened-ovals",
+      "curved-beam",
+      "tall-stem-post"
+    ],
+    "image": {
+      "src": "/images/drawings/objects/folding-bicycle.webp",
+      "alt": "Compact mint-green folding bicycle angled in three-quarter view facing left with a hinged center frame clasp, tall folding handlebar stem with cream grips and bell, spoked dark-indigo wheels with fenders, chainring, both pedals, rear rack, and warm tan saddle",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Sketch the two angled wheel ovals and one faint straight ground baseline first so the front wheel sits lower and slightly larger than the rear wheel.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block both wheels and baseline",
+        "description": "Draw two slightly narrow ovals in perspective along a rising diagonal baseline, keeping the front wheel larger than the rear wheel.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Connect the hinged frame and posts",
+        "description": "Sweep the arched mint main beam between the wheels with its center hinge clasp, then raise the tall left handlebar stem and angled right seat post holding a curved tan saddle.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add spokes, drive train, and cables",
+        "description": "Draw the circular chainring with opposed crank arms and pedals, add a small rear rack and curved fenders, radiate fine wheel spokes, and drape two thin brake cables down from the cream grips.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Swap the mint frame for coral red or butter yellow.",
+      "Fold the front handlebars straight down as if packing the bike away."
+    ],
+    "challenge": "Draw the rear luggage rack carrying one small rolled sketchbook strap.",
+    "relatedDrawingIds": [
+      "desk-lamp",
+      "instant-camera"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 45,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "watering-can",
+    "slug": "watering-can",
+    "title": "Watering Can",
+    "shortTitle": "Watering Can",
+    "description": "Sketch a vintage mint metal watering can with an arched carry handle, curved rear grip, riveted rim, and dotted sprinkler spout.",
+    "category": "objects",
+    "collections": [
+      "cute-things-to-draw",
+      "cool-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "medium",
+    "estimatedMinutes": 8,
+    "styles": [
+      "colored-pencil",
+      "sketch"
+    ],
+    "moods": [
+      "calm",
+      "cozy"
+    ],
+    "tags": [
+      "objects",
+      "garden",
+      "watering-can",
+      "metal",
+      "vintage"
+    ],
+    "aliases": [
+      "garden watering can",
+      "mint watering can",
+      "sprinkler can",
+      "gardening doodle"
+    ],
+    "startingShapes": [
+      "tapered-cylinder",
+      "two-arched-handles",
+      "diagonal-spout"
+    ],
+    "image": {
+      "src": "/images/drawings/objects/watering-can.webp",
+      "alt": "Vintage mint-green metal watering can in gentle three-quarter view facing right with a half-covered oval top rim, arched riveted carry handle, curved rear grip handle, diagonal spout with small brace strut, and dotted oval rose sprinkler head",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Draw the slightly tapered cylinder body and matching top and bottom ellipses first so the arched handle and spout attach at convincing perspective heights.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block the can body and rim ellipses",
+        "description": "Sketch a shallow top oval and matching bottom curve joined by gently tapering vertical walls, then divide the top oval cleanly to show the half-moon splash guard.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Attach handles and diagonal spout",
+        "description": "Loop a ribbon-like arched carry handle straight across the rim with a small round rivet on the near side, curve a grip handle off the back left, and sweep a tapering spout up-right supported by one tiny horizontal brace strut.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add sprinkler rose and metal shading",
+        "description": "Cap the spout with a flared cone and tilted oval rose head dotted with tiny spray holes, trace subtle embossed horizontal rim ribs, and blend soft vertical mint highlights along the rounded body.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Add three tiny curved water arcs sprinkling down from the rose head.",
+      "Swap the mint enamel finish for butter yellow or coral red."
+    ],
+    "challenge": "Draw the watering can tilted slightly forward as if pouring into a tiny terracotta pot.",
+    "relatedDrawingIds": [
+      "desk-lamp",
+      "daisy-teacup"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 52,
+    "status": "draft",
+    "review": {
+      "illustrationApproved": false,
+      "instructionsApproved": false,
+      "difficultyVerified": false,
+      "timeVerified": false
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "vintage-sewing-machine",
+    "slug": "vintage-sewing-machine",
+    "title": "Vintage Sewing Machine",
+    "shortTitle": "Sewing Machine",
+    "description": "Practice crisp three-quarter perspective, arched industrial casting, brass handwheel ellipses, and fine needle assembly with a classic sewing machine.",
+    "category": "objects",
+    "collections": [
+      "cool-things-to-draw"
+    ],
+    "difficulty": "hard",
+    "estimatedMinutes": 22,
+    "styles": [
+      "colored-pencil",
+      "sketch"
+    ],
+    "moods": [
+      "curious",
+      "cozy"
+    ],
+    "tags": [
+      "objects",
+      "vintage",
+      "sewing-machine",
+      "craft",
+      "perspective"
+    ],
+    "aliases": [
+      "sewing machine",
+      "retro sewing machine",
+      "antique sewing",
+      "craft machine sketch"
+    ],
+    "startingShapes": [
+      "slanted-base-box",
+      "arched-arm",
+      "handwheel-ellipse"
+    ],
+    "image": {
+      "src": "/images/drawings/objects/vintage-sewing-machine.webp",
+      "alt": "Classic dark-indigo and warm-cream vintage tabletop sewing machine angled in three-quarter view facing left with a golden-brass spoked handwheel, coral thread spool feeding a thin thread down to the needle, small tension dial, stitch lever, presser foot over a metal needle plate, and gold-trimmed bed plate",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Draw the tilted rectangular bed plate first as a crisp parallelogram so the throat column, arched arm, and needle bar all align squarely over the same base.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block the bed plate and throat arch",
+        "description": "Sketch the thin beveled rectangular bed in three-quarter perspective, then rise the sturdy right pillar and sweep a smooth arched arm left to the boxy needle head.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Add the brass handwheel and spool",
+        "description": "Draw an angled elliptical wheel with cut-out curved spokes on the right end, set a vertical pin and coral spool atop the arm, and place the round tension knob and stitch lever.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Detail needle assembly and thread line",
+        "description": "Sketch the metal needle plate, vertical needle bar, and tiny presser foot, guide one delicate coral thread line through the upper loop down to the needle, and finish with gold pinstripe bed trim and soft slate highlights.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Swap the dark indigo enamel for glossy mint green or deep forest teal.",
+      "Place a small soft pincushion resting neatly at the back right corner."
+    ],
+    "challenge": "Draw the machine facing right with the spool pin and handwheel reversed in perspective.",
+    "relatedDrawingIds": [
+      "instant-camera",
+      "desk-lamp"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 54,
     "status": "draft",
     "review": {
       "illustrationApproved": false,

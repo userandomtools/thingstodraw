@@ -391,5 +391,641 @@
       "method": "ai-assisted",
       "styleVersion": "sketchbook-v1"
     }
+  },
+  {
+    "id": "brass-key",
+    "slug": "brass-key",
+    "title": "Brass Key",
+    "shortTitle": "Brass Key",
+    "description": "Sketch a diagonal vintage key with a rounded clover cutout handle, raised collar ring, straight shaft, and two squared teeth.",
+    "category": "objects",
+    "collections": [
+      "easy-things-to-draw",
+      "cool-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "calm",
+      "curious"
+    ],
+    "tags": [
+      "objects",
+      "key",
+      "brass",
+      "vintage",
+      "easy"
+    ],
+    "aliases": [
+      "vintage key",
+      "old key drawing",
+      "skeleton key"
+    ],
+    "startingShapes": [
+      "diagonal-line",
+      "clover-bow",
+      "two-rectangles"
+    ],
+    "image": {
+      "src": "/images/drawings/objects/brass-key.webp",
+      "alt": "Warm yellow and tan-gold vintage brass key tilted diagonally up-right with a rounded clover cutout handle, raised collar ring, straight cylindrical shaft, and two squared teeth in dark indigo outlines",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Lay down one faint straight diagonal centerline first so the bow, collar, shaft, and teeth stay aligned.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Mark the diagonal shaft",
+        "description": "Draw two parallel straight lines tilted up-right for the key shaft, stopping slightly short of the top tip and leaving room on the lower left for the handle.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Shape the clover bow and collar",
+        "description": "Cap the lower-left end of the shaft with a small rounded collar oval, then build a plump three-lobed handle contour around a matching inner cutout.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Block the two squared teeth",
+        "description": "Drop one notched rectangle off the lower side of the shaft near the tip, cutting a clean gap between the two teeth and adding subtle edge thickness on the right.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Swap the clover bow for a simple heart or keyhole cutout.",
+      "Add a tiny loop tag or a second overlapping key angled the opposite way."
+    ],
+    "challenge": "Draw the key tilted up-left instead of up-right while keeping the collar ring perpendicular to the shaft.",
+    "relatedDrawingIds": [
+      "short-yellow-pencil",
+      "paper-airplane",
+      "daisy-teacup"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 35,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "alarm-clock",
+    "slug": "alarm-clock",
+    "title": "Alarm Clock",
+    "shortTitle": "Alarm Clock",
+    "description": "Draw a plump coral twin-bell alarm clock with warm yellow bells, stubby feet, simple hands, and ringing ticks.",
+    "category": "objects",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "objects",
+      "clock",
+      "alarm-clock",
+      "desk",
+      "easy"
+    ],
+    "aliases": [
+      "twin bell clock",
+      "retro alarm clock",
+      "ringing clock"
+    ],
+    "startingShapes": [
+      "nested-circles",
+      "two-half-ovals",
+      "angled-feet"
+    ],
+    "image": {
+      "src": "/images/drawings/objects/alarm-clock.webp",
+      "alt": "Plump coral-red twin-bell alarm clock with a warm cream numberless face, dark indigo hands, two warm yellow rounded top bells, a tiny center hammer, two stubby angled feet, and two curved ringing ticks beside each bell",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Keep the two inner circles evenly centered and skip clock numbers so the hands stay easy to read.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the double-ring body",
+        "description": "Sketch one plump circle for the coral case and a slightly smaller circle inside it for the warm cream face, checking that the rim stays even all around.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Attach twin bells, hammer, and feet",
+        "description": "Add two tilted half-oval bells on short pegs at the upper left and right, place one tiny flat hammer post between them, and ground the clock on two stubby angled feet.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add hands and ringing ticks",
+        "description": "Place one small center dot slightly below halfway with a short hour hand and longer minute hand angling up, then add two crisp curved ringing lines beside each bell.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Draw the hands pointing straight down for a sleepy afternoon clock.",
+      "Swap the coral body for soft periwinkle or mint green."
+    ],
+    "challenge": "Tilt the clock slightly as if hopping on one foot during a loud ring.",
+    "relatedDrawingIds": [
+      "daisy-teacup",
+      "short-yellow-pencil",
+      "paper-airplane"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 36,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "desk-lamp",
+    "slug": "desk-lamp",
+    "title": "Desk Lamp",
+    "shortTitle": "Desk Lamp",
+    "description": "Sketch a classic bent-arm mint desk lamp with a glowing yellow bulb and tiny pull-chain cord.",
+    "category": "objects",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "cozy"
+    ],
+    "tags": [
+      "objects",
+      "desk",
+      "lamp",
+      "easy"
+    ],
+    "aliases": [
+      "study lamp",
+      "bent-arm lamp",
+      "reading lamp",
+      "table lamp"
+    ],
+    "startingShapes": [
+      "oval-base",
+      "angled-arm",
+      "dome-shade"
+    ],
+    "image": {
+      "src": "/images/drawings/objects/desk-lamp.webp",
+      "alt": "Classic bent-arm desk lamp with a soft mint-green oval base, warm cream angled arm with two circular hinge joints, tilted mint dome shade, small glowing yellow bulb inside, slate underside rim shadow, and hanging pull chain",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Sketch the two angled arm segments and the center hinge circle lightly before placing the tilted dome shade.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Ground the oval base and lower arm",
+        "description": "Draw a plump flattened mint oval at the bottom and angle a short cream neck upward to the left.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Pivot the hinge and upper arm",
+        "description": "Place a circular elbow hinge joint, angle the upper arm segment up-right, and add a smaller neck hinge joint meeting the top cap of the shade.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add the dome shade, bulb, and chain",
+        "description": "Cap the end with a tilted mint dome aiming down-right, tuck an oval yellow bulb inside the shaded rim, and drop a thin beaded pull chain below.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Swap the mint base and shade for warm yellow or coral.",
+      "Angle the shade straight downward as if lighting a notebook below."
+    ],
+    "challenge": "Try sketching Desk Lamp tilted at the opposite angle using light guide shapes first.",
+    "relatedDrawingIds": [
+      "daisy-teacup",
+      "short-yellow-pencil"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 50,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "instant-camera",
+    "slug": "instant-camera",
+    "title": "Instant Camera",
+    "shortTitle": "Instant Camera",
+    "description": "Sketch a chunky retro instant camera in three-quarter view with a blank photo sliding out the front slot.",
+    "category": "objects",
+    "collections": [
+      "cool-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "medium",
+    "estimatedMinutes": 8,
+    "styles": [
+      "sketch",
+      "colored-pencil"
+    ],
+    "moods": [
+      "curious",
+      "cozy"
+    ],
+    "tags": [
+      "objects",
+      "camera",
+      "retro",
+      "perspective",
+      "medium"
+    ],
+    "aliases": [
+      "retro camera",
+      "polaroid style camera",
+      "vintage instant camera"
+    ],
+    "startingShapes": [
+      "beveled-box",
+      "nested-lens-ovals",
+      "angled-card"
+    ],
+    "image": {
+      "src": "/images/drawings/objects/instant-camera.webp",
+      "alt": "Chunky cream-and-periwinkle retro instant camera angled in three-quarter view with layered round lens rings, square flash window, coral shutter button, thin red-yellow-blue center stripe, and blank white photo card sliding out the front slot",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Keep the front face, flash window, and photo slot receding slightly toward the same right-hand vanishing line.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block the three-quarter camera body",
+        "description": "Draw a rounded front face stepping down into a jutting lower ledge, then extend the angled periwinkle side wall behind it.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Place lens rings, flash, and shutter",
+        "description": "Sketch nested slightly oval circles centered on the upper face for the lens barrel, a square flash box on the left, a viewfinder on the right, and a round coral shutter button.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Slide out the photo card",
+        "description": "Add the thin three-color center stripe down to a dark front slot and draw a tilted blank photo rectangle extending forward with its inner frame border.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Sketch a tiny moon or smiling cat inside the emerging blank photo.",
+      "Swap the periwinkle body panels for soft mint green."
+    ],
+    "challenge": "Draw the same instant camera seen from the opposite three-quarter angle.",
+    "relatedDrawingIds": [
+      "daisy-teacup",
+      "short-yellow-pencil"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 42,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "folding-bicycle",
+    "slug": "folding-bicycle",
+    "title": "Folding Bicycle",
+    "shortTitle": "Folding Bike",
+    "description": "Practice foreshortened wheel ellipses, overlapping tubular frames, and mechanical hinges with a mint folding bicycle.",
+    "category": "objects",
+    "collections": [
+      "cool-things-to-draw"
+    ],
+    "difficulty": "hard",
+    "estimatedMinutes": 20,
+    "styles": [
+      "colored-pencil",
+      "sketch"
+    ],
+    "moods": [
+      "curious"
+    ],
+    "tags": [
+      "objects",
+      "bicycle",
+      "folding-bike",
+      "vehicle",
+      "perspective"
+    ],
+    "aliases": [
+      "folding bike",
+      "compact bicycle",
+      "mint bike drawing",
+      "bicycle perspective"
+    ],
+    "startingShapes": [
+      "two-foreshortened-ovals",
+      "curved-beam",
+      "tall-stem-post"
+    ],
+    "image": {
+      "src": "/images/drawings/objects/folding-bicycle.webp",
+      "alt": "Compact mint-green folding bicycle angled in three-quarter view facing left with a hinged center frame clasp, tall folding handlebar stem with cream grips and bell, spoked dark-indigo wheels with fenders, chainring, both pedals, rear rack, and warm tan saddle",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Sketch the two angled wheel ovals and one faint straight ground baseline first so the front wheel sits lower and slightly larger than the rear wheel.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block both wheels and baseline",
+        "description": "Draw two slightly narrow ovals in perspective along a rising diagonal baseline, keeping the front wheel larger than the rear wheel.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Connect the hinged frame and posts",
+        "description": "Sweep the arched mint main beam between the wheels with its center hinge clasp, then raise the tall left handlebar stem and angled right seat post holding a curved tan saddle.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add spokes, drive train, and cables",
+        "description": "Draw the circular chainring with opposed crank arms and pedals, add a small rear rack and curved fenders, radiate fine wheel spokes, and drape two thin brake cables down from the cream grips.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Swap the mint frame for coral red or butter yellow.",
+      "Fold the front handlebars straight down as if packing the bike away."
+    ],
+    "challenge": "Draw the rear luggage rack carrying one small rolled sketchbook strap.",
+    "relatedDrawingIds": [
+      "desk-lamp",
+      "instant-camera"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 45,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "watering-can",
+    "slug": "watering-can",
+    "title": "Watering Can",
+    "shortTitle": "Watering Can",
+    "description": "Sketch a vintage mint metal watering can with an arched carry handle, curved rear grip, riveted rim, and dotted sprinkler spout.",
+    "category": "objects",
+    "collections": [
+      "cute-things-to-draw",
+      "cool-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "medium",
+    "estimatedMinutes": 8,
+    "styles": [
+      "colored-pencil",
+      "sketch"
+    ],
+    "moods": [
+      "calm",
+      "cozy"
+    ],
+    "tags": [
+      "objects",
+      "garden",
+      "watering-can",
+      "metal",
+      "vintage"
+    ],
+    "aliases": [
+      "garden watering can",
+      "mint watering can",
+      "sprinkler can",
+      "gardening doodle"
+    ],
+    "startingShapes": [
+      "tapered-cylinder",
+      "two-arched-handles",
+      "diagonal-spout"
+    ],
+    "image": {
+      "src": "/images/drawings/objects/watering-can.webp",
+      "alt": "Vintage mint-green metal watering can in gentle three-quarter view facing right with a half-covered oval top rim, arched riveted carry handle, curved rear grip handle, diagonal spout with small brace strut, and dotted oval rose sprinkler head",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Draw the slightly tapered cylinder body and matching top and bottom ellipses first so the arched handle and spout attach at convincing perspective heights.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block the can body and rim ellipses",
+        "description": "Sketch a shallow top oval and matching bottom curve joined by gently tapering vertical walls, then divide the top oval cleanly to show the half-moon splash guard.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Attach handles and diagonal spout",
+        "description": "Loop a ribbon-like arched carry handle straight across the rim with a small round rivet on the near side, curve a grip handle off the back left, and sweep a tapering spout up-right supported by one tiny horizontal brace strut.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add sprinkler rose and metal shading",
+        "description": "Cap the spout with a flared cone and tilted oval rose head dotted with tiny spray holes, trace subtle embossed horizontal rim ribs, and blend soft vertical mint highlights along the rounded body.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Add three tiny curved water arcs sprinkling down from the rose head.",
+      "Swap the mint enamel finish for butter yellow or coral red."
+    ],
+    "challenge": "Draw the watering can tilted slightly forward as if pouring into a tiny terracotta pot.",
+    "relatedDrawingIds": [
+      "desk-lamp",
+      "daisy-teacup"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 52,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "vintage-sewing-machine",
+    "slug": "vintage-sewing-machine",
+    "title": "Vintage Sewing Machine",
+    "shortTitle": "Sewing Machine",
+    "description": "Practice crisp three-quarter perspective, arched industrial casting, brass handwheel ellipses, and fine needle assembly with a classic sewing machine.",
+    "category": "objects",
+    "collections": [
+      "cool-things-to-draw"
+    ],
+    "difficulty": "hard",
+    "estimatedMinutes": 22,
+    "styles": [
+      "colored-pencil",
+      "sketch"
+    ],
+    "moods": [
+      "curious",
+      "cozy"
+    ],
+    "tags": [
+      "objects",
+      "vintage",
+      "sewing-machine",
+      "craft",
+      "perspective"
+    ],
+    "aliases": [
+      "sewing machine",
+      "retro sewing machine",
+      "antique sewing",
+      "craft machine sketch"
+    ],
+    "startingShapes": [
+      "slanted-base-box",
+      "arched-arm",
+      "handwheel-ellipse"
+    ],
+    "image": {
+      "src": "/images/drawings/objects/vintage-sewing-machine.webp",
+      "alt": "Classic dark-indigo and warm-cream vintage tabletop sewing machine angled in three-quarter view facing left with a golden-brass spoked handwheel, coral thread spool feeding a thin thread down to the needle, small tension dial, stitch lever, presser foot over a metal needle plate, and gold-trimmed bed plate",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Draw the tilted rectangular bed plate first as a crisp parallelogram so the throat column, arched arm, and needle bar all align squarely over the same base.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block the bed plate and throat arch",
+        "description": "Sketch the thin beveled rectangular bed in three-quarter perspective, then rise the sturdy right pillar and sweep a smooth arched arm left to the boxy needle head.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Add the brass handwheel and spool",
+        "description": "Draw an angled elliptical wheel with cut-out curved spokes on the right end, set a vertical pin and coral spool atop the arm, and place the round tension knob and stitch lever.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Detail needle assembly and thread line",
+        "description": "Sketch the metal needle plate, vertical needle bar, and tiny presser foot, guide one delicate coral thread line through the upper loop down to the needle, and finish with gold pinstripe bed trim and soft slate highlights.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Swap the dark indigo enamel for glossy mint green or deep forest teal.",
+      "Place a small soft pincushion resting neatly at the back right corner."
+    ],
+    "challenge": "Draw the machine facing right with the spool pin and handwheel reversed in perspective.",
+    "relatedDrawingIds": [
+      "instant-camera",
+      "desk-lamp"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 54,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
   }
 ]

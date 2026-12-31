@@ -184,5 +184,549 @@
       "method": "ai-assisted",
       "styleVersion": "sketchbook-v1"
     }
+  },
+  {
+    "id": "crescent-moon",
+    "slug": "crescent-moon",
+    "title": "Crescent Moon",
+    "shortTitle": "Crescent Moon",
+    "description": "Carve a plump tilted crescent moon using two overlapping circles, gentle craters, and three tiny sparkle stars.",
+    "category": "space",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "calm",
+      "cozy"
+    ],
+    "tags": [
+      "space",
+      "moon",
+      "crescent-moon",
+      "stars",
+      "easy"
+    ],
+    "aliases": [
+      "moon doodle",
+      "simple crescent moon",
+      "yellow crescent moon"
+    ],
+    "startingShapes": [
+      "outer-circle",
+      "offset-circle",
+      "four-point-stars"
+    ],
+    "image": {
+      "src": "/images/drawings/space/crescent-moon.webp",
+      "alt": "Warm yellow tilted crescent moon facing right with cream rim highlights, subtle periwinkle shadow hatching along the lower curve, two larger indented crater ovals, two tiny dot craters, and three small yellow four-point stars",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Sketch both overlapping circles lightly before darkening only the outer crescent curve.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the outer circle",
+        "description": "Sketch a light round circle in the center to set the moon outer curve.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Carve the inner arc",
+        "description": "Overlap a slightly smaller circle shifted up and right, then erase the inner crossing line to leave a plump crescent.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add craters and stars",
+        "description": "Draw two small indented crater ovals with two tiny companion craters along the left curve, add soft periwinkle hatching along the bottom rim, and scatter three small four-point stars.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Hang a tiny sleeping star from the upper crescent tip.",
+      "Flip the curve so the crescent opens toward the left."
+    ],
+    "challenge": "Draw two crescent moons side by side—one thin sliver and one plump C-curve—using the same outer circle.",
+    "relatedDrawingIds": [
+      "ringed-planet",
+      "five-point-star"
+    ],
+    "guideSlug": "how-to-draw-a-moon",
+    "featured": false,
+    "editorialOrder": 30,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "cratered-full-moon",
+    "slug": "cratered-full-moon",
+    "title": "Cratered Full Moon",
+    "shortTitle": "Full Moon",
+    "description": "Turn a plain circle into a round full moon using seven foreshortened periwinkle-shaded craters.",
+    "category": "space",
+    "collections": [
+      "easy-things-to-draw",
+      "cool-things-to-draw",
+      "things-to-draw-when-bored"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil",
+      "shaded"
+    ],
+    "moods": [
+      "calm",
+      "curious"
+    ],
+    "tags": [
+      "space",
+      "moon",
+      "full-moon",
+      "craters",
+      "easy"
+    ],
+    "aliases": [
+      "full moon with craters",
+      "moon circle drawing",
+      "shaded moon"
+    ],
+    "startingShapes": [
+      "circle",
+      "foreshortened-ovals",
+      "crescent-shadow"
+    ],
+    "image": {
+      "src": "/images/drawings/space/cratered-full-moon.webp",
+      "alt": "Warm cream and pale yellow full moon with seven periwinkle-shaded crater ovals (flattened near the outer rim) and gentle periwinkle shadow hatching along the lower-right edge",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Flatten the craters near the outer edge into narrower ovals so the moon reads as round.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the moon circle",
+        "description": "Sketch one even circle centered in your drawing area, saving the dark indigo contour for the end.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Place seven craters",
+        "description": "Group one small round crater near the middle and six varied craters around it, flattening the top and side rim craters into narrower ovals.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Shade rims and shadow side",
+        "description": "Fill each crater pocket in soft periwinkle, darken one consistent inner edge, and add gentle hatching along the lower-right rim.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Draw a wispy cloud band drifting across the lower third.",
+      "Keep only three large craters for a quicker sketchbook doodle."
+    ],
+    "challenge": "Sketch the same moon circle twice and test placing the shadow hatching on the opposite side.",
+    "relatedDrawingIds": [
+      "ringed-planet",
+      "five-point-star"
+    ],
+    "guideSlug": "how-to-draw-a-moon",
+    "featured": false,
+    "editorialOrder": 31,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "launching-rocket",
+    "slug": "launching-rocket",
+    "title": "Launching Rocket",
+    "shortTitle": "Rocket",
+    "description": "Build a chunky retro rocket tilted up-right with a coral nose cone, porthole, three fins, flame, and smoke puff.",
+    "category": "space",
+    "collections": [
+      "easy-things-to-draw",
+      "cool-things-to-draw",
+      "fun-things-to-draw"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "adventurous",
+      "playful"
+    ],
+    "tags": [
+      "space",
+      "rocket",
+      "spaceship",
+      "launch",
+      "easy"
+    ],
+    "aliases": [
+      "retro rocket",
+      "toy rocket drawing",
+      "rocket ship"
+    ],
+    "startingShapes": [
+      "bullet-oval",
+      "three-fin-triangles",
+      "cloud-puff"
+    ],
+    "image": {
+      "src": "/images/drawings/space/launching-rocket.webp",
+      "alt": "Chunky retro rocket tilted diagonally up-right with a coral-red nose cone, warm cream hull, double-ring periwinkle porthole, two flared coral side fins, one short centered front fin, yellow-orange flame, and puffy cream smoke cloud",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Tilt the central bullet oval diagonally up-right before attaching the fins so the lift-off angle feels balanced.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Tilt the rocket hull",
+        "description": "Sketch a plump bullet oval leaning diagonally up-right and curve a band across the top for the coral nose cone.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Add porthole and fins",
+        "description": "Draw a double-ring circular porthole on the upper hull, flare two curved fins off the lower sides, and place one short teardrop fin centered near the bottom edge.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Trail flame and smoke",
+        "description": "Add a narrow exhaust nozzle beneath the hull, drop a layered yellow-and-orange flame from it, and anchor the base with a puffy cream smoke cloud.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Add a faint dotted launch arc curving behind the smoke cloud.",
+      "Swap the single porthole for two stacked smaller windows."
+    ],
+    "challenge": "Draw a second tiny rocket tilted up-left beside this one to compare opposite launch angles.",
+    "relatedDrawingIds": [
+      "ringed-planet",
+      "five-point-star"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 32,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "shooting-star",
+    "slug": "shooting-star",
+    "title": "Shooting Star",
+    "shortTitle": "Shooting Star",
+    "description": "Sweep a chunky butter-yellow five-point star across the frame with curved cream, coral, and periwinkle motion ribbons.",
+    "category": "space",
+    "collections": [
+      "easy-things-to-draw",
+      "cute-things-to-draw",
+      "fun-things-to-draw"
+    ],
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "styles": [
+      "doodle",
+      "colored-pencil"
+    ],
+    "moods": [
+      "playful",
+      "calm"
+    ],
+    "tags": [
+      "space",
+      "shooting",
+      "star",
+      "easy"
+    ],
+    "aliases": [
+      "falling star",
+      "comet star",
+      "star with tail",
+      "wish star"
+    ],
+    "startingShapes": [
+      "tilted-star",
+      "curved-arc-bands",
+      "tiny-sparkles"
+    ],
+    "image": {
+      "src": "/images/drawings/space/shooting-star.webp",
+      "alt": "Chunky butter-yellow five-point shooting star sweeping down-right with three curved tapering motion ribbons in cream, soft coral, and periwinkle blue, four tiny round dots, and two small four-point sparkles",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Sketch the sweeping curved tail ribbon first so the tilted five-point star anchors cleanly at the leading end.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Trace the curving motion tail",
+        "description": "Draw three parallel tapering curved ribbon bands arching gently down-right across the frame.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Anchor the plump star head",
+        "description": "Place a tilted chunky five-point star right at the lower-right leading end so it overlaps the ribbon ends cleanly.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Add dust dots and sparkles",
+        "description": "Scatter four tiny round dots and two small four-point sparkles above and below the curving tail.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Split the tail into wavy zig-zag comet lines.",
+      "Add tiny smiling eyes on the star center."
+    ],
+    "challenge": "Try sketching Shooting Star facing the opposite direction using light starting shapes first.",
+    "relatedDrawingIds": [
+      "five-point-star",
+      "ringed-planet"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 51,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "space-station",
+    "slug": "space-station",
+    "title": "Space Station",
+    "shortTitle": "Space Station",
+    "description": "Build an orbital station in three-quarter perspective using a central truss, linked cylinders, and four solar grids.",
+    "category": "space",
+    "collections": [
+      "cool-things-to-draw"
+    ],
+    "difficulty": "hard",
+    "estimatedMinutes": 18,
+    "styles": [
+      "sketch",
+      "colored-pencil",
+      "shaded"
+    ],
+    "moods": [
+      "curious",
+      "adventurous"
+    ],
+    "tags": [
+      "space",
+      "station",
+      "perspective",
+      "architecture",
+      "hard"
+    ],
+    "aliases": [
+      "orbital space station",
+      "satellite station",
+      "iss style drawing"
+    ],
+    "startingShapes": [
+      "receding-truss-beam",
+      "linked-cylinders",
+      "four-solar-rectangles"
+    ],
+    "image": {
+      "src": "/images/drawings/space/space-station.webp",
+      "alt": "Modular cream-and-periwinkle orbital space station in three-quarter perspective with overlapping cylindrical habitation modules, coral and yellow collar bands, open dark-indigo metal truss beams, small docking hatches, dish antennas, four large gridded solar array wings, two smaller rear solar wings, and radiator panels",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Lay down two crisp crossing perspective guidelines first: one along the central module spine and one along the solar truss.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Draw the crossing perspective axes",
+        "description": "Sketch the angled central spine for the cylindrical modules and a perpendicular crossbeam truss running cleanly front-left to back-right.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Stack cylindrical modules and collars",
+        "description": "Build overlapping rounded cream cylinders along the spine with elliptical end caps, narrow coral and yellow ring collars, tiny docking hatches, and two small dish antennas.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Grid the solar arrays and shade undersides",
+        "description": "Extend four large parallel foreshortened solar wings off the outer truss ends plus two smaller rear solar wings and radiator panels, draw perspective grid divisions across each panel, fill the open X-bracing along the truss, and shade module undersides lightly.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Simplify to two main modules and two solar wings for a quicker warm-up.",
+      "Add one faint curved planet horizon far behind the lower edge."
+    ],
+    "challenge": "Check that all parallel edges of the four solar wings tilt consistently toward the same vanishing direction.",
+    "relatedDrawingIds": [
+      "ringed-planet",
+      "five-point-star"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 45,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
+  },
+  {
+    "id": "astronaut-on-a-tether",
+    "slug": "astronaut-on-a-tether",
+    "title": "Astronaut on a Tether",
+    "shortTitle": "Astronaut",
+    "description": "Practice floating body balance, bulky spacesuit folds, foreshortened limbs, and flowing tether curves with an astronaut drifting in orbit.",
+    "category": "space",
+    "collections": [
+      "cool-things-to-draw"
+    ],
+    "difficulty": "hard",
+    "estimatedMinutes": 20,
+    "styles": [
+      "colored-pencil",
+      "sketch"
+    ],
+    "moods": [
+      "curious"
+    ],
+    "tags": [
+      "space",
+      "astronaut",
+      "spacewalk",
+      "suit",
+      "orbit"
+    ],
+    "aliases": [
+      "floating astronaut",
+      "spacewalk drawing",
+      "astronaut tether",
+      "spaceman sketch"
+    ],
+    "startingShapes": [
+      "tilted-helmet-circle",
+      "boxy-torso-and-pack",
+      "s-curve-tether"
+    ],
+    "image": {
+      "src": "/images/drawings/space/astronaut-on-a-tether.webp",
+      "alt": "Weightless cream-suited astronaut floating diagonally up-right with a domed helmet and periwinkle visor, boxy life-support backpack, chest control pack with hoses, coral suit bands, bent knees, reaching gloved arms, and a looping S-curved coral safety tether",
+      "width": 1200,
+      "height": 1200
+    },
+    "outlineImage": null,
+    "startingTip": "Sketch the tilted helmet circle, boxy torso, and loose bent stick limbs first so the floating weightless pose reads clearly before adding bulky suit folds.",
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Block the floating pose and pack",
+        "description": "Draw the leaning helmet circle, curved chest oval, boxy life-support backpack behind the shoulders, and simple bent arm and leg centerlines drifting up-right.",
+        "image": null
+      },
+      {
+        "step": 2,
+        "title": "Wrap bulky suit joints and visor",
+        "description": "Flesh out the thick ribbed sleeves, gloves, knee pads, and boots around the guidelines, curving the wide periwinkle visor oval inside the helmet rim and setting a small control box on the chest.",
+        "image": null
+      },
+      {
+        "step": 3,
+        "title": "Loop the coral tether and add creases",
+        "description": "Sweep one smooth S-curved safety tether behind the waist and trailing down-right, draw short cuff and fabric fold ticks across elbows and knees, and shade the underside of the suit in soft periwinkle-gray.",
+        "image": null
+      }
+    ],
+    "variations": [
+      "Scatter three tiny four-point diamond stars floating around the tether.",
+      "Turn the astronaut upside down with knees tucked higher toward the chest."
+    ],
+    "challenge": "Draw a small circular curved planet rim in the far lower corner behind the trailing tether.",
+    "relatedDrawingIds": [
+      "launching-rocket",
+      "space-station"
+    ],
+    "guideSlug": null,
+    "featured": false,
+    "editorialOrder": 48,
+    "status": "published",
+    "review": {
+      "illustrationApproved": true,
+      "instructionsApproved": true,
+      "difficultyVerified": true,
+      "timeVerified": true
+    },
+    "assetSource": {
+      "method": "ai-assisted",
+      "styleVersion": "sketchbook-v1"
+    }
   }
 ]

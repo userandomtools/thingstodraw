@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>New Batch Review Gallery — 0 Staged Illustrations (Internal)</title>
+  <style>
+    :root {
+      --bg:#fdfbf6; --surface:#fff; --soft:#f5f1e8; --ink:#1e2442; --muted:#4a526e;
+      --line:#ddd6c7; --accent:#1d6b64; --accent-dark:#154f4a; --ok:#185738; --ok-bg:#e7f4ec;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:ui-rounded,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+    header{background:var(--surface);border-bottom:1px solid var(--line);padding:20px}
+    .wrap{max-width:1300px;margin:0 auto}
+    h1{margin:0 0 6px;font-size:clamp(1.4rem,2.4vw,2rem)}
+    p.sub{margin:0;color:var(--muted)}
+    .summary{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .pill{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.84rem;font-weight:700}
+    main{padding:24px 20px 60px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+    .card{background:var(--surface);border:2px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+    .img-box{background:#fff;padding:12px;border-bottom:1px solid var(--line)}
+    .img-box img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block;border:1px solid #ece7dc;border-radius:10px}
+    .body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .body h2{margin:0;font-size:1.15rem}
+    .id{font-family:ui-monospace,monospace;font-size:.78rem;color:var(--muted)}
+    .meta{font-size:.82rem;color:var(--muted)}
+    details{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.85rem}
+    summary{cursor:pointer;font-weight:700}
+    .notice{margin-top:12px;padding:10px 12px;background:#fff5e1;border:1px solid #d9a441;border-radius:10px;font-size:.88rem;color:#6e4500}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>New Batch Review Gallery (0 Staged Drawings)</h1>
+      <p class="sub">Internal local review only (not exposed in <code>public/</code> or Next.js routes). All records remain <code>status: "draft"</code> with all 4 review flags <code>false</code> until real human approval.</p>
+      <div class="summary">
+        <span class="pill">Total staged: 0</span>
+        <span class="pill">Easy: 0</span>
+        <span class="pill">Medium: 0</span>
+        <span class="pill">Hard: 0</span>
+      </div>
+      <div class="notice"><strong>Ready for review after batch:</strong> Use <code>npm run import:batch -- --ids &lt;approved-ids&gt; --dry-run</code> once real <code>reviewEvidence</code> is recorded.</div>
+    </div>
+  </header>
+  <main>
+    <div class="wrap"><div id="grid" class="grid"></div></div>
+  </main>
+  <script>
+    const ITEMS = [];
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    const grid = document.getElementById("grid");
+    for (const it of ITEMS) {
+      const el = document.createElement("article");
+      el.className = "card";
+      el.innerHTML =
+        '<div class="img-box"><img src="' + esc(it.src) + '" alt="' + esc(it.alt) + '" width="1200" height="1200" loading="lazy" /></div>' +
+        '<div class="body">' +
+          '<h2>' + esc(it.title) + '</h2>' +
+          '<div class="id">' + esc(it.id) + ' · ' + esc(it.category) + ' · ' + esc(it.difficulty) + ' · ' + it.estimatedMinutes + ' min</div>' +
+          '<div class="meta">' + it.width + '×' + it.height + ' · ' + it.kb + ' KB · #' + esc(it.sha12) + '</div>' +
+          '<p style="margin:0;font-size:.92rem">' + esc(it.description) + '</p>' +
+          '<div class="meta"><strong>Shapes:</strong> ' + esc(it.startingShapes.join(", ")) + '</div>' +
+          '<details><summary>Instructions &amp; metadata</summary>' +
+            '<p><strong>Tip:</strong> ' + esc(it.startingTip) + '</p>' +
+            '<ol>' + it.instructions.map((s) => '<li><strong>' + esc(s.title) + ':</strong> ' + esc(s.description) + '</li>').join("") + '</ol>' +
+            '<p><strong>Variations:</strong> ' + esc(it.variations.join(" / ")) + '</p>' +
+            '<p><strong>Collections:</strong> ' + esc(it.collections.join(", ")) + '</p>' +
+            '<p><strong>Aliases:</strong> ' + esc(it.aliases.join(", ")) + '</p>' +
+            '<p><strong>Related:</strong> ' + esc(it.relatedDrawingIds.join(", ")) + '</p>' +
+            '<p><strong>Alt:</strong> ' + esc(it.alt) + '</p>' +
+          '</details>' +
+        '</div>';
+      grid.appendChild(el);
+    }
+  </script>
+</body>
+</html>

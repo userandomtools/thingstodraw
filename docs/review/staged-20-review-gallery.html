@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Local Review Gallery — 20 Staged Illustrations (Internal)</title>
+  <style>
+    :root {
+      --bg: #fdfbf6;
+      --surface: #ffffff;
+      --surface-soft: #f5f1e8;
+      --ink: #1e2442;
+      --ink-muted: #4a526e;
+      --line: #ddd6c7;
+      --line-strong: #b9af9b;
+      --accent: #1d6b64;
+      --accent-dark: #154f4a;
+      --accent-soft: #e6f2f0;
+      --warn-bg: #fff5e1;
+      --warn-ink: #6e4500;
+      --warn-border: #d9a441;
+      --flag-bg: #fdeeee;
+      --flag-ink: #7d1f1f;
+      --flag-border: #c96a6a;
+      --ok-bg: #e7f4ec;
+      --ok-ink: #185738;
+      --ok-border: #6ba884;
+      --focus: #1d6b64;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 10px rgba(30, 36, 66, 0.06);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
+    }
+    body {
+      margin: 0;
+      font-family: ui-rounded, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 0 0 8px 0;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 0; }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 24px 20px 20px;
+    }
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 72ch;
+    }
+    .notice {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+      font-size: 0.92rem;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .stat {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .stat span {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(253, 251, 246, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 20px;
+    }
+    .toolbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    label.inline {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    select, input[type="text"], input[type="date"], textarea {
+      font: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      min-height: 36px;
+    }
+    button {
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    button:hover { background: var(--surface-soft); }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent-dark);
+      color: #fff;
+    }
+    button.primary:hover { background: var(--accent-dark); }
+    button.danger {
+      color: var(--flag-ink);
+      border-color: var(--flag-border);
+      background: #fff;
+    }
+    button.danger:hover { background: var(--flag-bg); }
+    main { padding: 24px 20px 60px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 420px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card[data-decision="approved"] { border-color: var(--ok-border); }
+    .card[data-decision="needs-fix"] { border-color: var(--warn-border); }
+    .card[data-decision="rejected"] { border-color: var(--flag-border); }
+    .img-wrap {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .img-btn {
+      width: 100%;
+      padding: 0;
+      border: 1px solid #ece7dc;
+      border-radius: 12px;
+      background: #fff;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+    }
+    .img-btn:hover { border-color: var(--accent); }
+    .img-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .img-caption {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      gap: 8px;
+    }
+    .body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .card-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      line-height: 1.25;
+    }
+    .card-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+    .badge.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-ink); }
+    .badge.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-ink); }
+    .badge.flag { background: var(--flag-bg); border-color: var(--flag-border); color: var(--flag-ink); }
+    .qa-note {
+      font-size: 0.86rem;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      margin: 0;
+    }
+    .qa-note.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-ink); }
+    .qa-note.note { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-ink); }
+    .qa-note.flag { background: var(--flag-bg); border-color: var(--flag-border); color: var(--flag-ink); }
+    .meta-line {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .desc {
+      margin: 0;
+      font-size: 0.93rem;
+    }
+    details {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      padding: 8px 11px;
+      font-size: 0.86rem;
+    }
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    details ol, details ul {
+      margin: 8px 0 4px;
+      padding-left: 18px;
+    }
+    details li { margin-bottom: 4px; }
+    .review-box {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+    legend {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .radios, .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+    }
+    .pill-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.83rem;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      min-height: 32px;
+    }
+    .pill-choice input { margin: 0; }
+    textarea.note-input {
+      width: 100%;
+      min-height: 54px;
+      resize: vertical;
+      font-size: 0.84rem;
+    }
+    .export-panel {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .export-panel h2 { margin: 0 0 8px; font-size: 1.25rem; }
+    .export-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    pre {
+      background: #171c33;
+      color: #f4f1ea;
+      padding: 14px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      margin: 10px 0 0;
+    }
+    dialog {
+      max-width: min(92vw, 960px);
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 0;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+    }
+    dialog::backdrop { background: rgba(20, 24, 44, 0.68); }
+    .dlg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      gap: 10px;
+    }
+    .dlg-head h2 { margin: 0; font-size: 1.15rem; }
+    .dlg-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 210px;
+      gap: 16px;
+      padding: 16px;
+      align-items: start;
+      background: var(--bg);
+    }
+    @media (max-width: 720px) {
+      .dlg-content { grid-template-columns: 1fr; }
+    }
+    .dlg-main-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      display: block;
+    }
+    .thumb-check {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+    .thumb-check img {
+      width: 160px;
+      height: 160px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto 8px;
+    }
+    .dlg-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-top: 1px solid var(--line);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#gallery">Skip to review gallery</a>
+  <header>
+    <div class="wrap">
+      <span class="eyebrow">Internal Local Review · Not Public</span>
+      <h1>Staged Illustrations Review Gallery (20 Drawings)</h1>
+      <p class="subtitle">
+        Inspect every unpublished <code>1200 × 1200</code> WebP in <code>staging/</code> at full resolution and <code>160px</code> thumbnail scale, verify its instructions, and record genuine human decisions before running <code>npm run import:batch</code>.
+      </p>
+      <div class="notice" role="note">
+        <strong>No approvals are pre-filled.</strong> All 20 records remain <code>status: "draft"</code> with all 4 review flags <code>false</code> in the repository. Decisions you select stay locally in your browser until you export and apply them.
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><strong id="stat-total">20</strong><span>Total Staged</span></div>
+        <div class="stat"><strong id="stat-approved">0</strong><span>Approved</span></div>
+        <div class="stat"><strong id="stat-fix">0</strong><span>Needs Fix</span></div>
+        <div class="stat"><strong id="stat-rejected">0</strong><span>Rejected</span></div>
+        <div class="stat"><strong id="stat-pending">20</strong><span>Pending Review</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar" role="region" aria-label="Review filters and bulk actions">
+    <div class="wrap toolbar-inner">
+      <div class="control-group">
+        <label class="inline" for="f-cat">Category
+          <select id="f-cat">
+            <option value="all">All (6)</option>
+            <option value="animals">Animals</option>
+            <option value="nature">Nature</option>
+            <option value="objects">Objects</option>
+            <option value="food">Food</option>
+            <option value="space">Space</option>
+            <option value="fantasy">Fantasy</option>
+          </select>
+        </label>
+        <label class="inline" for="f-diff">Difficulty
+          <select id="f-diff">
+            <option value="all">All</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <label class="inline" for="f-flag">QA Status
+          <select id="f-flag">
+            <option value="all">All (20)</option>
+            <option value="ok">Clean (16)</option>
+            <option value="note">Review Notes / Style Flags (4)</option>
+          </select>
+        </label>
+        <label class="inline" for="f-dec">Decision
+          <select id="f-dec">
+            <option value="all">All</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="needs-fix">Needs Fix</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </label>
+      </div>
+      <div class="control-group">
+        <button type="button" id="btn-bulk-clean" class="primary">Approve 16 clean items</button>
+        <button type="button" id="btn-bulk-visible">Approve visible</button>
+        <button type="button" id="btn-reset" class="danger">Reset all</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="gallery">
+    <div class="wrap">
+      <div id="grid" class="grid" aria-live="polite"></div>
+
+      <section class="export-panel" aria-labelledby="export-heading">
+        <h2 id="export-heading">Export Approved Decisions &amp; Promotion Commands</h2>
+        <p class="subtitle">
+          Enter the real reviewer name and date below. The exported JSON and CLI commands include only drawings marked <strong>Approved</strong> with all four review boxes checked.
+        </p>
+        <div class="export-grid">
+          <label class="inline" for="reviewer-name" style="flex-direction:column;align-items:stretch;">Reviewer Name
+            <input id="reviewer-name" type="text" placeholder="Enter real reviewer name" />
+          </label>
+          <label class="inline" for="review-date" style="flex-direction:column;align-items:stretch;">Review Date
+            <input id="review-date" type="date" />
+          </label>
+        </div>
+        <div class="control-group">
+          <button type="button" id="btn-download-json" class="primary">Download review-decisions.json</button>
+          <button type="button" id="btn-copy-cmd">Copy dry-run &amp; apply commands</button>
+          <span id="copy-status" role="status" aria-live="polite" style="font-size:0.85rem;color:var(--accent-dark);font-weight:600;"></span>
+        </div>
+        <pre id="cli-preview" aria-label="Generated import commands"></pre>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="lightbox" aria-labelledby="dlg-title">
+    <div class="dlg-head">
+      <div>
+        <h2 id="dlg-title">Preview</h2>
+        <span id="dlg-sub" class="card-id"></span>
+      </div>
+      <button type="button" id="dlg-close" aria-label="Close preview">Close (Esc)</button>
+    </div>
+    <div class="dlg-content">
+      <img id="dlg-img" class="dlg-main-img" alt="" src="" />
+      <aside class="thumb-check">
+        <img id="dlg-thumb" alt="" src="" />
+        <strong>160px card thumbnail</strong>
+        <p id="dlg-qa" style="margin:6px 0 0;"></p>
+        <p id="dlg-note" style="margin:8px 0 0;color:var(--ink);font-weight:600;"></p>
+      </aside>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" id="dlg-prev">&larr; Previous</button>
+      <button type="button" id="dlg-toggle-approve" class="primary">Approve this drawing</button>
+      <button type="button" id="dlg-next">Next &rarr;</button>
+    </div>
+  </dialog>
+
+  <script>
+    const ITEMS = [{"id":"honeybee-in-flight","title":"Honeybee in Flight","shortTitle":"Honeybee","category":"animals","difficulty":"easy","estimatedMinutes":5,"description":"Draw a plump striped honeybee with translucent periwinkle-tinted wings and a curved flight trail.","collections":["easy-things-to-draw","cute-things-to-draw","fun-things-to-draw"],"startingShapes":["plump-oval","two-teardrop-wings","dashed-arc"],"startingTip":"Keep the stripes gently curved around the plump oval body so the bee looks round rather than flat.","instructions":[{"step":1,"title":"Shape the plump body","description":"Draw a tilted oval tilted slightly upward on the right, tucking a tiny rounded triangle stinger on the left tip.","image":null},{"step":2,"title":"Raise both teardrop wings","description":"Attach two overlapping teardrop wings along the upper back, keeping soft light veins inside each wing.","image":null},{"step":3,"title":"Add stripes, face, and trail","description":"Wrap three curved dark bands across the yellow body, add a small eye, smile, blush dot, curled antennae, four tiny legs, and a short dashed flight arc.","image":null}],"variations":["Draw a tiny daisy just ahead of the bee.","Curve the dashed flight line into a small loop-de-loop."],"challenge":"Sketch three bees flying at three slightly different wing angles.","aliases":["cute bee","bumblebee doodle","flying bee"],"relatedDrawingIds":["sleepy-tabby-cat","penguin-chick"],"alt":"Plump yellow-and-dark-striped honeybee flying right with two translucent periwinkle-tinted wings, curled antennae, four tiny tucked legs, blush cheek, small stinger, and curved dashed flight arc","src":"../../staging/animals/honeybee-in-flight.webp","qa":{"id":"honeybee-in-flight","category":"animals","difficulty":"easy","width":1200,"height":1200,"format":"webp","bytes":73514,"sha12":"0ee77f93e1bb","allCornersWhite":true,"nonWhiteEdges":0,"margins":{"left":10,"right":10,"top":17.5,"bottom":17.3,"min":10},"coveragePct":{"w":79.9,"h":65.1},"duplicateWith":null},"visualNote":{"level":"note","text":"Stylized cartoon bee shows 4 tucked legs (not 6). Common for cute beginner doodles; step 3 and alt text describe four legs accurately. Confirm style preference."}},{"id":"pond-turtle","title":"Pond Turtle","shortTitle":"Pond Turtle","category":"animals","difficulty":"easy","estimatedMinutes":5,"description":"Draw a gentle smiling turtle with a mint dome shell, segmented scutes, cream belly rim, and four stubby feet.","collections":["easy-things-to-draw","cute-things-to-draw","fun-things-to-draw"],"startingShapes":["dome-shell","belly-rim","oval-head"],"startingTip":"Draw the arched dome shell and flat yellow rim strip first so the head, tail, and legs tuck cleanly underneath.","instructions":[{"step":1,"title":"Build the dome shell and rim","description":"Sketch a generous curved dome resting on a narrow tilted yellow rim band with short vertical segment marks.","image":null},{"step":2,"title":"Extend head, tail, and four stubby legs","description":"Tuck a smiling oval head extending left on a thick neck, ground the turtle on four short legs with tiny rounded toes, and point a slim tail behind.","image":null},{"step":3,"title":"Divide shell plates and add expression","description":"Sketch rounded hexagonal scute lines curving across the green shell, then place one dark eye, tiny nostril ticks, a soft smile, and a coral blush dot.","image":null}],"variations":["Draw a tiny water lily pad floating beneath its feet.","Give the shell alternating mint and pale yellow plate patches."],"challenge":"Try sketching Pond Turtle facing the opposite direction using light starting shapes first.","aliases":["cute turtle","simple turtle","cartoon turtle","shell turtle"],"relatedDrawingIds":["sleepy-tabby-cat","loaf-rabbit"],"alt":"Gentle cream-and-mint pond turtle walking left in side view with a rounded green dome shell divided into curved plates, warm yellow rim border, smiling oval head with dark eye and coral blush dot, four stubby legs with tiny toes, and a small pointed tail","src":"../../staging/animals/pond-turtle.webp","qa":{"id":"pond-turtle","category":"animals","difficulty":"easy","width":1200,"height":1200,"format":"webp","bytes":65956,"sha12":"31efc61dd402","allCornersWhite":true,"nonWhiteEdges":0,"margins":{"left":10,"right":10,"top":25.4,"bottom":25.3,"min":10},"coveragePct":{"w":79.9,"h":49.2},"duplicateWith":null},"visualNote":{"level":"ok","text":"Clean subject, accurate proportions, pure #FFFFFF background, zero text/watermarks, strong sketchbook-v1 match."}},{"id":"brass-key","title":"Brass Key","shortTitle":"Brass Key","category":"objects","difficulty":"easy","estimatedMinutes":5,"description":"Sketch a diagonal vintage key with a rounded clover cutout handle, raised collar ring, straight shaft, and two squared teeth.","collections":["easy-things-to-draw","cool-things-to-draw","things-to-draw-when-bored"],"startingShapes":["diagonal-line","clover-bow","two-rectangles"],"startingTip":"Lay down one faint straight diagonal centerline first so the bow, collar, shaft, and teeth stay aligned.","instructions":[{"step":1,"title":"Mark the diagonal shaft","description":"Draw two parallel straight lines tilted up-right for the key shaft, stopping slightly short of the top tip and leaving room on the lower left for the handle.","image":null},{"step":2,"title":"Shape the clover bow and collar","description":"Cap the lower-left end of the shaft with a small rounded collar oval, then build a plump three-lobed handle contour around a matching inner cutout.","image":null},{"step":3,"title":"Block the two squared teeth","description":"Drop one notched rectangle off the lower side of the shaft near the tip, cutting a clean gap between the two teeth and adding subtle edge thickness on the right.","image":null}],"variations":["Swap the clover bow for a simple heart or keyhole cutout.","Add a tiny loop tag or a second overlapping key angled the opposite way."],"challenge":"Draw the key tilted up-left instead of up-right while keeping the collar ring perpendicular to the shaft.","aliases":["vintage key","old key drawing","skeleton key"],"relatedDrawingIds":["short-yellow-pencil","paper-airplane","daisy-teacup"],"alt":"Warm yellow and tan-gold vintage brass key tilted diagonally up-right with a rounded clover cutout handle, raised collar ring, straight cylindrical shaft, and two squared teeth in dark indigo outlines","src":"../../staging/objects/brass-key.webp","qa":{"id":"brass-key","category":"objects","difficulty":"easy","width":1200,"height":1200,"format":"webp","bytes":56418,"sha12":"c722d7086871","allCornersWhite":true,"nonWhiteEdges":0,"margins":{"left":10,"right":10,"top":12.3,"bottom":12.3,"min":10},"coveragePct":{"w":79.9,"h":75.3},"duplicateWith":null},"visualNote":{"level":"ok","text":"Clean subject, accurate proportions, pure #FFFFFF background, zero text/watermarks, strong sketchbook-v1 match."}},{"id":"desk-lamp","title":"Desk Lamp","shortTitle":"Desk Lamp","category":"objects","difficulty":"easy","estimatedMinutes":5,"description":"Sketch a classic bent-arm mint desk lamp with a glowing yellow bulb and tiny pull-chain cord.","collections":["easy-things-to-draw","cute-things-to-draw","things-to-draw-when-bored"],"startingShapes":["oval-base","angled-arm","dome-shade"],"startingTip":"Sketch the two angled arm segments and the center hinge circle lightly before placing the tilted dome shade.","instructions":[{"step":1,"title":"Ground the oval base and lower arm","description":"Draw a plump flattened mint oval at the bottom and angle a short cream neck upward to the left.","image":null},{"step":2,"title":"Pivot the hinge and upper arm","description":"Place a circular elbow hinge joint, angle the upper arm segment up-right, and add a smaller neck hinge joint meeting the top cap of the shade.","image":null},{"step":3,"title":"Add the dome shade, bulb, and chain","description":"Cap the end with a tilted mint dome aiming down-right, tuck an oval yellow bulb inside the shaded rim, and drop a thin beaded pull chain below.","image":null}],"variations":["Swap the mint base and shade for warm yellow or coral.","Angle the shade straight downward as if lighting a notebook below."],"challenge":"Try sketching Desk Lamp tilted at the opposite angle using light guide shapes first.","aliases":["study lamp","bent-arm lamp","reading lamp","table lamp"],"relatedDrawingIds":["daisy-teacup","short-yellow-pencil"],"alt":"Classic bent-arm desk lamp with a soft mint-green oval base, warm cream angled arm with two circular hinge joints, tilted mint dome shade, small glowing yellow bulb inside, slate underside rim shadow, and hanging pull chain","src":"../../staging/objects/desk-lamp.webp","qa":{"id":"desk-lamp","category":"objects","difficulty":"easy","width":1200,"height":1200,"format":"webp","bytes":49476,"sha12":"6a9cef10ed34","allCornersWhite":true,"nonWhiteEdges":0,"margins":{"left":22.8,"right":22.7,"top":10,"bottom":10,"min":10},"coveragePct":{"w":54.4,"h":79.9},"duplicateWith":null},"visualNote":{"level":"note","text":"Secondary circular hinge at the lamp neck sits cleanly behind the top shade cap; alt text and step 2 updated to describe both hinges. Quick visual sign-off."}},{"id":"alarm-clock","title":"Alarm Clock","shortTitle":"Alarm Clock","category":"objects","difficulty":"easy","estimatedMinutes":5,"description":"Draw a plump coral twin-bell alarm clock with warm yellow bells, stubby feet, simple hands, and ringing ticks.","collections":["easy-things-to-draw","cute-things-to-draw","things-to-draw-when-bored"],"startingShapes":["nested-circles","two-half-ovals","angled-feet"],"startingTip":"Keep the two inner circles evenly centered and skip clock numbers so the hands stay easy to read.","instructions":[{"step":1,"title":"Draw the double-ring body","description":"Sketch one plump circle for the coral case and a slightly smaller circle inside it for the warm cream face, checking that the rim stays even all around.","image":null},{"step":2,"title":"Attach twin bells, hammer, and feet","description":"Add two tilted half-oval bells on short pegs at the upper left and right, place one tiny flat hammer post between them, and ground the clock on two stubby angled feet.","image":null},{"step":3,"title":"Add hands and ringing ticks","description":"Place one small center dot slightly below halfway with a short hour hand and longer minute hand angling up, then add two crisp curved ringing lines beside each bell.","image":null}],"variations":["Draw the hands pointing straight down for a sleepy afternoon clock.","Swap the coral body for soft periwinkle or mint green."],"challenge":"Tilt the clock slightly as if hopping on one foot during a loud ring.","aliases":["twin bell clock","retro alarm clock","ringing clock"],"relatedDrawingIds":["daisy-teacup","short-yellow-pencil","paper-airplane"],"alt":"Plump coral-red twin-bell alarm clock with a warm cream numberless face, dark indigo hands, two warm yellow rounded top bells, a tiny center hammer, two stubby angled feet, and two curved ringing ticks beside each bell","src":"../../staging/objects/alarm-clock.webp","qa":{"id":"alarm-clock","category":"objects","difficulty":"easy","width":1200,"height":1200,"format":"webp","bytes":84420,"sha12":"be05a969f3c0","allCornersWhite":true,"nonWhiteEdges":0,"margins":{"left":10,"right":10,"top":11.1,"bottom":11,"min":10},"coveragePct":{"w":79.9,"h":77.8},"duplicateWith":null},"visualNote":{"level":"ok","text":"Clean subject, accurate proportions, pure #FFFFFF background, zero text/watermarks, strong sketchbook-v1 match."}},{"id":"instant-camera","title":"Instant Camera","shortTitle":"Instant Camera","category":"objects","difficulty":"medium","estimatedMinutes":8,"description":"Sketch a chunky retro instant camera in three-quarter view with a blank photo sliding out the front slot.","collections":["cool-things-to-draw","things-to-draw-when-bored"],"startingShapes":["beveled-box","nested-lens-ovals","angled-card"],"startingTip":"Keep the front face, flash window, and photo slot receding slightly toward the same right-hand vanishing line.","instructions":[{"step":1,"title":"Block the three-quarter camera body","description":"Draw a rounded front face stepping down into a jutting lower ledge, then extend the angled periwinkle side wall behind it.","image":null},{"step":2,"title":"Place lens rings, flash, and shutter","description":"Sketch nested slightly oval circles centered on the upper face for the lens barrel, a square flash box on the left, a viewfinder on the right, and a round coral shutter button.","image":null},{"step":3,"title":"Slide out the photo card","description":"Add the thin three-color center stripe down to a dark front slot and draw a tilted blank photo rectangle extending forward with its inner frame border.","image":null}],"variations":["Sketch a tiny moon or smiling cat inside the emerging blank photo.","Swap the periwinkle body panels for soft mint green."],"challenge":"Draw the same instant camera seen from the opposite three-quarter angle.","aliases":["retro camera","polaroid style camera","vintage instant camera"],"relatedDrawingIds":["daisy-teacup","short-yellow-pencil"],"alt":"Chunky cream-and-periwinkle retro instant camera angled in three-quarter view with layered round lens rings, square flash window, coral shutter button, thin red-yellow-blue center stripe, and blank white photo card sliding out the front slot","src":"../../staging/objects/instant-camera.webp","qa":{"id":"instant-camera","category":"objects","difficulty":"medium","width":1200,"height":1200,"format":"webp","bytes":102848,"sha12":"55f78ebce509","allCornersWhite":true,"nonWhiteEdges":0,"margins":{"left":10,"right":10,"top":13.3,"bottom":13.3,"min":10},"coveragePct":{"w":79.9,"h":73.4},"duplicateWith":null},"visualNote":{"level":"ok","text":"Clean subject, accurate proportions, pure #FFFFFF background, zero text/watermarks, strong sketchbook-v1 match."}},{"id":"branch-with-acorns","title":"Branch with Acorns","shortTitle":"Acorns","category":"nature","difficulty":"easy","estimatedMinutes":5,"description":"Sketch a short oak twig holding two crosshatched acorns and one wavy-lobed sage leaf.","collections":["easy-things-to-draw","things-to-draw-when-bored"],"startingShapes":["curved-twig","two-ovals","scalloped-leaf"],"startingTip":"Draw the diagonal curved twig line first so both acorn stems and the oak leaf sprout from the same natural branch.","instructions":[{"step":1,"title":"Draw the curved twig","description":"Sketch a slim brown twig angling up-right with one short fork near the middle.","image":null},{"step":2,"title":"Hang two plump acorns","description":"Drop two rounded oval nuts below the twig on tiny stems and cap each with a domed half-circle.","image":null},{"step":3,"title":"Add leaf and cap texture","description":"Draw a wavy-lobed sage oak leaf extending up-right with a central vein, then layer overlapping rounded scale arcs across both acorn caps.","image":null}],"variations":["Draw a single fallen acorn beside the oak leaf.","Warm the leaf with soft yellow and coral autumn shading."],"challenge":"Sketch the same two acorns turned so one cap peeks slightly from above.","aliases":["oak twig","two acorns","autumn leaf"],"relatedDrawingIds":["maple-leaf","spotted-mushroom"],"alt":"Short curved diagonal brown oak twig holding two plump golden-tan acorns with textured scale caps and one wavy-lobed sage-green oak leaf","src":"../../staging/nature/branch-with-acorns.webp","qa":{"id":"branch-with-acorns","category":"nature","difficulty":"easy","width":1200,"height":1200,"format":"webp","bytes":92714,"sha12":"a27349f5d2c0","allCornersWhite":true,"nonWhiteEdges":0,"margins":{"left":10,"right":10,"top":11.2,"bottom":11.2,"min":10},"coveragePct":{"w":79.9,"h":77.6},"duplicateWith":null},"visualNote":{"level":"ok","text":"Clean subject, accurate proportions, pure #FFFFFF background, zero text/watermarks, strong sketchbook-v1 match."}},{"id":"crescent-moon","title":"Crescent Moon","shortTitle":"Crescent Moon","category":"space","difficulty":"easy","estimatedMinutes":5,"description":"Carve a plump tilted crescent moon using two overlapping circles, gentle craters, and three tiny sparkle stars.","collections":["easy-things-to-draw","cute-things-to-draw","things-to-draw-when-bored"],"startingShapes":["outer-circle","offset-circle","four-point-stars"],"startingTip":"Sketch both overlapping circles lightly before darkening only the outer crescent curve.","instructions":[{"step":1,"title":"Draw the outer circle","description":"Sketch a light round circle in the center to set the moon outer curve.","image":null},{"step":2,"title":"Carve the inner arc","description":"Overlap a slightly smaller circle shifted up and right, then erase the inner crossing line to leave a plump crescent.","image":null},{"step":3,"title":"Add craters and stars","description":"Draw two small indented crater ovals with two tiny companion craters along the left curve, add soft periwinkle hatching along the bottom rim, and scatter three small four-point stars.","image":null}],"variations":["Hang a tiny sleeping star from the upper crescent tip.","Flip the curve so the crescent opens toward the left."],"challenge":"Draw two crescent moons side by side—one thin sliver and one plump C-curve—using the same outer circle.","aliases":["moon doodle","simple crescent moon","yellow crescent moon"],"relatedDrawingIds":["ringed-planet","five-point-star"],"alt":"Warm yellow tilted crescent moon facing right with cream rim highlights, subtle periwinkle shadow hatching along the lower curve, two larger indented crater ovals, two tiny dot craters, and three small yellow four-point stars","src":"../../staging/space/crescent-moon.webp","qa":{"id":"crescent-moon","category":"space","difficulty":"easy","width":1200,"height":1200,"format":"webp","bytes":69704,"sha12":"eeb4d5f5175e","allCornersWhite":true,"nonWhiteEdges":0,"margins":{"left":12.3,"right":12.3,"top":10,"bottom":10,"min":10},"coveragePct":{"w":75.3,"h":79.9},"duplicateWith":null},"visualNote":{"level":"ok","text":"Clean subject, accurate proportions, pure #FFFFFF background, zero text/watermarks, strong sketchbook-v1 match."}},{"id":"launching-rocket","title":"Launching Rocket","shortTitle":"Rocket","category":"space","difficulty":"easy","estimatedMinutes":5,"description":"Build a chunky retro rocket tilted up-right with a coral nose cone, porthole, three fins, flame, and smoke puff.","collections":["easy-things-to-draw","cool-things-to-draw","fun-things-to-draw"],"startingShapes":["bullet-oval","three-fin-triangles","cloud-puff"],"startingTip":"Tilt the central bullet oval diagonally up-right before attaching the fins so the lift-off angle feels balanced.","instructions":[{"step":1,"title":"Tilt the rocket hull","description":"Sketch a plump bullet oval leaning diagonally up-right and curve a band across the top for the coral nose cone.","image":null},{"step":2,"title":"Add porthole and fins","description":"Draw a double-ring circular porthole on the upper hull, flare two curved fins off the lower sides, and place one short teardrop fin centered near the bottom edge.","image":null},{"step":3,"title":"Trail flame and smoke","description":"Add a narrow exhaust nozzle beneath the hull, drop a layered yellow-and-orange flame from it, and anchor the base with a puffy cream smoke cloud.","image":null}],"variations":["Add a faint dotted launch arc curving behind the smoke cloud.","Swap the single porthole for two stacked smaller windows."],"challenge":"Draw a second tiny rocket tilted up-left beside this one to compare opposite launch angles.","aliases":["retro rocket","toy rocket drawing","rocket ship"],"relatedDrawingIds":["ringed-planet","five-point-star"],"alt":"Chunky retro rocket tilted diagonally up-right with a coral-red nose cone, warm cream hull, double-ring periwinkle porthole, two flared coral side fins, one short centered front fin, yellow-orange flame, and puffy cream smoke cloud","src":"../../staging/space/launching-rocket.webp","qa":{"id":"launching-rocket","category":"space","difficulty":"easy","width":1200,"height":1200,"format":"webp","bytes":73902,"sha12":"5dfd0ae9e50b","allCornersWhite":true,"nonWhiteEdges":0,"margins":{"left":17.9,"right":17.9,"top":10,"bottom":10,"min":10},"coveragePct":{"w":64.1,"h":79.9},"duplicateWith":null},"visualNote":{"level":"ok","text":"Clean subject, accurate proportions, pure #FFFFFF background, zero text/watermarks, strong sketchbook-v1 match."}},{"id":"shooting-star","title":"Shooting Star","shortTitle":"Shooting Star","category":"space","difficulty":"easy","estimatedMinutes":5,"description":"Sweep a chunky butter-yellow five-point star across the frame with curved cream, coral, and periwinkle motion ribbons.","collections":["easy-things-to-draw","cute-things-to-draw","fun-things-to-draw"],"startingShapes":["tilted-star","curved-arc-bands","tiny-sparkles"],"startingTip":"Sketch the sweeping curved tail ribbon first so the tilted five-point star anchors cleanly at the leading end.","instructions":[{"step":1,"title":"Trace the curving motion tail","description":"Draw three parallel tapering curved ribbon bands arching gently down-right across the frame.","image":null},{"step":2,"title":"Anchor the plump star head","description":"Place a tilted chunky five-point star right at the lower-right leading end so it overlaps the ribbon ends cleanly.","image":null},{"step":3,"title":"Add dust dots and sparkles","description":"Scatter four tiny round dots and two small four-point sparkles above and below the curving tail.","image":null}],"variations":["Split the tail into wavy zig-zag comet lines.","Add tiny smiling eyes on the star center."],"challenge":"Try sketching Shooting Star facing the opposite direction using light starting shapes first.","aliases":["falling star","comet star","star with tail","wish star"],"relatedDrawingIds":["five-point-star","ringed-planet"],"alt":"Chunky butter-yellow five-point shooting star sweeping down-right with three curved tapering motion ribbons in cream, soft coral, and periwinkle blue, four tiny round dots, and two small four-point sparkles","src":"../../staging/space/shooting-star.webp","qa":{"id":"shooting-star","category":"space","difficulty":"easy","width":1200,"height":1200,"format":"webp","bytes":55382,"sha12":"5f2f41e1207d","allCornersWhite":true,"nonWhiteEdges":0,"margins":{"left":10,"right":10,"top":21.2,"bottom":21.2,"min":10},"coveragePct":{"w":79.9,"h":57.6},"duplicateWith":null},"visualNote":{"level":"ok","text":"Clean subject, accurate proportions, pure #FFFFFF background, zero text/watermarks, strong sketchbook-v1 match."}},{"id":"cratered-full-moon","title":"Cratered Full Moon","shortTitle":"Full Moon","category":"space","difficulty":"easy","estimatedMinutes":5,"description":"Turn a plain circle into a round full moon using seven foreshortened periwinkle-shaded craters.","collections":["easy-things-to-draw","cool-things-to-draw","things-to-draw-when-bored"],"startingShapes":["circle","foreshortened-ovals","crescent-shadow"],"startingTip":"Flatten the craters near the outer edge into narrower ovals so the moon reads as round.","instructions":[{"step":1,"title":"Draw the moon circle","description":"Sketch one even circle centered in your drawing area, saving the dark indigo contour for the end.","image":null},{"step":2,"title":"Place seven craters","description":"Group one small round crater near the middle and six varied craters around it, flattening the top and side rim craters into narrower ovals.","image":null},{"step":3,"title":"Shade rims and shadow side","description":"Fill each crater pocket in soft periwinkle, darken one consistent inner edge, and add gentle hatching along the lower-right rim.","image":null}],"variations":["Draw a wispy cloud band drifting across the lower third.","Keep only three large craters for a quicker sketchbook doodle."],"challenge":"Sketch the same moon circle twice and test placing the shadow hatching on the opposite side.","aliases":["full moon with craters","moon circle drawing","shaded moon"],"relatedDrawingIds":["ringed-planet","five-point-star"],"alt":"Warm cream and pale yellow full moon with seven periwinkle-shaded crater ovals (flattened near the outer rim) and gentle periwinkle shadow hatching along the lower-right edge","src":"../../staging/space/cratered-full-moon.webp","qa":{"id":"cratered-full-moon","category":"space","difficulty":"easy","width":1200,"height":1200,"format":"webp","bytes":92982,"sha12":"07a866f2cbdd","allCornersWhite":true,"nonWhiteEdges":0,"margins":{"left":10,"right":10,"top":10,"bottom":10,"min":10},"coveragePct":{"w":79.9,"h":79.9},"duplicateWith":null},"visualNote":{"level":"ok","text":"Clean subject, accurate proportions, pure #FFFFFF background, zero text/watermarks, strong sketchbook-v1 match."}},{"id":"corked-potion-bottle","title":"Corked Potion Bottle","shortTitle":"Potion Bottle","category":"fantasy","difficulty":"easy","estimatedMinutes":5,"description":"Sketch a plump round glass flask with a snug tan cork, soft mint liquid, two bubbles, and a curved shine.","collections":["easy-things-to-draw","cool-things-to-draw","things-to-draw-when-bored"],"startingShapes":["circle","short-cylinder-neck","trapezoid-cork"],"startingTip":"Keep the liquid surface line a gentle wide oval rather than a flat straight ruler line so the bottle looks round.","instructions":[{"step":1,"title":"Block the round belly and neck","description":"Draw one even circle for the glass flask, add two short curved neck lines at the top, and cap the lip with a narrow rounded oval.","image":null},{"step":2,"title":"Seat the cork stopper","description":"Sketch a tapered tan cork peeking out of the neck rim and erase the back glass edge hidden behind it; keep the sides straight so the cork does not look tilted.","image":null},{"step":3,"title":"Add liquid, bubbles, and shine","description":"Curve a wide shallow oval halfway up the belly for the mint liquid surface, add two tiny round bubbles on the lower right, and leave one curved cream highlight on the upper-left glass wall.","image":null}],"variations":["Wrap a tiny twine loop around the glass neck.","Swap the mint liquid for soft coral or periwinkle ink with extra rising bubbles."],"challenge":"Draw two potion bottles side by side—one tall cylinder and one round flask—filled to different tilt angles.","aliases":["potion flask","magic bottle","simple potion drawing"],"relatedDrawingIds":["pocket-dragon","happy-ghost"],"alt":"Plump round glass potion flask with a flared short neck, snug warm tan cork stopper, glowing soft mint-green liquid filling the lower half, two tiny round bubbles, and a curved white glass highlight","src":"../../staging/fantasy/corked-potion-bottle.webp","qa":{"id":"corked-potion-bottle","category":"fantasy","difficulty":"easy","width":1200,"height":1200,"format":"webp","bytes":64478,"sha12":"11a9241d51ac","allCornersWhite":true,"nonWhiteEdges":0,"margins":{"left":22.2,"right":22,"top":10,"bottom":10,"min":10},"coveragePct":{"w":55.8,"h":79.9},"duplicateWith":null},"visualNote":{"level":"ok","text":"Clean subject, accurate proportions, pure #FFFFFF background, zero text/watermarks, strong sketchbook-v1 match."}},{"id":"tiny-slime-creature","title":"Tiny Slime Creature","shortTitle":"Slime Creature","category":"fantasy","difficulty":"easy","estimatedMinutes":5,"description":"Build a friendly plump teardrop slime with a glossy cream highlight and rosy blush cheeks.","collections":["easy-things-to-draw","cute-things-to-draw","things-to-draw-when-bored"],"startingShapes":["teardrop-dome","curved-base","oval-eyes"],"startingTip":"Keep the eyes and smile low on the plump dome, below the halfway line, for a soft friendly expression.","instructions":[{"step":1,"title":"Draw the plump teardrop body","description":"Sketch a soft dome with a gently pinched top point and a wide slightly flattened resting bottom.","image":null},{"step":2,"title":"Place the low friendly face","description":"Add two dark oval eyes below halfway, a tiny curved smile centered between them, and two soft coral blush ovals just outside the eyes.","image":null},{"step":3,"title":"Add the jelly shine and shadow","description":"Leave a curved cream highlight strip plus one dot on the upper left and lightly hatch gentle blue shading along the lower right rim.","image":null}],"variations":["Balance a tiny sprout leaf or mini crown on the pointed tip.","Draw a matching mint-green slime leaning right beside it."],"challenge":"Try sketching Tiny Slime Creature tilted at the opposite angle using light guide shapes first.","aliases":["cute slime","slime doodle","blob creature","kawaii slime"],"relatedDrawingIds":["happy-ghost","pocket-dragon"],"alt":"Cute plump periwinkle-blue teardrop-dome slime creature with a curved cream highlight and dot, dark oval eyes, tiny smiling mouth, and soft coral blush cheeks","src":"../../staging/fantasy/tiny-slime-creature.webp","qa":{"id":"tiny-slime-creature","category":"fantasy","difficulty":"easy","width":1200,"height":1200,"format":"webp","bytes":74118,"sha12":"1989f13d1970","allCornersWhite":true,"nonWhiteEdges":0,"margins":{"left":10,"right":10,"top":12.5,"bottom":12.3,"min":10},"coveragePct":{"w":79.9,"h":75.1},"duplicateWith":null},"visualNote":{"level":"ok","text":"Clean subject, accurate proportions, pure #FFFFFF background, zero text/watermarks, strong sketchbook-v1 match."}},{"id":"wizard-hat","title":"Wizard Hat","shortTitle":"Wizard Hat","category":"fantasy","difficulty":"easy","estimatedMinutes":5,"description":"Draw a floppy periwinkle wizard hat with a wavy brim and warm yellow moon-stamped band.","collections":["easy-things-to-draw","cute-things-to-draw","things-to-draw-when-bored"],"startingShapes":["tilted-oval-brim","bent-cone","curved-band"],"startingTip":"Start with the wide tilted oval brim first so the crooked cone sits solidly over the center crown.","instructions":[{"step":1,"title":"Sketch the wavy wide brim","description":"Draw a loose tilted oval brim dipping gently on the left and sweeping upward slightly on the right, showing a thin slate underside curve.","image":null},{"step":2,"title":"Raise the floppy cone crown","description":"Sweep two curving sides up from the crown and bend the pointed tip softly to the right with two small fold creases.","image":null},{"step":3,"title":"Wrap the yellow moon band","description":"Curve a narrow yellow ribbon neatly around the base of the cone and stamp one tiny crescent moon flanked by two small sparkles.","image":null}],"variations":["Add a few tiny star dots across the blue crown fabric.","Bend the floppy cone tip sharply forward instead of to the side."],"challenge":"Try sketching Wizard Hat tilted at the opposite angle using light guide shapes first.","aliases":["witch hat","magic hat","pointed hat","spell hat"],"relatedDrawingIds":["star-tipped-wand","happy-ghost"],"alt":"Tilted periwinkle-blue pointed wizard hat with a floppy bent tip, wide wavy curved brim with dark slate underside shading, and a warm yellow ribbon band marked with one tiny crescent moon and two sparkles","src":"../../staging/fantasy/wizard-hat.webp","qa":{"id":"wizard-hat","category":"fantasy","difficulty":"easy","width":1200,"height":1200,"format":"webp","bytes":64338,"sha12":"85b5bcc2fa8e","allCornersWhite":true,"nonWhiteEdges":0,"margins":{"left":10,"right":10,"top":19.3,"bottom":19.3,"min":10},"coveragePct":{"w":79.9,"h":61.3},"duplicateWith":null},"visualNote":{"level":"ok","text":"Clean subject, accurate proportions, pure #FFFFFF background, zero text/watermarks, strong sketchbook-v1 match."}},{"id":"floating-spell-book","title":"Floating Spell Book","shortTitle":"Spell Book","category":"fantasy","difficulty":"easy","estimatedMinutes":5,"description":"Sketch an open hovering hardcover spell book with curved cream pages, wavy lines, a mint ribbon, and sparkles.","collections":["easy-things-to-draw","cute-things-to-draw","things-to-draw-when-bored"],"startingShapes":["paired-page-trapezoids","cover-rim","ribbon-tail"],"startingTip":"Curve the left and right page tops softly upward from the spine so the book feels open and buoyant.","instructions":[{"step":1,"title":"Draw the central spine and open pages","description":"Sketch a gently curved spine seam with two flaring curved page planes leaning diagonally.","image":null},{"step":2,"title":"Wrap the coral hardcover rim","description":"Frame the outer edges of the pages in a slightly wider coral cover border and tuck thin stacked page edges underneath.","image":null},{"step":3,"title":"Add ribbon, blank lines, and sparkles","description":"Drop a forked mint bookmark from the spine, add loose wavy blank lines on each page, and scatter four tiny four-point sparkles above.","image":null}],"variations":["Replace the wavy lines with tiny star and moon doodles.","Add a second overlapping ribbon hanging to the side."],"challenge":"Try sketching Floating Spell Book tilted at the opposite angle using light guide shapes first.","aliases":["open spell book","magic book","wizard book","open book doodle"],"relatedDrawingIds":["star-tipped-wand","pocket-dragon"],"alt":"Tilted open hardcover spell book with warm cream curved pages, wavy blank lines, coral-red cover edges, a mint bookmark ribbon peeking from the spine, and four small yellow four-point sparkles","src":"../../staging/fantasy/floating-spell-book.webp","qa":{"id":"floating-spell-book","category":"fantasy","difficulty":"easy","width":1200,"height":1200,"format":"webp","bytes":79210,"sha12":"f36d9050be74","allCornersWhite":true,"nonWhiteEdges":0,"margins":{"left":10,"right":10,"top":15.3,"bottom":15.3,"min":10},"coveragePct":{"w":79.9,"h":69.3},"duplicateWith":null},"visualNote":{"level":"ok","text":"Clean subject, accurate proportions, pure #FFFFFF background, zero text/watermarks, strong sketchbook-v1 match."}},{"id":"mushroom-cottage","title":"Mushroom Cottage","shortTitle":"Mushroom House","category":"fantasy","difficulty":"easy","estimatedMinutes":5,"description":"Turn a plump spotted mushroom into a cozy fairy house with an arched door, round window, and tiny chimney.","collections":["easy-things-to-draw","cute-things-to-draw","things-to-draw-when-bored"],"startingShapes":["dome-cap","tapered-stem","arch-and-circle"],"startingTip":"Sketch the arched door and round window following the slight curve of the stem so they sit snugly inside the wall.","instructions":[{"step":1,"title":"Shape the mushroom roof and stem house","description":"Draw a wide coral dome cap overlapping a plump tapered cream stem with thin gills tucked underneath.","image":null},{"step":2,"title":"Place the door, window, and chimney","description":"Set an arched wooden door with a brass knob low on the left, a round glowing yellow window on the right, and a tiny brick chimney peeking up behind the right cap.","image":null},{"step":3,"title":"Finish spots, smoke, and grass","description":"Scatter varied cream oval dots across the cap, trail a soft cream smoke curl from the chimney, and tuck two mint grass tufts around the base.","image":null}],"variations":["Add two tiny stepping stones curving out from the doorway.","Swap the round window for a tiny heart-shaped attic window."],"challenge":"Try sketching Mushroom Cottage tilted at the opposite angle using light guide shapes first.","aliases":["mushroom house","fairy house","toadstool cottage","fairy mushroom"],"relatedDrawingIds":["spotted-mushroom","pocket-dragon"],"alt":"Cozy spotted coral-red mushroom cottage with cream dots, a crooked brick chimney trailing cream smoke, warm cream stem wall, arched wooden door with round knob, glowing yellow round window, and mint grass tufts at the base","src":"../../staging/fantasy/mushroom-cottage.webp","qa":{"id":"mushroom-cottage","category":"fantasy","difficulty":"easy","width":1200,"height":1200,"format":"webp","bytes":96274,"sha12":"aa6ee73904f2","allCornersWhite":true,"nonWhiteEdges":0,"margins":{"left":19,"right":19,"top":10,"bottom":10,"min":10},"coveragePct":{"w":61.9,"h":79.9},"duplicateWith":null},"visualNote":{"level":"ok","text":"Clean subject, accurate proportions, pure #FFFFFF background, zero text/watermarks, strong sketchbook-v1 match."}},{"id":"cloud-whale","title":"Cloud Whale","shortTitle":"Cloud Whale","category":"fantasy","difficulty":"easy","estimatedMinutes":5,"description":"Draw a gentle periwinkle sky whale resting on a fluffy cream cloud with a tiny smile and swirling tail puff.","collections":["easy-things-to-draw","cute-things-to-draw","cool-things-to-draw"],"startingShapes":["curved-teardrop","scalloped-cloud","forked-tail"],"startingTip":"Sketch the whale body curve and the puffy cloud base together lightly so the belly tucks naturally behind the cloud scallops.","instructions":[{"step":1,"title":"Sketch the plump curving body","description":"Draw a rounded front head that tapers gently right and upward into a slim curved tail stem topped by two wide leaf-like flukes.","image":null},{"step":2,"title":"Add face, belly pleats, and flippers","description":"Sweep a smiling mouth curve back from the nose, add subtle curved lines along the warm cream throat, place a small eye and coral blush low on the cheek, and attach two rounded flippers.","image":null},{"step":3,"title":"Tuck behind fluffy clouds","description":"Layer a scalloped cream cloud across the lower belly (erasing the lower whale outline behind it) and float one small swirling cream cloud puff just above the tail tip.","image":null}],"variations":["Scatter three tiny four-point stars around the swirling tail cloud.","Replace the cloud base with soft horizontal wind lines for a faster glide."],"challenge":"Draw the whale curving in the opposite direction while keeping the eye low and close to the mouth corner.","aliases":["flying whale","sky whale","cute cloud whale"],"relatedDrawingIds":["pocket-dragon","happy-ghost"],"alt":"Plump periwinkle-blue smiling whale with a warm cream pleated throat, small dark eye with coral blush cheek, two flippers, a fluffy cream cloud beneath its belly, and a swirling cream cloud curl behind its forked tail","src":"../../staging/fantasy/cloud-whale.webp","qa":{"id":"cloud-whale","category":"fantasy","difficulty":"easy","width":1200,"height":1200,"format":"webp","bytes":68850,"sha12":"4b4904fca44b","allCornersWhite":true,"nonWhiteEdges":0,"margins":{"left":10,"right":10,"top":21.3,"bottom":21.5,"min":10},"coveragePct":{"w":79.9,"h":57.1},"duplicateWith":null},"visualNote":{"level":"ok","text":"Clean subject, accurate proportions, pure #FFFFFF background, zero text/watermarks, strong sketchbook-v1 match."}},{"id":"loping-horse","title":"Loping Horse","shortTitle":"Loping Horse","category":"animals","difficulty":"hard","estimatedMinutes":15,"description":"Practice equine proportions, shoulder and hip bends, and flowing hair lines with a horse mid-lope.","collections":["cool-things-to-draw"],"startingShapes":["ribcage-and-hip-ovals","neck-wedge","jointed-leg-cylinders"],"startingTip":"Link the ribcage oval, hip oval, and tapered head wedge lightly first so all four legs anchor naturally under the shoulders and pelvis.","instructions":[{"step":1,"title":"Block torso ovals and neck wedge","description":"Draw two slightly tilted connected ovals for the chest and hips, extend an arched wedge forward for the neck, and place a tapered muzzle oval facing left.","image":null},{"step":2,"title":"Map jointed legs and hooves","description":"Sketch the bent upper and lower segments of both lifted forelegs, push both hind legs slightly back in stride, and finish each lower leg with an angled dark hoof.","image":null},{"step":3,"title":"Layer mane, tail, and coat shading","description":"Flow curved layered strands back across the neck and hindquarters, define subtle chest and flank planes, and hatch slate-indigo shadow softly beneath the neck, belly, and far legs.","image":null}],"variations":["Draw the horse with a soft cream blaze widening gently down the nose.","Switch the stride into a calm walking profile with all four legs relaxed."],"challenge":"Block the same stride from a slightly lower camera angle to increase the chest foreshortening.","aliases":["running horse","galloping horse","horse in motion"],"relatedDrawingIds":["curled-fox","sleepy-tabby-cat"],"alt":"Warm cream and honey-orange horse moving left mid-lope in three-quarter side view with dark indigo outlines, flowing mane and wind-swept tail, arched neck, bent tucked forelegs, extended hind legs, and four dark hooves","src":"../../staging/animals/loping-horse.webp","qa":{"id":"loping-horse","category":"animals","difficulty":"hard","width":1200,"height":1200,"format":"webp","bytes":100944,"sha12":"dc419b2b4b3c","allCornersWhite":true,"nonWhiteEdges":0,"margins":{"left":10,"right":10,"top":12.7,"bottom":12.7,"min":10},"coveragePct":{"w":79.9,"h":74.6},"duplicateWith":null},"visualNote":{"level":"flag","text":"Anatomy and 4 legs/hooves are accurate, but line weight is thinner and shading is more realistic than thick-outlined icons. Fits Hard difficulty; confirm style fit."}},{"id":"stack-of-pancakes","title":"Stack of Pancakes","shortTitle":"Pancakes","category":"food","difficulty":"medium","estimatedMinutes":8,"description":"Layer three plump golden pancakes on a periwinkle plate with melting butter and wavy syrup drips.","collections":["cute-things-to-draw","things-to-draw-when-bored"],"startingShapes":["three-stacked-ovals","plate-ellipse","tilted-square"],"startingTip":"Sketch the full shallow plate ellipse first so the bottom pancake sits naturally inside the rim curve.","instructions":[{"step":1,"title":"Set the plate and three pancake discs","description":"Draw a wide shallow oval for the periwinkle plate, then stack three rounded flattened discs slightly offset so every rim reads clearly.","image":null},{"step":2,"title":"Top with a tilted butter pat","description":"Place a small beveled square angled lightly at the center of the top pancake with a gentle melted puddle ring around its base.","image":null},{"step":3,"title":"Wrap wavy syrup drips downward","description":"Draw irregular scalloped syrup ribbons pooling down across each rounded pancake lip and landing in tiny rounded puddles on the plate.","image":null}],"variations":["Crown the butter with two tiny berries or a sliced strawberry.","Add soft curved steam curls drifting up above the top pancake."],"challenge":"Draw the stack from a slightly higher view so more of the toasted top pancake shows.","aliases":["pancake stack","breakfast pancakes","syrup pancakes"],"relatedDrawingIds":["croissant","fried-egg"],"alt":"Three thick golden-yellow and cream pancakes stacked slightly askew on a shallow periwinkle plate, topped with a tilted melting square of butter and warm amber-coral syrup dripping down the rounded sides","src":"../../staging/food/stack-of-pancakes.webp","qa":{"id":"stack-of-pancakes","category":"food","difficulty":"medium","width":1200,"height":1200,"format":"webp","bytes":96856,"sha12":"dad1e6bb423b","allCornersWhite":true,"nonWhiteEdges":0,"margins":{"left":10,"right":10,"top":20.8,"bottom":20.7,"min":10},"coveragePct":{"w":79.9,"h":58.4},"duplicateWith":null},"visualNote":{"level":"ok","text":"Clean subject, accurate proportions, pure #FFFFFF background, zero text/watermarks, strong sketchbook-v1 match."}},{"id":"space-station","title":"Space Station","shortTitle":"Space Station","category":"space","difficulty":"hard","estimatedMinutes":18,"description":"Build an orbital station in three-quarter perspective using a central truss, linked cylinders, and four solar grids.","collections":["cool-things-to-draw"],"startingShapes":["receding-truss-beam","linked-cylinders","four-solar-rectangles"],"startingTip":"Lay down two crisp crossing perspective guidelines first: one along the central module spine and one along the solar truss.","instructions":[{"step":1,"title":"Draw the crossing perspective axes","description":"Sketch the angled central spine for the cylindrical modules and a perpendicular crossbeam truss running cleanly front-left to back-right.","image":null},{"step":2,"title":"Stack cylindrical modules and collars","description":"Build overlapping rounded cream cylinders along the spine with elliptical end caps, narrow coral and yellow ring collars, tiny docking hatches, and two small dish antennas.","image":null},{"step":3,"title":"Grid the solar arrays and shade undersides","description":"Extend four large parallel foreshortened solar wings off the outer truss ends plus two smaller rear solar wings and radiator panels, draw perspective grid divisions across each panel, fill the open X-bracing along the truss, and shade module undersides lightly.","image":null}],"variations":["Simplify to two main modules and two solar wings for a quicker warm-up.","Add one faint curved planet horizon far behind the lower edge."],"challenge":"Check that all parallel edges of the four solar wings tilt consistently toward the same vanishing direction.","aliases":["orbital space station","satellite station","iss style drawing"],"relatedDrawingIds":["ringed-planet","five-point-star"],"alt":"Modular cream-and-periwinkle orbital space station in three-quarter perspective with overlapping cylindrical habitation modules, coral and yellow collar bands, open dark-indigo metal truss beams, small docking hatches, dish antennas, four large gridded solar array wings, two smaller rear solar wings, and radiator panels","src":"../../staging/space/space-station.webp","qa":{"id":"space-station","category":"space","difficulty":"hard","width":1200,"height":1200,"format":"webp","bytes":96526,"sha12":"dd28bd5e1d65","allCornersWhite":true,"nonWhiteEdges":0,"margins":{"left":10,"right":10,"top":26.6,"bottom":26.5,"min":10},"coveragePct":{"w":79.9,"h":46.8},"duplicateWith":null},"visualNote":{"level":"flag","text":"Accurate perspective, truss bracing, and solar grids, but uses finer technical pen lines than chunky sketchbook-v1 icons. Check 160px thumbnail legibility and confirm style fit."}}];
+    const STORAGE_KEY = "ttd_staged20_review_v1";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return { reviewer: "", date: "", decisions: {} };
+    }
+    const state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+    function getDec(id) {
+      if (!state.decisions[id]) {
+        state.decisions[id] = {
+          status: "pending",
+          checks: { illustration: false, instructions: false, difficulty: false, time: false },
+          note: ""
+        };
+      }
+      return state.decisions[id];
+    }
+
+    const els = {
+      grid: document.getElementById("grid"),
+      fCat: document.getElementById("f-cat"),
+      fDiff: document.getElementById("f-diff"),
+      fFlag: document.getElementById("f-flag"),
+      fDec: document.getElementById("f-dec"),
+      reviewer: document.getElementById("reviewer-name"),
+      date: document.getElementById("review-date"),
+      cli: document.getElementById("cli-preview"),
+      copyStatus: document.getElementById("copy-status"),
+      dlg: document.getElementById("lightbox"),
+      dlgTitle: document.getElementById("dlg-title"),
+      dlgSub: document.getElementById("dlg-sub"),
+      dlgImg: document.getElementById("dlg-img"),
+      dlgThumb: document.getElementById("dlg-thumb"),
+      dlgQa: document.getElementById("dlg-qa"),
+      dlgNote: document.getElementById("dlg-note"),
+      dlgToggle: document.getElementById("dlg-toggle-approve"),
+    };
+
+    els.reviewer.value = state.reviewer || "";
+    els.date.value = state.date || "";
+    els.reviewer.addEventListener("input", () => { state.reviewer = els.reviewer.value; saveState(); updateExport(); });
+    els.date.addEventListener("input", () => { state.date = els.date.value; saveState(); updateExport(); });
+
+    function visibleItems() {
+      return ITEMS.filter((it) => {
+        if (els.fCat.value !== "all" && it.category !== els.fCat.value) return false;
+        if (els.fDiff.value !== "all" && it.difficulty !== els.fDiff.value) return false;
+        if (els.fFlag.value === "ok" && it.visualNote.level !== "ok") return false;
+        if (els.fFlag.value === "note" && it.visualNote.level === "ok") return false;
+        const st = getDec(it.id).status;
+        if (els.fDec.value !== "all" && st !== els.fDec.value) return false;
+        return true;
+      });
+    }
+
+    function readyIds() {
+      return ITEMS.filter((it) => {
+        const d = getDec(it.id);
+        return d.status === "approved" && d.checks.illustration && d.checks.instructions && d.checks.difficulty && d.checks.time;
+      }).map((it) => it.id);
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function updateStatsAndExport() {
+      let approved = 0, fix = 0, rejected = 0, pending = 0;
+      for (const it of ITEMS) {
+        const st = getDec(it.id).status;
+        if (st === "approved") approved++;
+        else if (st === "needs-fix") fix++;
+        else if (st === "rejected") rejected++;
+        else pending++;
+      }
+      document.getElementById("stat-total").textContent = String(ITEMS.length);
+      document.getElementById("stat-approved").textContent = String(approved);
+      document.getElementById("stat-fix").textContent = String(fix);
+      document.getElementById("stat-rejected").textContent = String(rejected);
+      document.getElementById("stat-pending").textContent = String(pending);
+      updateExport();
+    }
+
+    function updateExport() {
+      const ids = readyIds();
+      if (ids.length === 0) {
+        els.cli.textContent = "# Mark one or more drawings Approved with all 4 checks ticked to generate promotion commands.";
+        return;
+      }
+      const idArg = ids.join(",");
+      els.cli.textContent = [
+        "# " + ids.length + " drawing(s) approved with all 4 checks verified",
+        "# 1. Record reviewEvidence in src/data/editorial-manifest.json using exported review-decisions.json",
+        "# 2. Validate dry run:",
+        "npm run import:batch -- --ids " + idArg + " --dry-run",
+        "",
+        "# 3. Promote atomically:",
+        "npm run import:batch -- --ids " + idArg + " --apply",
+        "npm run validate:release"
+      ].join("\n");
+    }
+
+    function render() {
+      const list = visibleItems();
+      els.grid.innerHTML = "";
+      if (list.length === 0) {
+        const empty = document.createElement("p");
+        empty.textContent = "No staged drawings match the active filters.";
+        empty.style.color = "var(--ink-muted)";
+        els.grid.appendChild(empty);
+        updateStatsAndExport();
+        return;
+      }
+
+      for (const it of list) {
+        const dec = getDec(it.id);
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.decision = dec.status;
+
+        const qaLabel = it.qa.width + "×" + it.qa.height + " · " + (it.qa.bytes / 1024).toFixed(1) + " KB · min margin " + it.qa.margins.min + "% · #" + it.qa.sha12;
+        const noteBadgeClass = it.visualNote.level === "ok" ? "ok" : (it.visualNote.level === "note" ? "warn" : "flag");
+        const noteBadgeLabel = it.visualNote.level === "ok" ? "QA Clean" : (it.visualNote.level === "note" ? "Minor Note" : "Style Check");
+
+        const stepsHtml = it.instructions.map((s) => "<li><strong>" + esc(s.title) + ":</strong> " + esc(s.description) + "</li>").join("");
+        const radioHtml = [["pending","Pending"],["approved","Approve"],["needs-fix","Needs Fix"],["rejected","Reject"]].map(([val, lbl]) =>
+          '<label class="pill-choice"><input type="radio" name="dec-' + esc(it.id) + '" value="' + val + '"' + (dec.status === val ? " checked" : "") + ' /> ' + lbl + '</label>'
+        ).join("");
+        const checksHtml = [["illustration","Illustration"],["instructions","Instructions"],["difficulty","Difficulty"],["time","Time"]].map(([k, lbl]) =>
+          '<label class="pill-choice"><input type="checkbox" data-check="' + k + '" data-id="' + esc(it.id) + '"' + (dec.checks[k] ? " checked" : "") + ' /> ' + lbl + '</label>'
+        ).join("");
+
+        card.innerHTML =
+          '<div class="img-wrap">' +
+            '<button type="button" class="img-btn" data-open="' + esc(it.id) + '" aria-label="Inspect ' + esc(it.title) + ' at full resolution">' +
+              '<img src="' + esc(it.src) + '" alt="' + esc(it.alt) + '" loading="lazy" width="1200" height="1200" />' +
+            '</button>' +
+            '<div class="img-caption"><span>' + esc(qaLabel) + '</span><span>Click to zoom</span></div>' +
+          '</div>' +
+          '<div class="body">' +
+            '<div class="card-head">' +
+              '<h2>' + esc(it.title) + '</h2>' +
+              '<div class="card-id">' + esc(it.id) + '</div>' +
+              '<div class="badges">' +
+                '<span class="badge">' + esc(it.category) + '</span>' +
+                '<span class="badge">' + esc(it.difficulty) + '</span>' +
+                '<span class="badge">' + it.estimatedMinutes + ' min est.</span>' +
+                '<span class="badge ' + noteBadgeClass + '">' + noteBadgeLabel + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<p class="qa-note ' + it.visualNote.level + '">' + esc(it.visualNote.text) + '</p>' +
+            '<p class="desc">' + esc(it.description) + '</p>' +
+            '<p class="meta-line"><strong>Starting shapes:</strong> ' + esc(it.startingShapes.join(", ")) + '</p>' +
+            '<details>' +
+              '<summary>Instructions, aliases, collections &amp; alt text</summary>' +
+              '<p style="margin:8px 0 4px;"><strong>Tip:</strong> ' + esc(it.startingTip) + '</p>' +
+              '<ol>' + stepsHtml + '</ol>' +
+              '<p style="margin:6px 0 4px;"><strong>Variations:</strong> ' + esc(it.variations.join(" / ")) + '</p>' +
+              '<p style="margin:4px 0;"><strong>Collections:</strong> ' + esc(it.collections.join(", ")) + '</p>' +
+              '<p style="margin:4px 0;"><strong>Aliases:</strong> ' + esc(it.aliases.join(", ")) + '</p>' +
+              '<p style="margin:4px 0;"><strong>Related (published):</strong> ' + esc(it.relatedDrawingIds.join(", ")) + '</p>' +
+              '<p style="margin:4px 0 0;"><strong>Alt text:</strong> ' + esc(it.alt) + '</p>' +
+            '</details>' +
+            '<div class="review-box">' +
+              '<fieldset><legend>Decision for ' + esc(it.title) + '</legend><div class="radios">' + radioHtml + '</div></fieldset>' +
+              '<fieldset><legend>Required verification checks</legend><div class="checks">' + checksHtml + '</div></fieldset>' +
+              '<label class="inline" style="flex-direction:column;align-items:stretch;">Reviewer note (optional)<textarea class="note-input" data-note="' + esc(it.id) + '" placeholder="Correction details or approval note">' + esc(dec.note) + '</textarea></label>' +
+            '</div>' +
+          '</div>';
+
+        card.querySelector("[data-open]").addEventListener("click", () => openLightbox(it.id));
+        card.querySelectorAll('input[name="dec-' + it.id + '"]').forEach((radio) => {
+          radio.addEventListener("change", (e) => {
+            const d = getDec(it.id);
+            d.status = e.target.value;
+            if (d.status === "approved") {
+              d.checks = { illustration: true, instructions: true, difficulty: true, time: true };
+            } else if (d.status === "pending") {
+              d.checks = { illustration: false, instructions: false, difficulty: false, time: false };
+            }
+            saveState();
+            render();
+          });
+        });
+        card.querySelectorAll("[data-check]").forEach((cb) => {
+          cb.addEventListener("change", (e) => {
+            getDec(it.id).checks[e.target.dataset.check] = e.target.checked;
+            saveState();
+            updateStatsAndExport();
+          });
+        });
+        card.querySelector("[data-note]").addEventListener("input", (e) => {
+          getDec(it.id).note = e.target.value;
+          saveState();
+        });
+
+        els.grid.appendChild(card);
+      }
+
+      updateStatsAndExport();
+    }
+
+    let currentDlgId = null;
+    function openLightbox(id) {
+      const it = ITEMS.find((x) => x.id === id);
+      if (!it) return;
+      currentDlgId = id;
+      els.dlgTitle.textContent = it.title + " (" + it.category + " / " + it.difficulty + ")";
+      els.dlgSub.textContent = it.id + " · " + it.qa.width + "×" + it.qa.height + " · " + (it.qa.bytes / 1024).toFixed(1) + " KB";
+      els.dlgImg.src = it.src;
+      els.dlgImg.alt = it.alt;
+      els.dlgThumb.src = it.src;
+      els.dlgThumb.alt = it.title + " 160px thumbnail check";
+      els.dlgQa.textContent = "Margin min " + it.qa.margins.min + "% · white corners: " + (it.qa.allCornersWhite ? "yes" : "no");
+      els.dlgNote.textContent = it.visualNote.text;
+      const st = getDec(id).status;
+      els.dlgToggle.textContent = st === "approved" ? "Approved — click to revert" : "Approve this drawing";
+      if (!els.dlg.open) els.dlg.showModal();
+    }
+
+    function stepLightbox(dir) {
+      if (!currentDlgId) return;
+      const list = visibleItems();
+      const idx = list.findIndex((x) => x.id === currentDlgId);
+      if (idx === -1) return;
+      const next = list[(idx + dir + list.length) % list.length];
+      openLightbox(next.id);
+    }
+
+    document.getElementById("dlg-close").addEventListener("click", () => els.dlg.close());
+    document.getElementById("dlg-prev").addEventListener("click", () => stepLightbox(-1));
+    document.getElementById("dlg-next").addEventListener("click", () => stepLightbox(1));
+    els.dlgToggle.addEventListener("click", () => {
+      if (!currentDlgId) return;
+      const d = getDec(currentDlgId);
+      if (d.status === "approved") {
+        d.status = "pending";
+        d.checks = { illustration: false, instructions: false, difficulty: false, time: false };
+      } else {
+        d.status = "approved";
+        d.checks = { illustration: true, instructions: true, difficulty: true, time: true };
+      }
+      saveState();
+      render();
+      openLightbox(currentDlgId);
+    });
+    els.dlg.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
+
+    [els.fCat, els.fDiff, els.fFlag, els.fDec].forEach((el) => el.addEventListener("change", render));
+
+    document.getElementById("btn-bulk-clean").addEventListener("click", () => {
+      for (const it of ITEMS) {
+        if (it.visualNote.level === "ok") {
+          state.decisions[it.id] = {
+            status: "approved",
+            checks: { illustration: true, instructions: true, difficulty: true, time: true },
+            note: getDec(it.id).note
+          };
+        }
+      }
+      saveState();
+      render();
+    });
+
+    document.getElementById("btn-bulk-visible").addEventListener("click", () => {
+      for (const it of visibleItems()) {
+        state.decisions[it.id] = {
+          status: "approved",
+          checks: { illustration: true, instructions: true, difficulty: true, time: true },
+          note: getDec(it.id).note
+        };
+      }
+      saveState();
+      render();
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      state.decisions = {};
+      saveState();
+      render();
+    });
+
+    document.getElementById("btn-download-json").addEventListener("click", () => {
+      const reviewer = els.reviewer.value.trim();
+      const date = els.date.value.trim();
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        reviewer: reviewer || null,
+        reviewDate: date || null,
+        approvedIds: readyIds(),
+        decisions: ITEMS.map((it) => {
+          const d = getDec(it.id);
+          return { id: it.id, category: it.category, difficulty: it.difficulty, status: d.status, checks: d.checks, note: d.note };
+        })
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "review-decisions.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btn-copy-cmd").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(els.cli.textContent);
+        els.copyStatus.textContent = "Copied commands.";
+        setTimeout(() => { els.copyStatus.textContent = ""; }, 2500);
+      } catch {
+        els.copyStatus.textContent = "Copy manually from box below.";
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

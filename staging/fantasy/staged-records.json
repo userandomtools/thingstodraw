@@ -304,7 +304,10 @@
       "easy"
     ],
     "aliases": [
-      "floating spell book"
+      "open spell book",
+      "magic book",
+      "wizard book",
+      "open book doodle"
     ],
     "startingShapes": [
       "paired-page-trapezoids",
@@ -346,7 +349,7 @@
     "challenge": "Try sketching Floating Spell Book tilted at the opposite angle using light guide shapes first.",
     "relatedDrawingIds": [
       "star-tipped-wand",
-      "corked-potion-bottle"
+      "pocket-dragon"
     ],
     "guideSlug": null,
     "featured": false,
@@ -392,7 +395,10 @@
       "easy"
     ],
     "aliases": [
-      "mushroom cottage"
+      "mushroom house",
+      "fairy house",
+      "toadstool cottage",
+      "fairy mushroom"
     ],
     "startingShapes": [
       "dome-cap",
@@ -480,7 +486,10 @@
       "easy"
     ],
     "aliases": [
-      "wizard hat"
+      "witch hat",
+      "magic hat",
+      "pointed hat",
+      "spell hat"
     ],
     "startingShapes": [
       "tilted-oval-brim",
@@ -522,7 +531,7 @@
     "challenge": "Try sketching Wizard Hat tilted at the opposite angle using light guide shapes first.",
     "relatedDrawingIds": [
       "star-tipped-wand",
-      "floating-spell-book"
+      "happy-ghost"
     ],
     "guideSlug": null,
     "featured": false,
@@ -569,7 +578,10 @@
       "easy"
     ],
     "aliases": [
-      "tiny slime creature"
+      "cute slime",
+      "slime doodle",
+      "blob creature",
+      "kawaii slime"
     ],
     "startingShapes": [
       "teardrop-dome",
@@ -583,7 +595,7 @@
       "height": 1200
     },
     "outlineImage": null,
-    "startingTip": "Keep the eyes and smile low on the plump dome—below the halfway line—for a soft friendly expression.",
+    "startingTip": "Keep the eyes and smile low on the plump dome, below the halfway line, for a soft friendly expression.",
     "instructions": [
       {
         "step": 1,
@@ -611,7 +623,7 @@
     "challenge": "Try sketching Tiny Slime Creature tilted at the opposite angle using light guide shapes first.",
     "relatedDrawingIds": [
       "happy-ghost",
-      "cloud-whale"
+      "pocket-dragon"
     ],
     "guideSlug": null,
     "featured": false,

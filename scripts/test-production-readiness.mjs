@@ -1833,7 +1833,10 @@ async function main() {
       "hard-things-to-draw must stay releaseReady: false until 12 verified Hard exercises exist",
     );
     const activeHard = allRawDrawings.filter((d) => d.difficulty === "hard");
-    assert(activeHard.length === 0, `expected 0 active hard drawings currently, got ${activeHard.length}`);
+    assert(
+      activeHard.length < 12 && activeHard.every((d) => d.review?.difficultyVerified === true),
+      `expected fewer than 12 verified hard drawings while hard-things-to-draw is gated, got ${activeHard.length}`,
+    );
   });
 
   // 6w. Prompt 42 acceptance: contact form mock-sink validation, zero placeholders, trust routes stay gated
